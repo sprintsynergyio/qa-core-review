@@ -74,16 +74,6 @@ try {
   expect(report.schemaVersion === 2 && report.summary.tests === 1 && report.files[0]?.parseStatus === 'ok', `review gave the wrong report:\n${reviewed.stdout}`);
   expect(fs.existsSync(path.join(installDir, '.qa-core', 'review', 'report.json')), 'review did not write .qa-core/review/report.json');
 
-  // The example projects, copied out of the repo: the installed CLI reads all three Tier 1 languages with the grammars it ships.
-  const examples = path.join(installDir, 'examples');
-  fs.cpSync(path.join(root, 'example-project'), examples, { recursive: true });
-  const example = cli(bin, ['review', '--root', examples, '--stdout', 'json']);
-  expect(example.status === 1, `the review of the example projects exited ${example.status}, expected 1 (they hold tests with errors):\n${example.stderr}`);
-  const exampleReport = JSON.parse(example.stdout);
-  const languages = Object.keys(exampleReport.summary.byLanguage).sort().join(', ');
-  expect(languages === 'java, python, typescript', `the example projects were read as ${languages}`);
-  expect(exampleReport.files.every((file) => file.parseStatus === 'ok'), 'an example file was not parsed with its grammar');
-
   const api = await import(pathToFileURL(path.join(installed, installedPkg.main)).href);
   expect(api.VERSION === pkg.version, `the package entry exports VERSION ${api.VERSION}, expected ${pkg.version}`);
   expect(typeof api.selectRules === 'function' && typeof api.createRegistry === 'function' && api.CAPABILITIES.length > 0, 'the package entry does not export the model and adapter API');
@@ -97,6 +87,16 @@ try {
     const tree = await parser.parse(grammar, sample);
     expect(tree !== null && !tree.rootNode.hasError, `the installed package cannot parse ${grammar}: ${parser.loadError(grammar)}`);
   }
+
+  // The example projects, copied out of the repo: the installed CLI reads all three Tier 1 languages with the grammars it ships.
+  const examples = path.join(installDir, 'examples');
+  fs.cpSync(path.join(root, 'example-project'), examples, { recursive: true });
+  const example = cli(bin, ['review', '--root', examples, '--stdout', 'json']);
+  expect(example.status === 1, `the review of the example projects exited ${example.status}, expected 1 (they hold tests with errors):\n${example.stderr}`);
+  const exampleReport = JSON.parse(example.stdout);
+  const languages = Object.keys(exampleReport.summary.byLanguage).sort().join(', ');
+  expect(languages === 'java, python, typescript', `the example projects were read as ${languages}`);
+  expect(exampleReport.files.every((file) => file.parseStatus === 'ok'), 'an example file was not parsed with its grammar');
 
   console.log(`pack smoke ok ${pkg.version} (${names.length} files, ${info.size} bytes packed, ${info.unpackedSize} bytes unpacked)`);
 } catch (error) {
