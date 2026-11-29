@@ -1,0 +1,12 @@
+{
+  "comment": "Checks of `npm run eval` that are below their threshold today. Each entry has the value the check has and why. The run fails when a check gets worse than its value here, and also when a check passes again and its entry is still here.",
+  "gaps": [
+    {
+      "language": "python",
+      "rule": "QCR-M001",
+      "metric": "recall",
+      "value": 0.67,
+      "reason": "4 of 6 labels are found. Missed: python/pytest/tests/test_user_service.py:28, where the test file is not named after the module it tests, so the code under test is not known and the tool stays silent by design; and python/unittest/tests/test_checkout.py:21, a second label on a test whose stubbed method is reported on its assertion line (line 25) and not on the @patch line."
+    }
+  ]
+}

@@ -17,7 +17,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 const REQUIRED = ['package/dist/cli.js', 'package/dist/index.js', 'package/dist/index.d.ts', 'package/schemas/model.schema.json', 'package/schemas/config.schema.json', 'package/schemas/detect.schema.json', 'package/schemas/report.schema.json', 'package/grammars/manifest.json', 'package/grammars/LICENSES.md',
   'package/grammars/javascript.wasm', 'package/grammars/typescript.wasm', 'package/grammars/tsx.wasm', 'package/grammars/python.wasm', 'package/grammars/java.wasm',
   'package/README.md', 'package/CHANGELOG.md', 'package/LICENSE'];
-const FORBIDDEN_PREFIXES = ['package/src/', 'package/tests/', 'package/scripts/', 'package/evals/', 'package/fixtures/', 'package/.github/', 'package/node_modules/'];
+const FORBIDDEN_PREFIXES = ['package/src/', 'package/tests/', 'package/scripts/', 'package/evals/', 'package/example-project/', 'package/fixtures/', 'package/.github/', 'package/node_modules/'];
 const FORBIDDEN_NAMES = ['package/SPEC.md', 'package/SPEC.v1.md', 'package/CLAUDE.md'];
 
 function cli(bin, args) {
@@ -73,6 +73,16 @@ try {
   const report = JSON.parse(reviewed.stdout);
   expect(report.schemaVersion === 2 && report.summary.tests === 1 && report.files[0]?.parseStatus === 'ok', `review gave the wrong report:\n${reviewed.stdout}`);
   expect(fs.existsSync(path.join(installDir, '.qa-core', 'review', 'report.json')), 'review did not write .qa-core/review/report.json');
+
+  // The example projects, copied out of the repo: the installed CLI reads all three Tier 1 languages with the grammars it ships.
+  const examples = path.join(installDir, 'examples');
+  fs.cpSync(path.join(root, 'example-project'), examples, { recursive: true });
+  const example = cli(bin, ['review', '--root', examples, '--stdout', 'json']);
+  expect(example.status === 1, `the review of the example projects exited ${example.status}, expected 1 (they hold tests with errors):\n${example.stderr}`);
+  const exampleReport = JSON.parse(example.stdout);
+  const languages = Object.keys(exampleReport.summary.byLanguage).sort().join(', ');
+  expect(languages === 'java, python, typescript', `the example projects were read as ${languages}`);
+  expect(exampleReport.files.every((file) => file.parseStatus === 'ok'), 'an example file was not parsed with its grammar');
 
   const api = await import(pathToFileURL(path.join(installed, installedPkg.main)).href);
   expect(api.VERSION === pkg.version, `the package entry exports VERSION ${api.VERSION}, expected ${pkg.version}`);
