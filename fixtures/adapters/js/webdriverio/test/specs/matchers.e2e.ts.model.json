@@ -146,7 +146,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge')"
           },
           "expected": null,
           "matcher": "toBeDisplayed",
@@ -174,7 +175,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge')"
           },
           "expected": null,
           "matcher": "toExist",
@@ -202,7 +204,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge')"
           },
           "expected": null,
           "matcher": "toBeExisting",
@@ -230,7 +233,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge')"
           },
           "expected": null,
           "matcher": "toBeDisplayedInViewport",
@@ -258,7 +262,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge')"
           },
           "expected": {
             "text": "'1'",
@@ -297,7 +302,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge')"
           },
           "expected": {
             "text": "'shopping_cart_badge'",
@@ -336,7 +342,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge')"
           },
           "expected": {
             "text": "'<span class=\"shopping_cart_badge\">1</span>'",
@@ -442,7 +449,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "browser.$('.product_sort_container')"
           },
           "expected": null,
           "matcher": "toBeSelected",
@@ -781,7 +789,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge')"
           },
           "expected": null,
           "matcher": "toBeTruthy",
@@ -902,7 +911,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$$('.inventory_item')"
           },
           "expected": {
             "text": "6",
@@ -941,7 +951,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "browser.getTitle()"
           },
           "expected": {
             "text": "'Swag'",
@@ -1033,7 +1044,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "$('.shopping_cart_badge').getText()"
           },
           "expected": {
             "text": "'1'",

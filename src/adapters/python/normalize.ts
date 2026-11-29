@@ -381,7 +381,7 @@ export function normalizePython(parsed: ParsedFile, frameworks: FrameworkGuess, 
   const found = findSubject(file.path, imports, aliases, ctx.config);
   model.subject = found.subject;
   const calls: Omit<CallContext, 'env' | 'acquiredIn' | 'restores' | 'skip'> = {
-    subject: found.subject && { module: found.subject.module, names: found.names },
+    subject: found.subject && { module: found.subject.module, names: found.names, isClass: found.isClass },
     modules: new Set(imports.filter((entry) => !entry.typeOnly && !entry.source.startsWith('.')).map((entry) => entry.source)),
     called: new Set(root.descendantsOfType('call').flatMap((call) => dottedName(call?.childForFieldName('function') ?? null) ?? [])),
     testIdAttributes: [...new Set([ctx.config.testIdAttribute, ...TEST_ID_ATTRIBUTES])],

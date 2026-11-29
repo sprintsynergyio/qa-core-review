@@ -70,7 +70,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "browser.new_page()"
           },
           "expected": {
             "text": "\"locked out\"",
@@ -251,7 +252,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "browser.new_page()"
           },
           "expected": null,
           "matcher": "to_be_hidden",

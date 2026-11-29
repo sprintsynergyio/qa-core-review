@@ -183,7 +183,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "mock(Prices.class)"
           },
           "expected": {
             "text": "50",
@@ -293,7 +294,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "spy(new Prices())"
           },
           "expected": {
             "text": "99",

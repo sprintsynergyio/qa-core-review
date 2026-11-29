@@ -68,7 +68,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "mock.method(Cart.prototype,'save')"
           },
           "expected": {
             "text": "1",
@@ -271,7 +272,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "fetch('https://api.example.test/orders',{method:'POST',body:'{}'})"
           },
           "expected": {
             "text": "201",
@@ -313,7 +315,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "fetch('https://api.example.test/orders/1',{method:'DELETE'})"
           },
           "expected": {
             "text": "204",

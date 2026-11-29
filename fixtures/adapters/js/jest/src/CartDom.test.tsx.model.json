@@ -116,7 +116,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "screen.getByTestId('total')"
           },
           "expected": {
             "text": "'$29.99'",
@@ -155,7 +156,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "screen.getByTestId('total')"
           },
           "expected": null,
           "matcher": "toBeVisible",
@@ -183,7 +185,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "screen.getByTestId('total')"
           },
           "expected": {
             "text": "{ fontWeight: 'bold' }",
@@ -363,7 +366,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "screen.getByLabelText('Coupon')"
           },
           "expected": null,
           "matcher": "toHaveFocus",
@@ -391,7 +395,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "screen.getByLabelText('Coupon')"
           },
           "expected": null,
           "matcher": "toBeRequired",
@@ -419,7 +424,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "screen.getByLabelText('Coupon')"
           },
           "expected": null,
           "matcher": "toBeInvalid",
@@ -447,7 +453,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "screen.getByLabelText('Coupon')"
           },
           "expected": {
             "text": "''",
@@ -486,7 +493,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "screen.getByLabelText('Coupon')"
           },
           "expected": null,
           "matcher": "toBeValid",

@@ -9,7 +9,7 @@ import { calleeName, isLocator, normalizedText, numberValue, rootName, unwrap, t
 import { argumentsOf, isFunction, memberChain, stringValue } from './syntax.js';
 import {
   ACTUAL_MODULE_CALLS, API_CONTEXT_OWNER, AUTO_FIXTURES, CYPRESS_INTERCEPT, CYPRESS_ONLY_SELECTOR_CALLS, CYPRESS_REQUEST, CYPRESS_ROOT, FIXED_WAIT_FUNCTIONS,
-  BARE_MOCKS, FIXED_WAIT_METHODS, FUNCTION_MOCKS, GLOBAL_OBJECTS, HTTP_CLIENTS, HTTP_FUNCTION, HTTP_METHODS, IMPLICIT_WAIT_KEY, IMPLICIT_WAIT_METHODS, MATCH_ALL_PATTERNS, MODULE_MOCKS, NEEDS_ARGUMENT, PAGE_OBJECTS,
+  BARE_MOCKS, FIXED_WAIT_METHODS, FUNCTION_MOCKS, GLOBAL_OBJECTS, HTTP_CLIENTS, HTTP_FUNCTION, HTTP_METHODS, IMPLICIT_WAIT_KEY, IMPLICIT_WAIT_METHODS, MATCH_ALL_PATTERNS, MEMBER_STUB_PREFIX, MOCKED_WRAPPERS, MODULE_MOCKS, NEEDS_ARGUMENT, PAGE_OBJECTS,
   POSITIONAL_CALLS, RELEASE_CALLS, RELEASE_METHODS, RESOURCE_CALLS, ROUTE_CONTINUE, ROUTE_FULFILL, ROUTE_METHOD, SELECTOR_ACTIONS, SELECTOR_CALLS, STEP_METHODS,
   STUB_METHODS, TIMER_FUNCTION, UI_ROOTS, WAIT_METHODS, WDIO_LOCATORS,
 } from './vocab.js';
@@ -185,6 +185,15 @@ export function readCalls(body: SyntaxNode, ctx: CallContext): CallFacts {
       if (variable) mockNamed.set(variable, mock({ kind: 'function', target: variable, targetsSubject: ctx.subject ? false : null, passthrough: false, stubbedReturn: isFunction(first) || stubbedLater(call), fulfillsAllNetwork: false }));
     } else if (object && includes(STUB_METHODS, name) && mockNamed.has(normalizedText(object))) {
       Object.assign(mockNamed.get(normalizedText(object))!, { stubbedReturn: true, passthrough: false });
+    } else if (object && includes(STUB_METHODS, name) && name!.startsWith(MEMBER_STUB_PREFIX)) {
+      // A function of a mocked module, or a member of a mocked object, is given a fixed reply: `vi.mocked(pay).mockResolvedValue(...)`,
+      // `gateway.charge.mockResolvedValue(...)`, `(service.place as jest.Mock).mockResolvedValue(...)`.
+      let member = unwrap(object);
+      const wrapper = member.type === 'call_expression' ? memberChain(member.childForFieldName('function')) : null;
+      if (wrapper && includes(MOCKED_WRAPPERS, [wrapper.root, ...wrapper.members].join('.'))) member = unwrap(argumentsOf(member)[0] ?? member);
+      const key = member.type === 'member_expression' || member.type === 'identifier' ? normalizedText(member) : null;
+      if (key !== null && mockNamed.has(key)) Object.assign(mockNamed.get(key)!, { stubbedReturn: true, passthrough: false });
+      else if (key !== null) mockNamed.set(key, mock({ kind: 'function', target: key, targetsSubject: ctx.subject ? ctx.subject.names.has(rootName(member) ?? '') : null, passthrough: false, stubbedReturn: true, fulfillsAllNetwork: false }));
     } else if (object && name === ROUTE_METHOD && isFunction(args[1])) {
       const fulfills = calledIn(args[1], ROUTE_FULFILL);
       mock({ kind: 'network', target, targetsSubject: false, passthrough: !fulfills && calledIn(args[1], ROUTE_CONTINUE), stubbedReturn: fulfills, fulfillsAllNetwork: fulfills && includes(MATCH_ALL_PATTERNS, target) });

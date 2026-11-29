@@ -148,10 +148,12 @@ test('Milestone 14: assertNotNull(driver.findElement(...)) is A003, a REST Assur
   ]);
   assert.deepEqual(await messages('QCR-M001', 'java-junit5'), [
     'CheckoutTest.java:22 error gateway.fee is given a fixed reply and is then called and checked, so this assertion checks the mock.',
+    // The reply goes through a variable first: `Charge charge = gateway.charge(...)`, then a check of `charge.reference()`.
+    'FeeTest.java:24 error gateway.charge is given a fixed reply and is then called and checked, so this assertion checks the mock.',
     // PricesTest tests Prices, and `@Mock Prices prices` replaces it.
     'PricesTest.java:13 error The code under test, Prices, is replaced by a mock, so the tests check the mock.',
     'PricesTest.java:19 error prices.of is given a fixed reply and is then called and checked, so this assertion checks the mock.',
-    'ReceiptMailTest.java:22 warn The only assertion of this test checks a call on a mock. No real result is checked.',
+    'ReceiptMailTest.java:22 info The only assertion of this test checks a call on a mock. No real result is checked.',
   ]);
   assert.deepEqual((await messages('QCR-M001', 'java-playwright')).map((line) => line.split(', so')[0]), [
     'CartTest.java:14 warn Every network request is answered by a fake (**)', 'CheckoutTest.java:14 warn Every network request is answered by a fake (**/*)', 'InventoryTest.java:14 warn Every network request is answered by a fake (**/*)',

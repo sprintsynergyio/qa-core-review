@@ -161,7 +161,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": null,
           "matcher": "toBeVisible",
@@ -189,7 +190,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": null,
           "matcher": "toBeEnabled",
@@ -217,7 +219,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": null,
           "matcher": "toBeDisabled",
@@ -245,7 +248,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": null,
           "matcher": "toBeAttached",
@@ -273,7 +277,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": null,
           "matcher": "toBeInViewport",
@@ -301,7 +306,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'Checkout'",
@@ -340,7 +346,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'Check'",
@@ -379,7 +386,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'data-test'",
@@ -418,7 +426,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "/btn_action/",
@@ -453,7 +462,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'display'",
@@ -492,7 +502,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'checkout'",
@@ -531,7 +542,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'disabled'",
@@ -570,7 +582,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'button'",
@@ -609,7 +622,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'Checkout'",
@@ -648,7 +662,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByRole('button',{name:'Checkout'})"
           },
           "expected": {
             "text": "'Go to checkout'",
@@ -687,7 +702,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByPlaceholder('First Name')"
           },
           "expected": null,
           "matcher": "toBeEditable",
@@ -715,7 +731,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByPlaceholder('First Name')"
           },
           "expected": null,
           "matcher": "toBeEmpty",
@@ -743,7 +760,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByPlaceholder('First Name')"
           },
           "expected": null,
           "matcher": "toBeFocused",
@@ -771,7 +789,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByPlaceholder('First Name')"
           },
           "expected": {
             "text": "''",
@@ -1130,7 +1149,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('.cart_item')"
           },
           "expected": {
             "text": "2",
@@ -1169,7 +1189,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('.cart_item')"
           },
           "expected": {
             "text": "'Backpack'",
@@ -1208,7 +1229,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('.cart_item')"
           },
           "expected": {
             "text": "'Bike Light'",
@@ -1247,7 +1269,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('.cart_item')"
           },
           "expected": null,
           "matcher": "toBeVisible",
@@ -1275,7 +1298,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.frameLocator('#payment')"
           },
           "expected": null,
           "matcher": "toBeVisible",
@@ -1381,7 +1405,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.get('https://api.example.test/orders')"
           },
           "expected": null,
           "matcher": "toBeOK",
@@ -1409,7 +1434,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.get('https://api.example.test/orders')"
           },
           "expected": {
             "text": "200",
@@ -1459,7 +1485,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.get('https://api.example.test/orders')"
           },
           "matcher": "toContain",
           "negated": false,
@@ -1866,7 +1893,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('#checkout')"
           },
           "expected": null,
           "matcher": "toBeTruthy",
@@ -1922,7 +1950,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('#checkout')"
           },
           "expected": null,
           "matcher": "toBeNull",
@@ -2265,7 +2294,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "rows.count()"
           },
           "expected": {
             "text": "0",
@@ -2305,7 +2335,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('.cart_item')"
           },
           "expected": {
             "text": "0",
@@ -2345,7 +2376,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('.cart_item')"
           },
           "expected": {
             "text": "0",
@@ -2733,7 +2765,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByTestId('error')"
           },
           "expected": {
             "text": "'locked out'",
@@ -2874,7 +2907,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.getByTestId('inventory-item-price').all()"
           },
           "expected": {
             "text": "0",
@@ -3793,7 +3827,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "expect(page.getByTestId('banner')).toBeVisible().then(()=>true).catch(()=>false)"
           },
           "expected": {
             "text": "true",

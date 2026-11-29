@@ -4,11 +4,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadConfig } from '../config/load.js';
-import type { FailOn, ResolvedConfig } from '../config/types.js';
+import type { FailOn, LlmMode, ResolvedConfig } from '../config/types.js';
 import type { PathSelection } from '../discover/files.js';
 import { changedLines, DiffError, type ChangedLines } from '../discover/diff.js';
 import { runReview } from '../engine/run.js';
 import { failsAt } from '../engine/verdict.js';
+import { dropNoAdapterFindings, LLM_MODES, planLlmReview, PROMPT_FILE, skipNotices } from '../llm/index.js';
+import { promptDocument } from '../llm/prompt.js';
+import { createTreeSitterService } from '../parse/treesitter.js';
+import { readAssetText } from '../assets.js';
 import { FRAMEWORK_IDS, LANGUAGE_IDS } from '../model/types.js';
 import { formatJunit } from '../report/junit.js';
 import { formatMarkdown } from '../report/markdown.js';
@@ -37,6 +41,8 @@ Flags:
                         the others are files: report.json (always written), report.sarif, report.md, report.junit.xml.
   --stdout <format>     Print json, sarif, markdown or junit to stdout instead of the text view, for piping.
   --output <dir>        Folder for the report files. Default: .qa-core/review
+  --llm <mode>          off or claude-code. claude-code makes no network call: it writes llm-prompt.md, a prompt
+                        for the Claude Code session that is running, which then does the deep review itself. Default: off.
   --dump-model          Also write model.json, the normalized model of every file.
   --max-findings <n>    Stop printing findings after n. The report file keeps all of them. Default: 200.
   --quiet               Print only the summary line.
@@ -48,7 +54,7 @@ Flags:
 Exit codes: 0 no finding at or above --fail-on, 1 findings, 2 usage or config error, 3 internal error.
 `;
 
-export const REVIEW_FLAGS = ['help', 'diff', 'staged', 'format', 'root', 'config', 'output', 'stdout', 'fail-on', 'rules', 'disable', 'language', 'framework', 'dump-model', 'max-findings', 'no-color', 'quiet'] as const;
+export const REVIEW_FLAGS = ['help', 'diff', 'staged', 'format', 'root', 'config', 'output', 'stdout', 'fail-on', 'rules', 'disable', 'language', 'framework', 'dump-model', 'max-findings', 'no-color', 'quiet', 'llm'] as const;
 const FILE_FORMATS = ['json', 'sarif', 'markdown', 'junit'] as const;
 const posix = (value: string): string => value.split(path.sep).join('/');
 
@@ -98,6 +104,7 @@ export async function runFromFlags(values: Partial<Record<OptionName, string | b
   const failOn = choiceFlag<FailOn>('fail-on', values['fail-on'], ['error', 'warn', 'info', 'never']);
   const formatFlag = listFlag('format', values.format, ['pretty', ...FILE_FORMATS], 'format');
   choiceFlag('stdout', values.stdout, FILE_FORMATS);
+  const llmFlag = choiceFlag<LlmMode>('llm', values.llm, LLM_MODES);
   const maxFindings = typeof values['max-findings'] === 'string' ? Number(values['max-findings']) : 200;
   if (!Number.isInteger(maxFindings) || maxFindings < 0) throw new UsageError(`--max-findings must be a whole number, 0 or more, not "${String(values['max-findings'])}"`);
 
@@ -115,10 +122,24 @@ export async function runFromFlags(values: Partial<Record<OptionName, string | b
   const loaded = loadConfig({ root, ...(typeof values.config === 'string' ? { configPath: values.config } : {}) });
   for (const warning of loaded.warnings) process.stderr.write(`qa-core-review: warning: ${warning}\n`);
   const config = { ...loaded.config, ...(languages ? { languages } : {}), ...(framework ? { framework } : {}), ...(failOn ? { failOn } : {}) };
+  const llmMode = llmFlag ?? config.llm.mode;
+  if (llmMode === 'anthropic' || llmMode === 'openai') throw new UsageError(`LLM mode "${llmMode}" is not available yet in this development build. Use --llm claude-code or --llm off`);
   const paths = selectPaths(positionals, root);
+  const parser = createTreeSitterService();
   const { report, models, notices } = await runReview({
-    root, config, ...(paths ? { paths } : {}), ...(onlyRules ? { onlyRules } : {}), ...(disabledRules ? { disabledRules } : {}), ...(diff ? { diff } : {}),
+    root, config, parser, ...(paths ? { paths } : {}), ...(onlyRules ? { onlyRules } : {}), ...(disabledRules ? { disabledRules } : {}), ...(diff ? { diff } : {}),
   });
+
+  // claude-code mode: no network call. The prompt for the running Claude Code session is written next to the report.
+  let promptText: string | null = null;
+  if (llmMode === 'claude-code') {
+    const plan = await planLlmReview({ root, config, report, models, parser });
+    report.mode.llm = llmMode;
+    dropNoAdapterFindings(report, plan);
+    const left = skipNotices(plan, config);
+    notices.push(...left);
+    promptText = promptDocument(plan.entries, readAssetText('schemas/llm-output.schema.json'), left);
+  }
   for (const notice of notices) process.stderr.write(`qa-core-review: ${notice}\n`);
 
   // report.json is always written. Paths are shown relative to the root when they are inside it.
@@ -154,6 +175,10 @@ export async function runFromFlags(values: Partial<Record<OptionName, string | b
     if (formats.includes(format)) written.push(write(names[format], texts[format]()));
   }
   if (values['dump-model']) written.push(write('model.json', json(models)));
+  if (promptText !== null) {
+    written.push(write(PROMPT_FILE, promptText));
+    process.stderr.write(`qa-core-review: the prompt for the deep review is in ${written.at(-1)}. Nothing was sent. Ask Claude Code to read it and do the review it describes.\n`);
+  }
   return { root, config, report, outputDir, written, formats, maxFindings, texts, shown };
 }
 

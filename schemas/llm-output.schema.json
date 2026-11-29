@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/sprintsynergyio/qa-core-review/main/schemas/llm-output.schema.json",
+  "title": "qa-core-review LLM reply",
+  "description": "What the model returns for one test file in LLM mode (SPEC.md Section 16.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findings", "missingCases", "disagreements"],
+  "properties": {
+    "tests": {
+      "type": "array", "maxItems": 200,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["title", "startLine", "endLine"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 200 },
+          "startLine": { "type": "integer", "minimum": 1 },
+          "endLine": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "findings": {
+      "type": "array", "maxItems": 10,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["line", "category", "severity", "message", "fix"],
+        "properties": {
+          "line": { "type": "integer", "minimum": 1 },
+          "category": { "enum": ["no-assertion", "weak-assertion", "cannot-fail", "wrong-target", "over-mocking", "flaky-timing", "brittle-selector", "swallowed-error", "missing-cleanup", "skipped-or-focused", "other"] },
+          "severity": { "enum": ["error", "warn", "info"] },
+          "message": { "type": "string", "maxLength": 300 },
+          "fix": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "missingCases": {
+      "type": "array", "maxItems": 10,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["describe", "scenario", "expected"],
+        "properties": {
+          "describe": { "type": "string" },
+          "scenario": { "type": "string", "maxLength": 200 },
+          "expected": { "type": "string", "maxLength": 200 }
+        }
+      }
+    },
+    "disagreements": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["ruleId", "line", "reason"],
+        "properties": {
+          "ruleId": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "reason": { "type": "string", "maxLength": 300 }
+        }
+      }
+    }
+  }
+}

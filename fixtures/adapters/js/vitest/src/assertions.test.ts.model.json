@@ -321,7 +321,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "vi.fn(async()=>({EUR:1}))"
           },
           "expected": null,
           "matcher": "toHaveBeenCalledOnce",
@@ -349,7 +350,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "vi.spyOn(console,'warn')"
           },
           "expected": null,
           "matcher": "toHaveBeenCalled",

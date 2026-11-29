@@ -1,0 +1,5 @@
+{
+  "name": "shop-api-tests",
+  "private": true,
+  "devDependencies": { "mocha": "^10.8.2", "chai": "^4.5.0", "sinon": "^19.0.2" }
+}

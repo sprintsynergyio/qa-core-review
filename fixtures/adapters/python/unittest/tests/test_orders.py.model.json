@@ -166,7 +166,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "self.client.create(sku=\"backpack\")"
           },
           "expected": {
             "text": "\"created\"",
@@ -572,7 +573,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "self.client.get(\"/api/orders/\")"
           },
           "expected": {
             "text": "401",

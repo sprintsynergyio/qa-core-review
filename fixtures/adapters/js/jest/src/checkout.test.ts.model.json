@@ -1,0 +1,314 @@
+{
+  "path": "src/checkout.test.ts",
+  "language": "typescript",
+  "languageHint": null,
+  "adapter": "js",
+  "tier": 1,
+  "runner": "jest",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "6248dfb2ae04",
+      "title": "returns the receipt of a paid order",
+      "fullTitle": "returns the receipt of a paid order",
+      "suitePath": [],
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 11,
+        "endColumn": 3
+      },
+      "bodySpan": {
+        "startLine": 6,
+        "startColumn": 55,
+        "endLine": 11,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 10,
+            "startColumn": 3,
+            "endLine": 10,
+            "endColumn": 42
+          },
+          "text": "expect(receipt.reference).toBe('ref-1')",
+          "kind": "equality",
+          "library": "expect",
+          "actual": {
+            "text": "receipt.reference",
+            "normalized": "receipt.reference",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "new Checkout(gateway).pay(59.98)"
+          },
+          "expected": {
+            "text": "'ref-1'",
+            "normalized": "'ref-1'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "ref-1"
+            }
+          },
+          "matcher": "toBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 3,
+            "endLine": 8,
+            "endColumn": 82
+          },
+          "text": "jest.mocked(gateway.charge).mockResolvedValue({ ok: true, reference: 'ref-1' })",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 4,
+      "bodyHash": "69ed050097bd9ea9c7a242a43212305837736ec1"
+    },
+    {
+      "id": "4a75bbfe4e64",
+      "title": "reads the charge back from the mock",
+      "fullTitle": "reads the charge back from the mock",
+      "suitePath": [],
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 20,
+        "endColumn": 3
+      },
+      "bodySpan": {
+        "startLine": 13,
+        "startColumn": 55,
+        "endLine": 20,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 3,
+            "endLine": 17,
+            "endColumn": 41
+          },
+          "text": "expect(charge.reference).toBe('ref-2')",
+          "kind": "equality",
+          "library": "expect",
+          "actual": {
+            "text": "charge.reference",
+            "normalized": "charge.reference",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'ref-2'",
+            "normalized": "'ref-2'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "ref-2"
+            }
+          },
+          "matcher": "toBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 3,
+            "endLine": 19,
+            "endColumn": 31
+          },
+          "text": "expect(charge.ok).toBe(true)",
+          "kind": "equality",
+          "library": "expect",
+          "actual": {
+            "text": "charge.ok",
+            "normalized": "charge.ok",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "matcher": "toBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 3,
+            "endLine": 15,
+            "endColumn": 84
+          },
+          "text": "(gateway.charge as jest.Mock).mockResolvedValue({ ok: true, reference: 'ref-2' })",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "61ebb824452034f1f8fe3e193fbfffce3093acf8"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 31
+      },
+      "text": "jest.mock('./payment-gateway')",
+      "kind": "module",
+      "target": "./payment-gateway",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    }
+  ],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 39
+      },
+      "source": "./checkout",
+      "names": [
+        "Checkout"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 52
+      },
+      "source": "./payment-gateway",
+      "names": [
+        "PaymentGateway"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "./checkout",
+    "via": "filename"
+  },
+  "suppressions": []
+}

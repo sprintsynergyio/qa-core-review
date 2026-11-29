@@ -69,6 +69,8 @@ test('framework detection is right for every fixture file', async () => {
     'pytest/tests/test_assertpy.py': ['pytest', [], 'medium'],
     'pytest/tests/test_broken.py': ['pytest', [], 'high'],
     'pytest/tests/test_cart.py': ['pytest', [], 'high'],
+    'pytest/tests/test_coupons.py': ['pytest', [], 'medium'],
+    'pytest/tests/test_order_service.py': ['pytest', [], 'medium'],
     'pytest/tests/test_checkout.py': ['pytest', [], 'high'],
     'pytest/tests/test_matcher_libraries.py': ['pytest', [], 'medium'],
     'pytest/tests/test_orders.py': ['pytest', [], 'high'], // `from pytest import fixture, mark`
@@ -882,7 +884,7 @@ test('the rules read the Python model: a swallowed failure is QCR-E001, an unawa
   assert.deepEqual(unittest.filter((line) => line.includes('QCR-C001')), ['tests/test_checkout.py:35 QCR-C001 This patch is never undone.', 'tests/test_checkout.py:36 QCR-C001 This environment variable is changed and never set back.']);
   const body = (lines) => lines.filter((line) => /QCR-(W001|S001|M001|C001)/.test(line)).map((line) => line.split(' ').slice(0, 2).join(' ').replace('tests/test_', '').replace('QCR-', ''));
   assert.deepEqual(body(pytest), [
-    // Tests whose only checks are calls on mocks that stand in for real code (warn).
+    // Tests whose only checks are calls on mocks that stand in for real code (a hint, info).
     'assertions.py:150 M001', 'assertions.py:165 M001', 'assertions.py:172 M001',
     // Requests that create data and never delete it (info), fixed sleeps, and the test that takes eight things and gives none back.
     'cart.py:67 C001', 'checkout.py:25 C001', 'checkout.py:26 W001', 'checkout.py:27 W001', 'checkout.py:28 W001', 'checkout.py:33 C001', 'checkout.py:34 W001', 'checkout.py:66 C001',
@@ -890,6 +892,8 @@ test('the rules read the Python model: a swallowed failure is QCR-E001, an unawa
     // Over-mocking: the function under test has a fixed reply and is then checked, the class under test is patched, the module under test is patched.
     // `@patch("shop.checkout.tax_rate", return_value=0)` stubs a dependency and is not reported.
     'checkout.py:173 M001', 'checkout.py:176 M001', 'checkout.py:187 M001',
+    // A fixed reply that goes through a variable before it is checked: `fee = gateway.fee("4111")`, then `assert fee == 30`.
+    'coupons.py:19 M001', 'order_service.py:16 M001', 'order_service.py:21 M001', 'order_service.py:24 M001',
   ]);
   assert.ok(pytest.includes('tests/test_checkout.py:173 QCR-M001 charge is given a fixed reply and is then called and checked, so this assertion checks the mock.'));
   assert.deepEqual(body(playwright), [
@@ -1024,6 +1028,16 @@ test('subject: the import that has the name of the test file, or the subjectMap 
   assert.deepEqual(await subject('tests/test_Cart.py', 'import cart as c'), { module: 'cart', via: 'filename' });
   // No import with the name of the file, an import under TYPE_CHECKING, or a framework import: not known.
   assert.equal(await subject('tests/test_cart.py', 'from shop.orders import Order'), null);
+  // No module with the name of the file: the imported class with that name, as the Java adapter does.
+  assert.deepEqual(await subject('tests/test_user_service.py', 'from shop.users import UserRepository, UserService'), { module: 'shop.users.UserService', via: 'filename' });
+  assert.deepEqual(await subject('tests/user_service_test.py', 'from .users import UserService as Service'), { module: '.users.UserService', via: 'filename' });
+  assert.deepEqual(await subject('tests/test_http_client.py', 'from shop.net import HTTPClient'), { module: 'shop.net.HTTPClient', via: 'filename' });
+  assert.deepEqual(await subject('tests/test_cart.py', 'from shop.models import Cart'), { module: 'shop.models.Cart', via: 'filename' });
+  // A module with that name comes first. Two classes with that name, or a name that is not a class, give no subject: the adapter does not guess.
+  assert.deepEqual(await subject('tests/test_user_service.py', 'from shop.users import UserService\nfrom shop import user_service'), { module: 'shop.user_service', via: 'filename' });
+  assert.equal(await subject('tests/test_user_service.py', 'from shop.users import UserService\nfrom legacy.users import UserService as OldService'), null);
+  assert.equal(await subject('tests/test_user_service.py', 'from shop.users import userService'), null);
+  assert.equal(await subject('tests/test_user_service.py', 'from shop.users import UserRepository'), null);
   assert.equal(await subject('tests/test_cart.py', 'from typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    from shop.cart import Cart'), null);
   assert.equal(await subject('tests/test_pytest.py', 'import pytest'), null);
   assert.equal(await subject('tests/test_assertpy.py', 'from assertpy import assert_that'), null);

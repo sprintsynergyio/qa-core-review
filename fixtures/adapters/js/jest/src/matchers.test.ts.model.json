@@ -1446,7 +1446,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.fn()"
           },
           "expected": null,
           "matcher": "toHaveBeenCalled",
@@ -1474,7 +1475,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.fn()"
           },
           "expected": {
             "text": "1",
@@ -1513,7 +1515,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.fn()"
           },
           "expected": {
             "text": "backpack",
@@ -1548,7 +1551,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.fn()"
           },
           "expected": {
             "text": "backpack",
@@ -1583,7 +1587,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.fn()"
           },
           "expected": {
             "text": "1",
@@ -1622,7 +1627,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.fn()"
           },
           "expected": null,
           "matcher": "toHaveReturned",
@@ -1650,7 +1656,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.fn()"
           },
           "expected": {
             "text": "undefined",
@@ -1689,7 +1696,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.spyOn(api,'save')"
           },
           "expected": null,
           "matcher": "toBeCalled",
@@ -1717,7 +1725,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.spyOn(api,'save')"
           },
           "expected": {
             "text": "cart",
@@ -1752,7 +1761,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.spyOn(api,'save')"
           },
           "expected": {
             "text": "1",
@@ -1791,7 +1801,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": true,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.fn()"
           },
           "expected": {
             "text": "0",

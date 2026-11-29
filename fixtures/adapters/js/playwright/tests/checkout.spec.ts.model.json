@@ -1171,7 +1171,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator('.inventory_item_price').first()"
           },
           "expected": {
             "text": "'$7.99'",

@@ -1,0 +1,289 @@
+{
+  "path": "src/users.test.ts",
+  "language": "typescript",
+  "languageHint": null,
+  "adapter": "js",
+  "tier": 1,
+  "runner": "vitest",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "19e3291aedeb",
+      "title": "greets the user that the repository returns",
+      "fullTitle": "greets the user that the repository returns",
+      "suitePath": [],
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 13,
+        "endColumn": 3
+      },
+      "bodySpan": {
+        "startLine": 7,
+        "startColumn": 63,
+        "endLine": 13,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 3,
+            "endLine": 12,
+            "endColumn": 45
+          },
+          "text": "expect(greeting).toBe('Welcome back, Ana')",
+          "kind": "equality",
+          "library": "expect",
+          "actual": {
+            "text": "greeting",
+            "normalized": "greeting",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "service.greeting(7)"
+          },
+          "expected": {
+            "text": "'Welcome back, Ana'",
+            "normalized": "'Welcome back, Ana'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Welcome back, Ana"
+            }
+          },
+          "matcher": "toBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 3,
+            "endLine": 9,
+            "endColumn": 75
+          },
+          "text": "vi.mocked(repository.findById).mockResolvedValue({ id: 7, name: 'Ana' })",
+          "kind": "function",
+          "target": "repository.findById",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 5,
+      "bodyHash": "b53bae82cc7991631ab4f5a8f5d665270e69edfb"
+    },
+    {
+      "id": "9014acc6332e",
+      "title": "reads the user back from the mock",
+      "fullTitle": "reads the user back from the mock",
+      "suitePath": [],
+      "span": {
+        "startLine": 15,
+        "startColumn": 1,
+        "endLine": 20,
+        "endColumn": 3
+      },
+      "bodySpan": {
+        "startLine": 15,
+        "startColumn": 53,
+        "endLine": 20,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 3,
+            "endLine": 19,
+            "endColumn": 32
+          },
+          "text": "expect(user.name).toBe('Ana')",
+          "kind": "equality",
+          "library": "expect",
+          "actual": {
+            "text": "user.name",
+            "normalized": "user.name",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "repository.findById(7)"
+          },
+          "expected": {
+            "text": "'Ana'",
+            "normalized": "'Ana'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Ana"
+            }
+          },
+          "matcher": "toBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 3,
+            "endLine": 17,
+            "endColumn": 75
+          },
+          "text": "vi.mocked(repository.findById).mockResolvedValue({ id: 7, name: 'Ana' })",
+          "kind": "function",
+          "target": "repository.findById",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 4,
+      "bodyHash": "e72a7a624b4172b6fec43f0613d6f18c25f95285"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 29
+      },
+      "text": "vi.mock('./user-repository')",
+      "kind": "module",
+      "target": "./user-repository",
+      "targetsSubject": null,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    }
+  ],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 41
+      },
+      "source": "vitest",
+      "names": [
+        "expect",
+        "it",
+        "vi"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 52
+      },
+      "source": "./user-repository",
+      "names": [
+        "UserRepository"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 46
+      },
+      "source": "./user-service",
+      "names": [
+        "UserService"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}
