@@ -257,7 +257,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_placeholder(\"Username\")"
           },
           "expected": null,
           "matcher": "to_be_attached",
@@ -285,7 +286,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_placeholder(\"Username\")"
           },
           "expected": null,
           "matcher": "to_be_visible",
@@ -313,7 +315,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_placeholder(\"Username\")"
           },
           "expected": null,
           "matcher": "to_be_enabled",
@@ -341,7 +344,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_placeholder(\"Username\")"
           },
           "expected": null,
           "matcher": "to_be_editable",
@@ -369,7 +373,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_placeholder(\"Username\")"
           },
           "expected": null,
           "matcher": "to_be_empty",
@@ -397,7 +402,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_placeholder(\"Username\")"
           },
           "expected": null,
           "matcher": "to_be_focused",
@@ -425,7 +431,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_placeholder(\"Username\")"
           },
           "expected": null,
           "matcher": "to_be_in_viewport",
@@ -729,7 +736,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_title(\"Products\")"
           },
           "expected": {
             "text": "\"Products\"",
@@ -768,7 +776,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.get_by_title(\"Products\")"
           },
           "expected": {
             "text": "\"Prod\"",
@@ -1452,7 +1461,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".shopping_cart_badge\")"
           },
           "expected": null,
           "matcher": "assert",
@@ -1508,7 +1518,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.query_selector(\".shopping_cart_link\")"
           },
           "expected": null,
           "matcher": "assert",
@@ -1576,7 +1587,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".shopping_cart_badge\")"
           },
           "expected": null,
           "matcher": null,
@@ -1604,7 +1616,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".shopping_cart_badge\")"
           },
           "expected": null,
           "matcher": "to_be_visible",

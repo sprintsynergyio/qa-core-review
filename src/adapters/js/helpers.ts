@@ -46,7 +46,9 @@ export function collectJsHelpers(root: SyntaxNode, file: string, ctx: BodyContex
     const text = command ? stringValue(name ?? null) : name?.text;
     if (!text || !body || (value && !isFunction(value)) || !/^[\w$#]+$/.test(text)) continue;
     const facts = readBody(body, { ...ctx, isHelper: () => false });
-    if (facts.assertions.length === 0 && !facts.expectsException) continue;
+    // A plain `throw` is how any code reports an error. Only a thrown assertion error makes a function a check: `throw new AssertionError(...)`.
+    const checks = facts.assertions.filter((assertion) => assertion.library !== 'throw' || /\bAssertion\w*Error\b/.test(assertion.text));
+    if (checks.length === 0 && !facts.expectsException) continue;
     let owner: SyntaxNode | null = node.parent;
     while (owner && owner.type !== 'class_declaration' && owner.type !== 'class') owner = owner.parent;
     helpers.push({ name: text, owner: owner?.childForFieldName('name')?.text ?? null, file, span: spanOfNode(node) });

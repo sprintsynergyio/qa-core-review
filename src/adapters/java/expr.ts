@@ -19,6 +19,8 @@ export interface Env {
   expectedExceptions: Set<string>;
   /** The type a name is declared with, as it is written: `WebDriverWait`, `List<WebElement>`. */
   types: Map<string, string>;
+  /** Local names that are assigned from a call, with the call. Null for a name that is assigned more than once. */
+  calls?: Map<string, string | null>;
 }
 
 export const emptyEnv = (): Env => ({ locators: new Set(), counts: new Set(), mocks: new Set(), soft: new Map(), expectedExceptions: new Set(), types: new Map() });
@@ -122,6 +124,9 @@ export function toExpr(node: SyntaxNode, env: Env): NExpr {
   } else if (expr.type === 'identifier') result.kind = 'identifier';
   else if (expr.type === 'field_access' || expr.type === 'array_access') result.kind = 'member';
   else if (expr.type === 'method_invocation' || expr.type === 'object_creation_expression') result.kind = 'call';
+  // Also for a call on the variable: `charge.reference()` after `Charge charge = gateway.charge(...)`.
+  const from = result.kind === 'identifier' || result.kind === 'member' || result.kind === 'call' ? env.calls?.get(rootName(expr) ?? '') : null;
+  if (from && from !== result.normalized) result.assignedFrom = from;
   return result;
 }
 
@@ -132,8 +137,10 @@ export function toExpr(node: SyntaxNode, env: Env): NExpr {
  * `SoftAssertions softly = new SoftAssertions()`.
  */
 export function learnNames(root: SyntaxNode, env: Env): void {
+  const calls = (env.calls = new Map(env.calls));
   const learn = (name: string | null | undefined, type: string, value: SyntaxNode | null | undefined, marks: readonly string[], local: boolean): void => {
     if (!name) return;
+    if (local || calls.has(name)) calls.set(name, calls.has(name) || !value || unwrap(value).type !== 'method_invocation' ? null : normalizedText(unwrap(value)));
     if (type !== '') env.types.set(name, type);
     // `WebElement`, `List<WebElement>`, `Locator`. Not `Locator.FilterOptions`, which is a class inside it.
     if (LOCATOR_TYPES.some((known) => new RegExp(`\\b${known}\\b(?!\\.)`).test(type)) || marks.some((mark) => includes(LOCATOR_FIELD_ANNOTATIONS, mark))) env.locators.add(name);

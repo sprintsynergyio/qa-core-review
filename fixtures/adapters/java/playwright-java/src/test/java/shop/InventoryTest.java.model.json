@@ -138,7 +138,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".inventory_item\")"
           },
           "expected": {
             "text": "6",
@@ -177,7 +178,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".inventory_item\")"
           },
           "expected": null,
           "matcher": "containsText",
@@ -205,7 +207,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".inventory_item\")"
           },
           "expected": null,
           "matcher": "hasText",
@@ -233,7 +236,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".inventory_item\")"
           },
           "expected": null,
           "matcher": "isVisible",
@@ -261,7 +265,8 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".inventory_item\")"
           },
           "expected": {
             "text": "1",
@@ -834,7 +839,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\"[data-test='product-sort-container']\")"
           },
           "expected": null,
           "matcher": "hasValue",
@@ -862,7 +868,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\"[data-test='product-sort-container']\")"
           },
           "expected": null,
           "matcher": "hasAttribute",
@@ -890,7 +897,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\"[data-test='product-sort-container']\")"
           },
           "expected": null,
           "matcher": "hasClass",
@@ -918,7 +926,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\"[data-test='product-sort-container']\")"
           },
           "expected": null,
           "matcher": "hasCSS",
@@ -946,7 +955,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\"[data-test='product-sort-container']\")"
           },
           "expected": null,
           "matcher": "hasId",
@@ -1027,7 +1037,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".shopping_cart_badge\")"
           },
           "expected": null,
           "matcher": "assertNotNull",
@@ -1083,7 +1094,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.locator(\".shopping_cart_badge\")"
           },
           "expected": {
             "text": "0",
@@ -1188,7 +1200,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "page.querySelector(\".title\")"
           },
           "expected": null,
           "matcher": "assertNotNull",

@@ -1,0 +1,4 @@
+{
+  "comment": "Checks of `npm run eval` that are below their threshold today. Each entry has the value the check has and why. The run fails when a check gets worse than its value here, and also when a check passes again and its entry is still here.",
+  "gaps": []
+}

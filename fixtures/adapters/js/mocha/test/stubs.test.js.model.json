@@ -107,7 +107,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "sinon.stub(mailer,'send').resolves({sent:true})"
           },
           "expected": null,
           "matcher": "calledOnce",
@@ -135,7 +136,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "sinon.spy(console,'log')"
           },
           "expected": null,
           "matcher": "called",
@@ -261,7 +263,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "require('../src/orders')"
           },
           "expected": {
             "text": "{ id: 'o-1' }",
@@ -489,7 +492,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "require('../src/orders')"
           },
           "expected": null,
           "matcher": "true",
@@ -583,7 +587,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "require('../src/orders')"
           },
           "expected": null,
           "matcher": "false",

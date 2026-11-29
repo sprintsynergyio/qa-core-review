@@ -19,7 +19,7 @@ const REQUIRED = ['package/dist/cli.js', 'package/dist/index.js', 'package/dist/
   'package/templates/ci/github.yml', 'package/templates/ci/gitlab.yml', 'package/templates/ci/azure.yml', 'package/templates/ci/Jenkinsfile', 'package/templates/ci/bitbucket.yml',
   'package/templates/precommit/pre-commit-config.snippet.yaml', 'package/templates/precommit/husky-pre-commit', 'package/templates/precommit/lefthook.snippet.yml',
   'package/README.md', 'package/CHANGELOG.md', 'package/LICENSE'];
-const FORBIDDEN_PREFIXES = ['package/src/', 'package/tests/', 'package/scripts/', 'package/evals/', 'package/fixtures/', 'package/.github/', 'package/node_modules/'];
+const FORBIDDEN_PREFIXES = ['package/src/', 'package/tests/', 'package/scripts/', 'package/evals/', 'package/example-project/', 'package/fixtures/', 'package/.github/', 'package/node_modules/'];
 const FORBIDDEN_NAMES = ['package/SPEC.md', 'package/SPEC.v1.md', 'package/CLAUDE.md'];
 
 function cli(bin, args) {
@@ -94,6 +94,16 @@ try {
     const tree = await parser.parse(grammar, sample);
     expect(tree !== null && !tree.rootNode.hasError, `the installed package cannot parse ${grammar}: ${parser.loadError(grammar)}`);
   }
+
+  // The example projects, copied out of the repo: the installed CLI reads all three Tier 1 languages with the grammars it ships.
+  const examples = path.join(installDir, 'examples');
+  fs.cpSync(path.join(root, 'example-project'), examples, { recursive: true });
+  const example = cli(bin, ['review', '--root', examples, '--stdout', 'json']);
+  expect(example.status === 1, `the review of the example projects exited ${example.status}, expected 1 (they hold tests with errors):\n${example.stderr}`);
+  const exampleReport = JSON.parse(example.stdout);
+  const languages = Object.keys(exampleReport.summary.byLanguage).sort().join(', ');
+  expect(languages === 'java, python, typescript', `the example projects were read as ${languages}`);
+  expect(exampleReport.files.every((file) => file.parseStatus === 'ok'), 'an example file was not parsed with its grammar');
 
   console.log(`pack smoke ok ${pkg.version} (${names.length} files, ${info.size} bytes packed, ${info.unpackedSize} bytes unpacked)`);
 } catch (error) {

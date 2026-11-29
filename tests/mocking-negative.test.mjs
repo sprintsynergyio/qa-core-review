@@ -86,13 +86,13 @@ it('logs once', () => { const log = vi.spyOn(console, 'log'); debounce(() => {},
     'tests/user.test.ts:8 M001 error: api.getUser is given a fixed reply and is then called and checked, so this assertion checks the mock.',
     'tests/user.test.ts:9 M001 error: api.find is given a fixed reply and is then called and checked, so this assertion checks the mock.',
     'tests/user.test.ts:10 M001 error: load is given a fixed reply and is then called and checked, so this assertion checks the mock.',
-    'tests/user.test.ts:19 M001 warn: All 2 assertions of this test check calls on mocks. No real result is checked.',
+    'tests/user.test.ts:19 M001 info: All 2 assertions of this test check calls on mocks. No real result is checked.',
   ]);
   const m001 = findings.filter((finding) => finding.ruleId === 'QCR-M001');
   assert.deepEqual([keyOf(m001[0]), m001[0].evidence, keyOf(m001[5]), m001[5].evidence], ['QCR-M001/stubbed', 'expect(await getUser(7)).toEqual({ id: 7 })', 'QCR-M001/calls-only', 'expect(send).toHaveBeenCalledTimes(1)']);
-  // An error fails the test. A warn asks for a review.
+  // An error fails the test. A test whose only check is a call on a mock gets a hint, which leaves its verdict as it is.
   const verdict = (title) => report.files.flatMap((file) => file.tests).find((entry) => entry.title === title).verdict;
-  assert.deepEqual([verdict('checks a named mock'), verdict('checks only calls'), verdict('watches a plain callback')], ['fail', 'review', 'pass']);
+  assert.deepEqual([verdict('checks a named mock'), verdict('checks only calls'), verdict('watches a plain callback')], ['fail', 'pass', 'pass']);
   assert.equal(examplesFor('QCR-M001', 'typescript').length, 5);
 });
 

@@ -247,7 +247,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "jest.spyOn(orders,'find').mockReturnValue({id:'o-1',status:'PAID'})"
           },
           "expected": {
             "text": "'o-1'",
@@ -356,7 +357,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "jest.spyOn(orders,'save')"
           },
           "expected": {
             "text": "1",
@@ -637,7 +639,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "orders.expireAfter(1000)"
           },
           "expected": {
             "text": "'EXPIRED'",
@@ -1121,7 +1124,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "axios.post('https://api.example.test/orders',{item:'backpack'})"
           },
           "expected": {
             "text": "201",

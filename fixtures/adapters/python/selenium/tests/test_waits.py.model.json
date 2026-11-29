@@ -678,7 +678,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "webdriver.Edge()"
           },
           "expected": {
             "text": "\"Swag\"",
@@ -782,7 +783,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "webdriver.Safari()"
           },
           "expected": {
             "text": "\"Swag\"",
@@ -886,7 +888,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "webdriver.Remote(command_executor=\"http://grid.example.test:4444\")"
           },
           "expected": {
             "text": "\"Swag\"",

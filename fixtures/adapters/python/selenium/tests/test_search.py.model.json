@@ -160,7 +160,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "driver.find_element(By.XPATH,\"(//div[@class='inventory_item_name'])[1]\")"
           },
           "expected": {
             "text": "\"Sauce Labs Backpack\"",

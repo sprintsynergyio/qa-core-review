@@ -328,7 +328,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "vi.spyOn(cache,'write').mockImplementation(()=>undefined)"
           },
           "expected": {
             "text": "'EUR'",
@@ -437,7 +438,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "import('./rates')"
           },
           "expected": null,
           "matcher": "toBeDefined",
@@ -521,7 +523,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "fetch('https://api.example.test/rates')"
           },
           "expected": {
             "text": "200",

@@ -1227,7 +1227,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "context.new_page()"
           },
           "expected": {
             "text": "\"Swag Labs\"",
@@ -1368,7 +1369,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "browser.new_page()"
           },
           "expected": {
             "text": "\"Swag Labs\"",
@@ -1496,7 +1498,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "browser.new_page()"
           },
           "expected": {
             "text": "\"Swag Labs\"",
@@ -1611,7 +1614,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "browser.new_context()"
           },
           "expected": {
             "text": "[]",

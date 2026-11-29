@@ -355,6 +355,10 @@ export const FUNCTION_MOCKS: Readonly<Record<string, { passthrough: boolean; aut
 };
 /** A mock function that replaces nothing by itself: `const save = vi.fn()`. */
 export const BARE_MOCKS = ['vi.fn', 'jest.fn', 'sinon.stub', 'sinon.fake', 'mock.fn'] as const;
+/** `vi.mocked(repo.find).mockResolvedValue(...)`: the typed way to reach the mock behind a member of a mocked module. */
+export const MOCKED_WRAPPERS = ['vi.mocked', 'jest.mocked'] as const;
+/** The stub methods of jest and vitest start like this. On a member (`gateway.charge.mockResolvedValue(...)`) they show that the member is a mock. */
+export const MEMBER_STUB_PREFIX = 'mock';
 /** Chained calls that give a mock a fixed reply. */
 export const STUB_METHODS = [
   'mockReturnValue', 'mockReturnValueOnce', 'mockResolvedValue', 'mockResolvedValueOnce', 'mockRejectedValue', 'mockRejectedValueOnce',
@@ -457,7 +461,7 @@ export const VOCAB_SURFACE: readonly string[] = [
   ...TEST_ID_ATTRIBUTES,
   ...Object.keys(HTTP_METHODS).map((method) => `.${method}(`),
   `${HTTP_FUNCTION}(`, `cy.${CYPRESS_REQUEST}(`, `cy.${CYPRESS_INTERCEPT}(`, `.${ROUTE_METHOD}(`,
-  ...MODULE_MOCKS, ...Object.keys(FUNCTION_MOCKS), ...BARE_MOCKS.map((name) => `= ${name}(`),
+  ...MODULE_MOCKS, ...Object.keys(FUNCTION_MOCKS), ...BARE_MOCKS.map((name) => `= ${name}(`), ...MOCKED_WRAPPERS.map((name) => `${name}(`),
   ...ACTUAL_MODULE_CALLS.map((name) => `${name}(`),
   ...[...STUB_METHODS, ...ROUTE_FULFILL, ...ROUTE_CONTINUE, ...RELEASE_METHODS].map((name) => `.${name}(`),
   ...MATCH_ALL_PATTERNS,

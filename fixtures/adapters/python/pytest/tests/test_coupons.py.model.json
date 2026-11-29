@@ -1,0 +1,290 @@
+{
+  "path": "tests/test_coupons.py",
+  "language": "python",
+  "languageHint": null,
+  "adapter": "python",
+  "tier": 1,
+  "runner": "pytest",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "b05e82859aba",
+      "title": "test_unknown_coupon_is_refused",
+      "fullTitle": "test_unknown_coupon_is_refused",
+      "suitePath": [],
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 9,
+        "endColumn": 51
+      },
+      "bodySpan": {
+        "startLine": 5,
+        "startColumn": 5,
+        "endLine": 9,
+        "endColumn": 51
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 51
+          },
+          "text": "assert False, \"an unknown coupon was accepted\"",
+          "kind": "fail-call",
+          "library": "pytest-assert",
+          "actual": null,
+          "expected": null,
+          "matcher": "assert False",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 5,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 15
+          },
+          "kind": "try-catch",
+          "catches": [
+            "ValueError"
+          ],
+          "catchesAssertionFailures": false,
+          "assertionsInside": 0,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "583e15f121f57ef54487d6990a86c74b1fa804ee"
+    },
+    {
+      "id": "52f4fa1742d0",
+      "title": "test_percent_coupon",
+      "fullTitle": "test_percent_coupon",
+      "suitePath": [],
+      "span": {
+        "startLine": 12,
+        "startColumn": 1,
+        "endLine": 19,
+        "endColumn": 21
+      },
+      "bodySpan": {
+        "startLine": 13,
+        "startColumn": 5,
+        "endLine": 19,
+        "endColumn": 21
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 9,
+            "endLine": 16,
+            "endColumn": 21
+          },
+          "text": "assert False",
+          "kind": "fail-call",
+          "library": "pytest-assert",
+          "actual": null,
+          "expected": null,
+          "matcher": "assert False",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 18,
+            "endColumn": 30
+          },
+          "text": "assert coupon.value == 10",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "coupon.value",
+            "normalized": "coupon.value",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "parse_coupon(\"SAVE10\")"
+          },
+          "expected": {
+            "text": "10",
+            "normalized": "10",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "10"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 21
+          },
+          "text": "assert fee == 30",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "fee",
+            "normalized": "fee",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "gateway.fee(\"4111\")"
+          },
+          "expected": {
+            "text": "30",
+            "normalized": "30",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "30"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 34
+          },
+          "text": "gateway.fee.return_value = 30",
+          "kind": "function",
+          "target": "gateway.fee",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "9c1b70960a41ecb7153d9811828d6b8710e3137d"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 38
+      },
+      "source": "shop.coupons",
+      "names": [
+        "parse_coupon"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "shop.coupons",
+    "via": "filename"
+  },
+  "suppressions": []
+}
