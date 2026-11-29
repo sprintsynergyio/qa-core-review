@@ -17,7 +17,7 @@ This page covers every rule that is built. Each case is shown in TypeScript firs
 | [QCR-F002](#qcr-f002) | skipped-test | warn | universal | A test or suite that is skipped with no condition, a to-do, or a fixme. | QCV-W009 |
 | [QCR-D001](#qcr-d001) | duplicate-test | warn | universal | A test with the same body as another test, or the same title in one file. | none |
 | [QCR-N001](#qcr-n001) | missing-negative-case | info | universal | A group of tests with happy paths only. | none |
-| [QCR-M001](#qcr-m001) | over-mocking | error / warn | universal, with subject detection per framework | The code under test is replaced by a mock. | none |
+| [QCR-M001](#qcr-m001) | over-mocking | error / warn / info | universal, with subject detection per framework | The code under test is replaced by a mock. | none |
 | [QCR-P001](#qcr-p001) | snapshot-only | warn / info | universal | A test whose only assertions are snapshots. | none |
 | [QCR-C001](#qcr-c001) | missing-cleanup | warn | universal | State that a test creates and never restores. | none |
 | [QCR-X001](#qcr-x001) | parse-error | info | universal | A file that cannot be parsed, or a test file with no test in it. | QCV-W000 (similar) |
@@ -75,7 +75,7 @@ In the config, a rule is `"off"`, a severity (`"error"`, `"warn"`, `"info"`), or
 }
 ```
 
-A severity in the config sets the level of the rule. A case that a rule reports at a level of its own keeps it: the picks by position of `QCR-S001`, the implicit wait of `QCR-W001`, the expected failure of `QCR-F002`, the visual checks of `QCR-P001` and the test data of `QCR-C001` stay info, and the three warn cases of `QCR-M001` stay warn. Set the rule to `"info"` to bring everything down to info. `languages` limits the rule to those languages.
+A severity in the config sets the level of the rule. A case that a rule reports at a level of its own keeps it: the picks by position of `QCR-S001`, the implicit wait of `QCR-W001`, the expected failure of `QCR-F002`, the visual checks of `QCR-P001` and the test data of `QCR-C001` stay info, the two warn cases of `QCR-M001` stay warn and its check of calls only stays info. Set the rule to `"info"` to bring everything down to info. `languages` limits the rule to those languages.
 
 ## Suppressing a finding
 
@@ -256,7 +256,7 @@ Not reported:
 - A real check written backwards, with the expected value first: `expect(2).toBe(items.length)`.
 - A negated self comparison such as `expect(nextId()).not.toBe(nextId())`. It can fail, so it is a real check.
 
-In Python, `assert True`, `assert 1 == 1`, `self.assertTrue(True)` and `self.assertEqual(x, x)` are reported. A comparison handed to `assertTrue` or `assertFalse` is read as that comparison, so `self.assertTrue(total == total)` is reported too.
+In Python, `assert True`, `assert 1 == 1`, `self.assertTrue(True)` and `self.assertEqual(x, x)` are reported. A comparison handed to `assertTrue` or `assertFalse` is read as that comparison, so `self.assertTrue(total == total)` is reported too. `assert False` and `assert False, "message"` are not: they are the plain way to fail a test, the same as `pytest.fail(...)`, and are read as a fail call.
 
 In Java, `assertTrue(true)`, `assertEquals(1, 1)`, `assertEquals(x, x)` and `assertThat("a").isEqualTo("a")` are reported, in JUnit, in TestNG (where the actual value comes first), and in AssertJ, Hamcrest and Truth.
 
@@ -1505,7 +1505,7 @@ Turn it off: `"rules": { "QCR-N001": "off" }` in the config, or `--disable QCR-N
 <a id="qcr-m001"></a>
 ## QCR-M001 `over-mocking` (error)
 
-The code under test is replaced by a mock, so the test checks the mock. Such a test stays green when the real code is broken or deleted. The first two cases are errors. The other three are warnings, because the test may still check something real.
+The code under test is replaced by a mock, so the test checks the mock. Such a test stays green when the real code is broken or deleted. The first two cases are errors. Two are warnings, because the test may still check something real. One is a hint (info): a test whose only check is a call on a mock.
 
 ### The code under test is mocked
 
@@ -1585,7 +1585,9 @@ Fix in Java: Mock what the class under test depends on, not the class itself. Ma
 
 ### A stubbed function is called and checked
 
-Error. A mock function is given a fixed reply (`mockReturnValue`, `mockResolvedValue`, `vi.fn(() => 42)`, sinon `returns` or `resolves`), and the test then calls that same function inside an assertion. Like the first case, it is reported only in a file whose module under test is known. This covers `vi.fn()`, `jest.fn()` and `sinon.stub()` stored under a name, and `vi.spyOn`, `jest.spyOn` and `sinon.stub` on a method.
+Error. A mock function is given a fixed reply (`mockReturnValue`, `mockResolvedValue`, `vi.fn(() => 42)`, sinon `returns` or `resolves`), and the test then calls that same function inside an assertion. Like the first case, it is reported only in a file whose module under test is known. This covers `vi.fn()`, `jest.fn()` and `sinon.stub()` stored under a name, `vi.spyOn`, `jest.spyOn` and `sinon.stub` on a method, and a reply set on a mocked import or on a member: `vi.mocked(pay).mockResolvedValue(...)`, `(pay as jest.Mock).mockReturnValue(...)`, `gateway.charge.mockResolvedValue(...)`.
+
+The rule follows the reply through one local variable: after `const receipt = await gateway.charge(20)`, a check of `receipt` or of `receipt.reference` is a check of the mock. The variable must be assigned once, from a call. A value that goes through the code under test first (`const receipt = await checkout.pay(20)`, where `pay` calls the stubbed `gateway.charge`) is a real result and is not reported.
 
 Bad:
 
@@ -1641,9 +1643,9 @@ assertEquals(1030, checkout.total(cart, "4111"));
 
 Fix in Java: Call the real method and check what it returns. Give fixed replies only to the things it depends on.
 
-### A test that checks only calls on mocks (warn)
+### A test that checks only calls on mocks (info)
 
-Warn. Every assertion of the test checks a call on a mock (`toHaveBeenCalled`, `toHaveBeenCalledWith`, `sinon.assert.calledOnce`), in a test or file where a mock stands in for real code.
+Info, a hint. Every assertion of the test checks a call on a mock (`toHaveBeenCalled`, `toHaveBeenCalledWith`, `sinon.assert.calledOnce`), in a test or file where a mock stands in for real code. It is a hint and not a warning because such a test is often a fair one: when the job of the code is to make one call, a check of that exact call (`toHaveBeenCalledWith(order)`), or a check that it was never made, tests the code. On the eval corpus this case was right for a vague check (`toHaveBeenCalled()`, `assert_called_once()`, `verify(repository).save(any())`) and wrong for an exact one, about half of the time each.
 
 Bad:
 
@@ -1696,7 +1698,7 @@ verify(mailer).send("ana", "receipt");
 
 ### Every import of the file is mocked (warn)
 
-Warn, once per file. Every module the file imports is mocked. Type imports and the test framework do not count. When the module under test is among them, only that case is reported.
+Warn, once per file. Every module the file imports is mocked. Type imports and the test framework do not count. A module is mocked when a mock replaces the module itself, or every name the file imports from it: `patch("shop.users.UserRepository")` in a file with `from shop.users import UserService` leaves `UserService` real, so `shop.users` is not mocked. When the module under test is among them, only that case is reported.
 
 Bad:
 
@@ -1806,7 +1808,7 @@ assertThat(page.locator(".inventory_item")).hasCount(6);
 
 `subjectMap` (default none): for test files whose name does not match the module they test. The key is a glob for test files, and the value is the module as the test files import it.
 
-In Python the rule reads `patch`, `patch.object`, `mocker.patch`, `mocker.spy`, `monkeypatch.setattr`, named `Mock` objects, Playwright `page.route`, and `responses`, `respx` and `requests_mock`. The module under test is the import with the name of the test file (`test_cart.py` and `shop.cart`), or the one that `subjectMap` gives. A patch replaces the code under test when the file imports the patched name from that module or calls it there; when the tool cannot tell, it says nothing. A patch with no `return_value` still answers in place of the real code, so it counts as a fixed reply; `wraps=` and `mocker.spy` keep the real behavior and do not. One limit: after `from shop.cart import get_total`, `patch("shop.cart.get_total")` does not replace the name the test already holds, so such a test calls the real function. It is reported all the same, because the test sets out to stub what it tests.
+In Python the rule reads `patch`, `patch.object`, `mocker.patch`, `mocker.spy`, `monkeypatch.setattr`, named `Mock` objects, Playwright `page.route`, and `responses`, `respx` and `requests_mock`. The module under test is the import with the name of the test file (`test_cart.py` and `shop.cart`), or the one that `subjectMap` gives. When no module has that name, the imported class that has it is the code under test (`test_user_service.py` and `from shop.users import UserService`): a patch of `shop.users.UserService` or of one of its methods replaces it, and a patch of another name of that module (`shop.users.UserRepository`) does not. Two imported classes with that name give no code under test. A patch replaces the code under test when the file imports the patched name from that module or calls it there; when the tool cannot tell, it says nothing. A reply set on a mock that comes from a fixture of another file (`gateway.charge.return_value = {...}`) is read as a fixed reply of `gateway.charge`. A patch with no `return_value` still answers in place of the real code, so it counts as a fixed reply; `wraps=` and `mocker.spy` keep the real behavior and do not. One limit: after `from shop.cart import get_total`, `patch("shop.cart.get_total")` does not replace the name the test already holds, so such a test calls the real function. It is reported all the same, because the test sets out to stub what it tests.
 
 In Java the rule reads Mockito (`@Mock`, `@Spy`, `@MockBean`, `mock(...)`, `spy(...)`, `mockStatic(...)`, `when(...).thenReturn(...)`, `doReturn(...).when(...)` and the BDD forms), WireMock `stubFor(...)` and Playwright `page.route(...)`. The class under test is the one that `subjectMap` gives, the `@InjectMocks` field, or the class the test file is named after (`PricesTest` and `Prices`). A spy keeps the real behavior until one of its methods is given a reply. The case "every import of the file is mocked" is not reported for Java, because a Java mock names a class and not an import.
 

@@ -226,7 +226,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "self.driver.find_element(By.XPATH,\"//div[@class='error-message-container error']/h3\")"
           },
           "expected": {
             "text": "\"locked out\"",
@@ -330,7 +331,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "self.driver.find_element(By.CLASS_NAME,\"error-message-container\")"
           },
           "expected": null,
           "matcher": "assertTrue",

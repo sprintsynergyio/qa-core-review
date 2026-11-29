@@ -624,7 +624,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "api_session.post(f\"{API}/orders\",json={\"sku\":\"backpack\"})"
           },
           "expected": {
             "text": "201",
@@ -981,7 +982,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "api_session.post(f\"{API}/orders\",json={\"sku\":\"bike-light\"})"
           },
           "expected": {
             "text": "201",
@@ -1235,7 +1237,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "patch.object(checkout,\"charge\",wraps=charge)"
           },
           "expected": null,
           "matcher": "assert_called_once",
@@ -1263,7 +1266,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "mocker.spy(Checkout,\"total\")"
           },
           "expected": null,
           "matcher": "assert_called_once",
@@ -2310,7 +2314,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "open(tmp_path/\"checkout.log\",\"w\")"
           },
           "expected": null,
           "matcher": "assert",

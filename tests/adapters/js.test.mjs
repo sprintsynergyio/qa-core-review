@@ -60,6 +60,7 @@ test('framework detection is right for every fixture file', async () => {
     'jest/src/CartDom.test.tsx': ['jest', 'typescript', 'medium'],
     'jest/src/broken.test.ts': ['jest', 'typescript', 'high'], // read without a tree
     'jest/src/cart.test.ts': ['jest', 'typescript', 'high'], // imports @jest/globals
+    'jest/src/checkout.test.ts': ['jest', 'typescript', 'medium'],
     'jest/src/matchers.test.ts': ['jest', 'typescript', 'high'],
     'jest/src/orders.test.ts': ['jest', 'typescript', 'high'],
     'mocha/test/chai.test.js': ['mocha', 'javascript', 'medium'],
@@ -77,6 +78,7 @@ test('framework detection is right for every fixture file', async () => {
     'vitest/src/assertions.test.ts': ['vitest', 'typescript', 'high'],
     'vitest/src/price.test.ts': ['vitest', 'typescript', 'high'],
     'vitest/src/rates.test.ts': ['vitest', 'typescript', 'high'],
+    'vitest/src/users.test.ts': ['vitest', 'typescript', 'high'],
     'webdriverio/test/specs/cart.e2e.js': ['webdriverio', 'javascript', 'medium'], // `browser.` and `$(` count because the project has WebdriverIO
     'webdriverio/test/specs/checkout.e2e.ts': ['webdriverio', 'typescript', 'high'],
     'webdriverio/test/specs/login.e2e.ts': ['webdriverio', 'typescript', 'high'],

@@ -13,6 +13,8 @@ export interface Env {
   locators: Set<string>;
   counts: Set<string>;
   mocks: Set<string>;
+  /** Local names that are assigned from a call, with the call. Null for a name that is assigned more than once. */
+  calls?: Map<string, string | null>;
   playwright: boolean;
   webdriverio: boolean;
 }
@@ -111,6 +113,9 @@ export function toExpr(node: SyntaxNode, env: Env): NExpr {
   } else if (expr.type === 'identifier' || expr.type === 'this') result.kind = 'identifier';
   else if (expr.type === 'member_expression' || expr.type === 'subscript_expression') result.kind = 'member';
   else if (expr.type === 'call_expression') result.kind = 'call';
+  // Also for a call on the variable: `charge.reference()` after `Charge charge = gateway.charge(...)`.
+  const from = result.kind === 'identifier' || result.kind === 'member' || result.kind === 'call' ? env.calls?.get(rootName(expr) ?? '') : null;
+  if (from && from !== result.normalized) result.assignedFrom = from;
   return result;
 }
 
@@ -120,6 +125,7 @@ export function toExpr(node: SyntaxNode, env: Env): NExpr {
  * `let button: Locator`. Subtrees whose node id is in `skip` are left out.
  */
 export function learnNames(root: SyntaxNode, env: Env, skip: ReadonlySet<number> = new Set()): void {
+  const calls = (env.calls = new Map(env.calls));
   const visit = (node: SyntaxNode): void => {
     if (skip.has(node.id)) return;
     const declared = node.type === 'variable_declarator';
@@ -127,6 +133,8 @@ export function learnNames(root: SyntaxNode, env: Env, skip: ReadonlySet<number>
       const name = node.childForFieldName(declared ? 'name' : 'left');
       const value = node.childForFieldName(declared ? 'value' : 'right');
       if (name?.type === 'identifier') {
+        const call = value && unwrap(value).type === 'call_expression' ? normalizedText(unwrap(value)) : null;
+        calls.set(name.text, calls.has(name.text) ? null : call);
         const type = node.childForFieldName('type')?.text ?? '';
         if (LOCATOR_TYPES.some((known) => new RegExp(`\\b${known}\\b`).test(type))) env.locators.add(name.text);
         if (value && !isFunction(value)) {

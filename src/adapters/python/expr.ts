@@ -15,6 +15,8 @@ export interface Env {
   counts: Set<string>;
   /** Names and attribute paths that hold a mock: `send`, `self.mailer`. */
   mocks: Set<string>;
+  /** Local names that are assigned from a call, with the call. Null for a name that is assigned more than once. */
+  calls?: Map<string, string | null>;
   /** What each imported name stands for. */
   aliases: ReadonlyMap<string, string>;
 }
@@ -119,6 +121,9 @@ export function toExpr(node: SyntaxNode, env: Env): NExpr {
   } else if (expr.type === 'identifier') result.kind = 'identifier';
   else if (expr.type === 'attribute' || expr.type === 'subscript') result.kind = 'member';
   else if (expr.type === 'call') result.kind = 'call';
+  // Also for a call on the variable: `reply.json()` after `reply = client.get(...)`.
+  const from = result.kind === 'identifier' || result.kind === 'member' || result.kind === 'call' ? env.calls?.get(pathsOf(expr)[0] ?? '') : null;
+  if (from && from !== result.normalized) result.assignedFrom = from;
   return result;
 }
 
@@ -129,9 +134,11 @@ export function toExpr(node: SyntaxNode, env: Env): NExpr {
  * Subtrees whose node id is in `skip` are left out.
  */
 export function learnNames(root: SyntaxNode, env: Env, skip: ReadonlySet<number> = new Set()): void {
+  const calls = (env.calls = new Map(env.calls));
   const learn = (target: SyntaxNode | null | undefined, value: SyntaxNode | null | undefined, type: string): void => {
     const name = target?.type === 'identifier' ? target.text : dottedName(target);
     if (!name) return;
+    if (target?.type === 'identifier') calls.set(name, calls.has(name) || !value || unwrap(value).type !== 'call' ? null : normalizedText(unwrap(value)));
     if (LOCATOR_TYPES.some((known) => new RegExp(`\\b${known}\\b`).test(type))) env.locators.add(name);
     if (!value || value.type === 'lambda') return;
     if (isLocator(value, env)) env.locators.add(name);

@@ -114,14 +114,17 @@ test('anthropic mode: the stored replies become QCR-L001 and QCR-L002, a file wi
   assert.ok(outputs.every((text) => !text.includes(FAKE_KEY)));
 });
 
-test('openai mode: Chat Completions with a JSON reply, the same mapping, and a model that must be named', async (t) => {
+test('openai mode: Chat Completions with a JSON reply, the same mapping, and the default model or a named one', async (t) => {
   const dir = llmProject(t);
+  // With no model named, each provider gets its default.
+  assert.deepEqual(DEFAULT_MODELS, { anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol' });
+  const first = await fakeProvider(t);
+  const unnamed = await runCli(['--llm', 'openai', '--yes-send-code', '--quiet', 'tests/test_login.py'], dir, first.env);
+  assert.match(unnamed.stderr, /^qa-core-review: LLM review \(openai, model gpt-6\.2-sol\): 1 file/);
+  assert.deepEqual(first.requests.map((request) => request.body.model), ['gpt-6.2-sol']);
+
+  // A model in the config wins over the default.
   const fake = await fakeProvider(t);
-  // This build has no default model for openai, so the user names one: on the command line or in the config.
-  assert.deepEqual(DEFAULT_MODELS, { anthropic: 'claude-sonnet-5-5', openai: null });
-  const unnamed = await runCli(['--llm', 'openai', '--yes-send-code'], dir, fake.env);
-  assert.deepEqual([unnamed.status, unnamed.stdout, fake.requests.length], [2, '', 0]);
-  assert.match(unnamed.stderr, /LLM mode "openai" needs a model: this build has no default one\. Use --llm-model <id> or "llm": \{ "model": "<id>" \} in the config/);
 
   fs.writeFileSync(path.join(dir, 'qa-core-review.config.json'), JSON.stringify({ llm: { mode: 'openai', model: 'fixture-model' } }));
   const result = await runCli(['--quiet'], dir, { ...fake.env, QA_CORE_REVIEW_SEND_CODE: '1' });

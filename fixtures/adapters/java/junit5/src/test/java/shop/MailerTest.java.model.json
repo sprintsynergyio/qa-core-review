@@ -216,7 +216,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "mock(Sms.class)"
           },
           "expected": null,
           "matcher": "verifyNoInteractions",
@@ -699,7 +700,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "spy(new Cart(\"ana\"))"
           },
           "expected": null,
           "matcher": "verify",
@@ -727,7 +729,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": true,
-            "isMock": true
+            "isMock": true,
+            "assignedFrom": "spy(new Cart(\"ana\"))"
           },
           "expected": {
             "text": "0",

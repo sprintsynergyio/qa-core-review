@@ -1750,7 +1750,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "self.client.get(\"/api/cart/\")"
           },
           "expected": {
             "text": "200",
@@ -1792,7 +1793,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "self.client.get(\"/api/cart/\")"
           },
           "expected": null,
           "matcher": "assertContains",

@@ -1839,7 +1839,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.post('https://api.example.test/orders',{data:{item:'backpack'}})"
           },
           "expected": {
             "text": "201",
@@ -1881,7 +1882,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.get('https://api.example.test/orders')"
           },
           "expected": {
             "text": "200",
@@ -2042,7 +2044,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.delete(`https://api.example.test/orders/${id}`)"
           },
           "expected": {
             "text": "204",
@@ -2224,7 +2227,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "admin.newPage()"
           },
           "expected": {
             "text": "'Swag Labs'",
@@ -2343,7 +2347,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "admin.newPage()"
           },
           "expected": {
             "text": "'Swag Labs'",
@@ -2488,7 +2493,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "api.get('/orders')"
           },
           "expected": {
             "text": "200",

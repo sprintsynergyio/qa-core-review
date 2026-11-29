@@ -44,7 +44,7 @@ Set the mode with `--llm <mode>` or with `"llm": { "mode": "..." }` in the confi
 
 In CI, or anywhere with no terminal, the tool cannot ask. There you must agree up front with `--yes-send-code` or `QA_CORE_REVIEW_SEND_CODE=1`. Without one of them the run stops with exit code 2 before any file is read.
 
-For `openai` this build has no default model, so name one: `--llm openai --llm-model <id>`, or `"llm": { "model": "<id>" }` in the config.
+To use another model than the default, name it: `--llm-model <id>`, or `"llm": { "model": "<id>" }` in the config.
 
 ## What you get
 
@@ -80,7 +80,7 @@ All under `"llm"` in the config:
 
 The three rules can be set like any other: `"rules": { "QCR-L002": "off" }`, `--disable QCR-L001`.
 
-Default models: `anthropic` uses `claude-sonnet-5-5`. `openai` has none in this build.
+Default models (checked against both providers' model pages on 2026-11-30): `anthropic` uses `claude-sonnet-5-5`, `openai` uses `gpt-6.2-sol`. Both are the middle tier of their provider, for speed and cost. Name a larger model with `--llm-model` for a deeper review.
 
 ## Proxies
 

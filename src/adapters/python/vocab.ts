@@ -102,6 +102,8 @@ export const SUBTEST_CALL = 'self.subTest';
 export const TYPE_CHECKING_NAMES: readonly string[] = ['typing.TYPE_CHECKING'];
 
 /** Files named like tests keep the role 'test' with no test in them, so the review can say that none was found. */
+/** A class name in CapWords: `Cart`, `UserService`. A name in capitals only (`LIMIT`) is a constant. */
+export const CLASS_NAME = /^[A-Z]\w*[a-z]/;
 export const TEST_FILE_NAME = /(^|\/)(test_[^/]*|[^/]*_test)\.py$/;
 /** Files that hold fixtures and helpers and never tests of their own. */
 export const SUPPORT_FILE_NAMES: readonly string[] = ['conftest.py', '__init__.py'];
@@ -176,6 +178,8 @@ export const UNITTEST_ASSERTS: Readonly<Record<string, Check>> = {
 export const EXCEPTION_CALLS: readonly string[] = ['pytest.raises', 'pytest.warns', 'pytest.deprecated_call'];
 /** Calls that fail the test on the spot, with their library. */
 export const FAIL_CALLS: Readonly<Record<string, string>> = { 'pytest.fail': 'pytest', 'self.fail': 'unittest' };
+/** `assert False, "message"` is the plain way to fail a test: it always fails, so it is a fail call and not a check of a fixed value. */
+export const FAIL_ASSERT = 'assert False';
 
 /** Playwright for Python: `expect(locator).to_be_visible()`. */
 export const EXPECT_ROOT = 'expect';
@@ -411,7 +415,7 @@ export const PYTHON_VOCAB_SURFACE: readonly string[] = [...new Set([
   ...Object.keys(MARKS), ...Object.keys(PARAMETRIZE_DECORATORS).map(written), MARK_VARIABLE,
   ...IN_BODY_SKIPS, ...CONDITIONAL_IN_BODY_SKIPS, ...RAISED_SKIPS, ...REASON_KEYWORDS, SUBTEST_CALL, ...TYPE_CHECKING_NAMES,
   ...TYPE_CHECK_FUNCTIONS, ...SNAPSHOT_FIXTURES, ...SNAPSHOT_CALLS, ...[...STATUS_ATTRIBUTES, ...STATUS_CHECK_METHODS, ...MOCK_STATE_ATTRIBUTES].map((name) => `.${name}`),
-  ...Object.keys(UNITTEST_ASSERTS).map((name) => `${UNITTEST_ROOT}.${name}`), ...EXCEPTION_CALLS, ...Object.keys(FAIL_CALLS),
+  ...Object.keys(UNITTEST_ASSERTS).map((name) => `${UNITTEST_ROOT}.${name}`), ...EXCEPTION_CALLS, ...Object.keys(FAIL_CALLS), FAIL_ASSERT,
   PLAYWRIGHT_SYNC_MODULE, PLAYWRIGHT_ASYNC_MODULE, ...Object.keys(PLAYWRIGHT_MATCHERS).map((name) => `.${name}(`), `.${NEGATED_MATCHER_PREFIX}${Object.keys(PLAYWRIGHT_MATCHERS)[0]!}(`,
   ...[...MOCK_ASSERTS, ...PSEUDO_MOCK_ASSERTS].map((name) => `.${name}`), ...CHECK_ROOTS, ...Object.keys(CHECK_METHODS).map((name) => `check.${name}(`),
   `${HAMCREST_MODULE} import`, `${ASSERTPY_MODULE} import`, ...[...Object.keys(HAMCREST_WRAPPERS), ...Object.keys(HAMCREST_MATCHERS)].map((name) => `${name}(`),

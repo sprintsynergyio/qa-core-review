@@ -24,8 +24,10 @@ export const PROMPT_FILE = 'llm-prompt.md';
 /**
  * The model of each provider when the user names none (--llm-model, llm.model). One place to
  * update. Null: this build has no default for the provider, and the user must name a model.
+ * Checked on 2026-11-30 against platform.claude.com/docs/en/models/overview and
+ * developers.openai.com/api/docs/models: the mid tier of each, for speed and cost.
  */
-export const DEFAULT_MODELS: Readonly<Record<Provider['id'], string | null>> = { anthropic: 'claude-sonnet-5-5', openai: null };
+export const DEFAULT_MODELS: Readonly<Record<Provider['id'], string | null>> = { anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol' };
 
 /** A file that takes no part in the LLM review, and why. */
 export interface LlmSkip {

@@ -68,7 +68,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.get('/orders',{headers:{authorization:`Bearer ${token}`}})"
           },
           "expected": {
             "text": "200",
@@ -110,7 +111,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.get('/orders',{headers:{authorization:`Bearer ${token}`}})"
           },
           "expected": {
             "text": "3",
@@ -224,7 +226,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.post('/orders',{data:{item:'backpack'}})"
           },
           "expected": null,
           "matcher": "toBeTruthy",
@@ -327,7 +330,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "request.get('/orders?page=2')"
           },
           "expected": {
             "text": "200",

@@ -85,6 +85,11 @@ export interface NExpr {
   isCount: boolean;
   /** Refers to a mock or spy. */
   isMock: boolean;
+  /**
+   * For a local variable, or a member of one, that the body assigns once from a call: that call, normalized.
+   * `user.name` after `const user = await repo.findById(7)` has `repo.findById(7)`. Left out in every other case.
+   */
+  assignedFrom?: string;
 }
 
 export interface NAssertion {
