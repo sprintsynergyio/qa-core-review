@@ -86,3 +86,12 @@ export type {
 
 // Glob matching (SPEC.md Section 7.6).
 export { createGlobMatcher, globToRegExp, matchGlob, toPosixPath } from './util/glob.js';
+
+// LLM deep review (SPEC.md Section 16).
+export { dropNoAdapterFindings, LLM_MODES, planLlmReview, PROMPT_FILE, skipNotices, subjectPath } from './llm/index.js';
+export type { LlmPlan, LlmPlanOptions, LlmSkip } from './llm/index.js';
+export { normalizedSummary, numbered, promptDocument, RETRY_PROMPT, summaryLine, SYSTEM_PROMPT, userMessage } from './llm/prompt.js';
+export type { PromptFile } from './llm/prompt.js';
+export { grammarFor, redactFile, redactText, REDACTED, SECRET_NAME } from './llm/redact.js';
+export type { Redaction } from './llm/redact.js';
+export { refreshReport, sortFindings, summarize } from './engine/summary.js';

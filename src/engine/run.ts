@@ -19,6 +19,7 @@ import { VERSION } from '../version.js';
 import { selectRules } from './capabilities.js';
 import { fingerprint } from './fingerprint.js';
 import { applySuppressions } from './suppress.js';
+import { sortFindings, summarize } from './summary.js';
 import { verdictOf } from './verdict.js';
 
 export interface ReviewOptions {
@@ -233,19 +234,8 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
       }),
     });
   }
-  findings.sort((a, b) => (a.location.file < b.location.file ? -1 : a.location.file > b.location.file ? 1 : 0)
-    || a.location.startLine - b.location.startLine || (a.ruleId < b.ruleId ? -1 : a.ruleId > b.ruleId ? 1 : 0) || a.location.startColumn - b.location.startColumn);
+  sortFindings(findings);
 
-  const tests = results.flatMap((result) => result.tests);
-  const open = findings.filter((finding) => !finding.suppressed);
-  const count = (severity: Finding['severity'], list = open): number => list.filter((finding) => finding.severity === severity).length;
-  const byLanguage: Report['summary']['byLanguage'] = {};
-  for (const result of results) {
-    const name = result.languageHint ?? result.language;
-    const own = open.filter((finding) => finding.location.file === result.file);
-    const entry = byLanguage[name] ?? { files: 0, tests: 0, errors: 0, warnings: 0 };
-    byLanguage[name] = { files: entry.files + 1, tests: entry.tests + result.tests.length, errors: entry.errors + count('error', own), warnings: entry.warnings + count('warn', own) };
-  }
   const report: Report = {
     schemaVersion: 2,
     tool: { name: 'qa-core-review', version: VERSION },
@@ -258,13 +248,7 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
     rulesRun: rules.map((rule) => rule.id),
     files: results,
     findings,
-    summary: {
-      files: results.length, tests: tests.length,
-      pass: tests.filter((test) => test.verdict === 'pass').length, review: tests.filter((test) => test.verdict === 'review').length,
-      fail: tests.filter((test) => test.verdict === 'fail').length,
-      errors: count('error'), warnings: count('warn'), infos: count('info'), suppressed: findings.length - open.length,
-      byLanguage, llmOnlyFiles: results.filter((result) => result.parseStatus === 'llm-only').length,
-    },
+    summary: summarize(results, findings),
   };
   return { report, models: all.filter((file) => registry.get(file.adapter) !== undefined), notices };
 }
