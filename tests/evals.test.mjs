@@ -144,23 +144,37 @@ test('the eval run fails when a label of an error rule is not found: recall', ()
   assert.match(ran.stderr, /TypeScript\/JavaScript: QCR-E001 has recall 0\.\d\d, below 0\.85/);
 }));
 
-test('a known gap cannot hide a worse value, and an entry whose check passes must be taken out', () => inTemp((dir) => {
+test('the list of known gaps is empty: every threshold is strict', () => {
+  assert.deepEqual(gaps, []);
+});
+
+test('a known gap is printed and does not fail the run, cannot hide a worse value, and must be taken out when its check passes', () => inTemp((dir) => {
+  // Three labels of an error rule that nothing can find: recall of QCR-E001 drops to 5 of 8.
+  const changed = structuredClone(labels);
+  const target = 'typescript/jest/src/price-formatter.test.ts';
+  changed[target] = [...changed[target], { rule: 'QCR-E001', line: 1 }, { rule: 'QCR-E001', line: 2 }, { rule: 'QCR-E001', line: 3 }];
+  fs.writeFileSync(path.join(dir, 'labels.json'), JSON.stringify({ files: changed }));
   const file = path.join(dir, 'gaps.json');
-  // No list at all: every check below its threshold fails the run.
-  fs.writeFileSync(file, JSON.stringify({ gaps: [] }));
-  const strict = node('evals/run.mjs', '--gaps', file);
-  assert.equal(strict.status, gaps.length === 0 ? 0 : 1);
-  for (const gap of gaps) assert.ok(strict.stderr.includes(`${gap.rule} has ${gap.metric} ${gap.value.toFixed(2)}, below`), strict.stderr);
+  const run = (list) => {
+    fs.writeFileSync(file, JSON.stringify({ gaps: list }));
+    return node('evals/run.mjs', '--labels', path.join(dir, 'labels.json'), '--gaps', file);
+  };
+  const gap = { language: 'typescript', rule: 'QCR-E001', metric: 'recall', value: 0.62, reason: 'Three labels that nothing finds.' };
+
+  // On the list with the value it has: printed with its numbers and its reason, and the run passes.
+  const known = run([gap]);
+  assert.equal(known.status, 0, known.stderr);
+  assert.match(known.stdout, /QCR-E001\s+error.*known gap: recall below 0\.85/);
+  assert.ok(known.stdout.includes('TypeScript/JavaScript: QCR-E001 recall is 0.63, the threshold is 0.85. Three labels that nothing finds.'));
+  assert.match(known.stdout, /Eval ok, with 1 known gap\./);
 
   // A value on file that is better than today's: the check got worse, so the run fails.
-  fs.writeFileSync(file, JSON.stringify({ gaps: gaps.map((gap) => ({ ...gap, value: 0.84 })) }));
-  const worse = node('evals/run.mjs', '--gaps', file);
-  assert.equal(worse.status, gaps.length === 0 ? 0 : 1);
-  if (gaps.length > 0) assert.match(worse.stderr, /and below the 0\.84 in evals\/known-gaps\.json/);
+  const worse = run([{ ...gap, value: 0.84 }]);
+  assert.equal(worse.status, 1);
+  assert.match(worse.stderr, /QCR-E001 has recall 0\.63, below 0\.85 and below the 0\.84 in evals\/known-gaps\.json/);
 
   // An entry for a check that passes.
-  fs.writeFileSync(file, JSON.stringify({ gaps: [...gaps, { language: 'java', rule: 'QCR-A001', metric: 'recall', value: 0.5, reason: 'none' }] }));
-  const stale = node('evals/run.mjs', '--gaps', file);
+  const stale = run([gap, { language: 'java', rule: 'QCR-A001', metric: 'recall', value: 0.5, reason: 'none' }]);
   assert.equal(stale.status, 1);
   assert.match(stale.stderr, /lists java QCR-A001 recall, and that check passes now\. Take the entry out\./);
 }));

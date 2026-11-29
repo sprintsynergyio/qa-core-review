@@ -48,7 +48,7 @@ Precision is checked by the level of each finding, not of its rule. Some rules h
 
 ## Known gaps
 
-`known-gaps.json` lists the checks that are below their threshold today, each with the value it has and the reason. Such a check is printed as a known gap on every run and does not fail it, as long as it is no worse than the value on file. When the check passes again the run fails until the entry is taken out, so the list cannot go stale. An empty list makes every threshold strict.
+`known-gaps.json` lists the checks that are below their threshold today, each with the value it has and the reason. Such a check is printed as a known gap on every run and does not fail it, as long as it is no worse than the value on file. When the check passes again the run fails until the entry is taken out, so the list cannot go stale. The list is empty today, so every threshold is strict.
 
 Do not add an entry to make a red run green. An entry is a decision that the gap is accepted for now, and the reason must name the labels that are missed.
 

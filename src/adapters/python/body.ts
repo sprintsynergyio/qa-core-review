@@ -12,7 +12,7 @@ import {
   HTTP_MODULES, IMPLICIT_WAIT_METHODS, MATCH_ALL_PATTERNS, MONKEYPATCH_ENV, MONKEYPATCH_SETATTR, NETWORK_MOCK_METHODS, NETWORK_MOCK_ROOTS, OBJECT_PATCH_CALLS, PAGE_OBJECTS,
   PASSTHROUGH_KEYWORD, PATCH_CALLS, PLAYWRIGHT_STARTERS, POSITIONAL, RELEASE_CALLS, RELEASE_METHODS, RESOURCE_CALLS, ROUTE_CONTINUE, ROUTE_FULFILL, ROUTE_METHOD, SELECTOR_ACTIONS,
   SELECTOR_CALLS, SELENIUM_BY, SELENIUM_FINDERS, SELENIUM_OLD_LOCATOR_PREFIX, SELENIUM_WAIT, SELENIUM_WAIT_METHODS, SQL_METHODS, SQL_VERBS, START_METHOD, STEP_METHODS, STUB_ATTRIBUTES,
-  STUB_KEYWORDS,
+  STUB_KEYWORDS, CLASS_NAME,
 } from './vocab.js';
 
 export interface CallContext {
@@ -21,7 +21,7 @@ export interface CallContext {
   /** An after hook restores state: a write to the environment there is a release, not a new resource. */
   restores: boolean;
   /** The module under test, and the local names imported from it. Null when it is not known. */
-  subject: { module: string; names: ReadonlySet<string> } | null;
+  subject: { module: string; names: ReadonlySet<string>; isClass: boolean } | null;
   /** The modules the file imports, by their full name. */
   modules: ReadonlySet<string>;
   /** Every name the file calls, as it is written: `get_total`, `cart.get_total`. */
@@ -139,6 +139,8 @@ export function readCalls(nodes: readonly SyntaxNode[], ctx: CallContext): CallF
     const { module, names } = ctx.subject;
     if (target === module) return true;
     if (!target.startsWith(`${module}.`)) return false;
+    // The subject is one class: `shop.users.UserService.register` patches a method of it.
+    if (ctx.subject.isClass) return true;
     // `shop.cart.Cart.total` patches a part of `Cart`.
     return names.has(target.slice(module.length + 1).split('.')[0]!) || ctx.called.has(spelled(target)) ? true : null;
   };
@@ -148,8 +150,8 @@ export function readCalls(nodes: readonly SyntaxNode[], ctx: CallContext): CallF
    * a function. Classes are named in CapWords; a name in capitals only (`LIMIT`) is a constant.
    */
   const kindOf = (target: string | null): NMock['kind'] => {
-    if (target !== null && (target === ctx.subject?.module || ctx.modules.has(target))) return 'module';
-    return /^[A-Z]\w*[a-z]/.test(target?.split('.').at(-1) ?? '') ? 'class' : 'function';
+    if (target !== null && ((target === ctx.subject?.module && !ctx.subject.isClass) || ctx.modules.has(target))) return 'module';
+    return CLASS_NAME.test(target?.split('.').at(-1) ?? '') ? 'class' : 'function';
   };
   /**
    * A patched function is named the way the file itself calls it, so that a rule can see the test call it:

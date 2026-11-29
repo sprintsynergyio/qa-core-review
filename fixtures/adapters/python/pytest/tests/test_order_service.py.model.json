@@ -1,0 +1,583 @@
+{
+  "path": "tests/test_order_service.py",
+  "language": "python",
+  "languageHint": null,
+  "adapter": "python",
+  "tier": 1,
+  "runner": "pytest",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "228c5235d545",
+      "title": "test_total_of_an_order",
+      "fullTitle": "test_total_of_an_order",
+      "suitePath": [],
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 10,
+        "endColumn": 41
+      },
+      "bodySpan": {
+        "startLine": 9,
+        "startColumn": 5,
+        "endLine": 10,
+        "endColumn": 41
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 10,
+            "startColumn": 5,
+            "endLine": 10,
+            "endColumn": 41
+          },
+          "text": "assert OrderService().total(7) == 42",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "OrderService().total(7)",
+            "normalized": "OrderService().total(7)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "42",
+            "normalized": "42",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "42"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 2,
+            "endLine": 7,
+            "endColumn": 38
+          },
+          "text": "patch(\"shop.orders.OrderRepository\")",
+          "kind": "class",
+          "target": "shop.orders.OrderRepository",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 88
+          },
+          "text": "repository_class.return_value.lines_of.return_value = [{\"price\": 40}, {\"price\": 2}]",
+          "kind": "function",
+          "target": "repository_class.return_value.lines_of",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "ef8f3491a7f35738c88c278042b226b1c837ce7a"
+    },
+    {
+      "id": "550f310d58a6",
+      "title": "test_total_is_patched",
+      "fullTitle": "test_total_is_patched",
+      "suitePath": [],
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 16,
+        "endColumn": 34
+      },
+      "bodySpan": {
+        "startLine": 14,
+        "startColumn": 5,
+        "endLine": 16,
+        "endColumn": 34
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 5,
+            "endLine": 16,
+            "endColumn": 34
+          },
+          "text": "assert service.total(7) == 42",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "service.total(7)",
+            "normalized": "service.total(7)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "OrderService()"
+          },
+          "expected": {
+            "text": "42",
+            "normalized": "42",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "42"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 68
+          },
+          "text": "mocker.patch(\"shop.orders.OrderService.total\", return_value=42)",
+          "kind": "function",
+          "target": "OrderService.total",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 27,
+            "endLine": 13,
+            "endColumn": 33
+          },
+          "text": "mocker",
+          "kind": "patch",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": true
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "eb7e533bf09dc145a90743324c5e5efdf2031713"
+    },
+    {
+      "id": "6ffa0cf0b35e",
+      "title": "test_place_is_patched",
+      "fullTitle": "test_place_is_patched",
+      "suitePath": [],
+      "span": {
+        "startLine": 19,
+        "startColumn": 1,
+        "endLine": 21,
+        "endColumn": 64
+      },
+      "bodySpan": {
+        "startLine": 20,
+        "startColumn": 5,
+        "endLine": 21,
+        "endColumn": 64
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 9,
+            "endLine": 21,
+            "endColumn": 64
+          },
+          "text": "assert OrderService().place([{\"price\": 40}]) == \"ord-1\"",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "OrderService().place([{\"price\": 40}])",
+            "normalized": "OrderService().place([{\"price\":40}])",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"ord-1\"",
+            "normalized": "\"ord-1\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "ord-1"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 10,
+            "endLine": 20,
+            "endColumn": 67
+          },
+          "text": "patch.object(OrderService, \"place\", return_value=\"ord-1\")",
+          "kind": "function",
+          "target": "OrderService.place",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "37e39b1c91a4ef28b77b6dd2a036758b320586cb"
+    },
+    {
+      "id": "78ce604ff71f",
+      "title": "test_service_is_replaced",
+      "fullTitle": "test_service_is_replaced",
+      "suitePath": [],
+      "span": {
+        "startLine": 24,
+        "startColumn": 1,
+        "endLine": 27,
+        "endColumn": 41
+      },
+      "bodySpan": {
+        "startLine": 26,
+        "startColumn": 5,
+        "endLine": 27,
+        "endColumn": 41
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 41
+          },
+          "text": "assert OrderService().total(7) == 42",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "OrderService().total(7)",
+            "normalized": "OrderService().total(7)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "42",
+            "normalized": "42",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "42"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 2,
+            "endLine": 24,
+            "endColumn": 35
+          },
+          "text": "patch(\"shop.orders.OrderService\")",
+          "kind": "class",
+          "target": "shop.orders.OrderService",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 5,
+            "endLine": 26,
+            "endColumn": 55
+          },
+          "text": "service_class.return_value.total.return_value = 42",
+          "kind": "function",
+          "target": "service_class.return_value.total",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "3e956b5b6c9f34a91c0f07d03d5140f3f383cbf4"
+    },
+    {
+      "id": "f90ae4cf6ab6",
+      "title": "test_repository_object",
+      "fullTitle": "test_repository_object",
+      "suitePath": [],
+      "span": {
+        "startLine": 30,
+        "startColumn": 1,
+        "endLine": 33,
+        "endColumn": 54
+      },
+      "bodySpan": {
+        "startLine": 31,
+        "startColumn": 5,
+        "endLine": 33,
+        "endColumn": 54
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 9,
+            "endLine": 33,
+            "endColumn": 54
+          },
+          "text": "assert OrderService(repository).total(7) == 0",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "OrderService(repository).total(7)",
+            "normalized": "OrderService(repository).total(7)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 10,
+            "endLine": 32,
+            "endColumn": 63
+          },
+          "text": "patch.object(repository, \"lines_of\", return_value=[])",
+          "kind": "function",
+          "target": "repository.lines_of",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "930340e848b190f52ea32864beacb20153c8b1a4"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 32
+      },
+      "source": "unittest.mock",
+      "names": [
+        "patch"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 54
+      },
+      "source": "shop.orders",
+      "names": [
+        "OrderRepository",
+        "OrderService"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "shop.orders.OrderService",
+    "via": "filename"
+  },
+  "suppressions": []
+}

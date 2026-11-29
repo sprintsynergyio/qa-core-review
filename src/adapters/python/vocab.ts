@@ -102,6 +102,8 @@ export const SUBTEST_CALL = 'self.subTest';
 export const TYPE_CHECKING_NAMES: readonly string[] = ['typing.TYPE_CHECKING'];
 
 /** Files named like tests keep the role 'test' with no test in them, so the review can say that none was found. */
+/** A class name in CapWords: `Cart`, `UserService`. A name in capitals only (`LIMIT`) is a constant. */
+export const CLASS_NAME = /^[A-Z]\w*[a-z]/;
 export const TEST_FILE_NAME = /(^|\/)(test_[^/]*|[^/]*_test)\.py$/;
 /** Files that hold fixtures and helpers and never tests of their own. */
 export const SUPPORT_FILE_NAMES: readonly string[] = ['conftest.py', '__init__.py'];

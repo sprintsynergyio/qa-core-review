@@ -152,6 +152,8 @@ test('QCR-M001 and QCR-C001 on Python: each case has a bad fixture, and every C0
     'test_discount.py:6 error apply_discount is given a fixed reply and is then called and checked, so this assertion checks the mock.',
     // The mock is a fixture of another file, and its reply goes through a variable before it is checked.
     'test_fees.py:8 error gateway.fee is given a fixed reply and is then called and checked, so this assertion checks the mock.',
+    'test_order_service.py:8 error OrderService.total is given a fixed reply and is then called and checked, so this assertion checks the mock.',
+    'test_order_service.py:14 error OrderService.place is given a fixed reply and is then called and checked, so this assertion checks the mock.',
     'test_orders.py:7 info The only assertion of this test checks a call on a mock. No real result is checked.',
     'test_orders.py:13 info All 2 assertions of this test check calls on mocks. No real result is checked.',
   ]);
