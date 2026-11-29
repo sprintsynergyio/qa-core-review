@@ -1,0 +1,18 @@
+{
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"findings\": [\n    {\n      \"line\": 13,\n      \"category\": \"weak-assertion\",\n      \"severity\": \"info\",\n      \"message\": \"Only the status code is checked. A login that returns 200 with no session would pass.\",\n      \"fix\": \"Also assert that response.json()[\\\"session\\\"] is not empty.\"\n    }\n  ],\n  \"missingCases\": [\n    {\n      \"describe\": \"login\",\n      \"scenario\": \"POST /login with a wrong password\",\n      \"expected\": \"status 401 and no session in the body\"\n    },\n    {\n      \"describe\": \"profile\",\n      \"scenario\": \"GET /me with no Authorization header\",\n      \"expected\": \"status 401\"\n    }\n  ],\n  \"disagreements\": []\n}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 900,
+    "output_tokens": 300
+  }
+}

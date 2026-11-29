@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { CAPABILITIES, builtinProfiles, builtinRules, defaultConfigFile, javaAdapter, loadConfig, pythonAdapter, resolveConfig } from '../dist/index.js';
+import { CAPABILITIES, builtinProfiles, builtinRules, defaultConfigFile, javaAdapter, loadConfig, pythonAdapter, resolveConfig, llmRules } from '../dist/index.js';
 import { repoRoot } from './helpers/schema.mjs';
 
 const run = (args, cwd = repoRoot) => spawnSync(process.execPath, [path.join(repoRoot, 'dist', 'cli.js'), ...args], { cwd, encoding: 'utf8', windowsHide: true, shell: false });
@@ -25,8 +25,11 @@ test('rules lists every rule with its severity, scope and description', () => {
   const lines = ok(['rules']).split('\n');
   assert.match(lines[0], /^Id +Name +Severity +Scope +Description$/);
   assert.deepEqual(lines.slice(1, 1 + builtinRules.length).map((line) => line.split(/ {2,}/)), builtinRules.map((rule) => [rule.id, rule.name, rule.defaultSeverity, rule.scope, rule.description]));
-  assert.deepEqual(lines.slice(-3), ['', `${builtinRules.length} ${builtinRules.length === 1 ? 'rule' : 'rules'}. Run qa-core-review explain <ruleId> for more.`, '']);
-  assert.ok(ok(['rules', '--language', 'python']).includes(`\n${builtinRules.length} rules for Python. `));
+  // The three ids of the LLM review come last, with the scope "llm".
+  assert.deepEqual(lines.slice(1 + builtinRules.length, -3).map((line) => line.split(/ {2,}/)), llmRules.map((rule) => [rule.id, rule.name, rule.defaultSeverity, 'llm', rule.description]));
+  assert.deepEqual(llmRules.map((rule) => [rule.id, rule.name, rule.defaultSeverity]), [['QCR-L000', 'llm-unavailable', 'info'], ['QCR-L001', 'llm-finding', 'warn'], ['QCR-L002', 'llm-missing-case', 'info']]);
+  assert.deepEqual(lines.slice(-3), ['', `${builtinRules.length + 3} rules. Run qa-core-review explain <ruleId> for more.`, '']);
+  assert.ok(ok(['rules', '--language', 'python']).includes(`\n${builtinRules.length + 3} rules for Python. `));
   assert.match(ok(['rules', '--help']), /^Usage: qa-core-review rules/);
   usageError(['rules', '--language', 'elvish'], /--language must be .*, not "elvish"/);
   usageError(['rules', 'extra'], /rules takes no arguments \(got "extra"\)/);
@@ -40,6 +43,12 @@ test('explain describes one rule and says how to turn it off', () => {
     'Docs: https://github.com/sprintsynergyio/qa-core-review/blob/main/docs/rules.md#qcr-x001', '',
   ]);
   assert.match(ok(['explain', 'qcr-x001', '--language', 'java']), /\nJava: the rule applies\n/);
+  assert.deepEqual(ok(['explain', 'qcr-l001']).split('\n'), [
+    'QCR-L001  llm-finding', '', 'A problem that the LLM review found in a test. At most warn, unless llm.allowErrors is on.', '',
+    'Default severity: warn', 'Scope: llm (only with --llm anthropic or --llm openai)', 'Languages: all, also files in a language with no static rules', 'Needs from the file: nothing',
+    'Turn it off: "rules": { "QCR-L001": "off" } in the config, or --disable QCR-L001',
+    'Docs: https://github.com/sprintsynergyio/qa-core-review/blob/main/docs/rules.md#qcr-l001', '',
+  ]);
   // A rule with fix texts also shows each sub-case with a bad and a good example in the language asked for.
   const a003 = ok(['explain', 'QCR-A003']);
   assert.ok(a003.includes("\n\nAn async assertion that is not awaited\n  Fix: Put await before the assertion, or return it from the test.\n  Bad:\n    expect(page.getByRole('button', { name: 'Checkout' })).toBeVisible();\n"));

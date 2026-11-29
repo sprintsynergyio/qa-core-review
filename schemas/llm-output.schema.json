@@ -1,5 +1,5 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/sprintsynergyio/qa-core-review/main/schemas/llm-output.schema.json",
   "title": "qa-core-review LLM reply",
   "description": "What the model returns for one test file in LLM mode (SPEC.md Section 16.3).",

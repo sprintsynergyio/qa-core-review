@@ -14,17 +14,37 @@ The LLM deep review is always opt-in. You turn it on with `--llm <mode>` or with
 | --- | --- | --- |
 | `off` (default) | No | Static rules only. |
 | `claude-code` | No | The tool writes `.qa-core/review/llm-prompt.md`. The Claude Code session that is running reads that file and does the deep review itself. |
+| `anthropic` | Yes, to `api.anthropic.com` | The reviewed test files are sent, one request per file, with your own key. |
+| `openai` | Yes, to `api.openai.com` | The same, to OpenAI. |
 
-A test proves the "No" in both rows: it runs a full review over TypeScript, Python, Java and Scala files in a process where `fetch`, `http`, `https` and raw sockets all throw, and checks that nothing tried to use them.
+A test proves the "No" in the first two rows: it runs a full review over TypeScript, Python, Java and Scala files in a process where `fetch`, `http`, `https` and raw sockets all throw, and checks that nothing tried to use them.
 
 In `claude-code` mode the prompt file stays on your disk. What your Claude Code session then sends to its model is under the settings of that session, not of this tool. That is why the prompt file is redacted in the same way as a prompt for any other model.
+
+## Before anything is sent
+
+In `anthropic` and `openai` mode nothing leaves the machine until you agree:
+
+1. The tool first prints which files it would send, how many characters each has, how many values were redacted, and the host.
+2. On a terminal it then asks `Send N files to <host>? (y/N)`. Only `y` or `yes` sends. Any other answer sends nothing, and you get the static report.
+3. With no terminal (CI, a hook, a pipe) it cannot ask. The run stops with exit code 2 before any file is read, unless you agreed up front with `--yes-send-code` or `QA_CORE_REVIEW_SEND_CODE=1`.
+
+The host is `api.anthropic.com` or `api.openai.com`, or the host of `ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL` when you set one. Such a URL must be `https://`. Plain `http://` is taken for this machine only.
+
+What the provider does with what it receives is under your agreement with that provider, not under this tool.
+
+## Your key
+
+- The key is read from `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the environment. There is no flag for it and no config key, so it cannot end up in a config file or in your shell history through this tool.
+- It is sent in one request header, to the host above, and nowhere else.
+- It is never printed and never written to a report or to the prompt file. If a provider repeats the key in an error message, it is replaced with `***` before the message is shown.
 
 ## Which files take part
 
 Only the test files of the run, in this order: files with a static error, then files in a language that has no static rules, then the rest.
 
 - At most `llm.maxFilesPerRun` files (default 20). The rest are named in a notice.
-- A file with more than `llm.maxCharsPerFile` characters (default 40,000) is left out and named in a notice.
+- A file with more than `llm.maxCharsPerFile` characters (default 40,000) is left out and gets the info finding `QCR-L000`.
 - `llm.includeLlmOnlyFiles: false` leaves out the files that have no static rules.
 - `llm.includeSubject: true` adds the module under test of a test file, when the tool can find it from the import path. It is off by default.
 

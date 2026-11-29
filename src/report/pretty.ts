@@ -102,7 +102,9 @@ export function formatPretty(report: Report, options: PrettyOptions): string {
     const own = report.files.filter((file) => (file.languageHint ?? file.language) === id);
     if (!own.every((file) => file.parseStatus === 'llm-only')) return `${languageName(id)} ${plural(counts.tests, 'test', 'tests')}`;
     // A language of the generic adapter is for the LLM review. Any other one has a static adapter that this build does not have yet.
-    return `${languageName(id)} ${plural(counts.files, 'file', 'files')} (${own.every((file) => file.adapter === 'generic') ? 'LLM only' : 'not reviewed in this build'})`;
+    // After an LLM review the tests that the model found are counted.
+    const what = counts.tests > 0 ? plural(counts.tests, 'test', 'tests') : plural(counts.files, 'file', 'files');
+    return `${languageName(id)} ${what} (${own.every((file) => file.adapter === 'generic') ? 'LLM only' : 'not reviewed in this build'})`;
   });
   if (perLanguage.length > 0) lines.push(`By language: ${perLanguage.join(', ')}.`);
   lines.push(`Reports: ${options.reportPaths.join(', ')}`);

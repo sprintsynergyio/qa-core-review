@@ -140,4 +140,9 @@ export interface Report {
     byLanguage: Record<string, { files: number; tests: number; errors: number; warnings: number }>;
     llmOnlyFiles: number;
   };
+  /**
+   * Only after a provider was asked (LLM mode anthropic or openai): the model, the files that were
+   * sent, and where the model disagrees with a static finding. A disagreement never removes a finding.
+   */
+  llm?: { model: string; files: string[]; disagreements: Array<{ file: string; ruleId: string; line: number; reason: string }> };
 }

@@ -23,6 +23,9 @@ This page covers every rule that is built. Each case is shown in TypeScript firs
 | [QCR-X001](#qcr-x001) | parse-error | info | universal | A file that cannot be parsed, or a test file with no test in it. | QCV-W000 (similar) |
 | [QCR-X002](#qcr-x002) | suppression-without-reason | info | universal | A suppression comment that does not say why. | none |
 | [QCR-X003](#qcr-x003) | no-static-adapter | info | generic adapter | A test file in a language with no static rules yet. | none |
+| [QCR-L000](#qcr-l000) | llm-unavailable | info | LLM mode | The LLM review of a file did not run or gave no usable reply. | none |
+| [QCR-L001](#qcr-l001) | llm-finding | warn | LLM mode | A problem that the LLM review found in a test. | none |
+| [QCR-L002](#qcr-l002) | llm-missing-case | info | LLM mode | A case that the LLM review says is not tested. | none |
 
 The last column names the check in qa-core-verify that looks for the same problem when it runs your tests. qa-core-review finds it by reading the code, before anything runs.
 
@@ -53,6 +56,8 @@ A rule runs on a file when the adapter of its language fills in everything the r
 | [QCR-X002](#qcr-x002) | none | yes | yes | yes |
 | [QCR-X003](#qcr-x003) | none | yes | yes | yes |
 <!-- support-matrix:end -->
+
+The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
 
 When a file cannot be parsed, the tool reads it line by line. It then knows the tests, their modifiers, their assertions and their sleeps, so only the rules that need nothing more still run, and their findings have low confidence.
 
@@ -2365,3 +2370,63 @@ With [line patterns](languages.md#line-patterns-a-few-static-checks-for-a-tier-3
 It never changes the exit code unless you run with `--fail-on info`.
 
 Turn it off: `"rules": { "QCR-X003": "off" }` in the config, or `--disable QCR-X003` on the command line.
+
+<a id="qcr-l000"></a>
+## QCR-L000 `llm-unavailable` (info)
+
+Only in LLM mode (`--llm anthropic`, `--llm openai`, and for the size limit also `--llm claude-code`). The LLM review of one file did not run, or its reply could not be used. The static findings of the file are complete without it, and the exit code is the same as with no LLM.
+
+```
+QCR-L000  info   1:1  The LLM review of this file did not run: no reply from api.anthropic.com within 60000 ms.
+```
+
+The reasons:
+
+| Reason in the message | What happened |
+| --- | --- |
+| the file has N characters and llm.maxCharsPerFile is M | The file is over the size limit, so it was not sent. |
+| HOST answered with HTTP N | The provider refused or failed. After 401, 403 or 404 the files still waiting are not sent, since they would fail the same way. |
+| no reply from HOST within N ms | `llm.timeoutMs` ran out. |
+| the request to HOST failed | No connection. The files still waiting are not sent. |
+| the reply of HOST had no text | The provider answered, with nothing to read. |
+| the reply was not valid JSON for the schema, also after one retry | The model was asked once more and still did not give JSON that fits `schemas/llm-output.schema.json`. |
+
+Fix: The static findings do not depend on it. Run the review again, or see docs/llm.md for what each reason means.
+
+Turn it off: `"rules": { "QCR-L000": "off" }` in the config, or `--disable QCR-L000` on the command line.
+
+<a id="qcr-l001"></a>
+## QCR-L001 `llm-finding` (warn)
+
+Only with `--llm anthropic` or `--llm openai`. A problem that the model found in a test and can point to with a line number. The rule name carries the category the model chose: `llm-finding/no-assertion`, `weak-assertion`, `cannot-fail`, `wrong-target`, `over-mocking`, `flaky-timing`, `brittle-selector`, `swallowed-error`, `missing-cleanup`, `skipped-or-focused` or `other`.
+
+```
+QCR-L001  warn   17:3  The test calls a mock it made itself and never calls the login code, so it cannot fail.
+    Evidence: login({ user: 'ana', secret: "<redacted>", mail: '<redacted>' });
+    Fix: Call the real login function and assert on the session it returns.
+```
+
+- The message and the fix are the words of the model. The evidence is the line of the file as it was sent, after redaction.
+- The finding belongs to the test that holds the line, and counts for its verdict.
+- The confidence is always `medium`, and `source` is `llm` in the JSON report.
+- The model says error, warn or info. An error is lowered to warn unless `llm.allowErrors` is true, so the exit code of a run does not depend on a model by default.
+- A finding on a line that is not in the file is dropped. At most 10 per file.
+- In `--diff` mode only the findings in changed tests are kept.
+
+The model is told not to repeat the static findings. Where it disagrees with one, that is written to `llm.disagreements` in `report.json`. A disagreement never removes a finding.
+
+Turn it off: `"rules": { "QCR-L001": "off" }` in the config, or `--disable QCR-L001` on the command line.
+
+<a id="qcr-l002"></a>
+## QCR-L002 `llm-missing-case` (info)
+
+Only with `--llm anthropic` or `--llm openai`. A case that the model says is not tested, with the exact input and the result to expect. It is the specific form of what [QCR-N001](#qcr-n001) can only hint at.
+
+```
+QCR-L002  info   1:1  A case is not tested: POST /login with a wrong password
+    Fix: Add a test for it. Expected result: status 401 and no session in the body
+```
+
+The finding is on the line of the suite the model named, when the file has a suite with that title, and on line 1 otherwise. It is about the file, not about one test, so it changes no verdict. At most 10 per file.
+
+Turn it off: `"rules": { "QCR-L002": "off" }` in the config, or `--disable QCR-L002` on the command line.
