@@ -52,6 +52,9 @@ test('every CI template is valid, fetches history, runs the review with all four
   const yaml = (name) => parse(read('templates', 'ci', name));
   const github = yaml('github.yml');
   assert.deepEqual([github.on, github.permissions, github.jobs.review.steps.map((step) => step.uses.split('@')[0])], ['pull_request', { contents: 'read', 'pull-requests': 'write' }, ['actions/checkout', 'sprintsynergyio/qa-core-review']]);
+  // The template passes only inputs that the action of this repo has.
+  const inputs = Object.keys(parse(read('action.yml')).inputs);
+  for (const name of Object.keys(github.jobs.review.steps[1].with)) assert.ok(inputs.includes(name), `github: the action has no input "${name}"`);
   const gitlab = yaml('gitlab.yml')['qa-core-review'];
   assert.deepEqual([gitlab.image, gitlab.rules, gitlab.artifacts.paths, gitlab.script.length], ['node:22', [{ if: '$CI_PIPELINE_SOURCE == "merge_request_event"' }], ['.qa-core/review/'], 1]);
   const azure = yaml('azure.yml');
