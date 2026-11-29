@@ -142,7 +142,7 @@ test('init: the targets can be combined, a wrong provider is a usage error, and 
   usageError(['init', '--cursor'], /init --cursor is not available yet/);
   const help = ok(['init', '--help']);
   for (const flag of ['--config [json|yaml]', '--ci <provider>', '--pre-commit', '--force', '--root <dir>']) assert.ok(help.includes(flag), flag);
-  assert.match(ok(['--help']), /qa-core-review init \[flags\]\s+Write a config file, a CI file or a pre-commit hook entry\./);
+  assert.match(ok(['--help']), /qa-core-review init \[flags\]\s+Write a config file, a CI file, a pre-commit hook entry or the Claude Code setup\./);
 });
 
 test('init --pre-commit adds the hook to .pre-commit-config.yaml and keeps what is there', async (t) => {

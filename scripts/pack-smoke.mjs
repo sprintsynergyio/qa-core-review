@@ -18,6 +18,7 @@ const REQUIRED = ['package/dist/cli.js', 'package/dist/index.js', 'package/dist/
   'package/grammars/javascript.wasm', 'package/grammars/typescript.wasm', 'package/grammars/tsx.wasm', 'package/grammars/python.wasm', 'package/grammars/java.wasm',
   'package/templates/ci/github.yml', 'package/templates/ci/gitlab.yml', 'package/templates/ci/azure.yml', 'package/templates/ci/Jenkinsfile', 'package/templates/ci/bitbucket.yml',
   'package/templates/precommit/pre-commit-config.snippet.yaml', 'package/templates/precommit/husky-pre-commit', 'package/templates/precommit/lefthook.snippet.yml',
+  'package/templates/claude/commands/qa-review.md', 'package/skill/SKILL.md',
   'package/README.md', 'package/CHANGELOG.md', 'package/LICENSE'];
 const FORBIDDEN_PREFIXES = ['package/src/', 'package/tests/', 'package/scripts/', 'package/evals/', 'package/example-project/', 'package/fixtures/', 'package/.github/', 'package/node_modules/'];
 const FORBIDDEN_NAMES = ['package/SPEC.md', 'package/SPEC.v1.md', 'package/CLAUDE.md'];
@@ -80,6 +81,13 @@ try {
   const ci = cli(bin, ['init', '--ci', 'gitlab', '--root', installDir]);
   expect(ci.status === 0 && ci.stdout === 'Wrote .gitlab-ci.yml\n', `init --ci gitlab printed "${ci.stdout.trim()}" (exit ${ci.status}):\n${ci.stderr}`);
   expect(fs.readFileSync(path.join(installDir, '.gitlab-ci.yml'), 'utf8').includes(`npx --yes ${pkg.name}@${pkg.version} review`), 'the GitLab template does not run the version of the package');
+
+  // `init --claude` reads the command and the skill from the installed package, and sees that the project has the tool.
+  const claude = cli(bin, ['init', '--claude', '--root', installDir]);
+  expect(claude.status === 0 && claude.stdout.startsWith('The hooks run `npx --no-install qa-core-review`'), `init --claude printed "${claude.stdout.trim()}" (exit ${claude.status}):\n${claude.stderr}`);
+  for (const file of ['.claude/settings.json', '.claude/commands/qa-review.md', '.claude/skills/qa-core-review/SKILL.md']) expect(fs.existsSync(path.join(installDir, ...file.split('/'))), `init --claude did not write ${file}`);
+  const hookRun = spawnSync(process.execPath, [bin, 'hook', 'claude-post-edit'], { input: JSON.stringify({ cwd: installDir, tool_input: { file_path: path.join(installDir, 'package.json') } }), encoding: 'utf8', windowsHide: true, shell: false });
+  expect(hookRun.status === 0 && hookRun.stdout === '' && hookRun.stderr === '', `the post-edit hook on a file that is not a test exited ${hookRun.status}:\n${hookRun.stderr}`);
 
   const api = await import(pathToFileURL(path.join(installed, installedPkg.main)).href);
   expect(api.VERSION === pkg.version, `the package entry exports VERSION ${api.VERSION}, expected ${pkg.version}`);

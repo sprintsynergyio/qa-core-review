@@ -27,6 +27,7 @@ export const OPTIONS = {
   force: { type: 'boolean' },
   ci: { type: 'string' },
   'pre-commit': { type: 'boolean' },
+  claude: { type: 'boolean' },
   report: { type: 'string' },
   author: { type: 'string' },
   llm: { type: 'string' },
