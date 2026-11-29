@@ -2826,7 +2826,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "catchThrowable(()->cart.pay())"
           },
           "expected": null,
           "matcher": "hasMessage",

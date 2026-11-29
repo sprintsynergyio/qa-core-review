@@ -150,8 +150,10 @@ test('QCR-M001 and QCR-C001 on Python: each case has a bad fixture, and every C0
     'test_cart.py:11 error The code under test, shop.cart.Cart, is replaced by a mock, so the tests check the mock.',
     'test_checkout_flow.py:7 warn Every import of this file is mocked (shop.orders, shop.payments), so no real code runs in these tests.',
     'test_discount.py:6 error apply_discount is given a fixed reply and is then called and checked, so this assertion checks the mock.',
-    'test_orders.py:7 warn The only assertion of this test checks a call on a mock. No real result is checked.',
-    'test_orders.py:13 warn All 2 assertions of this test check calls on mocks. No real result is checked.',
+    // The mock is a fixture of another file, and its reply goes through a variable before it is checked.
+    'test_fees.py:8 error gateway.fee is given a fixed reply and is then called and checked, so this assertion checks the mock.',
+    'test_orders.py:7 info The only assertion of this test checks a call on a mock. No real result is checked.',
+    'test_orders.py:13 info All 2 assertions of this test check calls on mocks. No real result is checked.',
   ]);
   assert.deepEqual(await messages('python-unittest'), [
     // `from shop import cart` and `patch.object(cart, "get_total", ...)`: the target is named as the file calls it.
@@ -159,7 +161,7 @@ test('QCR-M001 and QCR-C001 on Python: each case has a bad fixture, and every C0
     // A patch on the class is a mock of every test in it.
     'test_notify.py:10 error notify is given a fixed reply and is then called and checked, so this assertion checks the mock.',
     // A patcher started in setUp: the test checks only that the mock was called.
-    'test_orders.py:15 warn The only assertion of this test checks a call on a mock. No real result is checked.',
+    'test_orders.py:15 info The only assertion of this test checks a call on a mock. No real result is checked.',
   ]);
   assert.deepEqual((await messages('python-playwright')).map((line) => line.split(', so')[0]), [
     'test_async_inventory.py:11 warn Every network request is answered by a fake (**)', 'test_cart_page.py:5 warn Every network request is answered by a fake (**/*)', 'test_orders_page.py:5 warn Every network request is answered by a fake (**/*)',

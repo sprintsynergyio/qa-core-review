@@ -283,9 +283,9 @@ test('the rules read what a Java body does', async () => {
   };
   assert.deepEqual(await review('junit5'), [
     // Every assertion checks a call on a mock, and a reply that the test gave itself is checked.
-    'CheckoutServiceTest.java:53 QCR-M001 warn', 'CheckoutServiceTest.java:60 QCR-M001 error',
+    'CheckoutServiceTest.java:53 QCR-M001 info', 'CheckoutServiceTest.java:60 QCR-M001 error',
     // `MailerTest` has `@Mock Mailer mailer`: by the name of the file, the class under test is the mock.
-    'MailerTest.java:34 QCR-M001 error', 'MailerTest.java:46 QCR-M001 warn', 'MailerTest.java:54 QCR-M001 warn', 'MailerTest.java:63 QCR-M001 warn', 'MailerTest.java:69 QCR-M001 warn', 'MailerTest.java:79 QCR-M001 error',
+    'MailerTest.java:34 QCR-M001 error', 'MailerTest.java:46 QCR-M001 info', 'MailerTest.java:54 QCR-M001 info', 'MailerTest.java:63 QCR-M001 info', 'MailerTest.java:69 QCR-M001 info', 'MailerTest.java:79 QCR-M001 error',
     // A system property that is set and never cleared.
     'OrderStoreTest.java:91 QCR-C001 warn',
     // SPEC.md Section 18, Milestone 14: `@Mock` of the class under test is QCR-M001, an error. A spy that keeps the real behavior is not.

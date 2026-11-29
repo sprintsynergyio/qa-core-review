@@ -124,7 +124,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "driver.findElements(By.className(\"inventory_item_name\"))"
           },
           "expected": {
             "text": "6",
@@ -163,7 +164,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "driver.findElements(By.className(\"inventory_item_name\"))"
           },
           "expected": {
             "text": "\"Sauce Labs Backpack\"",
@@ -266,7 +268,8 @@
             "kind": "identifier",
             "isLocator": true,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "driver.findElement(By.className(\"title\"))"
           },
           "expected": null,
           "matcher": "assertNotNull",
@@ -483,7 +486,8 @@
             "kind": "identifier",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "driver.findElements(By.className(\"inventory_item\")).size()"
           },
           "expected": {
             "text": "0",

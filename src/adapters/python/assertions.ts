@@ -9,7 +9,7 @@ import { calleeName, isMock, numberValue, toExpr, unwrap, type Env } from './exp
 import { argumentsOf, dottedName, qualify, statementsOf } from './syntax.js';
 import {
   ASSERTION_CATCHERS, ASSERTPY_CHECK_NAME, ASSERTPY_METHODS, ASSERTPY_MODULE, ASSERT_FUNCTION_PREFIX, ASSERT_LIBRARY, ASSERT_THAT, CHECK_METHODS, CHECK_ROOTS, COMPARISON_OPERATORS, EXCEPTION_CALLS,
-  EXPECT_ROOT, FAIL_CALLS, HAMCREST_MATCHERS, HAMCREST_MODULE, HAMCREST_WRAPPERS, MOCK_ASSERTS, MOCK_STATE_ATTRIBUTES, NEGATED_MATCHER_PREFIX, NEGATED_MOCK_ASSERTS,
+  EXPECT_ROOT, FAIL_ASSERT, FAIL_CALLS, HAMCREST_MATCHERS, HAMCREST_MODULE, HAMCREST_WRAPPERS, MOCK_ASSERTS, MOCK_STATE_ATTRIBUTES, NEGATED_MATCHER_PREFIX, NEGATED_MOCK_ASSERTS,
   PLAYWRIGHT_ASYNC_MODULE, PLAYWRIGHT_MATCHERS, PLAYWRIGHT_SYNC_MODULE, PSEUDO_MOCK_ASSERTS, RAISED_SKIPS, SNAPSHOT_CALLS, SNAPSHOT_FIXTURES, STATUS_ATTRIBUTES,
   STATUS_CHECK_METHODS, SUPPRESS_CALLS, TYPE_CHECK_FUNCTIONS, UNITTEST_ASSERTS, UNITTEST_ASSERT_PREFIX, UNITTEST_ROOT, type Check,
 } from './vocab.js';
@@ -174,7 +174,12 @@ export function readBody(body: SyntaxNode, ctx: BodyContext, options: BodyOption
   };
 
   /** `assert <condition>` or `assert <condition>, "message"`. */
-  const fromAssert = (node: SyntaxNode, state: State): NAssertion => fromCondition(node, state, node.namedChildren.find((child) => child.type !== 'comment'), false, ASSERT_LIBRARY, 'assert');
+  const fromAssert = (node: SyntaxNode, state: State): NAssertion => {
+    const condition = node.namedChildren.find((child) => child.type !== 'comment');
+    // `assert False` and `assert False, "message"` fail the test where they stand, like `pytest.fail(...)`.
+    if (condition?.type === 'false') return make(node, state, { kind: 'fail-call', library: ASSERT_LIBRARY, matcher: FAIL_ASSERT });
+    return fromCondition(node, state, condition, false, ASSERT_LIBRARY, 'assert');
+  };
   /** A condition that must be true: the one of an `assert` statement, or a comparison handed to `self.assertTrue(...)`. */
   const fromCondition = (node: SyntaxNode, state: State, start: SyntaxNode | undefined, negatedAtStart: boolean, library: string, bare: string): NAssertion => {
     let negated = negatedAtStart;

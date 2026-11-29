@@ -111,7 +111,8 @@
         },
         "isLocator": { "type": "boolean" },
         "isCount": { "type": "boolean" },
-        "isMock": { "type": "boolean" }
+        "isMock": { "type": "boolean" },
+        "assignedFrom": { "type": "string" }
       }
     },
     "NAssertion": {

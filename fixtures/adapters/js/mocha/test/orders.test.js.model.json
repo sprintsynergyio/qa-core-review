@@ -156,7 +156,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "orders.create({item:'backpack'})"
           },
           "expected": {
             "text": "'string'",
@@ -240,7 +241,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "require('../src/orders')"
           },
           "expected": {
             "text": "1",
@@ -362,7 +364,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "require('../src/orders')"
           },
           "expected": {
             "text": "Date",
@@ -438,7 +441,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "orders.create({item:'backpack'})"
           },
           "expected": {
             "text": "'cancelled'",
@@ -519,7 +523,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": true,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "require('../src/orders')"
           },
           "expected": {
             "text": "2",

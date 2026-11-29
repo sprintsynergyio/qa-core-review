@@ -196,7 +196,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "Cart()"
           },
           "expected": {
             "text": "[]",
@@ -315,7 +316,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "Cart()"
           },
           "expected": {
             "text": "pytest.approx(expected)",
@@ -472,7 +474,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "Cart()"
           },
           "expected": {
             "text": "sku",
@@ -551,7 +554,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "Cart()"
           },
           "expected": {
             "text": "26.99",
@@ -715,7 +719,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "Cart().print_receipt(tmp_path/\"receipt.txt\")"
           },
           "expected": null,
           "matcher": "assert",
@@ -797,7 +802,8 @@
             "kind": "call",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "Cart()"
           },
           "expected": {
             "text": "29.97",
@@ -878,7 +884,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "api_session.post(f\"{API}/carts/{cart}/items\",json={\"sku\":\"backpack\",\"quantity\":999})"
           },
           "expected": {
             "text": "409",
@@ -1087,7 +1094,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "pytest.importorskip(\"openpyxl\")"
           },
           "expected": {
             "text": "1",
@@ -1178,7 +1186,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "api_session.post_async(f\"{API}/carts/{cart}/checkout\")"
           },
           "expected": {
             "text": "201",
@@ -1332,7 +1341,8 @@
             "kind": "member",
             "isLocator": false,
             "isCount": false,
-            "isMock": false
+            "isMock": false,
+            "assignedFrom": "Cart()"
           },
           "expected": {
             "text": "[\"bike-light\"]",

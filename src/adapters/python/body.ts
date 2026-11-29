@@ -298,8 +298,11 @@ export function readCalls(nodes: readonly SyntaxNode[], ctx: CallContext): CallF
       const left = node.childForFieldName('left');
       if (left) onEnvironment(left, node, false);
       // `send.return_value = 1` gives a mock a fixed reply after it was made.
-      const made = left?.type === 'attribute' && includes(STUB_ATTRIBUTES, left.childForFieldName('attribute')?.text) ? mockNamed.get(normalizedText(left.childForFieldName('object')!)) : undefined;
+      const owner = left?.type === 'attribute' && includes(STUB_ATTRIBUTES, left.childForFieldName('attribute')?.text) ? left.childForFieldName('object')! : null;
+      const made = owner ? mockNamed.get(normalizedText(owner)) : undefined;
       if (made) Object.assign(made, { stubbedReturn: true, passthrough: false });
+      // Only a mock has these attributes, so the owner is one, wherever it was made: a fixture, a helper or another file.
+      else if (owner) mockNamed.set(normalizedText(owner), mock(node, { kind: 'function', target: normalizedText(owner), targetsSubject: ctx.subject ? false : null, passthrough: false, stubbedReturn: true, fulfillsAllNetwork: false }));
     } else if (node.type === 'delete_statement' && node.namedChildren[0]) onEnvironment(unwrap(node.namedChildren[0]), node, true);
     else if (node.type === 'attribute' && node.childForFieldName('object')?.type === 'identifier' && node.childForFieldName('object')!.text === SELENIUM_BY) {
       // `By.ID, "user-name"`: the strategy and the selector stand next to each other, as two arguments or as a tuple.
