@@ -89,7 +89,7 @@ test('exit code 2: a mistake in the call or in the config, on one line, with not
     [['--disable', ''], /--disable: give at least one rule id/], [['--language', 'klingon'], /--language: unknown language "klingon"/], [['--framework', 'nope'], /--framework must be .*, not "nope"/],
     [['--format', 'pretty,html'], /--format: unknown format "html"/], [['--format', ''], /--format: give at least one format/], [['--stdout', 'html'], /--stdout must be json, sarif, markdown or junit, not "html"/],
     [['--stdout', 'pretty'], /--stdout must be/], [['--max-findings', 'many'], /--max-findings must be a whole number, 0 or more, not "many"/], [['--max-findings=-1'], /--max-findings must be/], [['--max-findings', '-1'], /--max-findings' argument is ambiguous$/m], [['missing.test.ts'], /path not found: missing\.test\.ts/], [[path.join('..', 'elsewhere')], /path is outside the root/],
-    [['--root', 'nowhere'], /--root is not a folder: nowhere/], [['--output', 'a-file'], /cannot write to --output a-file/], [['comment'], /the "comment" command is not available yet/],
+    [['--root', 'nowhere'], /--root is not a folder: nowhere/], [['--output', 'a-file'], /cannot write to --output a-file/], [['hook'], /the "hook" command is not available yet/],
   ];
   for (const [args, message] of table) {
     const ran = run(dir, args);
@@ -135,10 +135,12 @@ test('review --help prints the flags, and notices go to stderr', (t) => {
     for (const flag of ['--fail-on', '--rules', '--disable', '--language', '--framework', '--format', '--stdout', '--output', '--dump-model', '--max-findings', '--quiet', '--no-color', '--root', '--config']) assert.ok(help.stdout.includes(flag), flag);
     assert.match(help.stdout, /^Usage: qa-core-review review \[paths\.\.\.\] \[flags\]/);
   }
-  // Scala has no static adapter: the file is listed, and the notice goes to stderr.
-  const dir = project(t, { 'src/test/scala/CartSpec.scala': 'class CartSpec\n' });
+  // Scala has no static adapter: the file is listed with QCR-X003, which is info and does not fail the run.
+  // A file that is not text is skipped, and the notice goes to stderr.
+  const dir = project(t, { 'src/test/scala/CartSpec.scala': 'class CartSpec\n', 'src/test/scala/BlobSpec.scala': `class${String.fromCharCode(0)}Blob\n` });
   const ran = run(dir, []);
-  assert.deepEqual([ran.status, ran.stderr], [0, 'qa-core-review: 1 scala file is listed but not reviewed: this build has no static adapter for scala.\n']);
+  assert.deepEqual([ran.status, ran.stderr], [0, 'qa-core-review: src/test/scala/BlobSpec.scala: skipped, because it looks like a binary file.\n']);
   assert.match(ran.stdout, / 4 files . 1 test . /);
+  assert.match(ran.stdout, /\nfile {2}src\/test\/scala\/CartSpec\.scala\n {2}QCR-X003 {2}info {3}1:1 {2}No static rules for Scala yet\. Run with --llm to review this file\.\n/);
   assert.match(ran.stdout, /\nBy language: TypeScript 1 test, JavaScript 0 tests, Scala 1 file \(LLM only\)\.\n/);
 });

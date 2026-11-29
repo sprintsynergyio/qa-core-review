@@ -28,6 +28,8 @@ export const OPTIONS = {
   port: { type: 'string' },
   'no-open': { type: 'boolean' },
   gate: { type: 'boolean' },
+  report: { type: 'string' },
+  author: { type: 'string' },
 } as const;
 
 export type OptionName = keyof typeof OPTIONS;
