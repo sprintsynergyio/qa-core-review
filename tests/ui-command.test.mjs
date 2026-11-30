@@ -58,7 +58,7 @@ test('ui reviews, prints the address, serves the page and the API, and exits 0 a
 
   const ended = await ui.exited;
   assert.deepEqual([ended.code, ended.stderr], [0, '']);
-  assert.match(ended.stdout, /\nDecide on each test there, then click Finish\. Press Ctrl\+C to stop\.\nReview finished: changes requested\. Decisions are saved in .*session\.json\n$/);
+  assert.match(ended.stdout, /\nDecide on each test there, then click Finish\. Press Ctrl\+C to stop\.\nReview finished: changes requested\. Decisions are saved in .*session\.json\. Feedback prompt: .*feedback\.md\n$/);
 
   // A second run finds the decision again.
   const again = await startUi(t, ['fixtures/projects/js-basic', '--output', out]);
@@ -89,7 +89,7 @@ test('ui takes --port, and stops with exit 0 and a note when it is ended before 
 test('ui --help, flags that do not fit, and a run with nothing to review', (t) => {
   const help = runSync(['ui', '--help']);
   assert.deepEqual([help.status, help.stderr], [0, '']);
-  for (const word of ['Usage: qa-core-review ui [paths...] [flags]', '--port <n>', '--no-open', '127.0.0.1', 'session.json', 'Ctrl+C']) assert.ok(help.stdout.includes(word), word);
+  for (const word of ['Usage: qa-core-review ui [paths...] [flags]', '--port <n>', '--no-open', '--gate', '127.0.0.1', 'session.json', 'feedback.md', 'Ctrl+C']) assert.ok(help.stdout.includes(word), word);
   assert.match(runSync(['--help']).stdout, /qa-core-review ui \[paths\.\.\.\] \[flags\]/);
 
   for (const [args, message] of [
@@ -98,7 +98,6 @@ test('ui --help, flags that do not fit, and a run with nothing to review', (t) =
     [['--port', '8080.5'], '--port must be a whole number from 0 to 65535, not "8080.5"'],
     [['--port='], '--port must be a whole number from 0 to 65535, not ""'],
     [['--stdout', 'json'], '--stdout does not go with ui: the review page shows the report'],
-    [['--gate'], '--gate is not available yet in this development build'],
     [['--format', 'html'], '--format: unknown format "html"'],
   ]) {
     const ran = runSync(['ui', 'fixtures/projects/js-basic', '--no-open', '--output', outputDir(t), ...args]);

@@ -1,0 +1,1 @@
+{ "name": "feedback-shop", "private": true, "devDependencies": { "@playwright/test": "^1.49.0" } }

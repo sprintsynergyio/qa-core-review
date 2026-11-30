@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { IDLE_MS, MAX_BODY_BYTES, startUiServer } from '../dist/index.js';
 import { SOURCES, call, sampleReport, sessionFileFor } from './helpers/ui.mjs';
@@ -220,9 +221,10 @@ test('a session file that is not JSON does not stop the server: the review start
 test('POST /api/finish gives the outcome, marks the session finished and stops the server', async (t) => {
   const { server, sessionFile } = await start(t);
   const answer = await call(server, 'POST', '/api/finish', { body: {} });
-  // The failing test still has its error and nobody approved it.
-  assert.deepEqual([answer.status, answer.json], [200, { outcome: 'changes-requested', prompt: '', path: null }]);
-  assert.deepEqual(await server.finished, { outcome: 'changes-requested', prompt: '', path: null });
+  // The failing test still has its error and nobody approved it. With no output folder given, the prompt is not saved.
+  assert.deepEqual([answer.status, answer.json.outcome, answer.json.path], [200, 'changes-requested', null]);
+  assert.match(answer.json.prompt, /^# Test review feedback from qa-core-review\n\nOutcome: CHANGES REQUESTED\n/);
+  assert.deepEqual(await server.finished, answer.json);
   const saved = readSession(sessionFile);
   assert.equal(saved.outcome, 'changes-requested');
   assert.ok(Math.abs(Date.parse(saved.finishedAt) - Date.now()) < 60_000);
@@ -238,23 +240,25 @@ test('POST /api/finish gives the outcome, marks the session finished and stops t
   assert.equal(readSession(sessionFile).outcome, 'approved');
 });
 
-test('the prompt comes from the feedback function when there is one, for the preview and for Finish', async (t) => {
-  const seen = [];
-  const { server } = await start(t, {
-    feedback: (givenReport, session, outcome) => {
-      seen.push([givenReport === report, session.tests[failing.id].decision, outcome]);
-      return { prompt: `Outcome: ${outcome}\n`, path: '.qa-core/review/feedback.md' };
-    },
-  });
-  // With no feedback function (until the feedback prompt is added) the preview is empty text.
-  const { server: plain } = await start(t);
-  const empty = await call(plain, 'GET', '/api/prompt');
-  assert.deepEqual([empty.status, empty.headers['content-type'], empty.text], [200, 'text/plain; charset=utf-8', '']);
+test('the prompt preview follows the session, and Finish saves the same prompt to feedback.md', async (t) => {
+  const outputDir = path.dirname(sessionFileFor(t));
+  const { server } = await start(t, { command: 'qa-core-review', feedback: { outputDir, shown: (file) => `shown:${path.basename(file)}` } });
+  const preview = await call(server, 'GET', '/api/prompt');
+  assert.deepEqual([preview.status, preview.headers['content-type']], [200, 'text/plain; charset=utf-8']);
+  assert.match(preview.text, /^# Test review feedback from qa-core-review\n\nOutcome: CHANGES REQUESTED\n/);
+  assert.match(preview.text, /\nWhen done, run `qa-core-review --diff HEAD` and make sure it reports no errors\.\n$/);
+  // The preview writes nothing.
+  assert.equal(fs.existsSync(path.join(outputDir, 'feedback.md')), false);
 
-  assert.equal((await call(server, 'GET', '/api/prompt')).text, 'Outcome: changes-requested\n');
   await call(server, 'PUT', `/api/session/tests/${failing.id}`, { body: { decision: 'approved' } });
-  assert.deepEqual((await call(server, 'POST', '/api/finish', { body: {} })).json, { outcome: 'approved', prompt: 'Outcome: approved\n', path: '.qa-core/review/feedback.md' });
-  assert.deepEqual(seen, [[true, 'pending', 'changes-requested'], [true, 'approved', 'approved']]);
+  await call(server, 'PUT', '/api/session/general', { body: { comment: 'Looks fine.' } });
+  const approved = (await call(server, 'GET', '/api/prompt')).text;
+  assert.match(approved, /^# Test review feedback from qa-core-review\n\nOutcome: APPROVED\n/);
+  assert.match(approved, /\n## General\nLooks fine\.\n\n/);
+  const finished = (await call(server, 'POST', '/api/finish', { body: {} })).json;
+  assert.deepEqual(finished, { outcome: 'approved', prompt: approved, path: 'shown:feedback.md' });
+  assert.equal(fs.readFileSync(path.join(outputDir, 'feedback.md'), 'utf8'), approved);
+  assert.equal(fs.existsSync(path.join(outputDir, 'feedback.md.tmp')), false);
 });
 
 test('the server stops by itself after the idle time with no request, and a request starts the time again', async (t) => {

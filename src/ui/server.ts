@@ -5,7 +5,8 @@ import crypto from 'node:crypto';
 import http from 'node:http';
 import { readAsset } from '../assets.js';
 import type { Report } from '../rules/types.js';
-import { loadSession, outcomeOf, saveSession, updateFinding, updateGeneral, updateTest, type Outcome, type ReviewSession } from './session.js';
+import { feedbackPrompt, saveFeedback } from './feedback.js';
+import { loadSession, outcomeOf, saveSession, updateFinding, updateGeneral, updateTest, type Outcome } from './session.js';
 
 /** The files of the page, by the path they are served at. Nothing else is served. */
 const PAGE_FILES: Readonly<Record<string, { asset: string; type: string }>> = {
@@ -38,11 +39,13 @@ export interface UiServerOptions {
   port?: number;
   /** The server stops after this long with no request. */
   idleMs?: number;
+  /** How the project runs the tool, named in the last line of the feedback prompt. Default: `npx qa-core-review`. */
+  command?: string;
   /**
-   * The feedback prompt for the coding agent (SPEC.md Section 13.4), and where it was saved. It
-   * arrives in Milestone 18. Until then the prompt is empty and no file is written.
+   * Where Finish saves the feedback prompt: the output folder (`.qa-core/review`), and how to show
+   * the path of `feedback.md` to the user. With none, the prompt is not saved and `path` is null.
    */
-  feedback?: (report: Report, session: ReviewSession, outcome: Outcome) => { prompt: string; path: string | null };
+  feedback?: { outputDir: string; shown: (file: string) => string };
 }
 
 export interface UiServer {
@@ -129,14 +132,11 @@ export function startUiServer(options: UiServerOptions): Promise<UiServer> {
       return send(response, 200, method === 'HEAD' ? '' : readAsset(page.asset), page.type);
     }
     if (!hasToken(request)) throw new RequestError(403, 'the X-QCR-Token header is missing or wrong');
-    const feedback = (): FinishResult => {
-      const outcome = outcomeOf(report, session);
-      return { outcome, ...(options.feedback?.(report, session, outcome) ?? { prompt: '', path: null }) };
-    };
+    const prompt = (): string => feedbackPrompt(report, session, options.command === undefined ? {} : { command: options.command });
     const route = `${method} ${pathname}`;
     if (route === 'GET /api/report') return json(response, 200, { ...report, sources });
     if (route === 'GET /api/session') return json(response, 200, session);
-    if (route === 'GET /api/prompt') return send(response, 200, feedback().prompt, 'text/plain; charset=utf-8');
+    if (route === 'GET /api/prompt') return send(response, 200, prompt(), 'text/plain; charset=utf-8');
     if (route === 'PUT /api/session/general') return change(request, response, (body) => updateGeneral(session, body));
     const target = /^PUT \/api\/session\/(tests|findings)\/([^/]+)$/.exec(route);
     if (target) {
@@ -145,7 +145,10 @@ export function startUiServer(options: UiServerOptions): Promise<UiServer> {
     }
     if (route === 'POST /api/finish') {
       await readBody(request);
-      const result = feedback();
+      const text = prompt();
+      // The prompt is saved first: whoever waits for the review may read the file at once.
+      const saved = options.feedback ? options.feedback.shown(saveFeedback(options.feedback.outputDir, text)) : null;
+      const result: FinishResult = { outcome: outcomeOf(report, session), prompt: text, path: saved };
       Object.assign(session, { finishedAt: new Date().toISOString(), outcome: result.outcome });
       saveSession(sessionFile, session);
       // The answer goes out first. Then the server stops and whoever waits for the review goes on.

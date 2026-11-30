@@ -36,7 +36,7 @@ Usage:
   qa-core-review --version | -v              Print the version.
   qa-core-review --help | -h                 Print this help. Also: qa-core-review <command> --help
 
-Status: in development. ui --gate, init --cursor and init --codex are not available yet.
+Status: in development. init --cursor and init --codex are not available yet.
 `;
 
 const COMMANDS: Readonly<Record<string, (argv: string[]) => number | Promise<number>>> = { review, ui, rules, explain, adapters, init, hook, comment };
