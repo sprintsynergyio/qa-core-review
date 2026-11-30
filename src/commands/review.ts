@@ -147,7 +147,8 @@ export async function runFromFlags(values: Partial<Record<OptionName, string | b
     throw error;
   }
 
-  const loaded = loadConfig({ root, ...(typeof values.config === 'string' ? { configPath: values.config } : {}) });
+  // SPEC.md Section 12.2: an unknown rule id under "rules" is a warning, not an error.
+  const loaded = loadConfig({ root, knownRuleIds: ruleIds, ...(typeof values.config === 'string' ? { configPath: values.config } : {}) });
   for (const warning of loaded.warnings) process.stderr.write(`qa-core-review: warning: ${warning}\n`);
   const config = { ...loaded.config, ...(languages ? { languages } : {}), ...(framework ? { framework } : {}), ...(failOn ? { failOn } : {}) };
   const llmMode = llmFlag ?? config.llm.mode;

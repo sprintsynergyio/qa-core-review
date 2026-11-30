@@ -144,3 +144,14 @@ test('review --help prints the flags, and notices go to stderr', (t) => {
   assert.match(ran.stdout, /\nfile {2}src\/test\/scala\/CartSpec\.scala\n {2}QCR-X003 {2}info {3}1:1 {2}No static rules for Scala yet\. Run with --llm to review this file\.\n/);
   assert.match(ran.stdout, /\nBy language: TypeScript 1 test, JavaScript 0 tests, Scala 1 file \(LLM only\)\.\n/);
 });
+
+test('an unknown rule id in the config gives a warning on stderr, and the run goes on as before (SPEC 12.2)', (t) => {
+  const config = { rules: { 'QCR-Z999': 'off', 'QCR-A001': 'warn', 'QCR-L001': 'off' } };
+  const dir = project(t, { 'qa-core-review.config.json': `${JSON.stringify(config)}\n` });
+  const ran = run(dir, ['review', '--quiet']);
+  // Known ids, the LLM rule ids among them, give no warning.
+  const warnings = ran.stderr.split('\n').filter((line) => line.includes('warning:'));
+  assert.deepEqual(warnings, ['qa-core-review: warning: qa-core-review.config.json: unknown rule id "QCR-Z999" under "rules" is ignored']);
+  const without = project(t, { 'qa-core-review.config.json': `${JSON.stringify({ rules: { 'QCR-A001': 'warn', 'QCR-L001': 'off' } })}\n` });
+  assert.equal(ran.status, run(without, ['review', '--quiet']).status);
+});
