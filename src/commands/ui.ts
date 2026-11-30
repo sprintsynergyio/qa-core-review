@@ -5,8 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { toLf } from '../parse/positions.js';
 import { formatSummary } from '../report/pretty.js';
+import type { ResolvedConfig } from '../config/types.js';
+import { toolCommand } from '../integrations/claude.js';
 import type { Report } from '../rules/types.js';
-import { startUiServer, type UiServer } from '../ui/server.js';
+import { startUiServer, type FinishResult, type UiServer } from '../ui/server.js';
 import { parse, UsageError } from './args.js';
 import { REVIEW_FLAGS, runFromFlags } from './review.js';
 
@@ -20,12 +22,16 @@ next to the report, so a refresh or a new run keeps them.
 Flags:
   --port <n>            Port for the page. Default: a free port chosen by the system.
   --no-open             Do not open a browser. The address is printed in both cases.
+  --gate                Wait for Finish, then print the feedback prompt to stdout and exit 0 when the
+                        review is approved or 1 when changes are requested. Everything else goes to
+                        stderr, so stdout is only the prompt. Closing the page before Finish exits 1.
   Every flag of "review" that chooses what is reviewed and where the report goes also works here:
   --diff, --staged, --rules, --disable, --language, --framework, --format, --output, --dump-model,
   --llm, --llm-model, --yes-send-code, --root, --config. See: qa-core-review review --help
   --help, -h            Print this help.
 
 The page closes when you click Finish, when you press Ctrl+C here, or after 2 hours with no request.
+Finish saves the feedback prompt for the coding agent in feedback.md next to the report.
 `;
 
 const FLAGS = [...REVIEW_FLAGS, 'port', 'no-open', 'gate'] as const;
@@ -65,45 +71,82 @@ export function readSources(root: string, report: Report): Record<string, string
   return sources;
 }
 
-export async function ui(argv: string[]): Promise<number> {
-  const { values, positionals } = parse(argv, FLAGS);
-  if (values.help) {
-    process.stdout.write(UI_USAGE);
-    return 0;
-  }
-  if (values.gate) throw new UsageError('--gate is not available yet in this development build');
-  if (values.stdout !== undefined) throw new UsageError('--stdout does not go with ui: the review page shows the report');
-  const port = values.port === undefined ? undefined : Number(values.port);
-  if (port !== undefined && (!Number.isInteger(port) || port < 0 || port > 65535 || values.port === '')) throw new UsageError(`--port must be a whole number from 0 to 65535, not "${String(values.port)}"`);
+export interface ServeOptions {
+  root: string;
+  config: ResolvedConfig;
+  report: Report;
+  /** The folder of the report: `session.json` and `feedback.md` go here. */
+  outputDir: string;
+  /** How a path is shown to the user: relative to the root, with `/`. */
+  shown: (file: string) => string;
+  /** Default: `ui.port` of the config. */
+  port?: number;
+  /** Default: `ui.open` of the config. */
+  open?: boolean;
+  /** Where the address and the status lines go. */
+  log: (text: string) => void;
+}
 
-  const { root, config, report, outputDir, written, shown } = await runFromFlags(values, positionals);
-  process.stdout.write(`${formatSummary(report)}\nReports: ${written.join(', ')}\n`);
-  if (report.files.length === 0 && report.findings.length === 0) {
-    process.stdout.write('Nothing to review, so the review page was not opened.\n');
-    return 0;
-  }
-
-  const sessionFile = path.join(outputDir, 'session.json');
+/**
+ * Serves the review page for a report and waits until the reviewer clicks Finish (the result),
+ * presses Ctrl+C, or the page is left alone for 2 hours (null). Used by `ui`, `ui --gate` and the
+ * Claude Code Stop hook with `claude.stopGate: "ui"`.
+ */
+export async function serveReview(options: ServeOptions): Promise<FinishResult | null> {
+  const { root, config, report, outputDir, shown, log } = options;
+  const port = options.port ?? config.ui.port;
   let server: UiServer;
   try {
-    server = await startUiServer({ report, sources: readSources(root, report), sessionFile, port: port ?? config.ui.port });
+    server = await startUiServer({
+      report, sources: readSources(root, report), sessionFile: path.join(outputDir, 'session.json'), port,
+      command: toolCommand(root).prefix, feedback: { outputDir, shown },
+    });
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
-    if (code === 'EADDRINUSE' || code === 'EACCES') throw new UsageError(`cannot use port ${port ?? config.ui.port} for the review page (${code}). Leave --port out to get a free one`);
+    if (code === 'EADDRINUSE' || code === 'EACCES') throw new UsageError(`cannot use port ${port} for the review page (${code}). Leave --port out to get a free one`);
     throw error;
   }
   // Ctrl+C is listened for before the address is printed, so whoever reads the address can stop the page at once.
   const stop = (): void => void server.close();
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);
-  process.stdout.write(`Review page: ${server.url}\nDecide on each test there, then click Finish. Press Ctrl+C to stop.\n`);
-  if (values['no-open'] !== true && config.ui.open) openBrowser(server.url);
-
+  log(`Review page: ${server.url}\nDecide on each test there, then click Finish. Press Ctrl+C to stop.\n`);
+  if (options.open ?? config.ui.open) openBrowser(server.url);
   const result = await server.finished;
   process.removeListener('SIGINT', stop);
   process.removeListener('SIGTERM', stop);
   await server.close();
-  const saved = `Decisions are saved in ${shown(sessionFile)}`;
-  process.stdout.write(result ? `Review finished: ${result.outcome === 'approved' ? 'approved' : 'changes requested'}. ${saved}\n` : `The review page was closed before Finish. ${saved}\n`);
-  return 0;
+  return result;
+}
+
+export async function ui(argv: string[]): Promise<number> {
+  const { values, positionals } = parse(argv, FLAGS);
+  if (values.help) {
+    process.stdout.write(UI_USAGE);
+    return 0;
+  }
+  if (values.stdout !== undefined) throw new UsageError('--stdout does not go with ui: the review page shows the report');
+  const port = values.port === undefined ? undefined : Number(values.port);
+  if (port !== undefined && (!Number.isInteger(port) || port < 0 || port > 65535 || values.port === '')) throw new UsageError(`--port must be a whole number from 0 to 65535, not "${String(values.port)}"`);
+  const gate = values.gate === true;
+  // With --gate, stdout is kept for the feedback prompt alone.
+  const log = (text: string): void => void (gate ? process.stderr : process.stdout).write(text);
+
+  const { root, config, report, outputDir, written, shown } = await runFromFlags(values, positionals);
+  log(`${formatSummary(report)}\nReports: ${written.join(', ')}\n`);
+  if (report.files.length === 0 && report.findings.length === 0) {
+    log('Nothing to review, so the review page was not opened.\n');
+    return 0;
+  }
+
+  const result = await serveReview({ root, config, report, outputDir, shown, ...(port === undefined ? {} : { port }), ...(values['no-open'] === true ? { open: false } : {}), log });
+  const saved = `Decisions are saved in ${shown(path.join(outputDir, 'session.json'))}`;
+  if (!result) {
+    log(`The review page was closed before Finish.${gate ? ' The gate did not pass.' : ''} ${saved}\n`);
+    return gate ? 1 : 0;
+  }
+  log(`Review finished: ${result.outcome === 'approved' ? 'approved' : 'changes requested'}. ${saved}${result.path ? `. Feedback prompt: ${result.path}` : ''}\n`);
+  if (!gate) return 0;
+  process.stdout.write(result.prompt);
+  return result.outcome === 'approved' ? 0 : 1;
 }

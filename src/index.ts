@@ -95,6 +95,8 @@ export {
 export type { Outcome, ReviewItem, ReviewSession } from './ui/session.js';
 export { IDLE_MS, MAX_BODY_BYTES, TOKEN_HEADER, startUiServer } from './ui/server.js';
 export type { FinishResult, UiServer, UiServerOptions } from './ui/server.js';
+export { DEFAULT_COMMAND, FEEDBACK_FILE, feedbackPrompt, rulesSession, saveFeedback } from './ui/feedback.js';
+export type { FeedbackOptions } from './ui/feedback.js';
 
 // LLM deep review (SPEC.md Section 16).
 export { addTooLongFindings, DEFAULT_MODELS, dropNoAdapterFindings, LLM_MODES, planLlmReview, PROMPT_FILE, runLlmReview, skipNotices, subjectPath } from './llm/index.js';

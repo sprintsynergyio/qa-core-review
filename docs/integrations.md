@@ -91,11 +91,26 @@ The config key `claude.stopGate` sets what the Stop hook does:
 | --- | --- |
 | `"report"` (default) | Reviews the changed tests and sends the error findings back to Claude, as above. |
 | `"off"` | Nothing. The post-edit hook still runs. |
-| `"ui"` | Opens the review page and waits for you to approve or reject each test, then sends your decisions to Claude. This mode needs the Stop hook `timeout` set to `3600` in `.claude/settings.json`, so you have time to review. The review page gate is not in this build yet: until it is, `"ui"` prints one line saying so and works like `"report"`. |
+| `"ui"` | Reviews the changed tests, opens the review page and waits for you to approve or reject each test. When you click Finish with changes requested, it sends the feedback prompt of the page to Claude as `{"decision":"block","reason":"..."}`. When you approve, Claude stops. This mode needs a longer hook `timeout`, see below. |
 
 ```json
 { "claude": { "stopGate": "off" } }
 ```
+
+### The review page as the Stop gate
+
+To decide on Claude's tests yourself each time Claude finishes:
+
+1. Set the gate in `qa-core-review.config.json`: `{ "claude": { "stopGate": "ui" } }`.
+2. In `.claude/settings.json`, set the `timeout` of the `hook claude-stop` entry to `3600` (one hour). `init --claude` writes `120`, which is enough for `"report"` but not for a person: Claude Code stops a hook that runs past its timeout and throws its output away, so a review that takes longer sends nothing to Claude.
+3. When Claude finishes a turn that changed test files, your browser opens the review page. Approve or reject each test, add comments, then click **Finish**.
+4. With changes requested, Claude gets the feedback prompt (also saved in `.qa-core/review/feedback.md`) and goes on to fix the tests. When Claude stops again, the hook sees `stop_hook_active` and lets it stop, so you review once per turn. With approved, Claude stops.
+
+Good to know:
+
+- Claude Code does not show what a Stop hook prints on stderr, and that is where the address of the page goes. If no browser opens (for example on a machine with no desktop), use `qa-core-review ui --diff HEAD --gate` in a terminal instead, or `/qa-review ui`.
+- `"ui": { "open": false }` in the config keeps the browser closed. The page then has to be opened by hand from the address in the Claude Code debug log, so this is for tests and scripts.
+- If the page is closed before Finish (Ctrl+C, the hook timeout, or 2 hours with no request), nothing is sent to Claude and Claude stops. Your decisions are kept in `.qa-core/review/session.json` for the next run.
 
 ### The /qa-review command
 

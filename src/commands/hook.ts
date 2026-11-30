@@ -13,6 +13,7 @@ import type { TreeSitterService } from '../parse/treesitter.js';
 import type { Report } from '../rules/types.js';
 import { git, gitListFiles } from '../util/git.js';
 import { parse, UsageError } from './args.js';
+import { serveReview } from './ui.js';
 
 export const HOOK_USAGE = `Usage: qa-core-review hook claude-post-edit
        qa-core-review hook claude-stop
@@ -103,7 +104,7 @@ function changedSinceHead(root: string): ChangedLines | null {
  * The review of the test files changed since the last commit, when it has an error finding.
  * Null when there is nothing to send back: no change, no test file, no error, or no git.
  */
-async function changedWithErrors(root: string, config: ResolvedConfig, event: string): Promise<Report | null> {
+async function changedReport(root: string, config: ResolvedConfig, event: string): Promise<Report | null> {
   const lines = changedSinceHead(root);
   if (lines === null) {
     say(`the ${event} hook reviews the test files changed since the last commit, and this folder is not in a git repository. Nothing was reviewed.`);
@@ -111,8 +112,12 @@ async function changedWithErrors(root: string, config: ResolvedConfig, event: st
   }
   if (lines.size === 0) return null;
   const { report } = await runReview({ root, config: { ...config, failOn: 'error' }, diff: { base: 'HEAD', lines } });
-  if (report.files.length === 0) return null;
-  return report.findings.some((finding) => !finding.suppressed && finding.severity === 'error') ? report : null;
+  return report.files.length === 0 ? null : report;
+}
+
+/** True when the report has an error finding that is not suppressed. */
+function hasErrors(report: Report): boolean {
+  return report.findings.some((finding) => !finding.suppressed && finding.severity === 'error');
 }
 
 /** Section 14.1 b): when Claude stops, review what changed and send it back with the findings. */
@@ -122,12 +127,30 @@ async function stop(input: Record<string, unknown>): Promise<number> {
   const { config } = loadConfig({ root });
   const gate = config.claude.stopGate;
   if (gate === 'off') return 0;
-  // The review page gate comes with a later milestone. Until then "ui" works like "report".
-  if (gate === 'ui') say('claude.stopGate "ui" needs the review page gate, which comes in a later milestone. Using "report" for now.');
 
-  const report = await changedWithErrors(root, config, 'Stop');
+  const report = await changedReport(root, config, 'Stop');
   if (report === null) return 0;
+  if (gate === 'ui') return stopWithPage(root, config, report);
+  if (!hasErrors(report)) return 0;
   process.stdout.write(`${JSON.stringify({ decision: 'block', reason: stopPrompt(report, toolCommand(root).prefix) })}\n`);
+  return 0;
+}
+
+/**
+ * Section 14.1 b) 5: the review page in gate mode. Changes requested: the feedback prompt goes back
+ * to Claude as a block. Approved: no output. Claude Code hides stderr of a hook that exits 0, so
+ * the address there is for the debug log; the browser is opened unless `ui.open` is false.
+ */
+async function stopWithPage(root: string, config: ResolvedConfig, report: Report): Promise<number> {
+  const outputDir = path.resolve(root, config.output.dir);
+  const shown = (file: string): string => posix(path.relative(root, file));
+  const result = await serveReview({ root, config, report, outputDir, shown, log: (text) => void process.stderr.write(text) });
+  if (result === null) {
+    // Ctrl+C, the hook timeout of Claude Code, or 2 hours with no request. The decisions are kept for the next run.
+    say(`the review page was closed before Finish, so nothing was sent to Claude. Decisions are saved in ${shown(path.join(outputDir, 'session.json'))}.`);
+    return 0;
+  }
+  if (result.outcome === 'changes-requested') process.stdout.write(`${JSON.stringify({ decision: 'block', reason: result.prompt })}\n`);
   return 0;
 }
 
@@ -140,8 +163,8 @@ async function cursorStop(input: Record<string, unknown>): Promise<number> {
   if (input.status !== undefined && input.status !== 'completed') return 0;
   const roots = input.workspace_roots;
   const root = path.resolve(Array.isArray(roots) && typeof roots[0] === 'string' ? roots[0] : process.cwd());
-  const report = await changedWithErrors(root, loadConfig({ root }).config, 'stop');
-  if (report === null) return 0;
+  const report = await changedReport(root, loadConfig({ root }).config, 'stop');
+  if (report === null || !hasErrors(report)) return 0;
   process.stdout.write(`${JSON.stringify({ followup_message: stopPrompt(report, toolCommand(root).prefix) })}\n`);
   return 0;
 }

@@ -176,12 +176,6 @@ test('stop: with error findings in changed tests it prints {"decision":"block","
   assert.match(reason, /\nWhen done, run `qa-core-review --diff HEAD` and make sure it reports no errors\.\n$/);
   assert.doesNotMatch(reason, /QCR-N001/);
 
-  // Gate "ui": the review page gate is not built yet, so it says so on one line and works like "report".
-  write('qa-core-review.config.json', JSON.stringify({ claude: { stopGate: 'ui' } }));
-  const ui = stop();
-  assert.equal(ui.status, 0);
-  assert.equal(ui.stderr, 'qa-core-review: claude.stopGate "ui" needs the review page gate, which comes in a later milestone. Using "report" for now.\n');
-  assert.equal(JSON.parse(ui.stdout).reason, reason);
 });
 
 test('stop: a repo with no commit yet reviews every file, and a folder outside git exits 0 with one line', needsGit, (t) => {
