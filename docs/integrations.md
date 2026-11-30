@@ -102,7 +102,7 @@ The config key `claude.stopGate` sets what the Stop hook does:
 To decide on Claude's tests yourself each time Claude finishes:
 
 1. Set the gate in `qa-core-review.config.json`: `{ "claude": { "stopGate": "ui" } }`.
-2. In `.claude/settings.json`, set the `timeout` of the `hook claude-stop` entry to `3600` (one hour). `init --claude` writes `120`, which is enough for `"report"` but not for a person: Claude Code stops a hook that runs past its timeout and throws its output away, so a review that takes longer sends nothing to Claude.
+2. Run `npx qa-core-review init --claude` again (or `qa-core-review init --claude` with the binary). With `"ui"` in the config it sets the `timeout` of the `hook claude-stop` entry in `.claude/settings.json` to `3600` (one hour), or adds the hook with that timeout. It prints `Set the timeout of the Stop hook ...` when it changed the timeout. A longer timeout that is already there is kept. Without `"ui"` the hook gets `120`, which is enough for `"report"` but not for a person: Claude Code stops a hook that runs past its timeout and throws its output away, so a review that takes longer sends nothing to Claude. If you edit `.claude/settings.json` by hand instead, set the timeout to `3600` yourself.
 3. When Claude finishes a turn that changed test files, your browser opens the review page. Approve or reject each test, add comments, then click **Finish**.
 4. With changes requested, Claude gets the feedback prompt (also saved in `.qa-core/review/feedback.md`) and goes on to fix the tests. When Claude stops again, the hook sees `stop_hook_active` and lets it stop, so you review once per turn. With approved, Claude stops.
 

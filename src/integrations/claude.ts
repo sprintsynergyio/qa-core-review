@@ -84,11 +84,20 @@ export function stopPrompt(report: Report, command: string): string {
   return feedbackPrompt(report, rulesSession(report), { command, by: 'rules', maxItems: STOP_MAX_ITEMS });
 }
 
+/**
+ * Seconds Claude Code waits for the Stop hook. With `claude.stopGate: "ui"` a person reviews in the
+ * page while the hook waits, and Claude Code drops the output of a hook that runs past its
+ * timeout, so that mode gets an hour (SPEC.md Section 14.1 b) 5).
+ */
+export const STOP_TIMEOUT = { report: 120, ui: 3600 } as const;
+
+type StopGate = 'off' | 'report' | 'ui';
+
 /** The two hook entries of SPEC.md Section 14.1 c). */
-export function claudeHooks(prefix: string): Record<'PostToolUse' | 'Stop', { matcher?: string; command: string; timeout: number }> {
+export function claudeHooks(prefix: string, stopGate: StopGate = 'report'): Record<'PostToolUse' | 'Stop', { matcher?: string; command: string; timeout: number }> {
   return {
     PostToolUse: { matcher: 'Write|Edit|MultiEdit', command: `${prefix} hook claude-post-edit`, timeout: 30 },
-    Stop: { command: `${prefix} hook claude-stop`, timeout: 120 },
+    Stop: { command: `${prefix} hook claude-stop`, timeout: stopGate === 'ui' ? STOP_TIMEOUT.ui : STOP_TIMEOUT.report },
   };
 }
 
@@ -97,29 +106,39 @@ export class SettingsError extends Error {}
 
 const isObject = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
 
-/** True when a hook entry of the event already runs this hook, with npx or without. */
-function hasHook(groups: unknown[], subcommand: string): boolean {
+/** The hook entries of the event that already run this hook, with npx or without. */
+function ownHooks(groups: unknown[], subcommand: string): Record<string, unknown>[] {
   const pattern = new RegExp(`(^|[\\s/\\\\])${TOOL}(\\.js|\\.cmd|\\.exe)?\\s+hook\\s+${subcommand}(\\s|$)`);
-  return groups.some((group) => isObject(group) && Array.isArray(group.hooks)
-    && group.hooks.some((hook) => isObject(hook) && typeof hook.command === 'string' && pattern.test(hook.command)));
+  return groups.filter(isObject).flatMap((group) => Array.isArray(group.hooks) ? group.hooks : [])
+    .filter((hook): hook is Record<string, unknown> => isObject(hook) && typeof hook.command === 'string' && pattern.test(hook.command));
 }
 
 /**
- * Adds the two hooks to the settings object, in place. Never removes or changes an entry that
- * is there, and adds nothing for an event that already runs its hook. Returns one line per event
- * that says what happened.
+ * Adds the two hooks to the settings object, in place. Never removes an entry, and adds nothing
+ * for an event that already runs its hook. The one change to an entry that is there: with
+ * `claude.stopGate: "ui"`, a Stop hook of this tool with a shorter timeout gets the hour it needs
+ * (a longer one is kept). Returns one line per event that says what happened.
  */
-export function mergeClaudeSettings(settings: Record<string, unknown>, prefix: string): { changed: boolean; lines: string[] } {
+export function mergeClaudeSettings(settings: Record<string, unknown>, prefix: string, stopGate: StopGate = 'report'): { changed: boolean; lines: string[] } {
   if (settings.hooks !== undefined && !isObject(settings.hooks)) throw new SettingsError('"hooks" is not an object');
   const hooks = (settings.hooks ?? {}) as Record<string, unknown>;
   const lines: string[] = [];
   let changed = false;
-  for (const [event, entry] of Object.entries(claudeHooks(prefix))) {
+  for (const [event, entry] of Object.entries(claudeHooks(prefix, stopGate))) {
     const groups = hooks[event] ?? [];
     if (!Array.isArray(groups)) throw new SettingsError(`"hooks.${event}" is not a list`);
     const subcommand = entry.command.split(' ').at(-1)!;
-    if (hasHook(groups, subcommand)) {
-      lines.push(`.claude/settings.json already runs the ${event} hook (${subcommand}). Nothing to do.`);
+    const there = ownHooks(groups, subcommand);
+    if (there.length > 0) {
+      // Claude Code waits 600 seconds for a hook with no timeout.
+      const short = event === 'Stop' && stopGate === 'ui' ? there.filter((hook) => (typeof hook.timeout === 'number' ? hook.timeout : 600) < STOP_TIMEOUT.ui) : [];
+      for (const hook of short) hook.timeout = STOP_TIMEOUT.ui;
+      if (short.length > 0) {
+        lines.push(`Set the timeout of the ${event} hook (${subcommand}) in .claude/settings.json to ${STOP_TIMEOUT.ui} seconds, because claude.stopGate is "ui" and a review in the page can take longer than the old timeout.`);
+        changed = true;
+      } else {
+        lines.push(`.claude/settings.json already runs the ${event} hook (${subcommand}). Nothing to do.`);
+      }
       continue;
     }
     groups.push({ ...(entry.matcher ? { matcher: entry.matcher } : {}), hooks: [{ type: 'command', command: entry.command, timeout: entry.timeout }] });
