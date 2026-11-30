@@ -7,3 +7,4 @@ coverage/
 sea-prep.blob
 build-bin/
 .DS_Store
+build-demo/

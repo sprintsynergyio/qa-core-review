@@ -1,6 +1,8 @@
 # Adapters
 
-A language adapter turns a test file into the normalized test model. Rules read only that model, so a rule written once works for every language. This page describes how adapters are built. The sections on writing a new adapter are added as the adapters land.
+A language adapter turns a test file into the normalized test model. Rules read only that model, so a rule written once works for every language. This page describes how detection, parsing and the adapters work, and ends with the steps to [add a language adapter](#adding-a-language-adapter).
+
+Four adapters ship today: `js` (JavaScript and TypeScript), `python` and `java` at Tier 1, and `generic` at Tier 3 for every other language. `qa-core-review adapters` lists them with their frameworks, extensions and capabilities.
 
 ## Project detection and file discovery
 
@@ -208,3 +210,50 @@ If the grammar cannot be loaded, or `ERROR` nodes cover more than 30% of the fil
 ### Adding to the vocabulary
 
 Add the name to the right table in `src/adapters/js/vocab.ts`, use it once in a fixture under `fixtures/adapters/js/`, then run `UPDATE_GOLDEN=1 npm test` and check the golden diff. The vocabulary test fails when an entry appears in no fixture.
+
+## The Python adapter (`python`)
+
+The `python` adapter reads pytest and unittest files, with Playwright for Python and Selenium as libraries, through the `python` grammar. It fills every capability of the model. Its files in `src/adapters/python/` have the same names and jobs as those of the `js` adapter above.
+
+- Tests are `test_*` functions and methods. Suites are `Test*` classes and `unittest.TestCase` subclasses, also through a base class in the same file. Setup and teardown functions and methods are hooks, and so is a `@pytest.fixture`, with the code after `yield` as its teardown.
+- Skips come from marks and decorators (`pytest.mark.skip`, `skipif`, `xfail`, `unittest.skip` and the others), from `pytestmark`, and from calls in a body (`pytest.skip`, `self.skipTest`).
+- Assertions are `assert` statements (their kind comes from the expression), the `self.assert*` methods, `pytest.raises`, Playwright `expect(...)`, mock assert methods, soft checks, snapshot checks, PyHamcrest and assertpy. Functions that hold an assertion are helpers, also in the modules a file imports and in `conftest.py`.
+- `conftest.py` and `__init__.py` are support files, read for helpers and fixtures and never reviewed.
+
+What each rule reads in Python is in the "In Python" notes of [rules.md](rules.md).
+
+## The Java adapter (`java`)
+
+The `java` adapter reads JUnit 5, JUnit 4 and TestNG files, with Selenium, REST Assured and Playwright for Java as libraries (Selenide calls are read too), through the `java` grammar. It fills every capability of the model. Its files in `src/adapters/java/` have the same names and jobs as those of the `js` adapter.
+
+- Tests are methods with a test annotation of the framework the file imports (`@Test`, `@ParameterizedTest`, `@RepeatedTest` and the others), and the public methods of a TestNG class that has `@Test` on it. Classes are suites, and `@Nested` classes are nested suites.
+- Names are found through imports of one class, of a package, of a static member, or by their full name. The runner of a file is the framework whose test annotation it uses.
+- Assertions are those of JUnit, TestNG, AssertJ, Hamcrest, REST Assured, Spring, Mockito `verify`, Playwright for Java and Selenide, with the order of the values each library takes. An assertion failure is an `Error` in Java, so `catch (Exception e)` does not hide one, and `catch (Throwable t)` does.
+- The hooks of a base class are joined to the classes that extend it, so a driver that a `BaseTest` quits is not reported as a leak in `LoginTest extends BaseTest`.
+
+What each rule reads in Java is in the "In Java" notes of [rules.md](rules.md).
+
+## The generic adapter (`generic`)
+
+The `generic` adapter takes every test file in a language with no static adapter. It has no grammar. A file is listed with `parseStatus: "llm-only"` and `QCR-X003`, and the LLM review is the only review for it, unless a `generic` entry in the config gives line patterns. Then the lexical scanner finds its tests and four rules run at low confidence. See [languages.md](languages.md).
+
+## Adding a language adapter
+
+A new adapter turns files of a new language into the same model, so the universal rules work on that language without a change. These are the steps, and the checks a pull request for an adapter must pass. `CLAUDE.md` in the root of the repo has the same list as standing rules.
+
+1. **The grammar.** Add the tree-sitter grammar of the language to `grammars/manifest.json` and run `node scripts/build-grammars.mjs` (see [Vendored grammars](#vendored-grammars)). Only MIT, Apache-2.0 and BSD grammars may be vendored. A language with a simple line format (Gherkin, Robot Framework) can use a small parser of its own instead.
+2. **The folder.** Make `src/adapters/<id>/` with the same files as the existing adapters: `detect.ts` (the profile: id, tier, languages, extensions, frameworks, default include globs, `detectProject`), `vocab.ts` (every framework name the adapter knows, as data tables), `normalize.ts`, `adapter.ts`, and what else you need. The interface is `LanguageAdapter` in `src/adapters/types.ts`.
+3. **Register it.** Add the profile to `builtinProfiles` and the adapter to `builtinAdapters` in `src/adapters/index.ts`, before `generic`. Take its extensions out of `GENERIC_LANGUAGES` in `src/adapters/generic/languages.ts`, so its files no longer go to the generic adapter.
+4. **Capabilities.** Declare only the capabilities your `normalize` fills in reliably. The engine skips every rule whose needs are not met, and a test fails when a declared capability is never filled in any golden model. When you are not sure of a fact, leave it `null` or leave the capability out.
+5. **Language facts stay in the adapter.** A universal rule in `src/rules/` reads only the model and never imports tree-sitter or an adapter. If a rule seems to need a change for the new language, fix the normalization first; explain any rule change in the pull request.
+6. **Fix texts.** Add the fixes and the bad and good examples of each rule, in the idioms of the language, to `src/rules/fix-text.ts`.
+7. **Tests and fixtures:**
+   - Golden models: files in `fixtures/adapters/<id>/<framework>/`, each with a `*.model.json` that `UPDATE_GOLDEN=1 npm test` writes. Check and explain every golden diff.
+   - Every entry in `vocab.ts` appears in at least one golden fixture. The vocabulary test checks this.
+   - Rule fixtures: at least 3 bad and 3 good files per rule that applies, in `fixtures/rules/<rule-id>/<language>-<framework>/{bad,good}/`. Mark each expected finding with an `expect: QCR-xxxx` comment in the comment syntax of the file. Good files must give no finding from any rule.
+   - Detection: a small project with the manifest files of the language in `fixtures/projects/`.
+   - Robustness: a file with a syntax error, an empty file, CRLF line endings, a byte order mark, non-ASCII titles, and a 1,000-line file that the post-edit hook reviews in under 2 seconds.
+   - No toolchains: the tests must pass on a machine with no Python, JDK, .NET, Go, Ruby or PHP.
+   - Evals: realistic files in `evals/corpus/<language>/<framework>/` with labels in `evals/labels.json`, meeting the thresholds in [evals/README.md](../evals/README.md).
+8. **Docs.** Run `npm run build && node scripts/gen-support-matrix.mjs` to update the support matrix in [rules.md](rules.md#which-rules-run-on-which-language), add the language to [languages.md](languages.md), and add a section for the adapter to this page.
+9. **Check.** `npm run build && npm test && npm run lint && npm run coverage && npm run eval` must all pass.
