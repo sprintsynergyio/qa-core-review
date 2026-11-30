@@ -31,6 +31,33 @@ test('readParserRuntime returns the WebAssembly runtime of web-tree-sitter', () 
   assert.deepEqual([...readParserRuntime().subarray(0, 4)], WASM_MAGIC);
 });
 
+test('inside the standalone binary, assets and the parser runtime come from the embedded assets', async () => {
+  const { PARSER_RUNTIME_ASSET, isStandaloneBinary, useEmbeddedAssets } = await import('../dist/assets.js');
+  const embedded = new Map([['schemas/tiny.json', '{"embedded":true}'], [PARSER_RUNTIME_ASSET, 'runtime']]);
+  const asked = [];
+  assert.equal(isStandaloneBinary(), false);
+  useEmbeddedAssets({
+    getAsset(key) {
+      asked.push(key);
+      if (!embedded.has(key)) throw new Error(`No such asset: ${key}`);
+      return new TextEncoder().encode(embedded.get(key)).buffer;
+    },
+  });
+  try {
+    assert.equal(isStandaloneBinary(), true);
+    assert.deepEqual(JSON.parse(readAssetText('schemas/tiny.json')), { embedded: true });
+    assert.equal(Buffer.from(readParserRuntime()).toString('utf8'), 'runtime');
+    // Nothing falls back to the package folder, and names are checked the same way.
+    assert.throws(() => readAsset('grammars/java.wasm'), /^Error: Asset not found: grammars\/java\.wasm$/);
+    assert.throws(() => readAsset('../package.json'), /Not an asset name/);
+    assert.deepEqual(asked, ['schemas/tiny.json', PARSER_RUNTIME_ASSET, 'grammars/java.wasm']);
+  } finally {
+    useEmbeddedAssets(null);
+  }
+  assert.equal(isStandaloneBinary(), false);
+  assert.deepEqual([...readAsset('grammars/java.wasm').subarray(0, 4)], WASM_MAGIC);
+});
+
 test('toLf removes a byte order mark and turns CRLF and lone CR into LF', () => {
   assert.equal(toLf(`${BOM}a\r\nb\rc\n`), 'a\nb\nc\n');
   assert.equal(toLf('a\nb'), 'a\nb');
