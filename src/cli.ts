@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Command line entry point (SPEC.md Section 11). So far: `review` (the default command), `ui`,
-// `detect`, `rules`, `explain`, `adapters`, `init`, `comment`, --version and --help. The other
-// commands arrive in later milestones.
+// Command line entry point (SPEC.md Section 11): `review` (the default command), `ui`, `detect`,
+// `rules`, `explain`, `adapters`, `init`, `hook`, `comment`, --version and --help.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { OPTIONS, parse, UsageError } from './commands/args.js';
 import { comment } from './commands/comment.js';
+import { hook } from './commands/hook.js';
 import { adapters, explain, rules } from './commands/info.js';
 import { init } from './commands/init.js';
 import { review } from './commands/review.js';
@@ -30,17 +30,16 @@ Usage:
   qa-core-review rules [--language <id>]     List the rules.
   qa-core-review explain <ruleId>            Describe one rule.
   qa-core-review adapters                    List the language adapters and what they read.
-  qa-core-review init [flags]                Write a config file, a CI file or a pre-commit hook entry.
+  qa-core-review init [flags]                Write a config file, a CI file, a pre-commit hook entry or the Claude Code setup.
+  qa-core-review hook <name>                 Run a Claude Code hook: claude-post-edit or claude-stop (reads stdin).
   qa-core-review comment --report <file>     Post or update the review comment of a pull request (GitHub Actions).
   qa-core-review --version | -v              Print the version.
   qa-core-review --help | -h                 Print this help. Also: qa-core-review <command> --help
 
-Status: in development. The hook command is not available yet.
+Status: in development. ui --gate, init --cursor and init --codex are not available yet.
 `;
 
-/** Commands from SPEC.md Section 11.1 that later milestones add. */
-const LATER_COMMANDS = ['hook'];
-const COMMANDS: Readonly<Record<string, (argv: string[]) => number | Promise<number>>> = { review, ui, rules, explain, adapters, init, comment };
+const COMMANDS: Readonly<Record<string, (argv: string[]) => number | Promise<number>>> = { review, ui, rules, explain, adapters, init, hook, comment };
 
 const DETECT_USAGE = `Usage: qa-core-review detect [flags]
 
@@ -85,7 +84,6 @@ async function main(argv: string[]): Promise<number> {
   const word = first.tokens.find((token) => token.kind === 'positional');
   const command = word?.kind === 'positional' ? word.value : undefined;
   if (command === 'detect') return detect(argv);
-  if (command !== undefined && LATER_COMMANDS.includes(command)) throw new UsageError(`the "${command}" command is not available yet in this development build`);
   const run = command === undefined ? undefined : COMMANDS[command];
   if (run && Object.hasOwn(COMMANDS, command!)) return run(argv.filter((_, index) => index !== word!.index));
 

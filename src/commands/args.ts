@@ -30,6 +30,7 @@ export const OPTIONS = {
   gate: { type: 'boolean' },
   ci: { type: 'string' },
   'pre-commit': { type: 'boolean' },
+  claude: { type: 'boolean' },
   report: { type: 'string' },
   author: { type: 'string' },
   llm: { type: 'string' },

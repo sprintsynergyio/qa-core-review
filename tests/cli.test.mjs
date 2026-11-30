@@ -64,11 +64,11 @@ test('an unknown flag exits 2 with a one-line error and a pointer to --help', ()
   assert.equal(lines[1], 'Run qa-core-review --help');
 });
 
-test('a command that is not built yet exits 2 and names the command', () => {
-  const ran = run('hook', 'claude-stop');
+test('a target that is not built yet exits 2 and names it', () => {
+  const ran = run('init', '--cursor');
   assert.equal(ran.status, 2);
   assert.equal(ran.stdout, '');
-  assert.match(ran.stderr, /^qa-core-review: the "hook" command is not available yet/);
+  assert.match(ran.stderr, /^qa-core-review: init --cursor is not available yet/);
   assert.match(ran.stderr, /Run qa-core-review --help\n$/);
 });
 
