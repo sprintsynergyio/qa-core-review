@@ -58,5 +58,7 @@ jobs:
       - run: npm run build
       - name: Build the image (local tag, never pushed)
         run: docker build --tag "$IMAGE" .
+      - name: Image size
+        run: docker image ls "$IMAGE" --format '{{.Repository}}:{{.Tag}} {{.Size}}'
       - name: Smoke test the image
         run: node scripts/docker-smoke.mjs "$IMAGE"
