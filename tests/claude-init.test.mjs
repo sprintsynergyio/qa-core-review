@@ -187,3 +187,43 @@ test('init --claude can run with the other targets, and --help names it', (t) =>
   assert.match(help, /--claude {15}Add the Claude Code hooks to \.claude\/settings\.json/);
   assert.match(help, /It never changes hooks in \.claude\/settings\.json or \.cursor\/hooks\.json\./);
 });
+
+test('init --claude with claude.stopGate "ui" gives the Stop hook an hour, raises a shorter timeout that is there, and keeps a longer one', (t) => {
+  const ui = `${JSON.stringify({ claude: { stopGate: 'ui' } })}\n`;
+  // A new settings file: the Stop hook gets 3600 seconds, the post-edit hook keeps 30.
+  const fresh = tempDir(t, { 'qa-core-review.config.json': ui });
+  ok(['init', '--claude'], fresh);
+  const written = JSON.parse(settingsOf(fresh));
+  assert.equal(written.hooks.Stop[0].hooks[0].timeout, 3600);
+  assert.equal(written.hooks.PostToolUse[0].hooks[0].timeout, 30);
+
+  // Hooks from an earlier run with "report", then the gate is switched to "ui": only the Stop
+  // hook of this tool changes. Another Stop hook and the post-edit hook are left as they are.
+  const before = { hooks: { ...hooks('qa-core-review'), Stop: [{ hooks: [{ type: 'command', command: './notify.sh', timeout: 5 }] }, ...hooks('qa-core-review').Stop] } };
+  const dir = tempDir(t, { '.claude/settings.json': `${JSON.stringify(before, null, 2)}\n`, 'qa-core-review.config.json': ui });
+  const out = ok(['init', '--claude'], dir);
+  assert.match(out, /Set the timeout of the Stop hook \(claude-stop\) in \.claude\/settings\.json to 3600 seconds, because claude\.stopGate is "ui"/);
+  assert.match(out, /already runs the PostToolUse hook \(claude-post-edit\)\. Nothing to do\./);
+  const after = JSON.parse(settingsOf(dir));
+  assert.deepEqual(after.hooks.Stop[0], before.hooks.Stop[0]);
+  assert.equal(after.hooks.Stop[1].hooks[0].timeout, 3600);
+  assert.deepEqual(after.hooks.PostToolUse, before.hooks.PostToolUse);
+  // A second run changes nothing.
+  const second = settingsOf(dir);
+  assert.match(ok(['init', '--claude'], dir), /already runs the Stop hook \(claude-stop\)\. Nothing to do\./);
+  assert.equal(settingsOf(dir), second);
+
+  // No timeout means the 600 seconds of Claude Code, so it is raised too; a longer one is kept.
+  const none = tempDir(t, { '.claude/settings.json': JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: 'command', command: 'npx --no-install qa-core-review hook claude-stop' }] }] } }), 'qa-core-review.config.json': ui });
+  ok(['init', '--claude'], none);
+  assert.equal(JSON.parse(settingsOf(none)).hooks.Stop[0].hooks[0].timeout, 3600);
+  const long = tempDir(t, { '.claude/settings.json': JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: 'command', command: 'qa-core-review hook claude-stop', timeout: 7200 }] }] } }), 'qa-core-review.config.json': ui });
+  ok(['init', '--claude'], long);
+  assert.equal(JSON.parse(settingsOf(long)).hooks.Stop[0].hooks[0].timeout, 7200);
+
+  // With "report" a short timeout that is there is left alone.
+  const report = tempDir(t, { '.claude/settings.json': `${JSON.stringify({ hooks: hooks('qa-core-review') }, null, 2)}\n` });
+  const kept = settingsOf(report);
+  ok(['init', '--claude'], report);
+  assert.equal(settingsOf(report), kept);
+});

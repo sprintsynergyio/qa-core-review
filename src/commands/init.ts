@@ -178,7 +178,7 @@ function addClaude(root: string, force: boolean): void {
   say(`The hooks run \`${command.prefix}\`: ${command.why}.`);
   let merged: ReturnType<typeof mergeClaudeSettings>;
   try {
-    merged = mergeClaudeSettings(settings, command.prefix);
+    merged = mergeClaudeSettings(settings, command.prefix, loadConfig({ root }).config.claude.stopGate);
   } catch (error) {
     if (error instanceof SettingsError) throw new UsageError(`${CLAUDE_SETTINGS} was not changed, because ${error.message}. Add the hooks by hand, see docs/integrations.md`);
     throw error;
