@@ -185,5 +185,5 @@ test('init --claude can run with the other targets, and --help names it', (t) =>
   const help = ok(['init', '--help'], dir);
   assert.match(help, /\[--claude\]/);
   assert.match(help, /--claude {15}Add the Claude Code hooks to \.claude\/settings\.json/);
-  assert.match(help, /It never changes hooks in \.claude\/settings\.json\./);
+  assert.match(help, /It never changes hooks in \.claude\/settings\.json or \.cursor\/hooks\.json\./);
 });

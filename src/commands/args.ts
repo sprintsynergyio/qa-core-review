@@ -31,6 +31,8 @@ export const OPTIONS = {
   ci: { type: 'string' },
   'pre-commit': { type: 'boolean' },
   claude: { type: 'boolean' },
+  cursor: { type: 'boolean' },
+  codex: { type: 'boolean' },
   report: { type: 'string' },
   author: { type: 'string' },
   llm: { type: 'string' },

@@ -30,13 +30,13 @@ Usage:
   qa-core-review rules [--language <id>]     List the rules.
   qa-core-review explain <ruleId>            Describe one rule.
   qa-core-review adapters                    List the language adapters and what they read.
-  qa-core-review init [flags]                Write a config file, a CI file, a pre-commit hook entry or the Claude Code setup.
-  qa-core-review hook <name>                 Run a Claude Code hook: claude-post-edit or claude-stop (reads stdin).
+  qa-core-review init [flags]                Write a config file, a CI file, a pre-commit hook entry, or the Claude Code, Cursor or Codex setup.
+  qa-core-review hook <name>                 Run an agent hook: claude-post-edit, claude-stop or cursor-stop (reads stdin).
   qa-core-review comment --report <file>     Post or update the review comment of a pull request (GitHub Actions).
   qa-core-review --version | -v              Print the version.
   qa-core-review --help | -h                 Print this help. Also: qa-core-review <command> --help
 
-Status: in development. ui --gate, init --cursor and init --codex are not available yet.
+Status: in development. ui --gate is not available yet.
 `;
 
 const COMMANDS: Readonly<Record<string, (argv: string[]) => number | Promise<number>>> = { review, ui, rules, explain, adapters, init, hook, comment };

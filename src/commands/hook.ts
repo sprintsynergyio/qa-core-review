@@ -1,6 +1,7 @@
-// `hook claude-post-edit` and `hook claude-stop` (SPEC.md Section 14.1 a and b). Claude Code
-// runs them and hands them a JSON object on stdin. A bug in the tool must never block the
-// agent of the user, so every error that is not a finding prints one line and exits 0.
+// `hook claude-post-edit` and `hook claude-stop` (SPEC.md Section 14.1 a and b), and
+// `hook cursor-stop` (Section 14.2). The agent runs them and hands them a JSON object on stdin.
+// A bug in the tool must never block the agent of the user, so every error that is not a
+// finding prints one line and exits 0.
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadConfig } from '../config/load.js';
@@ -15,17 +16,21 @@ import { parse, UsageError } from './args.js';
 
 export const HOOK_USAGE = `Usage: qa-core-review hook claude-post-edit
        qa-core-review hook claude-stop
+       qa-core-review hook cursor-stop
 
-Hooks for Claude Code. They read the hook JSON that Claude Code writes to stdin. Set them up
-with qa-core-review init --claude.
+Hooks for Claude Code and Cursor. They read the hook JSON that the agent writes to stdin. Set
+them up with qa-core-review init --claude or init --cursor.
 
   claude-post-edit   After Claude writes or edits a test file: reviews that file. With error
                      findings it prints them to stderr and exits 2, so Claude fixes them.
   claude-stop        When Claude finishes: reviews the test files changed since the last commit.
                      With error findings it prints {"decision":"block","reason":...} so Claude
                      goes on and fixes them. The config key claude.stopGate turns it off.
+                     Codex runs it as its Stop hook too: the input and output are the same.
+  cursor-stop        When the Cursor agent finishes: the same review. With error findings it
+                     prints {"followup_message":...}, which Cursor sends to the agent.
 
-Any internal error prints one line to stderr and exits 0, so the hook never blocks Claude.
+Any internal error prints one line to stderr and exits 0, so the hook never blocks the agent.
 `;
 
 const say = (line: string): void => void process.stderr.write(`qa-core-review: ${line}\n`);
@@ -47,7 +52,7 @@ function rootFor(file: string, candidates: Array<string | undefined>): string | 
 }
 
 async function readStdin(): Promise<Record<string, unknown>> {
-  if (process.stdin.isTTY) throw new Error('expected the hook JSON from Claude Code on stdin');
+  if (process.stdin.isTTY) throw new Error('expected the hook JSON of the agent on stdin');
   const chunks: Buffer[] = [];
   for await (const chunk of process.stdin) chunks.push(chunk as Buffer);
   const parsed: unknown = JSON.parse(Buffer.concat(chunks).toString('utf8'));
@@ -94,6 +99,22 @@ function changedSinceHead(root: string): ChangedLines | null {
   return changedLines(root, { base: 'HEAD' });
 }
 
+/**
+ * The review of the test files changed since the last commit, when it has an error finding.
+ * Null when there is nothing to send back: no change, no test file, no error, or no git.
+ */
+async function changedWithErrors(root: string, config: ResolvedConfig, event: string): Promise<Report | null> {
+  const lines = changedSinceHead(root);
+  if (lines === null) {
+    say(`the ${event} hook reviews the test files changed since the last commit, and this folder is not in a git repository. Nothing was reviewed.`);
+    return null;
+  }
+  if (lines.size === 0) return null;
+  const { report } = await runReview({ root, config: { ...config, failOn: 'error' }, diff: { base: 'HEAD', lines } });
+  if (report.files.length === 0) return null;
+  return report.findings.some((finding) => !finding.suppressed && finding.severity === 'error') ? report : null;
+}
+
 /** Section 14.1 b): when Claude stops, review what changed and send it back with the findings. */
 async function stop(input: Record<string, unknown>): Promise<number> {
   if (input.stop_hook_active === true) return 0;
@@ -104,20 +125,28 @@ async function stop(input: Record<string, unknown>): Promise<number> {
   // The review page gate comes with a later milestone. Until then "ui" works like "report".
   if (gate === 'ui') say('claude.stopGate "ui" needs the review page gate, which comes in a later milestone. Using "report" for now.');
 
-  const lines = changedSinceHead(root);
-  if (lines === null) {
-    say('the Stop hook reviews the test files changed since the last commit, and this folder is not in a git repository. Nothing was reviewed.');
-    return 0;
-  }
-  if (lines.size === 0) return 0;
-  const { report } = await runReview({ root, config: { ...config, failOn: 'error' }, diff: { base: 'HEAD', lines } });
-  if (report.files.length === 0) return 0;
-  if (!report.findings.some((finding) => !finding.suppressed && finding.severity === 'error')) return 0;
+  const report = await changedWithErrors(root, config, 'Stop');
+  if (report === null) return 0;
   process.stdout.write(`${JSON.stringify({ decision: 'block', reason: stopPrompt(report, toolCommand(root).prefix) })}\n`);
   return 0;
 }
 
-const HOOKS: Readonly<Record<string, (input: Record<string, unknown>) => Promise<number>>> = { 'claude-post-edit': postEdit, 'claude-stop': stop };
+/**
+ * Section 14.2: the stop hook of Cursor. Cursor runs project hooks in the project folder and sends
+ * the agent a non-empty `followup_message` as the next user message. Its `loop_limit` (5 by
+ * default) stops a loop. A run that was aborted or failed is left alone.
+ */
+async function cursorStop(input: Record<string, unknown>): Promise<number> {
+  if (input.status !== undefined && input.status !== 'completed') return 0;
+  const roots = input.workspace_roots;
+  const root = path.resolve(Array.isArray(roots) && typeof roots[0] === 'string' ? roots[0] : process.cwd());
+  const report = await changedWithErrors(root, loadConfig({ root }).config, 'stop');
+  if (report === null) return 0;
+  process.stdout.write(`${JSON.stringify({ followup_message: stopPrompt(report, toolCommand(root).prefix) })}\n`);
+  return 0;
+}
+
+const HOOKS: Readonly<Record<string, (input: Record<string, unknown>) => Promise<number>>> = { 'claude-post-edit': postEdit, 'claude-stop': stop, 'cursor-stop': cursorStop };
 
 export async function hook(argv: string[]): Promise<number> {
   const { values, positionals } = parse(argv, ['help']);

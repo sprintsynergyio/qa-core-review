@@ -114,7 +114,7 @@ test('init writes a config file with the defaults, in JSON or YAML, and does not
 
   assert.match(ok(['init', '--help']), /^Usage: qa-core-review init/);
   usageError(['init', '--config', 'toml'], /--config must be json or yaml, not "toml"/, dir);
-  usageError(['init', '--codex'], /init --codex is not available yet/, dir);
+  usageError(['init', '--windsurf'], /--windsurf/, dir);
   usageError(['init', 'somewhere'], /init takes no arguments/, dir);
   usageError(['init', '--root', 'nowhere'], /--root is not a folder: nowhere/, dir);
 });

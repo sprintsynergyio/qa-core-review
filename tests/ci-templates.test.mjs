@@ -128,7 +128,7 @@ test('init --ci never overwrites a file that is already there: it prints the tem
   assert.equal(ok(['init', '--ci', 'github', '--force', '--root', dir]), '.github/workflows/qa-core-review.yml is already there and up to date. Nothing to do.\n');
 });
 
-test('init: the targets can be combined, a wrong provider is a usage error, and the agent targets are still to come', (t) => {
+test('init: the targets can be combined, a wrong provider is a usage error, and an unknown target is a usage error', (t) => {
   const dir = tempDir(t);
   assert.equal(ok(['init', '--config', 'yaml', '--ci', 'bitbucket', '--pre-commit'], dir), 'Wrote qa-core-review.config.yaml\nWrote bitbucket-pipelines.yml\nWrote .pre-commit-config.yaml\n');
   assert.deepEqual(fs.readdirSync(dir).sort(), ['.pre-commit-config.yaml', 'bitbucket-pipelines.yml', 'qa-core-review.config.yaml']);
@@ -139,10 +139,10 @@ test('init: the targets can be combined, a wrong provider is a usage error, and 
   };
   usageError(['init', '--ci', 'circle'], /--ci must be github, gitlab, azure, jenkins or bitbucket, not "circle"/);
   usageError(['init', '--ci'], /--ci/);
-  usageError(['init', '--cursor'], /init --cursor is not available yet/);
+  usageError(['init', '--windsurf'], /--windsurf/);
   const help = ok(['init', '--help']);
   for (const flag of ['--config [json|yaml]', '--ci <provider>', '--pre-commit', '--force', '--root <dir>']) assert.ok(help.includes(flag), flag);
-  assert.match(ok(['--help']), /qa-core-review init \[flags\]\s+Write a config file, a CI file, a pre-commit hook entry or the Claude Code setup\./);
+  assert.match(ok(['--help']), /qa-core-review init \[flags\]\s+Write a config file, a CI file, a pre-commit hook entry, or the Claude Code, Cursor or Codex setup\./);
 });
 
 test('init --pre-commit adds the hook to .pre-commit-config.yaml and keeps what is there', async (t) => {

@@ -221,13 +221,13 @@ test('internal errors print one line to stderr and exit 0: bad stdin, a bad conf
 test('hook usage: --help, an unknown hook name and extra arguments', () => {
   const help = spawnSync(process.execPath, [cliPath, 'hook', '--help'], { encoding: 'utf8', env });
   assert.equal(help.status, 0);
-  assert.match(help.stdout, /^Usage: qa-core-review hook claude-post-edit\n {7}qa-core-review hook claude-stop\n/);
-  for (const [args, message] of [[['hook'], /hook needs one of claude-post-edit, claude-stop\n/], [['hook', 'cursor-stop'], /not "cursor-stop"/], [['hook', 'claude-stop', 'extra'], /takes no arguments/]]) {
+  assert.match(help.stdout, /^Usage: qa-core-review hook claude-post-edit\n {7}qa-core-review hook claude-stop\n {7}qa-core-review hook cursor-stop\n/);
+  for (const [args, message] of [[['hook'], /hook needs one of claude-post-edit, claude-stop, cursor-stop\n/], [['hook', 'codex-stop'], /not "codex-stop"/], [['hook', 'claude-stop', 'extra'], /takes no arguments/]]) {
     const ran = spawnSync(process.execPath, [cliPath, ...args], { encoding: 'utf8', input: '{}', env });
     assert.deepEqual([ran.status, ran.stdout], [2, '']);
     assert.match(ran.stderr, message);
   }
-  assert.match(spawnSync(process.execPath, [cliPath, '--help'], { encoding: 'utf8', env }).stdout, /qa-core-review hook <name> {17}Run a Claude Code hook/);
+  assert.match(spawnSync(process.execPath, [cliPath, '--help'], { encoding: 'utf8', env }).stdout, /qa-core-review hook <name> {17}Run an agent hook: claude-post-edit, claude-stop or cursor-stop/);
 });
 
 test('the Stop prompt lists at most 30 tests or files, puts file findings under the file, and leaves out info findings', async () => {
