@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const root = path.resolve(process.argv[2] ?? repoRoot);
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'coverage', '.qa-core', 'build-bin']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'coverage', '.qa-core', 'build-bin', 'build-demo']);
 const RAW_INPUT_DIRS = ['fixtures/', 'evals/corpus/'];
 const WORD_LIST = 'scripts/forbidden-words.txt';
 const EM_DASH = String.fromCharCode(0x2014);

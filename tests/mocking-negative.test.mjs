@@ -250,7 +250,7 @@ test('the support matrix in docs/rules.md is made from the code and checked by l
   const filled = (adapter, rule) => (rule.requires.every((need) => adapter.capabilities.includes(need)) ? 'yes' : 'no');
   assert.deepEqual(matrix.map((line) => line.split(' | ').slice(-3).join(' | ')), builtinRules.map((rule) => `yes | ${filled(pythonAdapter, rule)} | ${filled(javaAdapter, rule)} |`));
   // The top table has every rule too, with the qa-core-verify column.
-  for (const rule of builtinRules) assert.match(docs, new RegExp(`\\| \\[${rule.id}\\]\\(#${rule.id.toLowerCase()}\\) \\| ${rule.name} \\| .* \\| (QCV-W\\d{3}.*|none|locator checks) \\|`));
+  for (const rule of builtinRules) assert.match(docs, new RegExp(`\\| \\[${rule.id}\\]\\(#${rule.id.toLowerCase()}\\) \\| ${rule.name} \\| .* \\| (QCV-[A-Z]\\d{3}.*|none) \\|`));
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qcr-matrix-'));
   try {

@@ -11,7 +11,7 @@ This page covers every rule that is built. Each case is shown in TypeScript firs
 | [QCR-A003](#qcr-a003) | cannot-fail-assertion | error | universal, with cases for some frameworks | An assertion that looks real and cannot fail. | QCV-W002, QCV-W003 |
 | [QCR-A004](#qcr-a004) | conditional-assertion | warn | universal | Every assertion sits inside a condition, a loop or a callback. | QCV-W007 |
 | [QCR-W001](#qcr-w001) | hard-wait | warn | universal | A fixed sleep in a test or a hook. | QCV-W010 |
-| [QCR-S001](#qcr-s001) | brittle-selector | warn | UI frameworks | A selector that depends on page layout or on generated names. | locator checks |
+| [QCR-S001](#qcr-s001) | brittle-selector | warn | UI frameworks | A selector that depends on page layout or on generated names. | QCV-L004 |
 | [QCR-E001](#qcr-e001) | swallowed-error | error | universal | An assertion failure that is caught and ignored. | QCV-W008 |
 | [QCR-F001](#qcr-f001) | focused-test | error | runners with focus | A focused test or suite: `.only`, `fit`, `fdescribe`. | QCV-W009 |
 | [QCR-F002](#qcr-f002) | skipped-test | warn | universal | A test or suite that is skipped with no condition, a to-do, or a fixme. | QCV-W009 |
@@ -20,14 +20,14 @@ This page covers every rule that is built. Each case is shown in TypeScript firs
 | [QCR-M001](#qcr-m001) | over-mocking | error / warn / info | universal, with subject detection per framework | The code under test is replaced by a mock. | none |
 | [QCR-P001](#qcr-p001) | snapshot-only | warn / info | universal | A test whose only assertions are snapshots. | none |
 | [QCR-C001](#qcr-c001) | missing-cleanup | warn | universal | State that a test creates and never restores. | none |
-| [QCR-X001](#qcr-x001) | parse-error | info | universal | A file that cannot be parsed, or a test file with no test in it. | QCV-W000 (similar) |
+| [QCR-X001](#qcr-x001) | parse-error | info | universal | A file that cannot be parsed, or a test file with no test in it. | none |
 | [QCR-X002](#qcr-x002) | suppression-without-reason | info | universal | A suppression comment that does not say why. | none |
 | [QCR-X003](#qcr-x003) | no-static-adapter | info | generic adapter | A test file in a language with no static rules yet. | none |
 | [QCR-L000](#qcr-l000) | llm-unavailable | info | LLM mode | The LLM review of a file did not run or gave no usable reply. | none |
 | [QCR-L001](#qcr-l001) | llm-finding | warn | LLM mode | A problem that the LLM review found in a test. | none |
 | [QCR-L002](#qcr-l002) | llm-missing-case | info | LLM mode | A case that the LLM review says is not tested. | none |
 
-The last column names the check in qa-core-verify that looks for the same problem when it runs your tests. qa-core-review finds it by reading the code, before anything runs.
+The last column names the check in qa-core-verify that looks for the same problem in a Playwright suite. The column was checked against [the rules of qa-core-verify](https://github.com/sprintsynergyio/qa-core-verify/blob/main/docs/rules.md) on 2026-11-30. Two differences in scope: QCV-W010 reports a hard wait only when no assertion follows it, and QCV-L004 reads `locator()` strings only.
 
 Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf-no-thresholds (k6, JMeter).
 
