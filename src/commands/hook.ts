@@ -12,6 +12,7 @@ import type { TreeSitterService } from '../parse/treesitter.js';
 import type { Report } from '../rules/types.js';
 import { git, gitListFiles } from '../util/git.js';
 import { parse, UsageError } from './args.js';
+import { serveReview } from './ui.js';
 
 export const HOOK_USAGE = `Usage: qa-core-review hook claude-post-edit
        qa-core-review hook claude-stop
@@ -101,8 +102,6 @@ async function stop(input: Record<string, unknown>): Promise<number> {
   const { config } = loadConfig({ root });
   const gate = config.claude.stopGate;
   if (gate === 'off') return 0;
-  // The review page gate comes with a later milestone. Until then "ui" works like "report".
-  if (gate === 'ui') say('claude.stopGate "ui" needs the review page gate, which comes in a later milestone. Using "report" for now.');
 
   const lines = changedSinceHead(root);
   if (lines === null) {
@@ -112,8 +111,27 @@ async function stop(input: Record<string, unknown>): Promise<number> {
   if (lines.size === 0) return 0;
   const { report } = await runReview({ root, config: { ...config, failOn: 'error' }, diff: { base: 'HEAD', lines } });
   if (report.files.length === 0) return 0;
+  if (gate === 'ui') return stopWithPage(root, config, report);
   if (!report.findings.some((finding) => !finding.suppressed && finding.severity === 'error')) return 0;
   process.stdout.write(`${JSON.stringify({ decision: 'block', reason: stopPrompt(report, toolCommand(root).prefix) })}\n`);
+  return 0;
+}
+
+/**
+ * Section 14.1 b) 5: the review page in gate mode. Changes requested: the feedback prompt goes back
+ * to Claude as a block. Approved: no output. Claude Code hides stderr of a hook that exits 0, so
+ * the address there is for the debug log; the browser is opened unless `ui.open` is false.
+ */
+async function stopWithPage(root: string, config: ResolvedConfig, report: Report): Promise<number> {
+  const outputDir = path.resolve(root, config.output.dir);
+  const shown = (file: string): string => posix(path.relative(root, file));
+  const result = await serveReview({ root, config, report, outputDir, shown, log: (text) => void process.stderr.write(text) });
+  if (result === null) {
+    // Ctrl+C, the hook timeout of Claude Code, or 2 hours with no request. The decisions are kept for the next run.
+    say(`the review page was closed before Finish, so nothing was sent to Claude. Decisions are saved in ${shown(path.join(outputDir, 'session.json'))}.`);
+    return 0;
+  }
+  if (result.outcome === 'changes-requested') process.stdout.write(`${JSON.stringify({ decision: 'block', reason: result.prompt })}\n`);
   return 0;
 }
 

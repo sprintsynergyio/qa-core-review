@@ -3,8 +3,8 @@
 // a settings file the user already has. Nothing here reads stdin or runs a review.
 import fs from 'node:fs';
 import path from 'node:path';
-import { languageName } from '../model/languages.js';
-import type { FileResult, Finding, Report } from '../rules/types.js';
+import type { Finding, Report } from '../rules/types.js';
+import { feedbackPrompt, rulesSession } from '../ui/feedback.js';
 
 /** The sentence that ends the report of the post-edit hook, word for word from the spec. */
 export const POST_EDIT_LAST_LINE = 'Fix these test problems before you continue. Do not delete tests or weaken assertions to silence them.';
@@ -74,75 +74,14 @@ export function postEditReport(file: string, report: Report, command: string): s
   return `${[header, ...lines, POST_EDIT_LAST_LINE].join('\n')}\n`;
 }
 
-/** "Python, pytest", or only the language when the runner is not known. */
-function idiom(result: FileResult | undefined): string {
-  if (!result) return '';
-  const language = languageName(result.languageHint ?? result.language);
-  return result.runner === 'unknown' ? ` (${language})` : ` (${language}, ${result.runner})`;
-}
-
-/** "fix: wait for a condition" as in the template: the first letter of a sentence is lower case. */
-const lowerFirst = (text: string): string => (/^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text);
-
-function findingLine(finding: Finding): string {
-  const fix = finding.fix === '' ? '' : ` Fix: ${clip(lowerFirst(oneLine(finding.fix)))}`;
-  return `- ${finding.ruleId} (line ${finding.location.startLine}): ${clip(oneLine(finding.message))}${fix}`;
-}
-
 /**
- * The feedback prompt of the Stop hook in "report" mode, in the shape of SPEC.md Section 13.4.
- * No person has decided anything here, so a test with an error finding is "rejected", a test
- * with only warnings gets "comments", and info findings are left out.
+ * The feedback prompt of the Stop hook in "report" mode: the prompt of SPEC.md Section 13.4,
+ * from the same builder as the review page, with the static rules in the place of a person. A
+ * test with an error finding is "rejected", a test with only warnings gets "comments", and info
+ * findings are left out. At most 30 tests or files are listed.
  */
 export function stopPrompt(report: Report, command: string): string {
-  const findings = open(report.findings).filter((finding) => finding.severity !== 'info');
-  const results = new Map(report.files.map((result) => [result.file, result]));
-  const tests = new Map(report.files.flatMap((result) => result.tests.map((test) => [test.id, test] as const)));
-  // One item per test, and one per file for the findings outside any test, in report order.
-  const items = new Map<string, { heading: string; findings: Finding[] }>();
-  for (const finding of findings) {
-    const test = finding.testId === null ? undefined : tests.get(finding.testId);
-    const key = test ? `test\0${test.id}` : `file\0${finding.location.file}`;
-    let item = items.get(key);
-    if (!item) {
-      const where = test ? `${test.location.file}:${test.location.startLine} "${clip(oneLine(test.fullTitle), 160)}"` : finding.location.file;
-      item = { heading: `### ${where}${idiom(results.get(finding.location.file))}`, findings: [] };
-      items.set(key, item);
-    }
-    item.findings.push(finding);
-  }
-  const rejected = [...items.values()].filter((item) => item.findings.some((finding) => finding.severity === 'error'));
-  const comments = [...items.values()].filter((item) => !rejected.includes(item));
-  const testCount = report.summary.tests;
-  const fileCount = report.summary.files;
-  const passed = report.files.flatMap((result) => result.tests).filter((test) => test.verdict === 'pass').length;
-
-  const out = [
-    `# Test review feedback from ${TOOL}`,
-    '',
-    rejected.length > 0 ? 'Outcome: CHANGES REQUESTED' : 'Outcome: APPROVED',
-    `Reviewed: ${testCount} ${testCount === 1 ? 'test' : 'tests'} in ${fileCount} changed ${fileCount === 1 ? 'file' : 'files'}, by the static rules. Rejected ${rejected.length}, comment only ${comments.length}, no findings ${passed}.`,
-    '',
-  ];
-  if (rejected.length > 0) {
-    out.push('Please fix the rejected tests below. Keep the other tests unchanged. Do not delete a test to make it pass, and do not weaken an assertion. After the fix, every test must still be able to fail when the feature is broken.', '');
-  }
-  let listed = 0;
-  const section = (title: string, list: typeof rejected): void => {
-    if (list.length === 0) return;
-    out.push(title, '');
-    for (const item of list) {
-      if (listed >= STOP_MAX_ITEMS) break;
-      out.push(item.heading, ...item.findings.map(findingLine), '');
-      listed += 1;
-    }
-  };
-  section('## Rejected', rejected);
-  section('## Comments (change only if you agree)', comments);
-  const total = rejected.length + comments.length;
-  if (listed < total) out.push(`${total - listed} more tests or files have findings. Run \`${command} --diff HEAD\` to see them all.`, '');
-  out.push(`When done, run \`${command} --diff HEAD\` and make sure it reports no errors.`);
-  return `${out.join('\n')}\n`;
+  return feedbackPrompt(report, rulesSession(report), { command, by: 'rules', maxItems: STOP_MAX_ITEMS });
 }
 
 /** The two hook entries of SPEC.md Section 14.1 c). */
