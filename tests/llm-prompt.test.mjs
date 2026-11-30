@@ -15,7 +15,9 @@ import { repoRoot } from './helpers/schema.mjs';
 
 const cliPath = path.join(repoRoot, 'dist', 'cli.js');
 const schemaText = fs.readFileSync(path.join(repoRoot, 'schemas', 'llm-output.schema.json'), 'utf8');
-const run = (args, cwd, { env = {}, nodeArgs = [] } = {}) => spawnSync(process.execPath, [...nodeArgs, cliPath, ...args], { cwd, encoding: 'utf8', windowsHide: true, shell: false, env: { ...process.env, ...env } });
+// No run of this file may reach a provider: the base URLs point at a port of this machine where nothing listens.
+const NOWHERE = { ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', OPENAI_BASE_URL: 'http://127.0.0.1:9/v1' };
+const run = (args, cwd, { env = {}, nodeArgs = [] } = {}) => spawnSync(process.execPath, [...nodeArgs, cliPath, ...args], { cwd, encoding: 'utf8', windowsHide: true, shell: false, env: { ...process.env, ...NOWHERE, ...env } });
 const parser = createTreeSitterService();
 /** The static review of the fixture project, then the plan for the LLM. */
 async function planFor(dir, llm = {}, extra = {}) {
@@ -83,6 +85,7 @@ test('files with static errors come first, then the files only the LLM can revie
   // llm.maxCharsPerFile: a longer file is left out, and it does not use up a place.
   const short = await planFor(dir, { maxCharsPerFile: 540, maxFilesPerRun: 1 });
   assert.deepEqual(short.plan.entries.map((entry) => entry.file.path), ['spec/CartSpec.scala']);
+  assert.deepEqual(skipNotices(short.plan, short.config, ['unreadable', 'over-limit']), ['1 more file is left out of the LLM review, because llm.maxFilesPerRun is 1: src/test/java/shop/LoginTest.java']);
   assert.deepEqual(skipNotices(short.plan, short.config), [
     'tests/cart.test.ts: left out of the LLM review, because it has 602 characters and llm.maxCharsPerFile is 540.',
     'tests/test_login.py: left out of the LLM review, because it has 690 characters and llm.maxCharsPerFile is 540.',
@@ -195,12 +198,6 @@ test('claude-code mode: the mode can come from the config, the flag wins, limits
   const wrong = run(['--llm', 'gemini'], dir);
   assert.deepEqual([wrong.status, wrong.stdout], [2, '']);
   assert.match(wrong.stderr, /--llm must be off, anthropic, openai or claude-code, not "gemini"/);
-  // The two provider modes are not in this build yet. Asking for one is refused before anything is read or sent.
-  for (const mode of ['anthropic', 'openai']) {
-    const later = run(['--llm', mode, '--output', 'later'], dir, { env: { ANTHROPIC_API_KEY: 'not-a-key', OPENAI_API_KEY: 'not-a-key', QA_CORE_REVIEW_SEND_CODE: '1' } });
-    assert.deepEqual([later.status, later.stdout, fs.existsSync(path.join(dir, 'later'))], [2, '', false]);
-    assert.match(later.stderr, new RegExp(`LLM mode "${mode}" is not available yet in this development build\\. Use --llm claude-code or --llm off`));
-  }
 });
 
 test('privacy rule 1: in off and claude-code mode a full review over Tier 1 and Tier 3 files makes no network call', (t) => {

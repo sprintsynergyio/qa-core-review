@@ -1,7 +1,7 @@
-// A small JSON Schema checker for the config file.
+// A small JSON Schema checker, for the config file and for the reply of an LLM.
 //
 // The tool has no schema library at run time, so this reads `schemas/config.schema.json` and
-// checks a value against the part of JSON Schema that file uses. The schema stays the single
+// `schemas/llm-output.schema.json` and checks a value against the part of JSON Schema those files use. The schema stays the single
 // source of truth: tests run the same cases through this checker and through ajv and compare,
 // and fail if the schema starts to use a keyword that is not listed in SUPPORTED_KEYWORDS.
 
@@ -15,8 +15,8 @@ type Schema = Record<string, unknown>;
 
 /** Checked keywords, plus the annotations that are read but not checked. */
 export const SUPPORTED_KEYWORDS = [
-  'type', 'enum', 'const', 'properties', 'required', 'additionalProperties', 'items', 'minItems',
-  'minimum', 'maximum', 'minLength', 'anyOf', '$ref',
+  'type', 'enum', 'const', 'properties', 'required', 'additionalProperties', 'items', 'minItems', 'maxItems',
+  'minimum', 'maximum', 'minLength', 'maxLength', 'anyOf', '$ref',
   '$schema', '$id', '$defs', 'title', 'description', 'default',
 ] as const;
 
@@ -76,6 +76,7 @@ function check(value: unknown, schema: Schema, root: Schema, pointer: string, pr
   if (typeof value === 'string' && typeof schema.minLength === 'number' && value.length < schema.minLength) {
     fail('must not be empty');
   }
+  if (typeof value === 'string' && typeof schema.maxLength === 'number' && value.length > schema.maxLength) fail(`must have at most ${schema.maxLength} characters`);
   if (typeof value === 'number') {
     if (typeof schema.minimum === 'number' && value < schema.minimum) fail(`must be at least ${schema.minimum}`);
     if (typeof schema.maximum === 'number' && value > schema.maximum) fail(`must be at most ${schema.maximum}`);
@@ -85,6 +86,7 @@ function check(value: unknown, schema: Schema, root: Schema, pointer: string, pr
     if (typeof schema.minItems === 'number' && value.length < schema.minItems) {
       fail(`must have at least ${schema.minItems} item${schema.minItems === 1 ? '' : 's'}`);
     }
+    if (typeof schema.maxItems === 'number' && value.length > schema.maxItems) fail(`must have at most ${schema.maxItems} items`);
     if (schema.items) value.forEach((item, index) => check(item, schema.items as Schema, root, `${pointer}/${index}`, problems));
   }
 

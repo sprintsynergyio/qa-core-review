@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-fixture",
+  "object": "chat.completion",
+  "created": 1795000000,
+  "model": "fixture-model",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"findings\": [],\n  \"missingCases\": [\n    {\n      \"describe\": \"LoginTest\",\n      \"scenario\": \"new Login().with(\\\"ana\\\", \\\"\\\") with an empty password\",\n      \"expected\": \"an IllegalArgumentException\"\n    }\n  ],\n  \"disagreements\": []\n}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 900,
+    "completion_tokens": 300,
+    "total_tokens": 1200
+  }
+}

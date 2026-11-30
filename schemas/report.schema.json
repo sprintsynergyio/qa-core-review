@@ -38,6 +38,31 @@
     "rulesRun": { "type": "array", "items": { "$ref": "#/$defs/RuleId" } },
     "files": { "type": "array", "items": { "$ref": "#/$defs/FileResult" } },
     "findings": { "type": "array", "description": "Sorted by file, then start line, then rule id.", "items": { "$ref": "#/$defs/Finding" } },
+    "llm": {
+      "description": "Only after a provider was asked (LLM mode anthropic or openai).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "files", "disagreements"],
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "files": { "type": "array", "description": "The files that were sent.", "items": { "type": "string" } },
+        "disagreements": {
+          "type": "array",
+          "description": "Static findings the model disagrees with. A disagreement never removes a finding.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "ruleId", "line", "reason"],
+            "properties": {
+              "file": { "type": "string" },
+              "ruleId": { "type": "string" },
+              "line": { "type": "integer", "minimum": 1 },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
     "summary": {
       "type": "object",
       "additionalProperties": false,

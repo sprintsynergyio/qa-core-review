@@ -1,6 +1,7 @@
-// The LLM deep review (SPEC.md Section 16). This file decides which files take part and
-// builds what would be sent for each. It makes no network call: in `claude-code` mode the
-// result becomes a prompt document for the running Claude Code session.
+// The LLM deep review (SPEC.md Section 16). `planLlmReview` decides which files take part and
+// builds what would be sent for each, and makes no network call: in `claude-code` mode the plan
+// becomes a prompt document for the running Claude Code session. `runLlmReview` is the only
+// place that sends anything, and the command calls it only after the user agreed.
 import fs from 'node:fs';
 import path from 'node:path';
 import type { LlmMode, ResolvedConfig } from '../config/types.js';
@@ -10,11 +11,23 @@ import { toLf } from '../parse/positions.js';
 import type { TreeSitterService } from '../parse/treesitter.js';
 import type { Report } from '../rules/types.js';
 import { refreshReport } from '../engine/summary.js';
-import type { PromptFile } from './prompt.js';
+import type { ChangedLines } from '../discover/diff.js';
+import { readAssetText } from '../assets.js';
+import { applyReply, parseReply, unavailable, type Disagreement, type LlmReply } from './parse.js';
+import { RETRY_PROMPT, SYSTEM_PROMPT, userMessage, type PromptFile } from './prompt.js';
+import type { ChatTurn, Provider } from './providers.js';
 import { redactFile } from './redact.js';
+import { llmRules } from './rules.js';
 
 export const LLM_MODES: readonly LlmMode[] = ['off', 'anthropic', 'openai', 'claude-code'];
 export const PROMPT_FILE = 'llm-prompt.md';
+/**
+ * The model of each provider when the user names none (--llm-model, llm.model). One place to
+ * update. Null: this build has no default for the provider, and the user must name a model.
+ * Checked on 2026-11-30 against platform.claude.com/docs/en/models/overview and
+ * developers.openai.com/api/docs/models: the mid tier of each, for speed and cost.
+ */
+export const DEFAULT_MODELS: Readonly<Record<Provider['id'], string | null>> = { anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol' };
 
 /** A file that takes no part in the LLM review, and why. */
 export interface LlmSkip {
@@ -112,9 +125,9 @@ export async function planLlmReview({ root, config, report, models, parser }: Ll
   return plan;
 }
 
-/** What to tell the user about the files that were left out. */
-export function skipNotices(plan: LlmPlan, config: ResolvedConfig): string[] {
-  const of = (reason: LlmSkip['reason']): LlmSkip[] => plan.skipped.filter((skip) => skip.reason === reason);
+/** What to tell the user about the files that were left out. `reasons` limits it to some of the reasons. */
+export function skipNotices(plan: LlmPlan, config: ResolvedConfig, reasons: ReadonlyArray<LlmSkip['reason']> = ['too-long', 'unreadable', 'over-limit']): string[] {
+  const of = (reason: LlmSkip['reason']): LlmSkip[] => (reasons.includes(reason) ? plan.skipped.filter((skip) => skip.reason === reason) : []);
   const overLimit = of('over-limit');
   return [
     ...of('too-long').map((skip) => `${skip.file}: left out of the LLM review, because it has ${skip.chars} characters and llm.maxCharsPerFile is ${config.llm.maxCharsPerFile}.`),
@@ -131,4 +144,134 @@ export function dropNoAdapterFindings(report: Report, plan: LlmPlan): void {
   const included = new Set(plan.entries.map((entry) => entry.file.path));
   report.findings = report.findings.filter((finding) => !(finding.ruleId === 'QCR-X003' && included.has(finding.location.file)));
   refreshReport(report);
+}
+
+/** QCR-L000 for every file that is too long to take part (Section 16.2, rule 6). */
+export function addTooLongFindings(report: Report, plan: LlmPlan, config: ResolvedConfig): void {
+  if (config.rules['QCR-L000']?.enabled === false) return;
+  for (const skip of plan.skipped.filter((entry) => entry.reason === 'too-long')) {
+    report.findings.push(unavailable(skip.file, `the file has ${skip.chars} characters and llm.maxCharsPerFile is ${config.llm.maxCharsPerFile}`));
+  }
+}
+
+export interface LlmRunOptions {
+  provider: Provider;
+  /** Where the requests go, from `endpointOf`. */
+  endpoint: URL;
+  model: string;
+  key: string;
+  plan: LlmPlan;
+  report: Report;
+  config: ResolvedConfig;
+  /** Diff mode: the changed lines per file. */
+  diff?: ChangedLines | undefined;
+  onlyRules?: readonly string[] | undefined;
+  disabledRules?: readonly string[] | undefined;
+  /** For tests. Default: the global fetch. */
+  fetch?: typeof fetch;
+}
+
+/** Files that are asked about at the same time. */
+const CONCURRENCY = 4;
+/** With these the next file would fail the same way: a wrong key, no access, a wrong model or endpoint. */
+const FATAL_STATUS = [401, 403, 404];
+const MAX_DETAIL = 160;
+
+type Answer = { text: string } | { reason: string; fatal: boolean };
+
+/** One request. Every way it can go wrong becomes a reason, never an exception. The key is never part of a reason. */
+async function ask(options: LlmRunOptions, turns: readonly ChatTurn[]): Promise<Answer> {
+  const { provider, endpoint, model, key, config } = options;
+  const masked = (text: string): string => text.split(key).join('***').replace(/\s+/g, ' ').trim().slice(0, MAX_DETAIL);
+  const call = { model, key, system: SYSTEM_PROMPT, turns };
+  try {
+    const response = await (options.fetch ?? fetch)(endpoint, {
+      method: 'POST', headers: { 'content-type': 'application/json', ...provider.headers(call) }, body: JSON.stringify(provider.body(call)),
+      signal: AbortSignal.timeout(config.llm.timeoutMs),
+    });
+    const body = await response.text();
+    if (!response.ok) {
+      let detail = '';
+      try {
+        const message = (JSON.parse(body) as { error?: { message?: unknown } }).error?.message;
+        if (typeof message === 'string') detail = ` (${masked(message)})`;
+      } catch {
+        // An error page that is not JSON adds nothing a user can act on.
+      }
+      return { reason: `${endpoint.host} answered with HTTP ${response.status}${detail}`, fatal: FATAL_STATUS.includes(response.status) };
+    }
+    let text: string | null = null;
+    try {
+      text = provider.text(JSON.parse(body));
+    } catch {
+      // Not JSON at all: handled as a reply with no text.
+    }
+    return text === null ? { reason: `the reply of ${endpoint.host} had no text`, fatal: false } : { text };
+  } catch (error) {
+    const name = error instanceof Error ? error.name : '';
+    if (name === 'TimeoutError' || name === 'AbortError') return { reason: `no reply from ${endpoint.host} within ${config.llm.timeoutMs} ms`, fatal: false };
+    // fetch says "fetch failed" and keeps the real reason, such as a refused connection, in `cause`.
+    const cause = error instanceof Error && error.cause instanceof Error ? error.cause : null;
+    const detail = cause?.message || (cause as NodeJS.ErrnoException | null)?.code || (error instanceof Error ? error.message : String(error));
+    return { reason: `the request to ${endpoint.host} failed (${masked(detail)})`, fatal: true };
+  }
+}
+
+/** Asks about one file. A reply that is not valid JSON for the schema is asked for once more. */
+async function reviewFile(options: LlmRunOptions, entry: PromptFile, schemaText: string): Promise<{ reply: LlmReply } | { reason: string; fatal: boolean }> {
+  const turns: ChatTurn[] = [{ role: 'user', content: userMessage(entry, schemaText) }];
+  const first = await ask(options, turns);
+  if ('reason' in first) return first;
+  const parsed = parseReply(first.text);
+  if ('reply' in parsed) return parsed;
+  const second = await ask(options, [...turns, { role: 'assistant', content: first.text }, { role: 'user', content: RETRY_PROMPT }]);
+  if ('reason' in second) return second;
+  const again = parseReply(second.text);
+  return 'reply' in again ? again : { reason: `the reply was not valid JSON for the schema, also after one retry (${again.problem})`, fatal: false };
+}
+
+/**
+ * Sends the files of the plan to the provider and adds what comes back to the report: findings
+ * (QCR-L001), missing cases (QCR-L002), the tests of files with no static rules, and one
+ * QCR-L000 for each file that got no usable reply. It never throws because of the provider.
+ * Returns notices for the user.
+ */
+export async function runLlmReview(options: LlmRunOptions): Promise<string[]> {
+  const { plan, report, config, provider } = options;
+  const schemaText = readAssetText('schemas/llm-output.schema.json');
+  const enabled = (ruleId: string): boolean => config.rules[ruleId]?.enabled !== false && (!options.onlyRules || options.onlyRules.includes(ruleId)) && !options.disabledRules?.includes(ruleId);
+  const results: Array<Awaited<ReturnType<typeof reviewFile>> | null> = plan.entries.map(() => null);
+  let next = 0;
+  let stopped = false;
+  const worker = async (): Promise<void> => {
+    while (!stopped && next < plan.entries.length) {
+      const index = next;
+      next += 1;
+      const result = await reviewFile(options, plan.entries[index]!, schemaText);
+      results[index] = result;
+      if ('reason' in result && result.fatal) stopped = true;
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, plan.entries.length) }, worker));
+
+  const disagreements: Disagreement[] = [];
+  const sent: string[] = [];
+  const notSent: string[] = [];
+  plan.entries.forEach((entry, index) => {
+    const result = results[index];
+    const { path: file } = entry.file;
+    if (!result) return void notSent.push(file);
+    sent.push(file);
+    if ('reason' in result) return void (enabled('QCR-L000') && report.findings.push(unavailable(file, result.reason)));
+    const applied = applyReply(entry.file, entry.source, result.reply, entry.findings, { config, enabled, changed: options.diff?.get(file) });
+    report.findings.push(...applied.findings);
+    disagreements.push(...applied.disagreements);
+    report.files.find((candidate) => candidate.file === file)?.tests.push(...applied.tests);
+  });
+  if (enabled('QCR-L000')) addTooLongFindings(report, plan, config);
+  report.mode.llm = provider.id;
+  report.rulesRun.push(...llmRules.map((rule) => rule.id).filter(enabled));
+  report.llm = { model: options.model, files: sent, disagreements };
+  dropNoAdapterFindings(report, { ...plan, entries: plan.entries.filter((entry) => sent.includes(entry.file.path)) });
+  return notSent.length > 0 ? [`${notSent.length} ${notSent.length === 1 ? 'file was' : 'files were'} not sent after that error: ${notSent.join(', ')}`] : [];
 }

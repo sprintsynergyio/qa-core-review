@@ -1,0 +1,18 @@
+{
+  "id": "msg_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"findings\": [\n    {\n      \"line\": 12,\n      \"category\": \"weak-assertion\",\n      \"severity\": \"warn\",\n      \"message\": \"The only check is one sum of two whole numbers, so a total that drops decimals would still pass.\",\n      \"fix\": \"Add a case with decimals: expect(total([0.1, 0.2])).toBeCloseTo(0.3).\"\n    },\n    {\n      \"line\": 17,\n      \"category\": \"wrong-target\",\n      \"severity\": \"error\",\n      \"message\": \"The test calls a mock it made itself and never calls the login code, so it cannot fail.\",\n      \"fix\": \"Call the real login function and assert on the session it returns.\"\n    },\n    {\n      \"line\": 99,\n      \"category\": \"other\",\n      \"severity\": \"info\",\n      \"message\": \"This line is not in the file.\",\n      \"fix\": \"Nothing to do.\"\n    }\n  ],\n  \"missingCases\": [\n    {\n      \"describe\": \"cart\",\n      \"scenario\": \"total([]) for a cart with no prices\",\n      \"expected\": \"0\"\n    }\n  ],\n  \"disagreements\": [\n    {\n      \"ruleId\": \"QCR-W001\",\n      \"line\": 18,\n      \"reason\": \"The wait is the only statement after the call, so removing it changes nothing. The real problem is the missing assertion.\"\n    },\n    {\n      \"ruleId\": \"QCR-S001\",\n      \"line\": 3,\n      \"reason\": \"There is no such finding in this file.\"\n    }\n  ]\n}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 900,
+    "output_tokens": 300
+  }
+}

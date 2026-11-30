@@ -97,8 +97,14 @@ export { IDLE_MS, MAX_BODY_BYTES, TOKEN_HEADER, startUiServer } from './ui/serve
 export type { FinishResult, UiServer, UiServerOptions } from './ui/server.js';
 
 // LLM deep review (SPEC.md Section 16).
-export { dropNoAdapterFindings, LLM_MODES, planLlmReview, PROMPT_FILE, skipNotices, subjectPath } from './llm/index.js';
-export type { LlmPlan, LlmPlanOptions, LlmSkip } from './llm/index.js';
+export { addTooLongFindings, DEFAULT_MODELS, dropNoAdapterFindings, LLM_MODES, planLlmReview, PROMPT_FILE, runLlmReview, skipNotices, subjectPath } from './llm/index.js';
+export type { LlmPlan, LlmPlanOptions, LlmRunOptions, LlmSkip } from './llm/index.js';
+export { applyReply, parseReply, unavailable } from './llm/parse.js';
+export type { Applied, ApplyOptions, Disagreement, LineRanges, LlmReply } from './llm/parse.js';
+export { anthropic, endpointOf, openai, PROVIDERS } from './llm/providers.js';
+export type { ChatTurn, Provider, ProviderCall } from './llm/providers.js';
+export { llmRules } from './llm/rules.js';
+export type { LlmRule } from './llm/rules.js';
 export { normalizedSummary, numbered, promptDocument, RETRY_PROMPT, summaryLine, SYSTEM_PROMPT, userMessage } from './llm/prompt.js';
 export type { PromptFile } from './llm/prompt.js';
 export { grammarFor, redactFile, redactText, REDACTED, SECRET_NAME } from './llm/redact.js';

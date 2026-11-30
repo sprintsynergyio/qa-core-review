@@ -4,6 +4,7 @@ import { builtinProfiles, createRegistry } from '../adapters/index.js';
 import { LANGUAGE_IDS, type LanguageId } from '../model/types.js';
 import { languageName } from '../model/languages.js';
 import { examplesFor } from '../rules/fix-text.js';
+import { llmRules } from '../llm/rules.js';
 import { builtinRules, docsUrlFor } from '../rules/index.js';
 import type { Rule } from '../rules/types.js';
 import { choiceFlag, parse, UsageError } from './args.js';
@@ -48,16 +49,34 @@ export function rules(argv: string[]): number {
   if (positionals.length > 0) throw new UsageError(`rules takes no arguments (got "${positionals[0]}")`);
   const language = choiceFlag('language', values.language, LANGUAGE_IDS);
   const listed = builtinRules.filter((rule) => appliesTo(rule, language));
-  const rows = [['Id', 'Name', 'Severity', 'Scope', 'Description'], ...listed.map((rule) => [rule.id, rule.name, rule.defaultSeverity, rule.scope, rule.description])];
-  process.stdout.write(`${table(rows)}\n\n${listed.length} ${listed.length === 1 ? 'rule' : 'rules'}${language ? ` for ${languageName(language)}` : ''}. Run qa-core-review explain <ruleId> for more.\n`);
+  // The ids of the LLM review come last. They are for every language, and only an LLM mode gives findings under them.
+  const rows = [
+    ['Id', 'Name', 'Severity', 'Scope', 'Description'], ...listed.map((rule) => [rule.id, rule.name, rule.defaultSeverity, rule.scope, rule.description]),
+    ...llmRules.map((rule) => [rule.id, rule.name, rule.defaultSeverity, 'llm', rule.description]),
+  ];
+  const total = listed.length + llmRules.length;
+  process.stdout.write(`${table(rows)}\n\n${total} rules${language ? ` for ${languageName(language)}` : ''}. Run qa-core-review explain <ruleId> for more.\n`);
   return 0;
 }
 
 export function explain(argv: string[]): number {
   const { values, positionals } = parse(argv, ['help', 'language']);
   if (values.help) return process.stdout.write(EXPLAIN_USAGE), 0;
-  const known = builtinRules.map((rule) => rule.id).join(', ');
+  const known = [...builtinRules, ...llmRules].map((rule) => rule.id).join(', ');
   if (positionals.length !== 1) throw new UsageError(`explain needs one rule id. Known: ${known}`);
+  const fromLlm = llmRules.find((candidate) => candidate.id.toLowerCase() === positionals[0]!.toLowerCase());
+  if (fromLlm) {
+    process.stdout.write(`${[
+      `${fromLlm.id}  ${fromLlm.name}`, '', fromLlm.description, '',
+      `Default severity: ${fromLlm.defaultSeverity}`,
+      'Scope: llm (only with --llm anthropic or --llm openai)',
+      'Languages: all, also files in a language with no static rules',
+      'Needs from the file: nothing',
+      `Turn it off: "rules": { "${fromLlm.id}": "off" } in the config, or --disable ${fromLlm.id}`,
+      `Docs: ${docsUrlFor(fromLlm.id)}`,
+    ].join('\n')}\n`);
+    return 0;
+  }
   const rule = builtinRules.find((candidate) => candidate.id.toLowerCase() === positionals[0]!.toLowerCase());
   if (!rule) throw new UsageError(`unknown rule id "${positionals[0]}". Known: ${known}`);
   const language = choiceFlag('language', values.language, LANGUAGE_IDS);

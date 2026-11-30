@@ -22,7 +22,7 @@ Flags:
   --no-open             Do not open a browser. The address is printed in both cases.
   Every flag of "review" that chooses what is reviewed and where the report goes also works here:
   --diff, --staged, --rules, --disable, --language, --framework, --format, --output, --dump-model,
-  --llm, --root, --config. See: qa-core-review review --help
+  --llm, --llm-model, --yes-send-code, --root, --config. See: qa-core-review review --help
   --help, -h            Print this help.
 
 The page closes when you click Finish, when you press Ctrl+C here, or after 2 hours with no request.
