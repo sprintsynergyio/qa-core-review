@@ -1,6 +1,6 @@
 # Typecheck, lint, tests with coverage, the rule eval and a packed-CLI smoke test,
-# on three operating systems and two Node versions.
-# The standalone binary and Docker jobs are added in Milestone 24.
+# on three operating systems and two Node versions, plus the standalone binary smoke test
+# (Node 22, each OS) and the Docker image build and run (Linux). Nothing is pushed or uploaded.
 name: CI
 
 on:
@@ -24,7 +24,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: [22, 24]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -37,3 +37,28 @@ jobs:
       - run: npm run coverage
       - run: npm run eval
       - run: npm run pack:smoke
+      - if: matrix.node == 22
+        run: npm run binary:smoke
+
+  docker:
+    name: Docker image (build and run, Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      IMAGE: qa-core-review:ci
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Build the image (local tag, never pushed)
+        run: docker build --tag "$IMAGE" .
+      - name: Image size
+        run: docker image ls "$IMAGE" --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+      - name: Smoke test the image
+        run: node scripts/docker-smoke.mjs "$IMAGE"

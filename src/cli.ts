@@ -96,9 +96,10 @@ async function main(argv: string[]): Promise<number> {
   return review(argv);
 }
 
-try {
-  process.exitCode = await main(process.argv.slice(2));
-} catch (error) {
+// A promise chain instead of a top-level await, so the standalone binary can bundle this file as CommonJS.
+main(process.argv.slice(2)).then((code) => {
+  process.exitCode = code;
+}, (error: unknown) => {
   if (error instanceof UsageError) {
     process.stderr.write(`qa-core-review: ${error.message}\n${HELP_HINT}\n`);
     process.exitCode = EXIT_USAGE;
@@ -110,4 +111,4 @@ try {
     process.stderr.write(`Internal error, please open an issue at ${ISSUES_URL}${detail}\n`);
     process.exitCode = EXIT_INTERNAL;
   }
-}
+});

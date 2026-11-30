@@ -1,0 +1,15 @@
+# Send only what the image build needs: the sources, the assets and the package files.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.build.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!src/
+!grammars/
+!ui/
+!schemas/
+!templates/
+!skill/

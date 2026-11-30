@@ -65,9 +65,11 @@ test('the inputs and their defaults are the documented ones', () => {
 });
 
 test('every action that is used is one of four, at a major version, and nothing publishes', () => {
-  const used = [['action.yml', action], ...workflows].flatMap(([, document]) => valuesOf(document, 'uses'));
+  // release.yml publishes on a version tag; tests/release-workflow.test.mjs checks it.
+  const notRelease = [['action.yml', action], ...workflows.filter(([name]) => name !== 'release.yml')];
+  const used = notRelease.flatMap(([, document]) => valuesOf(document, 'uses'));
   assert.deepEqual([...new Set(used)].sort(), ['./', 'actions/checkout@v7', 'actions/setup-node@v7', 'actions/upload-artifact@v7', 'github/codeql-action/upload-sarif@v4']);
-  const scripts = [['action.yml', action], ...workflows].flatMap(([, document]) => valuesOf(document, 'run')).join('\n');
+  const scripts = notRelease.flatMap(([, document]) => valuesOf(document, 'run')).join('\n');
   assert.doesNotMatch(scripts, /npm publish|docker push|git push|git tag|gh release/);
   // The self review only reads the repo and writes pull request comments.
   const self = workflows.find(([name]) => name === 'self-review.yml')[1];
