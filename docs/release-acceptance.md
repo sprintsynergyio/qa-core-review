@@ -54,7 +54,7 @@ On Linux with Node 22.23.5 and npm 10.9.9, after `npm ci`:
 | 2. Tag `v0.1.0` and push the tag; `release.yml` builds the binaries, `SHA256SUMS` and the Docker image, and runs `npm publish` when `NPM_TOKEN` is set | Open (Muhammad). `release.yml` runs only on `v*` tags and checks that the tag matches `package.json` (0.1.0). |
 | 3. Edit the draft GitHub Release: CHANGELOG text, binaries and checksums attached, then publish it | Open (Muhammad) |
 | 4. Verify `npx qa-core-review@0.1.0 --version` on Linux, Windows and macOS, one downloaded binary per OS, and `docker run --rm ghcr.io/sprintsynergyio/qa-core-review:0.1.0 --version` | Open (Muhammad, after the release) |
-| 5. Make the GHCR package public and the repo public | Open (Muhammad) |
+| 5. Make the GHCR package public and the repo public | Repo: already public (checked 2026-11-30). GHCR package: open (Muhammad), it exists only after the first tag |
 | Repo setup: description, topics, homepage, social preview | Open (Muhammad) |
 | Launch posts and website entry | Open (the team, after the release) |
 
@@ -68,7 +68,7 @@ These were not done and are not counted as passed:
 4. Real Cursor and Codex sessions with the files from `init --cursor` and `init --codex` (PR #36).
 5. The demo GIF (PR #39). The README has a placeholder where `docs/images/demo.gif` goes; the steps are in SPEC.md Section 19 and `docs/demo.tape`.
 6. The `NPM_TOKEN` repository secret, and the GHCR permissions for the release workflow (PR #37). Without the secret, `release.yml` publishes nothing to npm and Muhammad runs `npm publish` by hand.
-7. Every publishing step: the tag, the GitHub Release, `npm publish`, the Docker image push (done by `release.yml` on the tag), making the GHCR package and the repo public, and the repo setup.
+7. Every publishing step: the tag, the GitHub Release, `npm publish`, the Docker image push (done by `release.yml` on the tag), making the GHCR package public (the repo is already public), and the repo setup.
 
 ## Known limits in 0.1.0
 
@@ -89,4 +89,4 @@ Run on 2026-11-30 over every file tracked by git on this branch (1,648 files, th
 | Em dashes and en dashes | U+2014 and U+2013 in every tracked file, and `scripts/check-text.mjs` in `npm run lint` | None. A ` -- ` appears only in the suppression comment syntax (`qa-core-review-disable-next-line QCR-W001 -- reason`), where it is code. |
 | Competitions and events | `competition`, `contest`, `hackathon` | Only the rule in CLAUDE.md and the SPEC files that forbids mentioning them |
 
-Commit history (110 commits on `main`): every milestone and fix commit is authored by `SprintSynergy <usman@sprintsynergy.com>`. The merge commits are made by GitHub for Muhammad's account. The first two commits ("Initial commit" and "add the md files", made by hand before Milestone 0) are by Muhammad, and one of them carries a personal email address, which will be public once the repo is. Changing that would need a rewrite of `main`, which is Muhammad's call; it is listed here so that he can decide before the repo goes public.
+Commit history (110 commits on `main`): every milestone and fix commit is authored by `SprintSynergy <usman@sprintsynergy.com>`. The merge commits are made by GitHub for Muhammad's account. The first two commits ("Initial commit" and "add the md files", made by hand before Milestone 0) are by Muhammad, and one of them carries a personal email address. The repo is already public (checked 2026-11-30), so that address is already visible in the history. Changing it would need a rewrite and force-push of `main`, which changes every commit id after it; that is Muhammad's call.
