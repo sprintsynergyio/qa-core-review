@@ -23,7 +23,7 @@ steps:
   - bash: |
       # The target branch is "refs/heads/main" for Azure Repos and "main" for GitHub.
       TARGET="${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}"
-      npx --yes qa-core-review@0.0.0 review --diff "origin/$TARGET" --format pretty,json,sarif,markdown,junit --fail-on error
+      npx --yes qa-core-review@0.1.0 review --diff "origin/$TARGET" --format pretty,json,sarif,markdown,junit --fail-on error
     displayName: qa-core-review
   - task: PublishTestResults@2
     displayName: Publish the findings as test results

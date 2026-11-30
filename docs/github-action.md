@@ -2,7 +2,7 @@
 
 The action reviews the tests a pull request changes and keeps one comment on the pull request up to date with the result. It works in a repo of any language: it sets up Node itself when the runner has none that is new enough, and it never runs your build or your tests.
 
-Status: the action runs the npm package, so it works for other repos once `qa-core-review` is published. Until then it runs only in this repo, from the checkout (see "How this repo uses it").
+The action runs the npm package of its own version: `@v0.1.0` runs `qa-core-review@0.1.0`. This repo runs it from the checkout instead (see "How this repo uses it").
 
 ## Use it
 
@@ -69,7 +69,7 @@ Every input reaches the scripts of the action through an environment variable an
 
 The comment starts with the line `<!-- qa-core-review -->`. On the next run the action looks for a comment that starts with this line and was written by `comment-author`, and updates it. A comment with the same first line by anybody else is never touched. When nothing changed, the comment is left alone.
 
-This is the comment for a small sample project with one bad test, copied from a real run of version 0.0.0 on 2026-11-27:
+This is the comment for a small sample project with one bad test, copied from a real run of version 0.1.0 on 2026-11-30 (`review --stdout markdown`):
 
 ```markdown
 <!-- qa-core-review -->

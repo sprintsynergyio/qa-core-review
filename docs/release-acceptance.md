@@ -1,0 +1,92 @@
+# Release acceptance: 0.1.0
+
+This page records, for version 0.1.0, every item of the release checklist (SPEC.md Section 20) and of the definition of done (SPEC.md Section 22), with its result and the evidence. It was written on 2026-11-30 on the branch `feat/release-0.1.0`, made from `main` at `2d61905` (Milestones 0 to 25 and the fixes in PRs #38 and #40).
+
+Results:
+
+- **Passed**: checked, with the evidence given.
+- **Open**: needs Muhammad. Nothing in this repo can do it, or it is a step only he takes (every publishing step).
+- **At release**: happens when the tag is pushed, after this PR is merged.
+
+Nothing was published, tagged, released or pushed to a registry while preparing 0.1.0. `git tag` is empty on the branch.
+
+## Definition of done for v0.1.0
+
+| Item | Result | Evidence |
+| --- | --- | --- |
+| Milestones 0 to 26 merged | Open (this PR) | Milestones 0 to 25 are merged (PRs #1 to #37 and #39), with the fixes #38 and #40. Milestone 26 is this PR; Muhammad merges it. |
+| CI green on three OSes with Node 22 and 24 | Passed on `main`; this PR: see its checks | `main` at `2d61905`: all 7 jobs green (Test on ubuntu, windows and macos with Node 22 and 24, and the Docker job), run https://github.com/sprintsynergyio/qa-core-review/actions/runs/46470664503. The CI result of this PR is in the PR description. |
+| Coverage at or above the thresholds | Passed | `npm run coverage` on 2026-11-30: lines 99.87% (14611/14629), functions 99.25% (803/809), branches 96.37% (7753/8045). Thresholds: lines 90, functions 90, branches 85. |
+| Eval thresholds met for every Tier 1 language | Passed | `npm run eval` on 2026-11-30: "Eval ok" (error findings precision at least 0.95, warn findings at least 0.85, every error rule recall at least 0.85, in each Tier 1 language). Per language, all rules: TypeScript/JavaScript precision 1.00, recall 0.99; Python 1.00, 0.95; Java 1.00, 0.93. See "Known limits" for what these numbers mean. |
+| Binaries and Docker image pass their smoke tests | Passed in CI; release builds at release | `npm run binary:smoke` runs in CI on ubuntu, windows and macos (Node 22 jobs). Local run on 2026-11-30: `binary smoke ok 0.1.0 qa-core-review-0.1.0-linux-x64` (123.5 MB; `--version`, `--help`, `detect` and `report.json` match npm, `init --ci`, review page, post-edit hook 159 ms and 185 ms in two runs, no Node on `PATH`). The Docker job builds the image and runs `scripts/docker-smoke.mjs` on every CI run. The five release binaries and the multi-arch image are built by `release.yml` when the tag is pushed. |
+| README output copied from real runs | Passed | Every output block in the README and docs names its capture date. The two README blocks that show the version were captured again with 0.1.0 on 2026-11-30, from the packed tarball. The GitHub Action comment in [github-action.md](github-action.md) and the unknown rule id warning in [config.md](config.md) were captured with 0.1.0 on 2026-11-30. |
+| No secrets or client names in the repo | Passed | See "Secret and name scan" below. |
+| Section 20 release steps ready for Muhammad | Passed | The PR of this milestone ends with the release steps, numbered, with exact commands and click paths. |
+
+## Milestone 26 acceptance
+
+| Item | Result | Evidence |
+| --- | --- | --- |
+| `npm publish --dry-run` lists only the intended files; package size noted | Passed | Run on 2026-11-30 with no npm token in the environment; npm printed `Publishing to https://registry.npmjs.org/ with tag latest and public access (dry-run)`. 380 files: `dist/` 348 (232 `.js` and `.d.ts` files and 116 source maps), `grammars/` 7, `templates/` 11, `schemas/` 5, `ui/` 4, `skill/` 1, plus `README.md`, `CHANGELOG.md`, `LICENSE` and `package.json`. No tests, fixtures, evals, example projects, `build-bin`, `.qa-core`, coverage, SPEC files or `.env` files. Package size 906.8 kB, unpacked 6.1 MB. |
+| Install from the packed tarball and the host binary work on all three OSes in CI | Passed on `main`; this PR: see its checks | Every Test job runs `npm run pack:smoke` (packs, installs the tarball in a temp folder and reviews the example projects with it); the Node 22 jobs on ubuntu, windows and macos also run `npm run binary:smoke`. Local run on 2026-11-30: `pack smoke ok 0.1.0 (380 files, 906842 bytes packed, 6097494 bytes unpacked)`. |
+| Nothing is published or tagged; the PR ends with the release steps | Passed | `git tag` is empty. `npm publish` was run only as `--dry-run`. No image was pushed and no release was made. |
+
+## Checks run for this PR
+
+On Linux with Node 22.23.5 and npm 10.9.9, after `npm ci`:
+
+| Command | Result |
+| --- | --- |
+| `npm run build` | ok |
+| `npm test` | 722 tests, 722 pass, 0 fail |
+| `npm run lint` | ok: typecheck, `check-text ok (1642 files)`, `check-links ok`, `support matrix ok (17 rules)` |
+| `npm run coverage` | ok, numbers above |
+| `npm run eval` | ok, numbers above |
+| `npm run pack:smoke` | ok, numbers above |
+| `npm run binary:smoke` | ok, numbers above |
+| `npm publish --dry-run` | ok, a dry run, numbers above |
+
+## Section 20 checklist
+
+| Step | Result |
+| --- | --- |
+| 1. Check out `main` after the merge and run `npm ci && npm test && npm run pack:smoke` | Open (Muhammad, after merge) |
+| 2. Tag `v0.1.0` and push the tag; `release.yml` builds the binaries, `SHA256SUMS` and the Docker image, and runs `npm publish` when `NPM_TOKEN` is set | Open (Muhammad). `release.yml` runs only on `v*` tags and checks that the tag matches `package.json` (0.1.0). |
+| 3. Edit the draft GitHub Release: CHANGELOG text, binaries and checksums attached, then publish it | Open (Muhammad) |
+| 4. Verify `npx qa-core-review@0.1.0 --version` on Linux, Windows and macOS, one downloaded binary per OS, and `docker run --rm ghcr.io/sprintsynergyio/qa-core-review:0.1.0 --version` | Open (Muhammad, after the release) |
+| 5. Make the GHCR package public and the repo public | Open (Muhammad) |
+| Repo setup: description, topics, homepage, social preview | Open (Muhammad) |
+| Launch posts and website entry | Open (the team, after the release) |
+
+## Open items that need Muhammad
+
+These were not done and are not counted as passed:
+
+1. Browser check of the review page, and of Finish and Copy prompt (PRs #32 and #35). The page was tested by its server and API tests and with `--no-open` on a machine with no desktop, not in a real browser.
+2. A run with a real LLM key, `--llm anthropic` or `--llm openai` (PR #33). The provider calls were tested against local fake servers only.
+3. A real Claude Code session with the hooks from `init --claude`, including the `ui` gate of the Stop hook (PRs #34 and #35, and the fix in #38).
+4. Real Cursor and Codex sessions with the files from `init --cursor` and `init --codex` (PR #36).
+5. The demo GIF (PR #39). The README has a placeholder where `docs/images/demo.gif` goes; the steps are in SPEC.md Section 19 and `docs/demo.tape`.
+6. The `NPM_TOKEN` repository secret, and the GHCR permissions for the release workflow (PR #37). Without the secret, `release.yml` publishes nothing to npm and Muhammad runs `npm publish` by hand.
+7. Every publishing step: the tag, the GitHub Release, `npm publish`, the Docker image push (done by `release.yml` on the tag), making the GHCR package and the repo public, and the repo setup.
+
+## Known limits in 0.1.0
+
+- Selectors and sleeps written inside page object methods are not reported by QCR-S001 and QCR-W001. The rules read the test body and its hooks. A page object method is read only to see whether it holds an assertion, so a test that calls it is not reported as having none.
+- QCR-D001 (duplicate test) found 1 of the 4 labelled duplicates in the Java eval corpus and 1 of the 3 in the Python corpus. It is a warn rule, so the recall threshold (for error rules) does not apply, but most copied tests in those two languages are missed today.
+- The public eval numbers are the first-run ones, precision 0.92 and recall 0.93 over all labels, as the README says. The corpus was used afterwards to tune the rules, so the higher numbers that `npm run eval` prints now (precision 1.00, recall 0.96 overall) say less about code the tool has not seen.
+
+## Secret and name scan
+
+Run on 2026-11-30 over every file tracked by git on this branch (1,648 files, this page included), including fixtures, evals and the SPEC files:
+
+| Check | How | Result |
+| --- | --- | --- |
+| Secret files | File names: `.env*`, `*.pem`, `*.key`, `id_rsa*`, `credentials*`, `.npmrc`, `*secret*` | None |
+| Keys and tokens | Patterns: GitHub tokens (`ghp_`, `gho_`, `ghs_`, `github_pat_`), AWS key ids (`AKIA` and 16 characters), private key blocks, Slack tokens, OpenAI and Anthropic keys (`sk-`, `sk-ant-`), npm tokens, Google API keys, JSON Web Tokens, `_authToken` | None. The only matches are the redaction code and its tests, which hold the start of a pattern (for example `-----BEGIN PRIVATE KEY-----` with no key) to prove it is not redacted by mistake, and docs that describe redaction. |
+| Client and company names | A list of the names of SprintSynergy's past and current clients, employers and contacts, kept outside the repo so that this page does not name them, searched as whole words in any case; also company suffixes (Inc, LLC, Ltd, GmbH, Corp) and every URL host and email address in the repo | None. The URL hosts are public sites and tools (SauceDemo, GitHub, npm, the docs of Claude Code, Cursor, Codex, pre-commit, tree-sitter, json-schema.org, OASIS, W3C, Maven), `sprintsynergy.com` and `example.test` hosts. SPEC.md Section 20 names one SprintSynergy team member by first name, for the launch posts; that is not a client or company name. |
+| Other org names | `sprintsynergyhq`, `sprint-synergy`, any case | Only CLAUDE.md, in the rule that forbids them |
+| Em dashes and en dashes | U+2014 and U+2013 in every tracked file, and `scripts/check-text.mjs` in `npm run lint` | None. A ` -- ` appears only in the suppression comment syntax (`qa-core-review-disable-next-line QCR-W001 -- reason`), where it is code. |
+| Competitions and events | `competition`, `contest`, `hackathon` | Only the rule in CLAUDE.md and the SPEC files that forbids mentioning them |
+
+Commit history (110 commits on `main`): every milestone and fix commit is authored by `SprintSynergy <usman@sprintsynergy.com>`. The merge commits are made by GitHub for Muhammad's account. The first two commits ("Initial commit" and "add the md files", made by hand before Milestone 0) are by Muhammad, and one of them carries a personal email address, which will be public once the repo is. Changing that would need a rewrite of `main`, which is Muhammad's call; it is listed here so that he can decide before the repo goes public.

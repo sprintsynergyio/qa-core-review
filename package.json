@@ -1,6 +1,6 @@
 {
   "name": "qa-core-review",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Review AI-written tests before merge, in any language. Flags tests that stay green while checking nothing.",
   "keywords": [
     "testing",

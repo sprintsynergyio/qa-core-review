@@ -14,7 +14,7 @@ pipelines:
             depth: full
           script:
             - git fetch origin "+refs/heads/$BITBUCKET_PR_DESTINATION_BRANCH:refs/remotes/origin/$BITBUCKET_PR_DESTINATION_BRANCH"
-            - npx --yes qa-core-review@0.0.0 review --diff "origin/$BITBUCKET_PR_DESTINATION_BRANCH" --format pretty,json,sarif,markdown,junit --fail-on error
+            - npx --yes qa-core-review@0.1.0 review --diff "origin/$BITBUCKET_PR_DESTINATION_BRANCH" --format pretty,json,sarif,markdown,junit --fail-on error
           after-script:
             # This also runs when the review fails the step.
             - mkdir -p test-results
