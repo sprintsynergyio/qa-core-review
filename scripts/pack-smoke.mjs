@@ -18,7 +18,7 @@ const REQUIRED = ['package/dist/cli.js', 'package/dist/index.js', 'package/dist/
   'package/grammars/javascript.wasm', 'package/grammars/typescript.wasm', 'package/grammars/tsx.wasm', 'package/grammars/python.wasm', 'package/grammars/java.wasm',
   'package/templates/ci/github.yml', 'package/templates/ci/gitlab.yml', 'package/templates/ci/azure.yml', 'package/templates/ci/Jenkinsfile', 'package/templates/ci/bitbucket.yml',
   'package/templates/precommit/pre-commit-config.snippet.yaml', 'package/templates/precommit/husky-pre-commit', 'package/templates/precommit/lefthook.snippet.yml',
-  'package/templates/claude/commands/qa-review.md', 'package/skill/SKILL.md',
+  'package/templates/claude/commands/qa-review.md', 'package/skill/SKILL.md', 'package/templates/cursor/qa-core-review.mdc', 'package/templates/codex/AGENTS.snippet.md',
   'package/README.md', 'package/CHANGELOG.md', 'package/LICENSE'];
 const FORBIDDEN_PREFIXES = ['package/src/', 'package/tests/', 'package/scripts/', 'package/evals/', 'package/example-project/', 'package/fixtures/', 'package/.github/', 'package/node_modules/'];
 const FORBIDDEN_NAMES = ['package/SPEC.md', 'package/SPEC.v1.md', 'package/CLAUDE.md'];

@@ -1,0 +1,10 @@
+{
+  "session_id": "019a7c2e-6b0f-7d51-9a43-5f2a1c8e9b10",
+  "transcript_path": "__HOME__/.codex/sessions/2026/11/30/rollout-sample.jsonl",
+  "cwd": "__ROOT__",
+  "hook_event_name": "Stop",
+  "model": "sample-model",
+  "turn_id": "turn-3",
+  "stop_hook_active": true,
+  "last_assistant_message": "I added the tests for the cart."
+}

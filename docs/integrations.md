@@ -1,6 +1,18 @@
 # Agent and tool integrations
 
-qa-core-review can check tests while an AI agent writes them. This page has the steps for each agent and tool. The hooks go through the same language adapters as `qa-core-review review`, so they work for test files in every supported language.
+qa-core-review can check tests while an AI agent writes them, before a commit, and in CI. This page has the steps for each agent and tool. The hooks go through the same language adapters as `qa-core-review review`, so they work for test files in every supported language.
+
+Agent docs last checked: 2026-11-30, for Claude Code, Cursor and Codex. Each section names the pages it follows.
+
+| Tool | Command | What it sets up |
+| --- | --- | --- |
+| Claude Code | `qa-core-review init --claude` | Post-edit and Stop hooks, the `/qa-review` command, the skill |
+| Cursor | `qa-core-review init --cursor` | A project rule with the test file globs of your languages, and a stop hook |
+| Codex | `qa-core-review init --codex` | A section in `AGENTS.md`; an optional Stop hook you add by hand |
+| Git pre-commit | `qa-core-review init --pre-commit` | The hook entry for the pre-commit framework |
+| CI | `qa-core-review init --ci <provider>` | A pipeline file for GitHub, GitLab, Azure, Jenkins or Bitbucket |
+
+Running `init` again is always safe: it adds nothing that is already there and says "Nothing to do".
 
 ## Claude Code
 
@@ -112,16 +124,156 @@ Type `/qa-review` in Claude Code to ask Claude to run the review on the changed 
 
 ## Cursor
 
-To be written in Milestone 20 (`init --cursor`).
+Cursor docs last checked: 2026-11-30 (project rules at https://cursor.com/docs/context/rules, hooks at https://cursor.com/docs/agent/hooks).
+
+`qa-core-review init --cursor` sets up two things in your project:
+
+- The project rule `.cursor/rules/qa-core-review.mdc`. Its `globs` are the test file globs of the languages found in the project, so Cursor attaches the rule when the agent works on a test file. Its `description` also lets the agent pick the rule on its own. The rule tells the agent to run `npx qa-core-review --diff HEAD` after it writes tests, and to fix the errors without deleting tests or weakening assertions.
+- A `stop` hook in `.cursor/hooks.json`. When the agent finishes, the hook reviews the test files changed since the last commit. With error findings it sends them to the agent as a follow-up message, so the agent goes on and fixes them.
+
+### Set it up
+
+1. Install the tool, as in step 1 for Claude Code above.
+2. In the project folder, run `qa-core-review init --cursor`. A real run (2026-11-30, in a folder with a `package.json` that lists qa-core-review and Playwright, and a `pyproject.toml`):
+
+   ```
+   $ qa-core-review init --cursor
+   Test files of: js (JavaScript, TypeScript), python (Python).
+   Wrote .cursor/rules/qa-core-review.mdc
+   The stop hook runs `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
+   Wrote .cursor/hooks.json
+   Added the stop hook to .cursor/hooks.json: npx --no-install qa-core-review hook cursor-stop
+   ```
+
+   The first line says which languages the globs cover. They come from the detected projects and test files, the same ones `qa-core-review detect` shows. When the config has `include`, the globs are those of `include`. A language with no static rules yet (Tier 3, such as Go) is named on a line of its own and left out, unless a `generic` config entry with `patterns` covers it.
+3. Check the rule. For a Python project the front matter is:
+
+   ```
+   ---
+   description: After you write or edit tests in any language, review them with qa-core-review and fix what it finds
+   globs: **/test_*.py, **/*_test.py, **/tests/**/*.py, **/test/**/*.py
+   alwaysApply: false
+   ---
+   ```
+
+   Cursor reads `globs` as one list separated by commas, so globs such as `**/*.{spec,test}.ts` are written out in full (`**/*.spec.ts, **/*.test.ts`). For a JavaScript and TypeScript project that is a long line.
+4. Check `.cursor/hooks.json`. Hooks that were there before are kept. The tool adds one `stop` entry:
+
+   ```json
+   {
+     "version": 1,
+     "hooks": {
+       "stop": [
+         {
+           "command": "npx --no-install qa-core-review hook cursor-stop",
+           "timeout": 120
+         }
+       ]
+     }
+   }
+   ```
+
+5. Commit `.cursor/rules/qa-core-review.mdc` and `.cursor/hooks.json`.
+6. Open the project in Cursor and ask the agent to write a test. The rule asks it to run the review; when it finishes, the stop hook checks the changed tests and sends any error findings back.
+
+Running `init --cursor` again is safe: it says "Nothing to do" when the rule and the hook are there. When you add a language later, run `init --cursor --force` to write the rule with the new globs. `--force` replaces only the rule. It never changes or removes a hook in `.cursor/hooks.json`. If that file is not valid JSON, `init` changes nothing, exits 2 and says why.
+
+### What the stop hook does
+
+`qa-core-review hook cursor-stop` reads the hook input of Cursor on stdin.
+
+- When `status` is `aborted` or `error`, it does nothing.
+- It reviews the test files changed since the last commit, plus files git does not track yet, in the first folder of `workspace_roots` (or the folder it runs in). This is the same review as the Claude Code Stop hook.
+- With error findings, it prints `{"followup_message":"..."}` and exits 0. The message is the same feedback prompt as for Claude Code. Cursor sends it to the agent as the next user message.
+- With no error finding, it prints nothing.
+- A problem of its own prints one line to stderr and exits 0, so it never blocks the agent.
+
+### Notes from the Cursor docs
+
+- Rules must use the `.mdc` extension. A rule with `alwaysApply: false` and `globs` is applied when a matching file is in the context; its `description` lets the agent choose it otherwise.
+- Project hooks run from the project folder. On Windows the desktop app runs hook commands through PowerShell, where `npx --no-install qa-core-review hook cursor-stop` works as it is.
+- Cursor stops sending follow-up messages from one stop hook after 5 in a row (`loop_limit`, default 5), so the hook cannot loop.
+- The `afterFileEdit` hook gets the edited file, but the docs describe no output that reaches the agent, so qa-core-review does not add one. The rule covers fast feedback after an edit.
 
 ## Codex
 
-To be written in Milestone 20 (`init --codex`).
+Codex docs last checked: 2026-11-30 (AGENTS.md at https://learn.chatgpt.com/docs/agent-configuration/agents-md, hooks at https://learn.chatgpt.com/docs/hooks; the old developers.openai.com links redirect there).
+
+`qa-core-review init --codex` adds a section to `AGENTS.md` in the project folder, or creates the file. Codex reads `AGENTS.md` at the start of a run. The section names the test files of the project and tells Codex to run `npx qa-core-review --diff HEAD` after it writes tests, and to fix the errors without deleting tests or weakening assertions.
+
+### Set it up
+
+1. Install the tool, as in step 1 for Claude Code above.
+2. In the project folder, run `qa-core-review init --codex`. A real run (2026-11-30, same folder as for Cursor, with an `AGENTS.md` that was there before):
+
+   ```
+   $ qa-core-review init --codex
+   Test files of: js (JavaScript, TypeScript), python (Python).
+   Added the qa-core-review section to the end of AGENTS.md
+   ```
+
+3. Check `AGENTS.md`. Your text is kept as it was. The section is at the end, between two marker lines:
+
+   ```markdown
+   <!-- qa-core-review -->
+   ## Test review with qa-core-review
+
+   Test files in this project match `**/test_*.py`, `**/*_test.py`, `**/tests/**/*.py`, `**/test/**/*.py`.
+
+   After you write or edit a test file, and before you finish the task:
+
+   1. Run `npx qa-core-review --diff HEAD` (or `qa-core-review --diff HEAD` if the binary is installed instead). ...
+   ...
+   <!-- /qa-core-review -->
+   ```
+
+4. Commit `AGENTS.md`.
+5. Start Codex in the project and ask it to write a test. It runs the review and fixes what it finds.
+
+Running `init --codex` again is safe: when the `<!-- qa-core-review -->` line is in `AGENTS.md`, nothing changes. `init --codex --force` replaces the text between `<!-- qa-core-review -->` and `<!-- /qa-core-review -->` with the current section (for example after you add a language) and leaves the rest of the file byte for byte as it was. If the end marker was removed, even `--force` changes nothing and says why.
+
+### Optional: a Stop hook for Codex
+
+Codex has hooks. Its Stop hook reads and writes the same JSON as the Claude Code Stop hook (`cwd`, `stop_hook_active`, and `{"decision":"block","reason":"..."}`), so `qa-core-review hook claude-stop` works for Codex as it is. `init --codex` does not write it, because Codex runs a project hook only after you review and trust it. To add it:
+
+1. Create `.codex/hooks.json` in the project (or add to the one you have):
+
+   ```json
+   {
+     "hooks": {
+       "Stop": [
+         {
+           "hooks": [{ "type": "command", "command": "npx --no-install qa-core-review hook claude-stop", "timeout": 120 }]
+         }
+       ]
+     }
+   }
+   ```
+
+   Use `qa-core-review hook claude-stop` if the tool is not in the project's `package.json`.
+2. Start Codex, run `/hooks`, and trust the new hook. Codex skips a project hook until it is trusted, and again after it changes.
+3. When Codex finishes a turn with error findings in the changed tests, the hook returns them as the reason, and Codex continues with them as a new prompt. With `stop_hook_active` true it does nothing, so it cannot loop.
+
+The config key `claude.stopGate` applies to this hook too: `"off"` turns it off. For file edits, the Codex `PostToolUse` hook gets the patch in `tool_input.command` and no file path field, so there is no post-edit hook for Codex.
 
 ## Git pre-commit
 
-See [CI and pre-commit](ci.md#the-pre-commit-framework) for `qa-core-review init --pre-commit`, Husky and Lefthook. The numbered steps move here in Milestone 20.
+The hook reviews the test files of each commit and stops the commit when a finding is an error. Full details, including Husky and Lefthook, are in [CI and pre-commit](ci.md#the-pre-commit-framework).
+
+1. Install the [pre-commit](https://pre-commit.com) framework, if the repo does not use it yet.
+2. In the root of the repo, run `qa-core-review init --pre-commit`. With no `.pre-commit-config.yaml` it writes one (`Wrote .pre-commit-config.yaml`). With one, it adds the hook at the end of `repos:` when that is safe, or prints the lines to add.
+3. Run `pre-commit install` once.
+4. Commit a change to a test file. Files that are not tests are skipped.
+
+Without the framework: in a Node project with Husky, add `npx qa-core-review --staged --fail-on error` to `.husky/pre-commit`. For Lefthook, see [Lefthook](ci.md#lefthook).
 
 ## CI
 
-See [CI and pre-commit](ci.md) for the templates of `qa-core-review init --ci <provider>` and the GitHub Action. The numbered steps move here in Milestone 20.
+The CI templates review the tests a pull request changes and fail the job on errors. Each provider has its own steps in [CI and pre-commit](ci.md).
+
+1. In the root of the repo, run `qa-core-review init --ci <provider>`, with `github`, `gitlab`, `azure`, `jenkins` or `bitbucket`. A file that is already there is not changed: the template is printed for you to copy from.
+2. Commit the file and push it on a branch.
+3. Open a pull request (or merge request) that changes a test file.
+4. Check where the findings show up: a sticky comment and the job summary on GitHub, the test report on GitLab, Azure, Jenkins and Bitbucket.
+
+On GitHub you can also use the action directly; see [GitHub Action](github-action.md).
