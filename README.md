@@ -5,15 +5,18 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/qa-core-review"><img src="https://img.shields.io/npm/v/qa-core-review.svg" alt="npm version" /></a>
   <a href="https://github.com/sprintsynergyio/qa-core-review/actions/workflows/ci.yml"><img src="https://github.com/sprintsynergyio/qa-core-review/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
+  <a href="https://x.com/sprintsynergyhq"><img src="https://img.shields.io/badge/X-@sprintsynergyhq-000000" alt="Follow on X" /></a>
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> · <a href="#supported-languages">Languages</a> · <a href="#what-it-checks">Rules</a> · <a href="#the-review-page">Review page</a> · <a href="#use-with-claude-code-cursor-and-codex">Agents</a> · <a href="#ci">CI</a> · <a href="#config">Config</a> · <a href="#llm-deep-review-and-privacy">LLM and privacy</a>
 </p>
 
+<p align="center">
+  Daily notes on Playwright testing and AI-written test suites: <a href="https://x.com/sprintsynergyhq">@sprintsynergyhq</a>
+</p>
 <!-- Demo GIF: docs/images/demo.gif goes here once it is recorded from docs/demo.tape (see scripts/record-demo.mjs). Use a real recording only. -->
 
 ---
