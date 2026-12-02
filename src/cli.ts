@@ -35,8 +35,6 @@ Usage:
   qa-core-review comment --report <file>     Post or update the review comment of a pull request (GitHub Actions).
   qa-core-review --version | -v              Print the version.
   qa-core-review --help | -h                 Print this help. Also: qa-core-review <command> --help
-
-Status: in development.
 `;
 
 const COMMANDS: Readonly<Record<string, (argv: string[]) => number | Promise<number>>> = { review, ui, rules, explain, adapters, init, hook, comment };

@@ -156,7 +156,13 @@ Each entry under `rules` is keyed by the rule id:
 - `"off"` turns the rule off. Same as `--disable QCR-A004`.
 - A severity sets the level of the rule. A case that a rule reports at a level of its own keeps that level; see [rules.md](rules.md#settings-every-rule-has).
 - `languages` limits the rule to those languages.
-- An entry for a rule id the tool does not know is not an error.
+- An entry for a rule id the tool does not know is not an error. The entry is ignored, the run goes on, and a warning that names the id goes to stderr, so a typo does not go unnoticed. A real run (2026-11-30, version 0.1.0, in a copy of `example-project`) with `"QCR-W009": "off"` under `rules`, a rule id that does not exist:
+
+```text
+$ npx qa-core-review saucedemo-ts/tests/ai-written.spec.ts --quiet
+qa-core-review: warning: qa-core-review.config.json: unknown rule id "QCR-W009" under "rules" is ignored
+Summary: 1 pass, 0 review, 1 fail. 3 errors, 1 warning, 1 info. 0 suppressed.
+```
 
 The rule options:
 

@@ -50,7 +50,7 @@ From the [example projects](example-project/README.md) in this repo, which hold 
 ```text
 $ cd example-project
 $ npx qa-core-review saucedemo-ts/tests/ai-written.spec.ts python/tests/test_checkout.py java/src/test/java/shop/CheckoutIT.java
-qa-core-review 0.0.0 · 3 files · 11 tests · static rules · Java, Python, TypeScript
+qa-core-review 0.1.0 · 3 files · 11 tests · static rules · Java, Python, TypeScript
 
 fail  java/src/test/java/shop/CheckoutIT.java:27  CheckoutIT > checkoutShowsTheTotal
   QCR-W001  warn   32:9  Hard wait of 2000 ms.
@@ -99,7 +99,7 @@ By language: Java 4 tests, Python 5 tests, TypeScript 2 tests.
 Reports: .qa-core/review/report.json
 ```
 
-Copied from a real run on 2026-11-30, in a copy of `example-project`, with the npm package packed from this repo (version 0.0.0, before the first release). The two `...` lines each stand for test blocks left out to keep this short; the summary is that of the whole run. Exit code was 1, because there are error findings.
+Copied from a real run on 2026-11-30, in a copy of `example-project`, with the npm package 0.1.0 packed from this repo before its release. The two `...` lines each stand for test blocks left out to keep this short; the summary is that of the whole run. Exit code was 1, because there are error findings.
 
 Each test gets a verdict: **fail** (at least one error finding), **review** (warnings only) or **pass**. Findings about a whole file, such as a browser that is never closed, are listed after the tests. Every run writes `.qa-core/review/report.json`; `--format sarif,markdown,junit` adds the other formats.
 
@@ -107,7 +107,7 @@ A Python example with `--diff`: after a commit, an AI assistant appends a test t
 
 ```text
 $ npx qa-core-review --diff HEAD
-qa-core-review 0.0.0 · changes since HEAD · 1 file · 1 test · static rules · Python
+qa-core-review 0.1.0 · changes since HEAD · 1 file · 1 test · static rules · Python
 
 fail  tests/test_cart.py:54  test_clear_cart
   QCR-A002  error  58:5  This assertion checks a fixed value, so it gives the same result whatever the code does.
@@ -119,7 +119,7 @@ By language: Python 1 test.
 Reports: .qa-core/review/report.json
 ```
 
-Copied from a real run on 2026-11-30, in a git copy of `example-project/python` with one new test. Exit code was 1.
+Copied from a real run of version 0.1.0 on 2026-11-30, in a git copy of `example-project/python` with one new test. Exit code was 1.
 
 ## Supported languages
 

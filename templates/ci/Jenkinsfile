@@ -12,7 +12,7 @@ pipeline {
       steps {
         // The target branch with its history, so that the tool can compare the branch with its base.
         sh 'git fetch --no-tags origin "+refs/heads/$CHANGE_TARGET:refs/remotes/origin/$CHANGE_TARGET"'
-        sh 'npx --yes qa-core-review@0.0.0 review --diff "origin/$CHANGE_TARGET" --format pretty,json,sarif,markdown,junit --fail-on error'
+        sh 'npx --yes qa-core-review@0.1.0 review --diff "origin/$CHANGE_TARGET" --format pretty,json,sarif,markdown,junit --fail-on error'
       }
       post {
         always {
