@@ -84,7 +84,7 @@ This is the comment for a small sample project with one bad test, copied from a 
 <details>
 <summary>fail: tests/cart.spec.ts:3 adds an item to the cart</summary>
 
-- **QCR-A001** (error), line 3: This test has no assertion, so it passes whatever the code does. Evidence: `adds an item to the cart`. Fix: Add an assertion that checks the result of the action, for example the URL, a visible element or the response body.
+- **QCR-A001** (error), line 3: This test has no assertion, so it passes whatever the code does. Evidence: `adds an item to the cart`. Fix: Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
 - **QCR-W001** (warn), line 6: Hard wait of 3000 ms. Evidence: `page.waitForTimeout(3000)`. Fix: Wait for a condition instead: a web-first assertion, an explicit wait (WebDriverWait, waitForResponse) or a polling helper. For timing failures that come and go, see qa-core-flaky.
 
 </details>

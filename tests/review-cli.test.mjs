@@ -44,7 +44,7 @@ test('review on the js-basic fixture writes a valid report.json and prints the t
     'fail  fixtures/projects/js-basic/tests/checkout.spec.ts:11  Checkout > opens the cart page',
     '  QCR-A001  error  11:3  This test has no assertion, so it passes whatever the code does.',
     '    Evidence: opens the cart page',
-    '    Fix: Add an assertion that checks the result of the action, for example the URL, a visible element or the response body.',
+    '    Fix: Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.',
     '  QCR-W001  warn   14:11  Hard wait of 2000 ms.',
     '    Evidence: page.waitForTimeout(2000)',
     '    Fix: Wait for a condition instead: a web-first assertion, an explicit wait (WebDriverWait, waitForResponse) or a polling helper. For timing failures that come and go, see qa-core-flaky.', '',

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Review page: the header counts and the "N of M tests decided" line count tests only, so they match the terminal summary. The items that stand for a whole file are counted apart ("0 of 3 file-level items decided"). They still appear in the list, can be decided, and still take part in the outcome rule.
+- `QCR-A001` no-assertion: the fix no longer names only web results (the URL, a visible element). It now reads "Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.", which fits unit, API and UI tests.
+- Feedback prompt: the counts line says who put each test in each section: "rejected 5 (2 by the reviewer, 3 not decided with open errors), comments 5 (5 not decided with open warnings only), not decided with nothing to fix 5". The numbers add up to the tests plus the file-level items. In the Claude Code Stop hook's "report" mode the line reads "Rejected 4 (with errors), comments 2 (with warnings only), no findings 3".
+- `detect`: a `package.json` script that runs `node --test` now shows the `node-test` runner. A project whose manifests name no framework now says "no framework named in the manifests, so the runner of each test file is read from the file itself" instead of "no framework found", because the review still finds each file's runner from its imports.
+
 ## 0.1.0 (date set when tagged)
 
 The first release. qa-core-review reads test files without running them and flags tests that stay green while checking nothing: no assertion, a check that cannot fail, a hard wait, a swallowed failure, a focused or skipped test, a brittle selector, a mock of the code under test, missing cleanup and copied tests.

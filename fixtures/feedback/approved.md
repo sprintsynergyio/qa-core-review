@@ -1,7 +1,7 @@
 # Test review feedback from qa-core-review
 
 Outcome: APPROVED
-Reviewed: 9 tests and 1 file-level item in 3 files. Approved 3, rejected 0, comment only 3, not decided 4.
+Reviewed: 9 tests and 1 file-level item in 3 files. Approved 3, rejected 0, comments 3 (2 commented by the reviewer, 1 not decided with open warnings only), not decided with nothing to fix 4.
 
 ## Comments (change only if you agree)
 

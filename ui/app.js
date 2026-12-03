@@ -39,14 +39,31 @@ export function buildItems(report, session) {
 
 export const decisionOf = (session, id) => session.tests[id]?.decision ?? 'pending';
 
-/** The numbers of the header. */
+/**
+ * The numbers of the header. The verdicts and `total` count tests only, as the terminal summary
+ * does. The items that stand for a whole file are counted apart, in `fileItems`.
+ */
 export function countsOf(items, session) {
-  const counts = { fail: 0, review: 0, pass: 0, total: items.length, decided: 0 };
+  const counts = { fail: 0, review: 0, pass: 0, total: 0, decided: 0, fileItems: 0, fileItemsDecided: 0 };
   for (const item of items) {
+    const decided = decisionOf(session, item.id) !== 'pending';
+    if (item.kind === 'file') {
+      counts.fileItems += 1;
+      if (decided) counts.fileItemsDecided += 1;
+      continue;
+    }
     counts[item.verdict] += 1;
-    if (decisionOf(session, item.id) !== 'pending') counts.decided += 1;
+    counts.total += 1;
+    if (decided) counts.decided += 1;
   }
   return counts;
+}
+
+/** The progress line of the header: "4 of 9 tests decided", and the file-level items apart when there are some. */
+export function progressText(counts) {
+  const tests = `${counts.decided} of ${counts.total} ${counts.total === 1 ? 'test' : 'tests'} decided`;
+  if (counts.fileItems === 0) return tests;
+  return `${tests} · ${counts.fileItemsDecided} of ${counts.fileItems} file-level ${counts.fileItems === 1 ? 'item' : 'items'} decided`;
 }
 
 /** The items a filter chip and a language leave in the list. */
@@ -211,7 +228,7 @@ function startPage() {
     byId('counts').replaceChildren(
       el('span', { class: 'badge fail', text: `Fail ${counts.fail}` }), ' ', el('span', { class: 'badge review', text: `Review ${counts.review}` }), ' ', el('span', { class: 'badge pass', text: `Pass ${counts.pass}` }),
     );
-    byId('progress').textContent = `${counts.decided} of ${counts.total} tests decided`;
+    byId('progress').textContent = progressText(counts);
     byId('approve-passing').disabled = state.finished;
     byId('finish').disabled = state.finished;
     byId('chips').replaceChildren(...CHIPS.map((chip) => el('button', { type: 'button', class: 'chip', text: chip, 'aria-pressed': String(state.chip === chip), onclick: () => {

@@ -59,15 +59,24 @@ export function rulesSession(report: Report): ReviewSession {
   return session;
 }
 
-interface Listed { heading: string; comment: string; lines: string[] }
+interface Listed { heading: string; comment: string; lines: string[]; commented: boolean }
+
+/** "rejected 5 (2 by the reviewer, 3 not decided with open errors)": a count, with the parts that are not zero. */
+const withParts = (label: string, parts: Array<[number, string]>): string => {
+  const total = parts.reduce((sum, [n]) => sum + n, 0);
+  const shown = parts.filter(([n]) => n > 0).map(([n, what]) => `${n} ${what}`);
+  return shown.length === 0 ? `${label} ${total}` : `${label} ${total} (${shown.join(', ')})`;
+};
 
 /**
  * The prompt of SPEC.md Section 13.4 for a report and the decisions on it.
  *
- * - "Rejected": tests the reviewer rejected, and tests that are not approved and still have an
+ * - "Rejected": tests the reviewer rejected, and tests that are not decided and still have an
  *   error finding that is not dismissed (the outcome rule of Section 13.3 counts those too).
- * - "Comments": the other tests that are not approved and have a reviewer comment or an open
- *   error or warning.
+ * - "Comments": the other tests that are not decided and have a reviewer comment or an open
+ *   warning.
+ * - The counts line says how many of each section the reviewer put there and how many the tool
+ *   added, and the counts add up to the tests and file-level items.
  * - Approved tests appear only in the count. Dismissed findings are left out, and so are info
  *   findings that nobody commented on.
  */
@@ -86,12 +95,21 @@ export function feedbackPrompt(report: Report, session: ReviewSession, options: 
     const entry = session.tests[item.id];
     const test = item.kind === 'test' ? tests.get(item.id) : undefined;
     const where = test ? `${test.location.file}:${test.location.startLine} "${clip(oneLine(test.fullTitle), 160)}"` : item.file;
-    const lines = item.findings
+    const shown = item.findings
       .map((finding) => ({ finding, saved: entry?.findings[finding.id] }))
-      .filter(({ finding, saved }) => saved?.dismissed !== true && (finding.severity !== 'info' || (saved?.comment ?? '').trim() !== ''))
-      .map(({ finding, saved }) => findingLine(finding, saved?.comment ?? ''));
-    return { heading: `### ${where}${idiom(results.get(item.file))}`, comment: entry?.comment ?? '', lines };
+      .filter(({ finding, saved }) => saved?.dismissed !== true && (finding.severity !== 'info' || (saved?.comment ?? '').trim() !== ''));
+    const comment = entry?.comment ?? '';
+    return {
+      heading: `### ${where}${idiom(results.get(item.file))}`,
+      comment,
+      lines: shown.map(({ finding, saved }) => findingLine(finding, saved?.comment ?? '')),
+      commented: comment.trim() !== '' || shown.some(({ saved }) => (saved?.comment ?? '').trim() !== ''),
+    };
   };
+  // Who put each listed item there: the reviewer (a rejection or a comment), or the tool (an error
+  // or a warning that nobody decided on). The counts line says both, so it adds up.
+  let rejectedByReviewer = 0;
+  let commentedByReviewer = 0;
   for (const item of items) {
     const entry = session.tests[item.id];
     if (entry?.decision === 'approved') {
@@ -100,8 +118,15 @@ export function feedbackPrompt(report: Report, session: ReviewSession, options: 
     }
     const openError = item.findings.some((finding) => finding.severity === 'error' && entry?.findings[finding.id]?.dismissed !== true);
     const listed = list(item);
-    if (entry?.decision === 'rejected' || openError) rejected.push(listed);
-    else if (listed.comment.trim() !== '' || listed.lines.length > 0) comments.push(listed);
+    if (entry?.decision === 'rejected') {
+      rejectedByReviewer += 1;
+      rejected.push(listed);
+    } else if (openError) {
+      rejected.push(listed);
+    } else if (listed.commented || listed.lines.length > 0) {
+      if (listed.commented) commentedByReviewer += 1;
+      comments.push(listed);
+    }
   }
 
   const files = report.summary.files;
@@ -109,13 +134,16 @@ export function feedbackPrompt(report: Report, session: ReviewSession, options: 
   if (byRules) {
     const testCount = report.summary.tests;
     const passed = report.files.flatMap((result) => result.tests).filter((test) => test.verdict === 'pass').length;
-    out.push(`Reviewed: ${count(testCount, 'test')} in ${files} changed ${files === 1 ? 'file' : 'files'}, by the static rules. Rejected ${rejected.length}, comment only ${comments.length}, no findings ${passed}.`);
+    // With no reviewer, Rejected holds the items with errors and Comments the ones with warnings only.
+    out.push(`Reviewed: ${count(testCount, 'test')} in ${files} changed ${files === 1 ? 'file' : 'files'}, by the static rules. Rejected ${rejected.length} (with errors), comments ${comments.length} (with warnings only), no findings ${passed}.`);
   } else {
     const wholeFiles = items.filter((item) => item.kind === 'file').length;
     const reviewed = `${count(items.length - wholeFiles, 'test')}${wholeFiles > 0 ? ` and ${count(wholeFiles, 'file-level item')}` : ''}`;
-    // Tests that are not decided and that the prompt does not list: counted only when there are some, so the numbers add up.
+    // Items nobody decided and that the prompt does not list: counted only when there are some, so the numbers add up.
     const undecided = items.length - approved - rejected.length - comments.length;
-    out.push(`Reviewed: ${reviewed} in ${count(files, 'file')}. Approved ${approved}, rejected ${rejected.length}, comment only ${comments.length}${undecided > 0 ? `, not decided ${undecided}` : ''}.`);
+    const rejectedCount = withParts('rejected', [[rejectedByReviewer, 'by the reviewer'], [rejected.length - rejectedByReviewer, 'not decided with open errors']]);
+    const commentCount = withParts('comments', [[commentedByReviewer, 'commented by the reviewer'], [comments.length - commentedByReviewer, 'not decided with open warnings only']]);
+    out.push(`Reviewed: ${reviewed} in ${count(files, 'file')}. Approved ${approved}, ${rejectedCount}, ${commentCount}${undecided > 0 ? `, not decided with nothing to fix ${undecided}` : ''}.`);
   }
   out.push('');
   if (outcome === 'changes-requested') {

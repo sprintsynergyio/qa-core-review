@@ -151,6 +151,8 @@ The first rule that matches wins:
 
 A Jest file and a Playwright file in the same project each get their own runner.
 
+The project's frameworks, which `detect` prints, come from its manifests only: the dependency names in `package.json`, the runner config files, and for node:test, which is built into Node and has no package, a `package.json` script that runs `node --test`. When the manifests name no framework, `detect` says so, and each test file still gets its runner from rules 2 to 4.
+
 ### Assertions
 
 An assertion is a chain that starts at `expect(...)` (also `expect.soft`, `expect.poll`, `expect.element`), `assert(...)` or `assert.method(...)`, a Chai `should`, a Cypress `.should('chainer')` or `.and('chainer')`, `sinon.assert`, a supertest `.expect(...)` inside a request chain (kind `status` when the first argument is a status code), or a call that fails the test (`expect.fail()`, `assert.fail()`, `fail()`, a `throw` in the test's own flow). A Cypress chain that ends with `.contains(...)` counts when it is the last command of the test.

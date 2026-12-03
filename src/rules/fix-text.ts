@@ -24,7 +24,7 @@ const SELECTOR_FIX = 'Prefer role, label or test id selectors. For Playwright su
 const BASE: Readonly<Record<string, Entry>> = {
   'QCR-A001': {
     title: 'A test with no assertion',
-    fix: 'Add an assertion that checks the result of the action, for example the URL, a visible element or the response body.',
+    fix: 'Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.',
     examples: { js: {
       bad: "test('user can log in', async ({ page }) => {\n  await page.goto('https://www.saucedemo.com');\n  await page.getByRole('button', { name: 'Login' }).click();\n});",
       good: "test('user can log in', async ({ page }) => {\n  await page.goto('https://www.saucedemo.com');\n  await page.getByRole('button', { name: 'Login' }).click();\n  await expect(page).toHaveURL(/inventory\\.html/);\n});",

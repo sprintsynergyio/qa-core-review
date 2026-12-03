@@ -824,7 +824,7 @@ void createsOrder() {
         .then().statusCode(201).body("status", equalTo("NEW"));
 }
 ```
-Fix text: "Add an assertion that checks the result of the action, for example the URL, a visible element or the response body."
+Fix text: "Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element."
 
 ### 10.3 QCR-A002 `trivial-assertion` (error)
 
@@ -1445,7 +1445,7 @@ Write `session.json` on every change, so a page refresh keeps state. If a sessio
 
 ### 13.3 Screens
 
-1. **Header and sidebar.** Header: tool name, counts (fail, review, pass), progress "4 of 9 tests decided", buttons **Approve all passing** and **Finish**. Sidebar: tests grouped by language, then file (a language filter appears when there is more than one), each with a verdict badge (text plus color), a decision icon (pending, approved, rejected), and filter chips: All, Fail, Review, Pass, Undecided.
+1. **Header and sidebar.** Header: tool name, counts (fail, review, pass), progress "4 of 9 tests decided" (tests only, as in the terminal summary; items that stand for a whole file are counted apart: "· 0 of 3 file-level items decided"), buttons **Approve all passing** and **Finish**. Sidebar: tests grouped by language, then file (a language filter appears when there is more than one), each with a verdict badge (text plus color), a decision icon (pending, approved, rejected), and filter chips: All, Fail, Review, Pass, Undecided.
 2. **Test view (main panel).** Full title and `file:line`. The test's source with line numbers in monospace, with simple highlighting for keywords, strings and comments (a small tokenizer in `ui/highlight.js` with a keyword, comment and string table per language: JS/TS, Python, Java, C#, Go, Ruby, Kotlin, PHP, Robot, Gherkin, plus a plain fallback; no library). Each finding is an inline annotation box under its line: severity badge, rule id (link to docs), message, evidence, fix, a collapsible good example, a **Dismiss** toggle ("not a problem here") and a comment box. Below the code: a test comment box and three buttons: **Approve** (key A), **Reject** (key R), **Comment only** (key C, keeps decision pending but includes the comment). Keys J and K move to the next and previous test, `/` focuses the comment box. Files with `parseStatus: 'llm-only'` and no test boundaries are shown as one item covering the whole file.
 3. **Finish dialog.** Shows the outcome, the generated prompt in a read-only textarea, a **Copy prompt** button, and the saved path `.qa-core/review/feedback.md`.
 
@@ -1459,7 +1459,7 @@ Accessibility: real `<button>` elements, visible focus ring, color never the onl
 # Test review feedback from qa-core-review
 
 Outcome: CHANGES REQUESTED
-Reviewed: 9 tests in 3 files. Approved 5, rejected 2, comment only 2.
+Reviewed: 9 tests in 3 files. Approved 5, rejected 2 (2 by the reviewer), comments 2 (2 commented by the reviewer).
 
 Please fix the rejected tests below. Keep approved tests unchanged. Do not delete a test to make it pass, and do not weaken an assertion. After the fix, every test must still be able to fail when the feature is broken.
 
@@ -1481,7 +1481,7 @@ Reviewer comment: Use the cart badge test id.
 When done, run `npx qa-core-review --diff HEAD` and make sure it reports no errors.
 ```
 
-With outcome approved, the first line after the heading is `Outcome: APPROVED` and only the Comments and General sections appear. Dismissed findings are left out. Approved tests appear only in the count. The prompt names each file's language and framework in its heading line (for example `### tests/test_cart.py:8 "test_total" (Python, pytest)`) so the agent fixes it in the right idiom. Write the prompt to `.qa-core/review/feedback.md` and return it from `/api/finish`.
+The counts line says, for each section, how many the reviewer put there and how many the tool added (`rejected 5 (2 by the reviewer, 3 not decided with open errors)`, `comments 5 (5 not decided with open warnings only)`), and ends with `not decided with nothing to fix N` for the items that are not listed, so the numbers add up to the tests plus the file-level items. With outcome approved, the first line after the heading is `Outcome: APPROVED` and only the Comments and General sections appear. Dismissed findings are left out. Approved tests appear only in the count. The prompt names each file's language and framework in its heading line (for example `### tests/test_cart.py:8 "test_total" (Python, pytest)`) so the agent fixes it in the right idiom. Write the prompt to `.qa-core/review/feedback.md` and return it from `/api/finish`.
 
 ---
 

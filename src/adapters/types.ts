@@ -13,11 +13,13 @@ export type { SyntaxTree, TreeSitterService } from '../parse/treesitter.js';
 /**
  * How a framework shows up in a project. `file` is a manifest or config file name, or a glob
  * (`package.json`, `pom.xml`, `playwright.config.*`). With `contains`, the file must mention
- * that dependency name. Without it, the file being there is the marker.
+ * that dependency name. With `runs`, a script of the file must run that command (`node --test`
+ * in the `scripts` of a package.json). Without either, the file being there is the marker.
  */
 export interface ProjectMarker {
   file: string;
   contains?: string;
+  runs?: string;
 }
 
 export interface FrameworkDescriptor {

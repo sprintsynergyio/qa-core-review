@@ -220,13 +220,13 @@ Copied from a real run on 2026-11-30 in a copy of `example-project`. `--no-open`
 - Decide per test: **Approve** (key A), **Reject** (key R) or **Comment only** (key C). J and K move to the next and the previous test. **Approve all passing** approves every undecided test that has a pass verdict.
 - **Finish** shows the outcome and the feedback prompt, with a **Copy prompt** button, and saves the prompt to `.qa-core/review/feedback.md`. The outcome is "changes requested" when you rejected a test, or when a test you did not approve still has an error finding you did not dismiss.
 
-Paste the prompt into your agent. This is part of the prompt from a real session on 2026-11-30, made through the page's API on two of the example files: the TypeScript test was rejected with a comment, and two passing tests were approved.
+Paste the prompt into your agent. This is part of the prompt from a real session on 2026-12-03, made through the page's API on two of the example files: the TypeScript test was rejected with a comment, and two passing tests were approved.
 
 ```markdown
 # Test review feedback from qa-core-review
 
 Outcome: CHANGES REQUESTED
-Reviewed: 7 tests and 1 file-level item in 2 files. Approved 2, rejected 3, comment only 2, not decided 1.
+Reviewed: 7 tests and 1 file-level item in 2 files. Approved 2, rejected 3 (1 by the reviewer, 2 not decided with open errors), comments 2 (2 not decided with open warnings only), not decided with nothing to fix 1.
 
 Please fix the rejected tests below. Keep approved tests unchanged. Do not delete a test to make it pass, and do not weaken an assertion. After the fix, every test must still be able to fail when the feature is broken.
 

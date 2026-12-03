@@ -145,7 +145,7 @@ test('user can log in', async ({ page }) => {
 });
 ```
 
-Fix: Add an assertion that checks the result of the action, for example the URL, a visible element or the response body.
+Fix: Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
 
 In Python:
 

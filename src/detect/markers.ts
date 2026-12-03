@@ -18,6 +18,8 @@ export interface MarkerRules {
    * (the dependency maps of `package.json`). Null means: search the text for the name instead.
    */
   dependencyNames?(file: string, text: string): string[] | null;
+  /** The commands of the scripts declared in a manifest (the `scripts` of a `package.json`), for `runs` markers. */
+  scriptCommands?(file: string, text: string): string[];
 }
 
 const MAX_MANIFEST_BYTES = 512 * 1024;
@@ -27,6 +29,22 @@ const NAME_CHAR = 'A-Za-z0-9_';
 function textHasName(text: string, name: string): boolean {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(^|[^${NAME_CHAR}@/.-])${escaped}($|[^${NAME_CHAR}.-])`, 'm').test(text);
+}
+
+/**
+ * True when one of the commands runs `command`: its words appear in order as whole words of one
+ * command, with other words allowed between them. `node --test` matches `node --test`,
+ * `node --import tsx --test` and `npm run build && c8 node --test "tests/**"`, but not
+ * `nodemon --test` or `node --test-reporter=spec`.
+ */
+function scriptRuns(scripts: string[], command: string): boolean {
+  const wanted = command.split(/\s+/);
+  return scripts.some((script) => script.split(/&&|\|\||[;|]/).some((part) => {
+    const words = part.trim().split(/\s+/);
+    let at = 0;
+    for (const word of words) if (at < wanted.length && word === wanted[at]) at += 1;
+    return at === wanted.length;
+  }));
 }
 
 /** A marker name that ends in '/' is a prefix: '@wdio/' matches '@wdio/cli'. */
@@ -50,11 +68,16 @@ export function detectFromMarkers(
 
   const hasMarker = (marker: ProjectMarker): string | null => {
     for (const file of found(marker.file)) {
-      if (marker.contains === undefined) return file;
+      if (marker.contains === undefined && marker.runs === undefined) return file;
       const text = read(file);
       if (text === null) continue;
+      if (marker.runs !== undefined) {
+        if (scriptRuns(rules.scriptCommands?.(file, text) ?? [], marker.runs)) return `${file}: ${marker.runs}`;
+        continue;
+      }
+      const name = marker.contains!;
       const names = rules.dependencyNames?.(file, text) ?? null;
-      if (names ? listHasName(names, marker.contains) : textHasName(text, marker.contains)) return `${file}: ${marker.contains}`;
+      if (names ? listHasName(names, name) : textHasName(text, name)) return `${file}: ${name}`;
     }
     return null;
   };
