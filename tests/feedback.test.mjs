@@ -95,7 +95,7 @@ test('the static rules alone reject the tests with errors and leave the rest pen
     'opens the cart': 'pending', test_total: 'rejected', test_empty_cart_total_is_zero: 'pending', test_rejects_negative_price: 'rejected',
   });
   const prompt = feedbackPrompt(report, session, { by: 'rules', command: 'qa-core-review' });
-  assert.match(prompt, /^# Test review feedback from qa-core-review\n\nOutcome: CHANGES REQUESTED\nReviewed: 9 tests in 3 changed files, by the static rules\. Rejected 4, comment only 2, no findings 3\.\n\nPlease fix the rejected tests below\. Keep the other tests unchanged\./);
+  assert.match(prompt, /^# Test review feedback from qa-core-review\n\nOutcome: CHANGES REQUESTED\nReviewed: 9 tests in 3 changed files, by the static rules\. Rejected 4 \(with errors\), comments 2 \(with warnings only\), no findings 3\.\n\nPlease fix the rejected tests below\. Keep the other tests unchanged\./);
 });
 
 test('the outcome rule: each case of SPEC.md Section 13.3', async (t) => {
@@ -147,7 +147,7 @@ test('the outcome rule: each case of SPEC.md Section 13.3', async (t) => {
   }
   const fileSession = sessionWith(approveAllErrors, withFileError);
   assert.match(feedbackPrompt(withFileError, fileSession), /\n## Rejected\n\n### tests\/cart\.spec\.ts \(TypeScript, playwright\)\n- QCR-N001 \(line 3\): /);
-  assert.match(feedbackPrompt(withFileError, fileSession), /\nReviewed: 9 tests and 1 file-level item in 3 files\. Approved 4, rejected 1, comment only 2, not decided 3\.\n/);
+  assert.match(feedbackPrompt(withFileError, fileSession), /\nReviewed: 9 tests and 1 file-level item in 3 files\. Approved 4, rejected 1 \(1 not decided with open errors\), comments 2 \(2 not decided with open warnings only\), not decided with nothing to fix 3\.\n/);
 });
 
 test('long lists are cut with a line that says how many more there are, and one test or file is counted in the singular', () => {
@@ -158,5 +158,5 @@ test('long lists are cut with a line that says how many more there are, and one 
   assert.doesNotMatch(prompt, /## Comments/);
   const one = { ...report, files: [report.files[2]], findings: report.findings.filter((entry) => entry.location.file === 'tests/test_cart.py'), summary: { ...report.summary, files: 1 } };
   const single = { ...one, files: [{ ...one.files[0], tests: one.files[0].tests.slice(0, 1) }], findings: one.findings.filter((entry) => entry.testId === tests.test_total.id) };
-  assert.match(feedbackPrompt(single, newSession(single)), /\nReviewed: 1 test in 1 file\. Approved 0, rejected 1, comment only 0\.\n/);
+  assert.match(feedbackPrompt(single, newSession(single)), /\nReviewed: 1 test in 1 file\. Approved 0, rejected 1 \(1 not decided with open errors\), comments 0\.\n/);
 });

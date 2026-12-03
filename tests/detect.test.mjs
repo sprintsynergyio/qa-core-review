@@ -33,6 +33,22 @@ test('JS: every runner is found from package.json dependencies', () => {
   assert.deepEqual(detectIn('js', { 'package.json': pkg({ jest: '29', '@playwright/test': '1' }) })[0], ['playwright', 'jest']);
 });
 
+test('JS: node:test is found from a package.json script that runs node --test', () => {
+  const scripts = (test) => JSON.stringify({ name: 'x', type: 'module', scripts: { test } });
+  for (const command of ['node --test', 'node --test "tests/**/*.test.mjs"', 'npm run build && node --test tests/', 'node --import tsx --test', 'c8 node --test-reporter=spec --test']) {
+    assert.deepEqual(detectIn('js', { 'package.json': scripts(command) }), [['node-test'], ['package.json: node --test'], false], command);
+  }
+  for (const command of ['nodemon --test', 'node --test-reporter=spec index.js', 'node server.js; echo --test', 'jest --test']) {
+    assert.deepEqual(detectIn('js', { 'package.json': scripts(command) })[0], [], command);
+  }
+  // Scripts that are not commands, and a package.json that is not an object, name nothing.
+  assert.deepEqual(detectIn('js', { 'package.json': JSON.stringify({ scripts: { test: ['node', '--test'] } }) })[0], []);
+  assert.deepEqual(detectIn('js', { 'package.json': JSON.stringify({ scripts: 'node --test' }) })[0], []);
+  assert.deepEqual(detectIn('js', { 'package.json': 'null' }), [[], ['package.json'], false]);
+  // A dependency and a script together give both runners.
+  assert.deepEqual(detectIn('js', { 'package.json': JSON.stringify({ scripts: { test: 'node --test' }, devDependencies: { vitest: '3' } }) })[0], ['vitest', 'node-test']);
+});
+
 test('JS: only real dependency names count, and a broken package.json declares nothing', () => {
   const noise = JSON.stringify({ name: 'x', scripts: { test: 'jest && mocha' }, keywords: ['vitest'], devDependencies: { '@types/mocha': '10', 'ts-jest': '29', 'eslint-plugin-cypress': '3' } });
   assert.deepEqual(detectIn('js', { 'package.json': noise }), [[], ['package.json'], false]);
@@ -143,7 +159,7 @@ for (const [name, expected] of Object.entries(EXPECTED)) {
     assert.ok(ran.stdout.includes(`Config: ${expected.config ?? 'none (defaults)'}\n`));
     assert.ok(ran.stdout.includes(`Projects (${expected.projects.length})\n`));
     for (const [dir, adapter, frameworks, evidence, testFiles] of expected.projects) {
-      const block = [`  ${dir}  [${adapter}]  ${frameworks.join(', ') || 'no framework found'}`, ...evidence.map((line) => `      ${line}`), `      ${testFiles} test file${testFiles === 1 ? '' : 's'}`];
+      const block = [`  ${dir}  [${adapter}]  ${frameworks.join(', ') || 'no framework named in the manifests, so the runner of each test file is read from the file itself'}`, ...evidence.map((line) => `      ${line}`), `      ${testFiles} test file${testFiles === 1 ? '' : 's'}`];
       assert.ok(ran.stdout.includes(`${block.join('\n')}\n`), `missing block for ${dir}:\n${ran.stdout}`);
     }
     for (const [id, tier, count] of expected.adapters) assert.match(ran.stdout, new RegExp(`^  ${id}  Tier ${tier}  ${count}  `, 'm'));

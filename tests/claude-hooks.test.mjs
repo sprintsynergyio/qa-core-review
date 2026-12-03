@@ -167,7 +167,7 @@ test('stop: with error findings in changed tests it prints {"decision":"block","
   assert.deepEqual(Object.keys(output), ['decision', 'reason']);
   assert.equal(output.decision, 'block');
   const reason = output.reason;
-  assert.match(reason, /^# Test review feedback from qa-core-review\n\nOutcome: CHANGES REQUESTED\nReviewed: \d+ tests in 4 changed files, by the static rules\. Rejected 4, comment only 1, no findings \d+\.\n\nPlease fix the rejected tests below\./);
+  assert.match(reason, /^# Test review feedback from qa-core-review\n\nOutcome: CHANGES REQUESTED\nReviewed: \d+ tests in 4 changed files, by the static rules\. Rejected 4 \(with errors\), comments 1 \(with warnings only\), no findings \d+\.\n\nPlease fix the rejected tests below\./);
   assert.match(reason, /\n## Rejected\n\n### src\/test\/java\/shop\/CartTest\.java:6 "CartTest > total" \(Java, junit5\)\n- QCR-A001 \(line 6\): This test has no assertion, so it passes whatever the code does\. Fix: add an assertion/);
   assert.match(reason, /\n### tests\/cart\.spec\.ts:3 "adds an item" \(TypeScript, playwright\)\n- QCR-A003 \(line 5\): /);
   assert.match(reason, /\n### tests\/test_cart\.py:5 "test_total" \(Python, pytest\)\n- QCR-A001 \(line 5\)/);
@@ -244,5 +244,5 @@ test('the Stop prompt lists at most 30 tests or files, puts file findings under 
   assert.doesNotMatch(prompt, /Problem 98/);
   // Only warnings: the outcome is approved and there is nothing to reject.
   const approved = stopPrompt({ ...report, findings: [finding(99, 'warn', null)] }, 'qa-core-review');
-  assert.match(approved, /^# Test review feedback from qa-core-review\n\nOutcome: APPROVED\nReviewed: 40 tests in 1 changed file, by the static rules\. Rejected 0, comment only 1, no findings 0\.\n\n## Comments \(change only if you agree\)\n\n### tests\/test_many\.py \(Scala\)\n- QCR-W001 \(line 100\): Problem 99\. Fix: use a check\.\n/);
+  assert.match(approved, /^# Test review feedback from qa-core-review\n\nOutcome: APPROVED\nReviewed: 40 tests in 1 changed file, by the static rules\. Rejected 0 \(with errors\), comments 1 \(with warnings only\), no findings 0\.\n\n## Comments \(change only if you agree\)\n\n### tests\/test_many\.py \(Scala\)\n- QCR-W001 \(line 100\): Problem 99\. Fix: use a check\.\n/);
 });

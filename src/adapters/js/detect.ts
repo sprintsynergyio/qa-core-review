@@ -19,18 +19,31 @@ const frameworks: FrameworkDescriptor[] = [
     projectMarkers: [{ file: PKG, contains: 'webdriverio' }, { file: PKG, contains: '@wdio/' }, { file: 'wdio.conf.*' }],
     fileMarkers: ['@wdio/globals', 'browser.$'],
   },
-  { id: 'node-test', role: 'runner', displayName: 'node:test', projectMarkers: [], fileMarkers: ['node:test'] },
+  // node:test is built into Node, so no dependency names it. A script that runs `node --test` does.
+  { id: 'node-test', role: 'runner', displayName: 'node:test', projectMarkers: [{ file: PKG, runs: 'node --test' }], fileMarkers: ['node:test'] },
 ];
+
+/** A parsed package.json, or null for another file. One that cannot be parsed declares nothing. */
+function readPackage(file: string, text: string): { dependencies?: object; devDependencies?: object; scripts?: unknown } | null {
+  if (file !== PKG) return null;
+  try {
+    const pkg: unknown = JSON.parse(text);
+    return typeof pkg === 'object' && pkg !== null ? pkg : {};
+  } catch {
+    return {};
+  }
+}
 
 /** The names under `dependencies` and `devDependencies` of a package.json. */
 function dependencyNames(file: string, text: string): string[] | null {
-  if (file !== PKG) return null;
-  try {
-    const pkg = JSON.parse(text) as { dependencies?: object; devDependencies?: object };
-    return [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {})];
-  } catch {
-    return []; // a package.json that cannot be parsed declares nothing
-  }
+  const pkg = readPackage(file, text);
+  return pkg && [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {})];
+}
+
+/** The commands under `scripts` of a package.json. */
+function scriptCommands(file: string, text: string): string[] {
+  const scripts = readPackage(file, text)?.scripts;
+  return typeof scripts === 'object' && scripts !== null ? Object.values(scripts).filter((command): command is string => typeof command === 'string') : [];
 }
 
 export const jsProfile: AdapterProfile = {
@@ -43,5 +56,5 @@ export const jsProfile: AdapterProfile = {
   // Type declarations and runner config files are never tests, even inside a tests folder.
   defaultExclude: ['**/*.d.ts', `**/*.config.{${SOURCE}}`, `**/wdio.conf.{${SOURCE}}`],
   languageOf: (filePath) => (/\.(ts|tsx|mts|cts)$/i.test(filePath) ? 'typescript' : 'javascript'),
-  detectProject: (probe) => detectFromMarkers(probe, jsProfile, { manifests: [PKG], weakManifests: ['tsconfig.json', 'jsconfig.json'], dependencyNames }),
+  detectProject: (probe) => detectFromMarkers(probe, jsProfile, { manifests: [PKG], weakManifests: ['tsconfig.json', 'jsconfig.json'], dependencyNames, scriptCommands }),
 };

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { reviewItems, newSession, startUiServer, LANGUAGE_IDS } from '../dist/index.js';
 import {
-  CHIPS, LANGUAGE_NAMES, buildItems, countsOf, createApi, findingsByLine, groupItems, languageName, neighbourId, nextUndecidedId, rangesFor, verdictOf, visibleItems,
+  CHIPS, LANGUAGE_NAMES, buildItems, countsOf, createApi, findingsByLine, groupItems, languageName, neighbourId, nextUndecidedId, progressText, rangesFor, verdictOf, visibleItems,
 } from '../ui/app.js';
 import { LANGUAGES, highlightLines, languageOf } from '../ui/highlight.js';
 import { repoRoot } from './helpers/schema.mjs';
@@ -151,10 +151,17 @@ test('the page builds the same items as the session, with a verdict for each', a
   ]);
   assert.deepEqual([verdictOf([]), verdictOf([{ severity: 'info' }]), verdictOf([{ severity: 'warn' }, { severity: 'info' }]), verdictOf([{ severity: 'warn' }, { severity: 'error' }])], ['pass', 'pass', 'review', 'fail']);
 
-  assert.deepEqual(countsOf(items, session), { fail: 1, review: 1, pass: 3, total: 5, decided: 0 });
+  // The verdicts and the total count tests only, as the terminal summary does; the two "Whole file" items are apart.
+  assert.deepEqual(countsOf(items, session), { fail: 1, review: 1, pass: 1, total: 3, decided: 0, fileItems: 2, fileItemsDecided: 0 });
+  assert.equal(progressText(countsOf(items, session)), '0 of 3 tests decided · 0 of 2 file-level items decided');
   session.tests[tests['opens the cart'].id].decision = 'approved';
   session.tests[tests['adds a backpack'].id].decision = 'rejected';
-  assert.deepEqual(countsOf(items, session), { fail: 1, review: 1, pass: 3, total: 5, decided: 2 });
+  session.tests['file:tests/empty.spec.ts'].decision = 'approved';
+  assert.deepEqual(countsOf(items, session), { fail: 1, review: 1, pass: 1, total: 3, decided: 2, fileItems: 2, fileItemsDecided: 1 });
+  assert.equal(progressText(countsOf(items, session)), '2 of 3 tests decided · 1 of 2 file-level items decided');
+  assert.equal(progressText(countsOf(items.slice(0, 1), session)), '1 of 1 test decided');
+  assert.equal(progressText(countsOf(items.slice(0, 4), session)), '2 of 3 tests decided · 0 of 1 file-level item decided');
+  session.tests['file:tests/empty.spec.ts'].decision = 'pending';
 
   const titles = (filter) => visibleItems(items, session, filter).map((item) => `${item.title} ${item.file.slice(6, 10)}`);
   assert.deepEqual(CHIPS, ['All', 'Fail', 'Review', 'Pass', 'Undecided']);

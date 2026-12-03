@@ -49,6 +49,12 @@ export function buildDetectReport(discovery: Discovery, config: string | null, p
   };
 }
 
+/**
+ * What a project with no framework in its manifests shows. The review still finds the runner of
+ * each test file from its imports and globals (SPEC.md Section 7.4), so "no framework found" would be wrong.
+ */
+export const NO_FRAMEWORK = 'no framework named in the manifests, so the runner of each test file is read from the file itself';
+
 const plural = (count: number, word: string): string => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 export function formatDetectPretty(report: DetectReport): string {
@@ -62,7 +68,7 @@ export function formatDetectPretty(report: DetectReport): string {
   lines.push(`Projects (${report.projects.length})`);
   if (report.projects.length === 0) lines.push('  none found');
   for (const project of report.projects) {
-    lines.push(`  ${project.dir}  [${project.adapter}]  ${project.frameworks.join(', ') || 'no framework found'}`);
+    lines.push(`  ${project.dir}  [${project.adapter}]  ${project.frameworks.join(', ') || NO_FRAMEWORK}`);
     for (const evidence of project.evidence) lines.push(`      ${evidence}`);
     lines.push(`      ${plural(project.testFiles, 'test file')}`);
   }

@@ -1,5 +1,8 @@
 {
   "name": "fixture-node-test",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
 }
