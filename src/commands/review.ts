@@ -19,7 +19,7 @@ import { readAssetText } from '../assets.js';
 import { FRAMEWORK_IDS, LANGUAGE_IDS } from '../model/types.js';
 import { formatJunit } from '../report/junit.js';
 import { formatMarkdown } from '../report/markdown.js';
-import { formatPretty, formatSummary, useColor } from '../report/pretty.js';
+import { emptyDiffNote, formatPretty, formatSummary, useColor } from '../report/pretty.js';
 import { formatSarif } from '../report/sarif.js';
 import { builtinRules } from '../rules/index.js';
 import type { Report } from '../rules/types.js';
@@ -265,7 +265,10 @@ export async function review(argv: string[], io: ReviewIo = {}): Promise<number>
   const { config, report, written, formats, maxFindings, texts } = await runFromFlags(values, positionals, io);
   if (stdout) process.stdout.write(texts[stdout]());
   // Only files were asked for: the text view is left out, and two lines say what happened and where the files are.
-  else if (!formats.includes('pretty')) process.stdout.write(`${formatSummary(report)}\nReports: ${written.join(', ')}\n`);
+  else if (!formats.includes('pretty')) {
+    const empty = emptyDiffNote(report);
+    process.stdout.write(`${empty === null ? '' : `${empty}\n`}${formatSummary(report)}\nReports: ${written.join(', ')}\n`);
+  }
   else {
     process.stdout.write(formatPretty(report, {
       color: useColor({ noColorFlag: values['no-color'] === true, env: process.env, isTTY: process.stdout.isTTY === true }), quiet: values.quiet === true, maxFindings,

@@ -1,6 +1,6 @@
 // Builds the standalone binary for this machine and runs it with no Node on PATH (SPEC.md
-// Section 15.2): --version, --help, detect, a review of the example projects, `init --ci`, the
-// review page of `ui` and the Claude Code post-edit hook.
+// Section 15.2): --version, --help, detect, a review of the example projects, `init --ci`,
+// `init --claude`, the review page of `ui` and the Claude Code post-edit hook.
 // The detect output and report.json must match the npm build (dist/cli.js run by Node) on the
 // same files. Only `createdAt` is left out of the report comparison: it is the time of the run.
 // The binary is copied to a temp folder first, so it cannot find the repo's asset folders next
@@ -120,6 +120,10 @@ try {
   fs.mkdirSync(project);
   const ci = viaBinary(['init', '--ci', 'gitlab', '--root', project]);
   expect(ci.status === 0 && fs.readFileSync(path.join(project, '.gitlab-ci.yml'), 'utf8').includes('qa-core-review'), `init --ci gitlab exited ${ci.status}:\n${ci.stderr}`);
+  // A project with no package.json: the /qa-review command runs the binary, as the hooks do.
+  const claude = viaBinary(['init', '--claude', '--root', project]);
+  const command = claude.status === 0 ? fs.readFileSync(path.join(project, '.claude', 'commands', 'qa-review.md'), 'utf8') : '';
+  expect(command.includes('1. Run `qa-core-review --diff HEAD --stdout markdown`.') && !command.includes('npx'), `init --claude exited ${claude.status} or wrote a /qa-review command that does not run the binary:\n${claude.stderr}${command}`);
 
   // The review page is served from embedded assets.
   const page = await servedPage(binary, ['ui', '--no-open', '--no-color', '--root', examples], { cwd, env });
@@ -133,7 +137,7 @@ try {
   expect(hook.status === 2 && hook.stderr.includes('QCR-'), `the post-edit hook on a test file with errors exited ${hook.status}, expected 2 with findings:\n${hook.stderr}`);
   expect(hookMs < HOOK_BUDGET_MS, `the post-edit hook took ${Math.round(hookMs)} ms, budget ${HOOK_BUDGET_MS} ms`);
 
-  console.log(`binary smoke ok ${pkg.version} ${path.basename(binaryBuilt)}: --version, --help, detect and report.json match npm, init --ci, review page, post-edit hook ${Math.round(hookMs)} ms (no Node on PATH, ${removed} PATH folders removed)`);
+  console.log(`binary smoke ok ${pkg.version} ${path.basename(binaryBuilt)}: --version, --help, detect and report.json match npm, init --ci, init --claude, review page, post-edit hook ${Math.round(hookMs)} ms (no Node on PATH, ${removed} PATH folders removed)`);
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;

@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { toLf } from '../parse/positions.js';
-import { formatSummary } from '../report/pretty.js';
+import { emptyDiffNote, formatSummary } from '../report/pretty.js';
 import type { ResolvedConfig } from '../config/types.js';
 import { toolCommand } from '../integrations/claude.js';
 import type { Report } from '../rules/types.js';
@@ -25,6 +25,8 @@ Flags:
   --gate                Wait for Finish, then print the feedback prompt to stdout and exit 0 when the
                         review is approved or 1 when changes are requested. Everything else goes to
                         stderr, so stdout is only the prompt. Closing the page before Finish exits 1.
+                        While it waits, the address of the page is also in gate-url.txt next to the
+                        report, for when no browser opens. The file is removed when the page closes.
   Every flag of "review" that chooses what is reviewed and where the report goes also works here:
   --diff, --staged, --rules, --disable, --language, --framework, --format, --output, --dump-model,
   --llm, --llm-model, --yes-send-code, --root, --config. See: qa-core-review review --help
@@ -85,6 +87,37 @@ export interface ServeOptions {
   open?: boolean;
   /** Where the address and the status lines go. */
   log: (text: string) => void;
+  /**
+   * Gate mode (the Stop hook and `ui --gate`): the address is also written to `gate-url.txt` in
+   * the output folder while the page is open, because the agent that runs the gate hides what it
+   * prints until it is done. The file is removed when the page finishes or closes.
+   */
+  gate?: boolean;
+}
+
+/** The file that holds the address of the review page, with its token, while a gate waits. */
+export const GATE_URL_FILE = 'gate-url.txt';
+
+/**
+ * Writes the address to the gate file, readable by the owner only where the system has file modes.
+ * Returns a function that removes the file, or null when it could not be written.
+ */
+function writeGateUrl(file: string, url: string): (() => void) | null {
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    // A file left by a run that was killed is removed first, so the new one is created with mode 0600.
+    fs.rmSync(file, { force: true });
+    fs.writeFileSync(file, `${url}\n`, { mode: 0o600, flag: 'wx' });
+  } catch {
+    return null;
+  }
+  return () => {
+    try {
+      fs.rmSync(file, { force: true });
+    } catch {
+      // Gone already, or the folder is no longer writable: nothing more to do.
+    }
+  };
 }
 
 /**
@@ -110,13 +143,25 @@ export async function serveReview(options: ServeOptions): Promise<FinishResult |
   const stop = (): void => void server.close();
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);
-  log(`Review page: ${server.url}\nDecide on each test there, then click Finish. Press Ctrl+C to stop.\n`);
+  const urlFile = path.join(outputDir, GATE_URL_FILE);
+  const removeUrlFile = options.gate === true ? writeGateUrl(urlFile, server.url) : null;
+  // Also when the process ends some other way, so the token does not stay on disk.
+  if (removeUrlFile) process.once('exit', removeUrlFile);
+  const where = removeUrlFile ? ` If no browser opens, open the address in ${shown(urlFile)}.` : '';
+  log(`Review page: ${server.url}\nDecide on each test there, then click Finish. Press Ctrl+C to stop.${where}\n`);
+  if (options.gate === true && !removeUrlFile) log(`Could not write ${shown(urlFile)}, so the address above is the only place to find the page.\n`);
   if (options.open ?? config.ui.open) openBrowser(server.url);
-  const result = await server.finished;
-  process.removeListener('SIGINT', stop);
-  process.removeListener('SIGTERM', stop);
-  await server.close();
-  return result;
+  try {
+    return await server.finished;
+  } finally {
+    process.removeListener('SIGINT', stop);
+    process.removeListener('SIGTERM', stop);
+    await server.close();
+    if (removeUrlFile) {
+      removeUrlFile();
+      process.removeListener('exit', removeUrlFile);
+    }
+  }
 }
 
 export async function ui(argv: string[]): Promise<number> {
@@ -135,11 +180,12 @@ export async function ui(argv: string[]): Promise<number> {
   const { root, config, report, outputDir, written, shown } = await runFromFlags(values, positionals);
   log(`${formatSummary(report)}\nReports: ${written.join(', ')}\n`);
   if (report.files.length === 0 && report.findings.length === 0) {
-    log('Nothing to review, so the review page was not opened.\n');
+    const empty = emptyDiffNote(report);
+    log(`Nothing to review, so the review page was not opened.${empty === null ? '' : ` ${empty}`}\n`);
     return 0;
   }
 
-  const result = await serveReview({ root, config, report, outputDir, shown, ...(port === undefined ? {} : { port }), ...(values['no-open'] === true ? { open: false } : {}), log });
+  const result = await serveReview({ root, config, report, outputDir, shown, ...(port === undefined ? {} : { port }), ...(values['no-open'] === true ? { open: false } : {}), gate, log });
   const saved = `Decisions are saved in ${shown(path.join(outputDir, 'session.json'))}`;
   if (!result) {
     log(`The review page was closed before Finish.${gate ? ' The gate did not pass.' : ''} ${saved}\n`);

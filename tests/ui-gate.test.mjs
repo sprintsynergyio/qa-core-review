@@ -55,6 +55,24 @@ function startGate(t, args, { cwd, input } = {}) {
 const testIds = async (page) => Object.fromEntries((await call(page, 'GET', '/api/report')).json.files.flatMap((file) => file.tests).map((entry) => [entry.title, entry.id]));
 const ERROR_TESTS = ['addsItem', 'adds item to cart', 'test_total', 'test_rejects_negative_price'];
 const feedbackFile = (dir) => path.join(dir, '.qa-core', 'review', 'feedback.md');
+const urlFile = (dir) => path.join(dir, '.qa-core', 'review', 'gate-url.txt');
+
+/**
+ * While a gate waits, gate-url.txt holds the full address of the page, token and all, and only the
+ * owner may read it. The address printed on stderr names the file.
+ */
+function assertUrlFile(dir, page) {
+  assert.equal(fs.readFileSync(urlFile(dir), 'utf8'), `http://127.0.0.1:${page.port}/?t=${page.token}\n`);
+  if (process.platform !== 'win32') assert.equal(fs.statSync(urlFile(dir)).mode & 0o777, 0o600);
+  assert.match(page.output.stderr, /\nDecide on each test there, then click Finish\. Press Ctrl\+C to stop\. If no browser opens, open the address in \.qa-core\/review\/gate-url\.txt\.\n/);
+}
+
+/** The token is in no file of the output folder once the gate is done: not in a report, not in the session. */
+function assertNoToken(dir, token) {
+  assert.ok(!fs.existsSync(urlFile(dir)), 'gate-url.txt is removed when the page closes');
+  const folder = path.dirname(urlFile(dir));
+  for (const name of fs.readdirSync(folder)) assert.ok(!fs.readFileSync(path.join(folder, name), 'utf8').includes(token), name);
+}
 
 test('ui --gate: changes requested exits 1 and prints only the feedback prompt to stdout, the same text as feedback.md', async (t) => {
   const dir = copyShop(t);
@@ -62,6 +80,7 @@ test('ui --gate: changes requested exits 1 and prints only the feedback prompt t
   // Before Finish nothing is on stdout: the summary and the address went to stderr.
   assert.equal(page.output.stdout, '');
   assert.match(page.output.stderr, /^Summary: 3 pass, 2 review, 4 fail\. 4 errors, 4 warnings, 1 info\. 0 suppressed\.\nReports: \.qa-core\/review\/report\.json\nReview page: /);
+  assertUrlFile(dir, page);
   const ids = await testIds(page);
   await call(page, 'PUT', `/api/session/tests/${ids['adds item to cart']}`, { body: { decision: 'rejected', comment: 'Use the cart badge test id.' } });
   const preview = (await call(page, 'GET', '/api/prompt')).text;
@@ -76,6 +95,7 @@ test('ui --gate: changes requested exits 1 and prints only the feedback prompt t
   // The project does not list the tool in package.json, so the last line names the binary.
   assert.match(preview, /\nWhen done, run `qa-core-review --diff HEAD` and make sure it reports no errors\.\n$/);
   assert.match(ended.stderr, /\nReview finished: changes requested\. Decisions are saved in \.qa-core\/review\/session\.json\. Feedback prompt: \.qa-core\/review\/feedback\.md\n$/);
+  assertNoToken(dir, page.token);
 });
 
 test('ui --gate: approved exits 0 and prints the approved prompt', async (t) => {
@@ -93,11 +113,45 @@ test('ui --gate: approved exits 0 and prints the approved prompt', async (t) => 
 });
 
 test('ui --gate: closing the page before Finish exits 1 with nothing on stdout', { skip: noSignals }, async (t) => {
-  const page = await startGate(t, ['ui', '--gate', '--no-open'], { cwd: copyShop(t) });
+  const dir = copyShop(t);
+  const page = await startGate(t, ['ui', '--gate', '--no-open'], { cwd: dir });
+  assertUrlFile(dir, page);
   page.child.kill('SIGINT');
   const ended = await page.exited;
   assert.deepEqual([ended.code, ended.stdout], [1, '']);
   assert.match(ended.stderr, /\nThe review page was closed before Finish\. The gate did not pass\. Decisions are saved in \.qa-core\/review\/session\.json\n$/);
+  assertNoToken(dir, page.token);
+});
+
+test('ui --gate: when gate-url.txt cannot be written, the gate says so and still works', async (t) => {
+  const dir = copyShop(t, { '.qa-core/review/gate-url.txt/keep': 'a folder in the way\n' });
+  const page = await startGate(t, ['ui', '--gate', '--no-open'], { cwd: dir });
+  for (let tries = 0; tries < 100 && !page.output.stderr.includes('Could not write'); tries += 1) await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.match(page.output.stderr, /Press Ctrl\+C to stop\.\nCould not write \.qa-core\/review\/gate-url\.txt, so the address above is the only place to find the page\.\n/);
+  assert.equal((await call(page, 'POST', '/api/finish', { body: {} })).json.outcome, 'changes-requested');
+  assert.equal((await page.exited).code, 1);
+  // The folder that was in the way is left alone.
+  assert.equal(fs.readFileSync(path.join(urlFile(dir), 'keep'), 'utf8'), 'a folder in the way\n');
+});
+
+test('ui without --gate writes no gate-url.txt: the address is printed for the person who runs it', async (t) => {
+  const dir = copyShop(t);
+  const child = spawn(process.execPath, [cliPath, 'ui', '--no-open'], { cwd: dir, env, windowsHide: true, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
+  t.after(() => child.kill());
+  let stdout = '';
+  const exited = new Promise((resolve) => child.on('close', resolve));
+  const page = await new Promise((resolve, reject) => {
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+      const found = /^Review page: http:\/\/127\.0\.0\.1:(\d+)\/\?t=([0-9a-f]{64})$/m.exec(stdout);
+      if (found) resolve({ port: Number(found[1]), token: found[2] });
+    });
+    exited.then(() => reject(new Error(`ui stopped: ${stdout}`)));
+  });
+  assert.ok(!fs.existsSync(urlFile(dir)));
+  assert.doesNotMatch(stdout, /gate-url/);
+  await call(page, 'POST', '/api/finish', { body: {} });
+  await exited;
 });
 
 test('ui --gate with nothing to review exits 0, opens no page and prints nothing to stdout', (t) => {
@@ -125,6 +179,8 @@ test('Stop hook, gate "ui": changes requested blocks Claude with the feedback pr
   const dir = gitProject(t);
   const page = await startGate(t, ['hook', 'claude-stop'], { cwd: dir, input: stopInput(dir) });
   assert.equal(page.output.stdout, '');
+  // Claude Code shows nothing of a hook that is still running, so the address is in a file too.
+  assertUrlFile(dir, page);
   const ids = await testIds(page);
   assert.deepEqual(Object.keys(ids).length, 9);
   await call(page, 'PUT', `/api/session/tests/${ids.test_total}`, { body: { decision: 'rejected', comment: 'Check the total.' } });
@@ -135,6 +191,8 @@ test('Stop hook, gate "ui": changes requested blocks Claude with the feedback pr
   assert.deepEqual(Object.keys(output), ['decision', 'reason']);
   assert.equal(output.decision, 'block');
   assert.equal(output.reason, fs.readFileSync(feedbackFile(dir), 'utf8'));
+  assertNoToken(dir, page.token);
+  assert.ok(!blocked.stdout.includes(page.token));
   assert.match(output.reason, /^# Test review feedback from qa-core-review\n\nOutcome: CHANGES REQUESTED\nReviewed: 9 tests and 1 file-level item in 3 files\./);
   assert.match(output.reason, /\n### tests\/test_cart\.py:6 "test_total" \(Python, pytest\)\nReviewer comment: Check the total\.\n/);
   // The old fallback line of Milestone 19 is gone.
@@ -160,6 +218,7 @@ test('Stop hook, gate "ui": a page closed before Finish (the hook timeout) sends
   page.child.kill('SIGTERM');
   const ended = await page.exited;
   assert.deepEqual([ended.code, ended.stdout], [0, '']);
+  assertNoToken(dir, page.token);
   assert.match(ended.stderr, /\nqa-core-review: the review page was closed before Finish, so nothing was sent to Claude\. Decisions are saved in \.qa-core\/review\/session\.json\.\n$/);
 });
 

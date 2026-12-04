@@ -37,6 +37,20 @@ export function formatSummary(report: Report): string {
     + `${plural(summary.errors, 'error', 'errors')}, ${plural(summary.warnings, 'warning', 'warnings')}, ${summary.infos} info. ${summary.suppressed} suppressed.`;
 }
 
+/**
+ * Why a diff review has nothing in it and what to run instead, or null when the review is not a
+ * diff review or has files. `code` wraps a command or a ref: plain in the terminal, inline code
+ * in Markdown.
+ */
+export function emptyDiffNote(report: Report, code: (text: string) => string = (text) => text): string | null {
+  const { diffBase } = report.mode;
+  if (diffBase === null || report.files.length > 0) return null;
+  const tool = code('qa-core-review');
+  if (diffBase === 'staged') return `No staged test files. Stage test files with ${code('git add')}, or run ${tool} without ${code('--staged')} to review all test files.`;
+  const lastCommit = diffBase === 'HEAD' ? `, or ${code('--diff HEAD~1')} to include the last commit` : '';
+  return `No test files changed since ${code(diffBase)}. Run ${tool} without ${code('--diff')} to review all test files${lastCommit}.`;
+}
+
 /** The languages of a report, the one with the most files first. */
 function languages(report: Report): Array<[string, Report['summary']['byLanguage'][string]]> {
   return Object.entries(report.summary.byLanguage).sort(([a, x], [b, y]) => y.files - x.files || (a < b ? -1 : 1));
@@ -96,6 +110,8 @@ export function formatPretty(report: Report, options: PrettyOptions): string {
     lines.push('');
   }
   if (printed < open.length) lines.push(`${plural(open.length - printed, 'more finding is', 'more findings are')} not shown (--max-findings ${options.maxFindings}). The report file has all of them.`, '');
+  const empty = emptyDiffNote(report);
+  if (empty !== null) lines.push(empty, '');
 
   lines.push(formatSummary(report));
   const perLanguage = languages(report).map(([id, counts]) => {

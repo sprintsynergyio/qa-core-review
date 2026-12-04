@@ -3,7 +3,7 @@
 import type { FileResult, Report, Verdict } from '../rules/types.js';
 import { verdictOf } from '../engine/verdict.js';
 import { entriesOf, titleOf, type ReportEntry } from './entries.js';
-import { languageName } from './pretty.js';
+import { emptyDiffNote, languageName } from './pretty.js';
 
 /** The first line. The `comment` command finds its own comment by it. */
 export const MARKDOWN_MARKER = '<!-- qa-core-review -->';
@@ -54,7 +54,7 @@ const plural = (count: number, one: string, many: string): string => `${count} $
 function verdictLine(report: Report, fileEntries: number): string {
   const { summary } = report;
   let line: string;
-  if (summary.tests === 0) line = 'No tests were reviewed.';
+  if (summary.tests === 0) line = emptyDiffNote(report, markdownCode) ?? 'No tests were reviewed.';
   else if (summary.fail === 0 && summary.review === 0) line = summary.tests === 1 ? 'The 1 test passes review.' : `All ${summary.tests} tests pass review.`;
   else line = `${plural(summary.fail, 'test needs', 'tests need')} changes, ${plural(summary.review, 'needs', 'need')} review, ${plural(summary.pass, 'passes', 'pass')}.`;
   return fileEntries === 0 ? line : `${line} ${plural(fileEntries, 'file has', 'files have')} findings outside ${fileEntries === 1 ? 'its' : 'their'} tests.`;

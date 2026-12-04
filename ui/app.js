@@ -66,6 +66,20 @@ export function progressText(counts) {
   return `${tests} · ${counts.fileItemsDecided} of ${counts.fileItems} file-level ${counts.fileItems === 1 ? 'item' : 'items'} decided`;
 }
 
+/** The passing items that are still undecided: what "Approve all passing" approves. */
+export function undecidedPassing(items, session) {
+  return items.filter((item) => item.verdict === 'pass' && decisionOf(session, item.id) === 'pending');
+}
+
+/** The status line after "Approve all passing": how many tests and file-level items it approved. */
+export function approvedMessage(tests, files) {
+  if (tests === 0 && files === 0) return 'No undecided passing tests to approve.';
+  const parts = [];
+  if (tests > 0) parts.push(`${tests} passing ${tests === 1 ? 'test' : 'tests'}`);
+  if (files > 0) parts.push(`${files} ${tests > 0 ? '' : 'passing '}file-level ${files === 1 ? 'item' : 'items'}`);
+  return `Approved ${parts.join(' and ')}.`;
+}
+
 /** The items a filter chip and a language leave in the list. */
 export function visibleItems(items, session, { chip = 'All', language = 'all' } = {}) {
   return items.filter((item) => (language === 'all' || item.language === language)
@@ -176,15 +190,17 @@ function startPage() {
     byId('banner').hidden = false;
   };
   const fail = (error) => notice(`Could not reach the review server, so the last change may not be saved. Is "qa-core-review ui" still running? (${error.message})`);
-  /** Sends a change and takes the session the server answers with. */
+  /** Sends a change and takes the session the server answers with. True when it was saved. */
   const change = async (path, body) => {
-    if (state.finished) return;
+    if (state.finished) return false;
     try {
       state.session = await api('PUT', path, body);
       byId('banner').hidden = true;
       drawChrome();
+      return true;
     } catch (error) {
       fail(error);
+      return false;
     }
   };
   const changeTest = (id, body) => change(`/api/session/tests/${encodeURIComponent(id)}`, body);
@@ -229,7 +245,8 @@ function startPage() {
       el('span', { class: 'badge fail', text: `Fail ${counts.fail}` }), ' ', el('span', { class: 'badge review', text: `Review ${counts.review}` }), ' ', el('span', { class: 'badge pass', text: `Pass ${counts.pass}` }),
     );
     byId('progress').textContent = progressText(counts);
-    byId('approve-passing').disabled = state.finished;
+    // Off when nothing is left for it to approve, so a click always does something.
+    byId('approve-passing').disabled = state.finished || state.session === null || undecidedPassing(state.items, state.session).length === 0;
     byId('finish').disabled = state.finished;
     byId('chips').replaceChildren(...CHIPS.map((chip) => el('button', { type: 'button', class: 'chip', text: chip, 'aria-pressed': String(state.chip === chip), onclick: () => {
       state.chip = chip;
@@ -311,13 +328,19 @@ function startPage() {
     drawChrome();
   });
   byId('approve-passing').addEventListener('click', async () => {
-    for (const item of state.items.filter((entry) => entry.verdict === 'pass' && decisionOf(state.session, entry.id) === 'pending')) await changeTest(item.id, { decision: 'approved' });
+    const approved = { test: 0, file: 0 };
+    for (const item of undecidedPassing(state.items, state.session)) {
+      if (await changeTest(item.id, { decision: 'approved' })) approved[item.kind] += 1;
+    }
+    byId('status').textContent = approvedMessage(approved.test, approved.file);
+    drawChrome();
     drawMain();
   });
   byId('finish').addEventListener('click', async () => {
     try {
       const result = await api('POST', '/api/finish', {});
       state.finished = true;
+      byId('status').textContent = '';
       byId('finish-outcome').textContent = `Outcome: ${result.outcome === 'approved' ? 'approved' : 'changes requested'}`;
       byId('finish-outcome').className = `outcome ${result.outcome}`;
       byId('finish-prompt').value = result.prompt;

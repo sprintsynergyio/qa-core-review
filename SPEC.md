@@ -1226,7 +1226,7 @@ With no paths, `review` uses the include globs of all detected adapters (or conf
 | Flag | Default | Meaning |
 | --- | --- | --- |
 | `--diff <base>` | off | Review only tests whose lines changed in `git diff <base>...HEAD`, plus uncommitted changes and untracked test files. Findings outside changed tests are dropped, except F001, which is always reported for changed files. `--diff HEAD` means "only uncommitted changes". |
-| `--staged` | off | Like `--diff`, using `git diff --cached` (for pre-commit hooks). |
+| `--staged` | off | Like `--diff`, using `git diff --cached` (for pre-commit hooks). When `--diff` or `--staged` selects no test file, the pretty and Markdown output say so and what to run instead ("No test files changed since HEAD. Run qa-core-review without --diff to review all test files, or --diff HEAD~1 to include the last commit."). The exit code (0) and `report.json` are those of any empty review. |
 | `--format <list>` | `pretty` | Comma list of `pretty,json,sarif,markdown,junit`. |
 | `--output <dir>` | `.qa-core/review` | Folder for `report.json`, `report.sarif`, `report.md`, `report.junit.xml`. `report.json` is always written. |
 | `--stdout <format>` | none | Print `json`, `sarif`, `markdown` or `junit` to stdout instead of the pretty view (for piping). |
@@ -1445,7 +1445,7 @@ Write `session.json` on every change, so a page refresh keeps state. If a sessio
 
 ### 13.3 Screens
 
-1. **Header and sidebar.** Header: tool name, counts (fail, review, pass), progress "4 of 9 tests decided" (tests only, as in the terminal summary; items that stand for a whole file are counted apart: "· 0 of 3 file-level items decided"), buttons **Approve all passing** and **Finish**. Sidebar: tests grouped by language, then file (a language filter appears when there is more than one), each with a verdict badge (text plus color), a decision icon (pending, approved, rejected), and filter chips: All, Fail, Review, Pass, Undecided.
+1. **Header and sidebar.** Header: tool name, counts (fail, review, pass), progress "4 of 9 tests decided" (tests only, as in the terminal summary; items that stand for a whole file are counted apart: "· 0 of 3 file-level items decided"), buttons **Approve all passing** and **Finish**. **Approve all passing** approves every passing item that is still undecided, then says what it did in a status line (`role="status"`), for example "Approved 3 passing tests."; it is disabled when no passing item is undecided, and after Finish. Sidebar: tests grouped by language, then file (a language filter appears when there is more than one), each with a verdict badge (text plus color), a decision icon (pending, approved, rejected), and filter chips: All, Fail, Review, Pass, Undecided.
 2. **Test view (main panel).** Full title and `file:line`. The test's source with line numbers in monospace, with simple highlighting for keywords, strings and comments (a small tokenizer in `ui/highlight.js` with a keyword, comment and string table per language: JS/TS, Python, Java, C#, Go, Ruby, Kotlin, PHP, Robot, Gherkin, plus a plain fallback; no library). Each finding is an inline annotation box under its line: severity badge, rule id (link to docs), message, evidence, fix, a collapsible good example, a **Dismiss** toggle ("not a problem here") and a comment box. Below the code: a test comment box and three buttons: **Approve** (key A), **Reject** (key R), **Comment only** (key C, keeps decision pending but includes the comment). Keys J and K move to the next and previous test, `/` focuses the comment box. Files with `parseStatus: 'llm-only'` and no test boundaries are shown as one item covering the whole file.
 3. **Finish dialog.** Shows the outcome, the generated prompt in a read-only textarea, a **Copy prompt** button, and the saved path `.qa-core/review/feedback.md`.
 
@@ -1505,7 +1505,7 @@ Before building this, read the current Claude Code hooks docs (`https://docs.cla
 2. If `claude.stopGate` is `"off"`, exit 0.
 3. Review changed test files (`--diff HEAD` plus untracked) in all languages. If no test files changed, exit 0.
 4. `"report"` (default): if error findings exist, print `{"decision":"block","reason":"<feedback prompt built from the findings>"}` to stdout and exit 0, so Claude continues and fixes them. Otherwise exit 0 with no output.
-5. `"ui"`: start the UI in gate mode and wait. On "changes requested", print `{"decision":"block","reason":"<feedback prompt>"}`. On "approved", exit 0 with no output. Document that this mode needs the hook `timeout` set to 3600.
+5. `"ui"`: start the UI in gate mode and wait. On "changes requested", print `{"decision":"block","reason":"<feedback prompt>"}`. On "approved", exit 0 with no output. Document that this mode needs the hook `timeout` set to 3600. Claude Code shows nothing of a hook that is still running, so while the page is open its full address (with the token) is also in `gate-url.txt` in the output folder (one line, mode 0600 where the system has file modes), and the stderr line names that file. The file is removed when the page finishes or closes. `ui --gate` does the same. The token is written nowhere else.
 
 **c) `qa-core-review init --claude`.** Merges this into `.claude/settings.json` in the project. Create the file if it is missing, never remove existing hooks, do not add an entry whose command already exists, write with 2-space indent, and print what changed. The command is `npx --no-install qa-core-review` when the project has a `package.json` with `qa-core-review` installed, otherwise `qa-core-review` (binary on PATH); `init` detects which and says so.
 
@@ -1527,27 +1527,27 @@ Before building this, read the current Claude Code hooks docs (`https://docs.cla
 }
 ```
 
-It also writes `.claude/commands/qa-review.md` from `templates/claude/commands/qa-review.md`:
+It also writes `.claude/commands/qa-review.md` from `templates/claude/commands/qa-review.md`. `init` fills in `{{command}}` with the same command it picked for the hooks (`npx --no-install qa-core-review` or `qa-core-review`), so the command never runs `npx` in a project that uses the binary:
 
 ```markdown
 ---
 description: Review the tests you just wrote with qa-core-review and fix what it finds
 ---
-1. Run `npx qa-core-review --diff HEAD --stdout markdown` (or `qa-core-review ...` if the binary is installed instead).
+1. Run `{{command}} --diff HEAD --stdout markdown`.
 2. Fix every error and warning in the test code, in the same language and framework as the file. Do not delete tests or weaken assertions to silence a finding. If a finding is wrong, add a `qa-core-review-disable-next-line <id> -- <reason>` comment using the file's comment syntax (`//` or `#`) and tell me why.
-3. If $ARGUMENTS contains "deep", run `npx qa-core-review --diff HEAD --llm claude-code`, read `.qa-core/review/llm-prompt.md`, and do the review it describes yourself. This also covers files in languages that have no static rules yet.
-4. If $ARGUMENTS contains "ui", run `npx qa-core-review ui --diff HEAD --gate`, wait for it to finish, and apply the feedback it prints.
+3. If $ARGUMENTS contains "deep", run `{{command}} --diff HEAD --llm claude-code`, read `.qa-core/review/llm-prompt.md`, and do the review it describes yourself. This also covers files in languages that have no static rules yet.
+4. If $ARGUMENTS contains "ui", tell me that the review page opens in my browser, and that if no browser opens I can open the address in `.qa-core/review/gate-url.txt`. Then run `{{command}} ui --diff HEAD --gate`, wait for it to finish, and apply the feedback it prints.
 5. Repeat step 1 until there are no errors, then summarize what you changed.
 ```
 
 And it copies `skill/SKILL.md` to `.claude/skills/qa-core-review/SKILL.md`. Write the skill in the style of `qa-core-heal/skill/SKILL.md`: front matter with `name` and a `description` that says when to trigger (after writing or editing tests in any language, "review my tests", "are these tests any good"), core rules (never delete or weaken tests to pass review, never suppress without a reason, the user decides in the UI, fix in the file's own language and framework idioms), and a numbered workflow.
 
-`--force` overwrites only files this tool created (`qa-review.md`, the skill); it never rewrites other hooks.
+`--force` overwrites only files this tool created (`qa-review.md`, the skill); it never rewrites other hooks. Without `--force`, a `qa-review.md` that is word for word this tool's text with the other command (the project switched between the binary and npx) was not edited, so `init` replaces it and says so; any other difference keeps the file.
 
 ### 14.2 Cursor and Codex
 
-- `init --cursor` writes `.cursor/rules/qa-core-review.mdc`, a rule whose globs are the include globs of the detected adapters (for example `**/*.{spec,test}.*`, `**/test_*.py`, `**/src/test/java/**/*.java`), telling the agent to run `npx qa-core-review --diff HEAD` after writing tests and fix errors without deleting tests or weakening assertions. Check Cursor's current docs: if project hooks (`.cursor/hooks.json` with after-file-edit and stop events) are supported, also add hook entries that call the same commands, and document both.
-- `init --codex` appends `templates/codex/AGENTS.snippet.md` to `AGENTS.md` (create the file if missing; skip if the marker `<!-- qa-core-review -->` is already there). If Codex hooks are available at build time, document the optional hook config; otherwise the AGENTS.md instruction is the integration.
+- `init --cursor` writes `.cursor/rules/qa-core-review.mdc`, a rule whose globs are the include globs of the detected adapters (for example `**/*.{spec,test}.*`, `**/test_*.py`, `**/src/test/java/**/*.java`), telling the agent to run `<command> --diff HEAD` (the command `init` picked for the hooks, as in Section 14.1 c) after writing tests and fix errors without deleting tests or weakening assertions. Check Cursor's current docs: if project hooks (`.cursor/hooks.json` with after-file-edit and stop events) are supported, also add hook entries that call the same commands, and document both.
+- `init --codex` appends `templates/codex/AGENTS.snippet.md` to `AGENTS.md`, with the same command filled in (create the file if missing; skip if the marker `<!-- qa-core-review -->` is already there). The rule and the section follow a switch between the binary and npx the same way as `qa-review.md`. If Codex hooks are available at build time, document the optional hook config; otherwise the AGENTS.md instruction is the integration.
 - `docs/integrations.md` gives numbered steps for Claude Code, Cursor, Codex, git pre-commit (Section 15.4) and plain CI (Section 15.5), with the date the agent docs were last checked.
 
 ### 14.3 GitHub Action and qa-core-prcheck

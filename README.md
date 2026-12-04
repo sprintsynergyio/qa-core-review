@@ -121,6 +121,20 @@ Reports: .qa-core/review/report.json
 
 Copied from a real run of version 0.1.0 on 2026-11-30, in a git copy of `example-project/python` with one new test. Exit code was 1.
 
+When no test file changed, the output says so and what to run instead:
+
+```text
+$ npx qa-core-review --diff HEAD
+qa-core-review 0.1.0 · changes since HEAD · 0 files · 0 tests · static rules
+
+No test files changed since HEAD. Run qa-core-review without --diff to review all test files, or --diff HEAD~1 to include the last commit.
+
+Summary: 0 pass, 0 review, 0 fail. 0 errors, 0 warnings, 0 info. 0 suppressed.
+Reports: .qa-core/review/report.json
+```
+
+Copied from a real run on 2026-12-04, in a git copy of `example-project/python` with nothing changed since the commit. Exit code was 0.
+
 ## Supported languages
 
 | Tier | Ships in | Languages and frameworks | Review type |
@@ -259,7 +273,7 @@ The `...` lines stand for the two rejected Python tests and the two Python tests
 
 ```text
 $ npx qa-core-review init --claude
-The hooks run `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
+The hooks and the /qa-review command run `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
 Wrote .claude/settings.json
 Added the PostToolUse hook to .claude/settings.json: npx --no-install qa-core-review hook claude-post-edit
 Added the Stop hook to .claude/settings.json: npx --no-install qa-core-review hook claude-stop
@@ -267,11 +281,11 @@ Wrote .claude/commands/qa-review.md
 Wrote .claude/skills/qa-core-review/SKILL.md
 ```
 
-Copied from a real run on 2026-11-30, in a copy of `example-project/saucedemo-ts` with qa-core-review installed as a dev dependency.
+Copied from a real run on 2026-12-04, in a copy of `example-project/saucedemo-ts` with qa-core-review listed as a dev dependency. The `/qa-review` command runs the tool the same way as the hooks: `qa-core-review` instead of `npx --no-install qa-core-review` in a project that uses the binary.
 
 - **Post-edit hook.** After Claude writes or edits a test file, the hook reviews that one file. When it finds an error, it shows Claude the findings and Claude fixes the test before it goes on. It takes well under 2 seconds for a 1,000-line file.
-- **Stop hook.** When Claude finishes a turn, the hook reviews every test file that changed since the last commit, in every language, and sends the errors back to Claude as a feedback prompt. With `"claude": { "stopGate": "ui" }` in the config it opens the review page and waits for your decisions instead.
-- **`/qa-review`** asks Claude to run the review and fix what it finds. `/qa-review deep` adds the LLM review, done by Claude itself with nothing sent by the tool. `/qa-review ui` opens the review page.
+- **Stop hook.** When Claude finishes a turn, the hook reviews every test file that changed since the last commit, in every language, and sends the errors back to Claude as a feedback prompt. With `"claude": { "stopGate": "ui" }` in the config it opens the review page and waits for your decisions instead. If no browser opens, open the address in `.qa-core/review/gate-url.txt`.
+- **`/qa-review`** asks Claude to run the review and fix what it finds. `/qa-review deep` adds the LLM review, done by Claude itself with nothing sent by the tool. `/qa-review ui` opens the review page. If no browser opens, the address of the page is in `.qa-core/review/gate-url.txt` while the page waits.
 - **The skill** tells Claude how to fix tests without deleting them or weakening assertions.
 
 This is what Claude sees from the post-edit hook after it writes the example test (the hook exits 2, which makes Claude Code show the text to Claude):
@@ -298,15 +312,16 @@ Copied from a real run on 2026-11-30: the hook input of a `Write` was piped into
 $ npx qa-core-review init --cursor
 Test files of: js (JavaScript, TypeScript).
 Wrote .cursor/rules/qa-core-review.mdc
-The stop hook runs `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
+The stop hook and the rule run `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
 Wrote .cursor/hooks.json
 Added the stop hook to .cursor/hooks.json: npx --no-install qa-core-review hook cursor-stop
 $ npx qa-core-review init --codex
 Test files of: js (JavaScript, TypeScript).
+The AGENTS.md section runs `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
 Wrote AGENTS.md
 ```
 
-Copied from a real run on 2026-11-30, in the same folder as for Claude Code. Running any `init` again is safe: it adds nothing that is already there. Every step, and what each hook does, is in [docs/integrations.md](docs/integrations.md).
+Copied from a real run on 2026-12-04, in the same folder as for Claude Code. Running any `init` again is safe: it adds nothing that is already there. Every step, and what each hook does, is in [docs/integrations.md](docs/integrations.md).
 
 ## CI
 

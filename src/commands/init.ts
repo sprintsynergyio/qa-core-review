@@ -14,7 +14,7 @@ import { readAssetText } from '../assets.js';
 import { defaultConfigFile } from '../config/defaults.js';
 import { CONFIG_FILE_NAMES, loadConfig } from '../config/load.js';
 import { agentGlobs, codexSection, cursorRule, HooksFileError, mergeCursorHooks, withCodexSection } from '../integrations/agents.js';
-import { mergeClaudeSettings, SettingsError, toolCommand } from '../integrations/claude.js';
+import { mergeClaudeSettings, SettingsError, TOOL_PREFIXES, toolCommand, withCommand } from '../integrations/claude.js';
 import { choiceFlag, parse, UsageError } from './args.js';
 
 export const INIT_USAGE = `Usage: qa-core-review init [--config [json|yaml]] [--ci <provider>] [--pre-commit] [--claude] [--cursor] [--codex] [--force] [--root <dir>]
@@ -175,7 +175,7 @@ function addClaude(root: string, force: boolean): void {
   const file = path.join(root, ...CLAUDE_SETTINGS.split('/'));
   const { current, value: settings } = readJsonObject(file, CLAUDE_SETTINGS, '--claude');
   const command = toolCommand(root);
-  say(`The hooks run \`${command.prefix}\`: ${command.why}.`);
+  say(`The hooks and the /qa-review command run \`${command.prefix}\`: ${command.why}.`);
   let merged: ReturnType<typeof mergeClaudeSettings>;
   try {
     merged = mergeClaudeSettings(settings, command.prefix, loadConfig({ root }).config.claude.stopGate);
@@ -189,15 +189,28 @@ function addClaude(root: string, force: boolean): void {
     if (current === null) say(`Wrote ${CLAUDE_SETTINGS}`);
   }
   for (const line of merged.lines) say(line);
-  for (const [asset, target] of CLAUDE_FILES) writeOwnFile(root, target, readAssetText(asset), force);
+  for (const [asset, target] of CLAUDE_FILES) {
+    const template = readAssetText(asset);
+    writeOwnFile(root, target, withCommand(template, command.prefix), force, otherPrefixes(command.prefix).map((prefix) => withCommand(template, prefix)));
+  }
 }
 
-/** Writes a file that only this tool writes: kept when it was changed, unless --force. */
-function writeOwnFile(root: string, target: string, text: string, force: boolean): void {
+/** The commands the project does not use, for files this tool wrote earlier with one of them. */
+const otherPrefixes = (prefix: string): string[] => TOOL_PREFIXES.filter((other) => other !== prefix);
+
+/**
+ * Writes a file that only this tool writes: kept when it was changed, unless --force. A file that
+ * is word for word one of `others` (this tool's own text with the other command) was not edited,
+ * so it is replaced without --force and then runs the tool the same way as the hooks.
+ */
+function writeOwnFile(root: string, target: string, text: string, force: boolean, others: readonly string[] = []): void {
   const out = path.join(root, ...target.split('/'));
   const there = readIfThere(out);
   if (there !== null && sameText(there, text)) {
     say(`${target} is already there and up to date. Nothing to do.`);
+  } else if (there !== null && !force && others.some((other) => sameText(there, other))) {
+    fs.writeFileSync(out, text);
+    say(`Replaced ${target}, so it runs the tool the way this project has it.`);
   } else if (there !== null && !force) {
     say(`${target} is already there and was changed, so it was kept. Use --force to replace it.`);
   } else {
@@ -246,8 +259,10 @@ function addCursor(root: string, globs: () => string[], force: boolean): void {
     if (error instanceof HooksFileError) throw new UsageError(`${CURSOR_HOOKS} was not changed, because ${error.message}. Add the hook by hand, see docs/integrations.md`);
     throw error;
   }
-  writeOwnFile(root, CURSOR_RULE, cursorRule(readAssetText('templates/cursor/qa-core-review.mdc'), globs()), force);
-  say(`The stop hook runs \`${command.prefix}\`: ${command.why}.`);
+  const template = readAssetText('templates/cursor/qa-core-review.mdc');
+  const found = globs();
+  writeOwnFile(root, CURSOR_RULE, cursorRule(template, found, command.prefix), force, otherPrefixes(command.prefix).map((prefix) => cursorRule(template, found, prefix)));
+  say(`The stop hook and the rule run \`${command.prefix}\`: ${command.why}.`);
   if (merged.changed) {
     fs.mkdirSync(path.dirname(hooksFile), { recursive: true });
     fs.writeFileSync(hooksFile, `${JSON.stringify(value, null, 2)}\n`);
@@ -259,8 +274,12 @@ function addCursor(root: string, globs: () => string[], force: boolean): void {
 /** Section 14.2: the qa-core-review section at the end of AGENTS.md. */
 function addCodex(root: string, globs: () => string[], force: boolean): void {
   const file = path.join(root, 'AGENTS.md');
-  const section = codexSection(readAssetText('templates/codex/AGENTS.snippet.md'), globs());
-  const change = withCodexSection(readIfThere(file), section, force);
+  const template = readAssetText('templates/codex/AGENTS.snippet.md');
+  const found = globs();
+  const command = toolCommand(root);
+  say(`The AGENTS.md section runs \`${command.prefix}\`: ${command.why}.`);
+  const others = otherPrefixes(command.prefix).map((prefix) => codexSection(template, found, prefix));
+  const change = withCodexSection(readIfThere(file), codexSection(template, found, command.prefix), force, others);
   if (change.text !== null) fs.writeFileSync(file, change.text);
   say(change.line);
 }

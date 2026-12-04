@@ -27,11 +27,11 @@ Claude Code docs last checked: 2026-11-30 (hooks reference at https://code.claud
 ### Set it up
 
 1. Install the tool. In a project with a `package.json`: `npm install --save-dev qa-core-review`. In any other project (Python, Java and so on), install the binary and make sure `qa-core-review --version` prints a version.
-2. In the project folder, run `qa-core-review init --claude` (or `npx qa-core-review init --claude`). A real run (2026-11-30, in a folder whose `package.json` lists qa-core-review):
+2. In the project folder, run `qa-core-review init --claude` (or `npx qa-core-review init --claude`). A real run (2026-12-04, in a folder whose `package.json` lists qa-core-review):
 
    ```
    $ qa-core-review init --claude
-   The hooks run `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
+   The hooks and the /qa-review command run `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
    Wrote .claude/settings.json
    Added the PostToolUse hook to .claude/settings.json: npx --no-install qa-core-review hook claude-post-edit
    Added the Stop hook to .claude/settings.json: npx --no-install qa-core-review hook claude-stop
@@ -39,7 +39,7 @@ Claude Code docs last checked: 2026-11-30 (hooks reference at https://code.claud
    Wrote .claude/skills/qa-core-review/SKILL.md
    ```
 
-   The first line says which command the hooks run. It is `npx --no-install qa-core-review` when the project's `package.json` lists qa-core-review (or it is in `node_modules`), and `qa-core-review`, the binary on PATH, otherwise.
+   The first line says which command the hooks and the `/qa-review` command run. It is `npx --no-install qa-core-review` when the project's `package.json` lists qa-core-review (or it is in `node_modules`), and `qa-core-review`, the binary on PATH, otherwise. `.claude/commands/qa-review.md` is written with that command, so a project that uses the binary never gets an `npx` call.
 3. Check `.claude/settings.json`. Settings and hooks that were there before are kept. The tool adds one `PostToolUse` entry and one `Stop` entry:
 
    ```json
@@ -63,7 +63,7 @@ Claude Code docs last checked: 2026-11-30 (hooks reference at https://code.claud
 4. Commit `.claude/settings.json`, `.claude/commands/qa-review.md` and `.claude/skills/qa-core-review/SKILL.md`, so everyone on the team gets the same setup.
 5. Start Claude Code in the project and ask it to write a test. If the test has an error finding (for example no assertion), the post-edit hook shows Claude the findings and Claude fixes the test.
 
-Running `init --claude` again is safe: it adds no hook that is already there (with or without `npx`) and says "Nothing to do". `--force` replaces only the command and the skill files with the versions of the installed tool. It never changes or removes a hook in `.claude/settings.json`. If `.claude/settings.json` is not valid JSON, `init` changes nothing, exits 2 and says why.
+Running `init --claude` again is safe: it adds no hook that is already there (with or without `npx`) and says "Nothing to do". When the project switched between the binary and `npx` since the last run, a `qa-review.md` that you did not edit is replaced with the one for the new command, and `init` says "Replaced .claude/commands/qa-review.md, so it runs the tool the way this project has it." A `qa-review.md` you edited is kept. `--force` replaces only the command and the skill files with the versions of the installed tool. It never changes or removes a hook in `.claude/settings.json`. If `.claude/settings.json` is not valid JSON, `init` changes nothing, exits 2 and says why.
 
 ### What the hooks do
 
@@ -103,18 +103,20 @@ To decide on Claude's tests yourself each time Claude finishes:
 
 1. Set the gate in `qa-core-review.config.json`: `{ "claude": { "stopGate": "ui" } }`.
 2. Run `npx qa-core-review init --claude` again (or `qa-core-review init --claude` with the binary). With `"ui"` in the config it sets the `timeout` of the `hook claude-stop` entry in `.claude/settings.json` to `3600` (one hour), or adds the hook with that timeout. It prints `Set the timeout of the Stop hook ...` when it changed the timeout. A longer timeout that is already there is kept. Without `"ui"` the hook gets `120`, which is enough for `"report"` but not for a person: Claude Code stops a hook that runs past its timeout and throws its output away, so a review that takes longer sends nothing to Claude. If you edit `.claude/settings.json` by hand instead, set the timeout to `3600` yourself.
-3. When Claude finishes a turn that changed test files, your browser opens the review page. Approve or reject each test, add comments, then click **Finish**.
+3. When Claude finishes a turn that changed test files, your browser opens the review page. If no browser opens, open the address in `.qa-core/review/gate-url.txt`. Approve or reject each test, add comments, then click **Finish**.
 4. With changes requested, Claude gets the feedback prompt (also saved in `.qa-core/review/feedback.md`) and goes on to fix the tests. When Claude stops again, the hook sees `stop_hook_active` and lets it stop, so you review once per turn. With approved, Claude stops.
 
 Good to know:
 
-- Claude Code does not show what a Stop hook prints on stderr, and that is where the address of the page goes. If no browser opens (for example on a machine with no desktop), use `qa-core-review ui --diff HEAD --gate` in a terminal instead, or `/qa-review ui`.
-- `"ui": { "open": false }` in the config keeps the browser closed. The page then has to be opened by hand from the address in the Claude Code debug log, so this is for tests and scripts.
+- Claude Code does not show what a Stop hook prints while it is running, so the address of the page is also written to `.qa-core/review/gate-url.txt` while the page is open. If no browser opens (for example on a remote machine or one with no desktop), open the address in `.qa-core/review/gate-url.txt`. The file holds one line, the full address with its token, and only your user can read it (where the system has file permissions). It is removed when you click Finish or the page closes. The token is not written anywhere else, not in a report either. `ui --gate` writes the same file, so it works for `/qa-review ui` too.
+- `"ui": { "open": false }` in the config keeps the browser closed. The page then has to be opened by hand from the address in `.qa-core/review/gate-url.txt`.
 - If the page is closed before Finish (Ctrl+C, the hook timeout, or 2 hours with no request), nothing is sent to Claude and Claude stops. Your decisions are kept in `.qa-core/review/session.json` for the next run.
 
 ### The /qa-review command
 
-Type `/qa-review` in Claude Code to ask Claude to run the review on the changed tests and fix every error and warning. `/qa-review deep` also asks Claude to do the deep review of `--llm claude-code` itself (nothing is sent anywhere by the tool), which covers files in languages that have no static rules yet. `/qa-review ui` asks Claude to open the review page and apply your feedback.
+Type `/qa-review` in Claude Code to ask Claude to run the review on the changed tests and fix every error and warning. `/qa-review deep` also asks Claude to do the deep review of `--llm claude-code` itself (nothing is sent anywhere by the tool), which covers files in languages that have no static rules yet. `/qa-review ui` asks Claude to open the review page and apply your feedback. Claude tells you first where the address is if no browser opens (`.qa-core/review/gate-url.txt`).
+
+The command runs the tool the same way as the hooks: `npx --no-install qa-core-review` or `qa-core-review`, as `init` printed. If `--diff HEAD` finds no changed test file, the output says so and what to run instead, for example "No test files changed since `HEAD`. Run `qa-core-review` without `--diff` to review all test files, or `--diff HEAD~1` to include the last commit."
 
 ### Notes from the Claude Code docs
 
@@ -128,19 +130,19 @@ Cursor docs last checked: 2026-11-30 (project rules at https://cursor.com/docs/c
 
 `qa-core-review init --cursor` sets up two things in your project:
 
-- The project rule `.cursor/rules/qa-core-review.mdc`. Its `globs` are the test file globs of the languages found in the project, so Cursor attaches the rule when the agent works on a test file. Its `description` also lets the agent pick the rule on its own. The rule tells the agent to run `npx qa-core-review --diff HEAD` after it writes tests, and to fix the errors without deleting tests or weakening assertions.
+- The project rule `.cursor/rules/qa-core-review.mdc`. Its `globs` are the test file globs of the languages found in the project, so Cursor attaches the rule when the agent works on a test file. Its `description` also lets the agent pick the rule on its own. The rule tells the agent to run `npx --no-install qa-core-review --diff HEAD` (or `qa-core-review --diff HEAD`, the command `init` picked, as for Claude Code) after it writes tests, and to fix the errors without deleting tests or weakening assertions.
 - A `stop` hook in `.cursor/hooks.json`. When the agent finishes, the hook reviews the test files changed since the last commit. With error findings it sends them to the agent as a follow-up message, so the agent goes on and fixes them.
 
 ### Set it up
 
 1. Install the tool, as in step 1 for Claude Code above.
-2. In the project folder, run `qa-core-review init --cursor`. A real run (2026-11-30, in a folder with a `package.json` that lists qa-core-review and Playwright, and a `pyproject.toml`):
+2. In the project folder, run `qa-core-review init --cursor`. A real run (2026-12-04, in a folder with a `package.json` that lists qa-core-review and Playwright, and a `pyproject.toml`):
 
    ```
    $ qa-core-review init --cursor
    Test files of: js (JavaScript, TypeScript), python (Python).
    Wrote .cursor/rules/qa-core-review.mdc
-   The stop hook runs `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
+   The stop hook and the rule run `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
    Wrote .cursor/hooks.json
    Added the stop hook to .cursor/hooks.json: npx --no-install qa-core-review hook cursor-stop
    ```
@@ -199,16 +201,17 @@ Running `init --cursor` again is safe: it says "Nothing to do" when the rule and
 
 Codex docs last checked: 2026-11-30 (AGENTS.md at https://learn.chatgpt.com/docs/agent-configuration/agents-md, hooks at https://learn.chatgpt.com/docs/hooks; the old developers.openai.com links redirect there).
 
-`qa-core-review init --codex` adds a section to `AGENTS.md` in the project folder, or creates the file. Codex reads `AGENTS.md` at the start of a run. The section names the test files of the project and tells Codex to run `npx qa-core-review --diff HEAD` after it writes tests, and to fix the errors without deleting tests or weakening assertions.
+`qa-core-review init --codex` adds a section to `AGENTS.md` in the project folder, or creates the file. Codex reads `AGENTS.md` at the start of a run. The section names the test files of the project and tells Codex to run `npx --no-install qa-core-review --diff HEAD` (or `qa-core-review --diff HEAD`, the command `init` picked) after it writes tests, and to fix the errors without deleting tests or weakening assertions.
 
 ### Set it up
 
 1. Install the tool, as in step 1 for Claude Code above.
-2. In the project folder, run `qa-core-review init --codex`. A real run (2026-11-30, same folder as for Cursor, with an `AGENTS.md` that was there before):
+2. In the project folder, run `qa-core-review init --codex`. A real run (2026-12-04, same folder as for Cursor, with an `AGENTS.md` that was there before):
 
    ```
    $ qa-core-review init --codex
    Test files of: js (JavaScript, TypeScript), python (Python).
+   The AGENTS.md section runs `npx --no-install qa-core-review`: package.json lists qa-core-review in devDependencies.
    Added the qa-core-review section to the end of AGENTS.md
    ```
 
@@ -222,7 +225,7 @@ Codex docs last checked: 2026-11-30 (AGENTS.md at https://learn.chatgpt.com/docs
 
    After you write or edit a test file, and before you finish the task:
 
-   1. Run `npx qa-core-review --diff HEAD` (or `qa-core-review --diff HEAD` if the binary is installed instead). ...
+   1. Run `npx --no-install qa-core-review --diff HEAD`. ...
    ...
    <!-- /qa-core-review -->
    ```
@@ -230,7 +233,7 @@ Codex docs last checked: 2026-11-30 (AGENTS.md at https://learn.chatgpt.com/docs
 4. Commit `AGENTS.md`.
 5. Start Codex in the project and ask it to write a test. It runs the review and fixes what it finds.
 
-Running `init --codex` again is safe: when the `<!-- qa-core-review -->` line is in `AGENTS.md`, nothing changes. `init --codex --force` replaces the text between `<!-- qa-core-review -->` and `<!-- /qa-core-review -->` with the current section (for example after you add a language) and leaves the rest of the file byte for byte as it was. If the end marker was removed, even `--force` changes nothing and says why.
+Running `init --codex` again is safe: when the `<!-- qa-core-review -->` line is in `AGENTS.md`, nothing changes. The one exception: when the project switched between the binary and `npx` and you did not edit the section, the section is replaced so it runs the tool the new way (the Cursor rule works the same way). `init --codex --force` replaces the text between `<!-- qa-core-review -->` and `<!-- /qa-core-review -->` with the current section (for example after you add a language) and leaves the rest of the file byte for byte as it was. If the end marker was removed, even `--force` changes nothing and says why.
 
 ### Optional: a Stop hook for Codex
 

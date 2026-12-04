@@ -5,6 +5,7 @@ import { builtinProfiles } from '../adapters/index.js';
 import type { ResolvedConfig } from '../config/types.js';
 import { discover } from '../discover/files.js';
 import { languageName } from '../model/languages.js';
+import { withCommand } from './claude.js';
 
 const TOOL = 'qa-core-review';
 
@@ -98,10 +99,10 @@ export function cursorGlobs(globs: readonly string[]): string {
   return [...new Set(globs.flatMap(expandBraces))].filter((glob) => !glob.includes(',')).join(', ');
 }
 
-/** The Cursor rule from its template, with the globs filled in. */
-export function cursorRule(template: string, globs: readonly string[]): string {
+/** The Cursor rule from its template, with the globs and the command filled in. */
+export function cursorRule(template: string, globs: readonly string[], prefix: string): string {
   const line = cursorGlobs(globs);
-  return template.replace('globs: {{globs}}', line === '' ? 'globs:' : `globs: ${line}`);
+  return withCommand(template.replace('globs: {{globs}}', line === '' ? 'globs:' : `globs: ${line}`), prefix);
 }
 
 /** The sentence of the AGENTS.md section that names the test files. */
@@ -111,8 +112,8 @@ function testFilesSentence(globs: readonly string[]): string {
 }
 
 /** The AGENTS.md section from its template: begin marker, text, end marker, with a final newline. */
-export function codexSection(template: string, globs: readonly string[]): string {
-  return `${template.replace('{{testFiles}}', testFilesSentence(globs)).replace(/\r\n/g, '\n').trimEnd()}\n`;
+export function codexSection(template: string, globs: readonly string[], prefix: string): string {
+  return `${withCommand(template.replace('{{testFiles}}', testFilesSentence(globs)), prefix).replace(/\r\n/g, '\n').trimEnd()}\n`;
 }
 
 /** What to do with AGENTS.md: the new text, or null to leave it as it is, and one line for the output. */
@@ -124,9 +125,11 @@ export interface AgentsMdChange {
 /**
  * Adds the section at the end of AGENTS.md, or creates the file. When the begin marker is there,
  * nothing changes, except with `force`: then the text between the two markers is replaced and the
- * rest of the file stays byte for byte the same.
+ * rest of the file stays byte for byte the same. A section that is one of `others` (this tool's own
+ * section with another command) is replaced without `force`, so it runs the tool the way the
+ * project has it: nobody edited it.
  */
-export function withCodexSection(current: string | null, section: string, force: boolean): AgentsMdChange {
+export function withCodexSection(current: string | null, section: string, force: boolean, others: readonly string[] = []): AgentsMdChange {
   const file = 'AGENTS.md';
   if (current === null || current.trim() === '') return { text: section, line: `Wrote ${file}` };
   const eol = current.includes('\r\n') ? '\r\n' : '\n';
@@ -139,6 +142,8 @@ export function withCodexSection(current: string | null, section: string, force:
   const end = current.indexOf(CODEX_END, begin);
   const there = end === -1 ? null : current.slice(begin, end + CODEX_END.length);
   if (there !== null && there === ours.trimEnd()) return { text: null, line: `${file} already has the ${TOOL} section and it is up to date. Nothing to do.` };
+  const own = there !== null && others.some((other) => there === other.replace(/\n/g, eol).trimEnd());
+  if (own) return { text: `${current.slice(0, begin)}${ours.trimEnd()}${current.slice(end + CODEX_END.length)}`, line: `Replaced the ${TOOL} section of ${file}, so it runs the tool the way this project has it` };
   if (!force) return { text: null, line: `${file} already has the ${TOOL} section (${CODEX_BEGIN}), so it was not changed. Use --force to replace the section.` };
   if (there === null) return { text: null, line: `${file} has ${CODEX_BEGIN} but not ${CODEX_END}, so the section cannot be replaced safely. Delete the old section and run init --codex again.` };
   return { text: `${current.slice(0, begin)}${ours.trimEnd()}${current.slice(end + CODEX_END.length)}`, line: `Replaced the ${TOOL} section of ${file}` };

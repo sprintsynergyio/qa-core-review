@@ -138,13 +138,14 @@ async function stop(input: Record<string, unknown>): Promise<number> {
 
 /**
  * Section 14.1 b) 5: the review page in gate mode. Changes requested: the feedback prompt goes back
- * to Claude as a block. Approved: no output. Claude Code hides stderr of a hook that exits 0, so
- * the address there is for the debug log; the browser is opened unless `ui.open` is false.
+ * to Claude as a block. Approved: no output. Claude Code hides stderr of a hook that is running, so
+ * the address there is for the debug log; the browser is opened unless `ui.open` is false, and the
+ * address is in `gate-url.txt` in the output folder while the page is open.
  */
 async function stopWithPage(root: string, config: ResolvedConfig, report: Report): Promise<number> {
   const outputDir = path.resolve(root, config.output.dir);
   const shown = (file: string): string => posix(path.relative(root, file));
-  const result = await serveReview({ root, config, report, outputDir, shown, log: (text) => void process.stderr.write(text) });
+  const result = await serveReview({ root, config, report, outputDir, shown, gate: true, log: (text) => void process.stderr.write(text) });
   if (result === null) {
     // Ctrl+C, the hook timeout of Claude Code, or 2 hours with no request. The decisions are kept for the next run.
     say(`the review page was closed before Finish, so nothing was sent to Claude. Decisions are saved in ${shown(path.join(outputDir, 'session.json'))}.`);
