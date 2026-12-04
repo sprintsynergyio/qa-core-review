@@ -60,7 +60,8 @@ textarea { width: 100%; padding: 0.4rem 0.5rem; resize: vertical; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); background: var(--panel); }
 .top .actions { margin: 0 0 0 auto; }
-.counts, .progress { margin: 0; }
+.counts, .progress, .status { margin: 0; }
+.status { font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
 .banner { margin: 0; padding: 0.5rem 1rem; border-bottom: 2px solid var(--fail); font-weight: 600; }
 .layout { flex: 1; display: flex; min-height: 0; }

@@ -32,11 +32,19 @@ const hooks = (prefix) => ({
   PostToolUse: [{ matcher: 'Write|Edit|MultiEdit', hooks: [{ type: 'command', command: `${prefix} hook claude-post-edit`, timeout: 30 }] }],
   Stop: [{ hooks: [{ type: 'command', command: `${prefix} hook claude-stop`, timeout: 120 }] }],
 });
-const BINARY_WHY = 'The hooks run `qa-core-review`: this project has no package.json with qa-core-review installed, so the hooks call the qa-core-review binary on PATH.';
+const BINARY_WHY = 'The hooks and the /qa-review command run `qa-core-review`: this project has no package.json with qa-core-review installed, so the qa-core-review binary on PATH is used.';
+/** The /qa-review command as init writes it, with the command it detected. */
+const commandFor = (prefix) => read('templates', 'claude', 'commands', 'qa-review.md').replaceAll('{{command}}', prefix);
+const commandFile = (dir) => fs.readFileSync(path.join(dir, '.claude', 'commands', 'qa-review.md'), 'utf8');
 
 test('the command template and the skill: the text of the spec, front matter with a name and a description that says when to use it', () => {
   const command = read('templates', 'claude', 'commands', 'qa-review.md');
-  assert.match(command, /^---\ndescription: Review the tests you just wrote with qa-core-review and fix what it finds\n---\n1\. Run `npx qa-core-review --diff HEAD --stdout markdown`/);
+  // The text of the spec, with {{command}} where init fills in the command it detected.
+  assert.match(command, /^---\ndescription: Review the tests you just wrote with qa-core-review and fix what it finds\n---\n1\. Run `\{\{command\}\} --diff HEAD --stdout markdown`\.\n/);
+  assert.doesNotMatch(command, /npx/);
+  assert.equal(command.match(/`\{\{command\}\} /g).length, 3);
+  // Step 4 says where the address of the page is when no browser opens.
+  assert.match(command, /\n4\. If \$ARGUMENTS contains "ui", [^\n]*`\.qa-core\/review\/gate-url\.txt`[^\n]*`\{\{command\}\} ui --diff HEAD --gate`/);
   for (const step of ['2. Fix every error and warning', '3. If $ARGUMENTS contains "deep"', '4. If $ARGUMENTS contains "ui"', '5. Repeat step 1 until there are no errors']) assert.ok(command.includes(`\n${step}`), step);
   const skill = read('skill', 'SKILL.md');
   const front = parse(/^---\n([\s\S]*?)\n---\n/.exec(skill)[1]);
@@ -62,7 +70,7 @@ test('init --claude in an empty folder writes the settings, the command and the 
     '',
   ].join('\n'));
   assert.equal(settingsOf(dir), `${JSON.stringify({ hooks: hooks('qa-core-review') }, null, 2)}\n`);
-  assert.equal(fs.readFileSync(path.join(dir, '.claude', 'commands', 'qa-review.md'), 'utf8'), read('templates', 'claude', 'commands', 'qa-review.md'));
+  assert.equal(commandFile(dir), commandFor('qa-core-review'));
   assert.equal(fs.readFileSync(path.join(dir, '.claude', 'skills', 'qa-core-review', 'SKILL.md'), 'utf8'), read('skill', 'SKILL.md'));
   // No config file: --claude alone sets up Claude Code only.
   assert.deepEqual(fs.readdirSync(dir), ['.claude']);
@@ -119,15 +127,35 @@ test('init --claude picks npx --no-install when the project has qa-core-review, 
   for (const [files, prefix, why] of cases) {
     const dir = tempDir(t, files);
     const out = ok(['init', '--claude'], dir);
-    assert.equal(out.split('\n')[0], why === null ? BINARY_WHY : `The hooks run \`${prefix}\`: ${why}.`, JSON.stringify(files));
+    assert.equal(out.split('\n')[0], why === null ? BINARY_WHY : `The hooks and the /qa-review command run \`${prefix}\`: ${why}.`, JSON.stringify(files));
     assert.deepEqual(JSON.parse(settingsOf(dir)), { hooks: hooks(prefix) });
+    // The /qa-review command runs the tool the same way as the hooks, in all three of its steps.
+    const command = commandFile(dir);
+    assert.equal(command, commandFor(prefix));
+    for (const step of [`1. Run \`${prefix} --diff HEAD --stdout markdown\`.`, `run \`${prefix} --diff HEAD --llm claude-code\``, `run \`${prefix} ui --diff HEAD --gate\``]) assert.ok(command.includes(step), step);
+    assert.equal(command.includes('npx'), prefix.startsWith('npx'));
+    assert.doesNotMatch(command, /\{\{/);
   }
   // A project that switches from the binary to npx keeps its hooks: the same hook is not added twice.
+  // The command file differs from the new one by the command only, so nobody edited it: it is replaced.
   const dir = tempDir(t);
   ok(['init', '--claude'], dir);
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ devDependencies: { 'qa-core-review': '^0.1.0' } }));
-  assert.match(ok(['init', '--claude'], dir), /already runs the PostToolUse hook[^\n]*\n[^\n]*already runs the Stop hook/);
+  const switched = ok(['init', '--claude'], dir);
+  assert.match(switched, /already runs the PostToolUse hook[^\n]*\n[^\n]*already runs the Stop hook/);
+  assert.match(switched, /\nReplaced \.claude\/commands\/qa-review\.md, so it runs the tool the way this project has it\.\n\.claude\/skills\/qa-core-review\/SKILL\.md is already there and up to date\. Nothing to do\.\n$/);
   assert.deepEqual(JSON.parse(settingsOf(dir)), { hooks: hooks('qa-core-review') });
+  assert.equal(commandFile(dir), commandFor('npx --no-install qa-core-review'));
+  // And back: the npx version is this tool's own text too.
+  fs.rmSync(path.join(dir, 'package.json'));
+  assert.match(ok(['init', '--claude'], dir), /\nReplaced \.claude\/commands\/qa-review\.md, so it runs the tool the way this project has it\.\n/);
+  assert.equal(commandFile(dir), commandFor('qa-core-review'));
+  // A command file the user edited is kept, also when the command changes, until --force.
+  fs.writeFileSync(path.join(dir, '.claude', 'commands', 'qa-review.md'), `${commandFor('npx --no-install qa-core-review')}6. Also run the unit tests.\n`);
+  assert.match(ok(['init', '--claude'], dir), /\.claude\/commands\/qa-review\.md is already there and was changed, so it was kept\. Use --force to replace it\./);
+  assert.match(commandFile(dir), /6\. Also run the unit tests\.\n$/);
+  assert.match(ok(['init', '--claude', '--force'], dir), /\nReplaced \.claude\/commands\/qa-review\.md\n/);
+  assert.equal(commandFile(dir), commandFor('qa-core-review'));
 });
 
 test('init --claude --force replaces only the command and the skill, never a hook, and without --force a changed file is kept', (t) => {
@@ -150,7 +178,7 @@ test('init --claude --force replaces only the command and the skill, never a hoo
   const forced = ok(['init', '--claude', '--force'], dir);
   assert.match(forced, /Replaced \.claude\/commands\/qa-review\.md\nReplaced \.claude\/skills\/qa-core-review\/SKILL\.md\n$/);
   assert.deepEqual(JSON.parse(settingsOf(dir)), tuned);
-  assert.equal(fs.readFileSync(path.join(dir, '.claude', 'commands', 'qa-review.md'), 'utf8'), read('templates', 'claude', 'commands', 'qa-review.md'));
+  assert.equal(commandFile(dir), commandFor('qa-core-review'));
   assert.equal(fs.readFileSync(path.join(dir, '.claude', 'skills', 'qa-core-review', 'SKILL.md'), 'utf8'), read('skill', 'SKILL.md'));
   assert.equal(fs.readFileSync(path.join(dir, '.claude', 'commands', 'other.md'), 'utf8'), 'another command\n');
   // --force with --claude does not write a config file either.
@@ -180,7 +208,7 @@ test('init --claude leaves a settings file it cannot merge safely as it is and e
 test('init --claude can run with the other targets, and --help names it', (t) => {
   const dir = tempDir(t);
   const out = ok(['init', '--claude', '--config', 'yaml'], dir);
-  assert.match(out, /^Wrote qa-core-review\.config\.yaml\nThe hooks run /);
+  assert.match(out, /^Wrote qa-core-review\.config\.yaml\nThe hooks and the \/qa-review command run /);
   assert.deepEqual(fs.readdirSync(dir).sort(), ['.claude', 'qa-core-review.config.yaml']);
   const help = ok(['init', '--help'], dir);
   assert.match(help, /\[--claude\]/);

@@ -26,12 +26,20 @@ export interface ToolCommand {
   why: string;
 }
 
+/** Every command `toolCommand` can pick. */
+export const TOOL_PREFIXES: readonly string[] = [`npx --no-install ${TOOL}`, TOOL];
+
+/** A template of an agent file with `{{command}}` filled in. */
+export function withCommand(template: string, prefix: string): string {
+  return template.replaceAll('{{command}}', prefix);
+}
+
 /**
  * `npx --no-install qa-core-review` when the project's package.json lists qa-core-review or the
  * package is in its node_modules, otherwise `qa-core-review`, the binary on PATH.
  */
 export function toolCommand(root: string): ToolCommand {
-  const binary: ToolCommand = { prefix: TOOL, why: `this project has no package.json with ${TOOL} installed, so the hooks call the ${TOOL} binary on PATH` };
+  const binary: ToolCommand = { prefix: TOOL, why: `this project has no package.json with ${TOOL} installed, so the ${TOOL} binary on PATH is used` };
   let manifest: Record<string, unknown>;
   try {
     const parsed: unknown = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));

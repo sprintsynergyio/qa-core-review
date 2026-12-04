@@ -86,7 +86,9 @@ test('the templates: a Cursor rule with description, globs and alwaysApply, and 
   assert.ok(snippet.startsWith(`${CODEX_BEGIN}\n## Test review with qa-core-review\n\n{{testFiles}}\n`));
   assert.ok(snippet.endsWith(`\n${CODEX_END}\n`));
   for (const text of [rule, snippet]) {
-    assert.match(text, /\n1\. Run `npx qa-core-review --diff HEAD` \(or `qa-core-review --diff HEAD` if the binary is installed instead\)\./);
+    // init fills in the command it detected, as for the hooks.
+    assert.match(text, /\n1\. Run `\{\{command\}\} --diff HEAD`\. It reviews/);
+    assert.doesNotMatch(text, /npx/);
     assert.match(text, /\n3\. Never delete a test, skip it, or weaken an assertion to make a finding go away\./);
     assert.match(text, /`qa-core-review-disable-next-line <id> -- <reason>`/);
   }
@@ -116,9 +118,10 @@ test('init --cursor and init --codex write the globs of the detected adapters on
     assert.equal(out, [
       `Test files of: ${covered}.`,
       'Wrote .cursor/rules/qa-core-review.mdc',
-      'The stop hook runs `qa-core-review`: this project has no package.json with qa-core-review installed, so the hooks call the qa-core-review binary on PATH.',
+      'The stop hook and the rule run `qa-core-review`: this project has no package.json with qa-core-review installed, so the qa-core-review binary on PATH is used.',
       'Wrote .cursor/hooks.json',
       'Added the stop hook to .cursor/hooks.json: qa-core-review hook cursor-stop',
+      'The AGENTS.md section runs `qa-core-review`: this project has no package.json with qa-core-review installed, so the qa-core-review binary on PATH is used.',
       'Wrote AGENTS.md',
       '',
     ].join('\n'), name);
@@ -127,9 +130,10 @@ test('init --cursor and init --codex write the globs of the detected adapters on
     for (const file of Object.keys(files).filter((file) => /(test|spec|cy)[^/]*$|Test\.java$/.test(file))) {
       assert.ok(globs.some((glob) => matchGlob(glob, file)), `${name}: ${file}`);
     }
-    assert.equal(text('.cursor/rules/qa-core-review.mdc'), read('templates', 'cursor', 'qa-core-review.mdc').replace('{{globs}}', globs.join(', ')));
+    assert.equal(text('.cursor/rules/qa-core-review.mdc'), read('templates', 'cursor', 'qa-core-review.mdc').replace('{{globs}}', globs.join(', ')).replace('{{command}}', 'qa-core-review'));
     assert.deepEqual(JSON.parse(text('.cursor/hooks.json')), { version: 1, hooks: { stop: [{ command: 'qa-core-review hook cursor-stop', timeout: 120 }] } });
-    assert.equal(text('AGENTS.md'), read('templates', 'codex', 'AGENTS.snippet.md').replace('{{testFiles}}', `Test files in this project match ${include.map((glob) => `\`${glob}\``).join(', ')}.`));
+    assert.equal(text('AGENTS.md'), read('templates', 'codex', 'AGENTS.snippet.md').replace('{{testFiles}}', `Test files in this project match ${include.map((glob) => `\`${glob}\``).join(', ')}.`).replace('{{command}}', 'qa-core-review'));
+    for (const file of ['.cursor/rules/qa-core-review.mdc', 'AGENTS.md']) assert.match(text(file), /\n1\. Run `qa-core-review --diff HEAD`\. /, `${name}: ${file}`);
     // No config file: the agent targets alone set up only the agents.
     assert.ok(!fs.existsSync(path.join(dir, 'qa-core-review.config.json')));
 
@@ -138,8 +142,9 @@ test('init --cursor and init --codex write the globs of the detected adapters on
     assert.equal(ok(['init', '--cursor', '--codex', '--root', dir], repoRoot), [
       `Test files of: ${covered}.`,
       '.cursor/rules/qa-core-review.mdc is already there and up to date. Nothing to do.',
-      'The stop hook runs `qa-core-review`: this project has no package.json with qa-core-review installed, so the hooks call the qa-core-review binary on PATH.',
+      'The stop hook and the rule run `qa-core-review`: this project has no package.json with qa-core-review installed, so the qa-core-review binary on PATH is used.',
       '.cursor/hooks.json already runs the stop hook (cursor-stop). Nothing to do.',
+      'The AGENTS.md section runs `qa-core-review`: this project has no package.json with qa-core-review installed, so the qa-core-review binary on PATH is used.',
       'AGENTS.md already has the qa-core-review section and it is up to date. Nothing to do.',
       '',
     ].join('\n'), name);
@@ -181,7 +186,8 @@ test('init --cursor keeps every hook and rule of the user, adds nothing twice, a
     '.cursor/rules/style.mdc': '---\nalwaysApply: true\n---\nUse two spaces.\n',
   });
   const out = ok(['init', '--cursor'], dir);
-  assert.match(out, /\nThe stop hook runs `npx --no-install qa-core-review`: package\.json lists qa-core-review in devDependencies\.\nAdded the stop hook to \.cursor\/hooks\.json: npx --no-install qa-core-review hook cursor-stop\n$/);
+  assert.match(out, /\nThe stop hook and the rule run `npx --no-install qa-core-review`: package\.json lists qa-core-review in devDependencies\.\nAdded the stop hook to \.cursor\/hooks\.json: npx --no-install qa-core-review hook cursor-stop\n$/);
+  assert.match(text('.cursor/rules/qa-core-review.mdc'), /\n1\. Run `npx --no-install qa-core-review --diff HEAD`\. /);
   assert.deepEqual(JSON.parse(text('.cursor/hooks.json')), {
     ...hooks,
     hooks: { ...hooks.hooks, stop: [...hooks.hooks.stop, { command: 'npx --no-install qa-core-review hook cursor-stop', timeout: 120 }] },
@@ -233,7 +239,7 @@ test('init --cursor --force replaces only the rule, never a hook; without --forc
 });
 
 test('init --codex adds the section at the end of an AGENTS.md and keeps the rest byte for byte, also with CRLF', (t) => {
-  const section = (dir) => read('templates', 'codex', 'AGENTS.snippet.md').replace('{{testFiles}}', `Test files in this project match ${PYTHON_GLOBS.map((glob) => `\`${glob}\``).join(', ')}.`);
+  const section = (dir) => read('templates', 'codex', 'AGENTS.snippet.md').replace('{{testFiles}}', `Test files in this project match ${PYTHON_GLOBS.map((glob) => `\`${glob}\``).join(', ')}.`).replace('{{command}}', 'qa-core-review');
   for (const [mine, joined] of [
     ['# My project\n\nRun `make test`.\n', (s) => `# My project\n\nRun \`make test\`.\n\n${s}`],
     ['# My project\n\nRun `make test`.', (s) => `# My project\n\nRun \`make test\`.\n\n${s}`],
@@ -259,7 +265,7 @@ test('init --codex: a section that is there is kept without --force; --force rep
   assert.match(ok(['init', '--codex'], dir), /\nAGENTS\.md already has the qa-core-review section \(<!-- qa-core-review -->\), so it was not changed\. Use --force to replace the section\.\n$/);
   assert.equal(text('AGENTS.md'), `# Mine\n\n${old}\n\n## Build\n\nRun mvn verify.\n`);
   assert.match(ok(['init', '--codex', '--force'], dir), /\nReplaced the qa-core-review section of AGENTS\.md\n$/);
-  const fresh = read('templates', 'codex', 'AGENTS.snippet.md').replace('{{testFiles}}', `Test files in this project match ${JAVA_GLOBS.map((glob) => `\`${glob}\``).join(', ')}.`);
+  const fresh = read('templates', 'codex', 'AGENTS.snippet.md').replace('{{testFiles}}', `Test files in this project match ${JAVA_GLOBS.map((glob) => `\`${glob}\``).join(', ')}.`).replace('{{command}}', 'qa-core-review');
   assert.equal(text('AGENTS.md'), `# Mine\n\n${fresh}\n## Build\n\nRun mvn verify.\n`);
   const before = snapshot(dir);
   assert.match(ok(['init', '--codex', '--force'], dir), /up to date\. Nothing to do\.\n$/);
@@ -272,10 +278,38 @@ test('init --codex: a section that is there is kept without --force; --force rep
   assert.deepEqual(withCodexSection(null, 'x\n', false), { text: 'x\n', line: 'Wrote AGENTS.md' });
 });
 
+test('init --cursor and init --codex follow a switch between the binary and npx, and keep an edited rule or section', (t) => {
+  const { dir, write, text } = project(t, MANIFESTS.js);
+  ok(['init', '--cursor', '--codex'], dir);
+  const binary = { rule: text('.cursor/rules/qa-core-review.mdc'), agents: text('AGENTS.md') };
+  assert.match(binary.rule, /\n1\. Run `qa-core-review --diff HEAD`\. /);
+  // The project installs the tool: the rule and the section were not edited, so they now run it through npx without --force.
+  write('package.json', JSON.stringify({ devDependencies: { '@playwright/test': '^1.49.0', 'qa-core-review': '^0.1.0' } }));
+  const out = ok(['init', '--cursor', '--codex'], dir);
+  assert.match(out, /\nReplaced \.cursor\/rules\/qa-core-review\.mdc, so it runs the tool the way this project has it\.\n/);
+  assert.match(out, /\nThe AGENTS\.md section runs `npx --no-install qa-core-review`: package\.json lists qa-core-review in devDependencies\.\nReplaced the qa-core-review section of AGENTS\.md, so it runs the tool the way this project has it\n$/);
+  assert.equal(text('.cursor/rules/qa-core-review.mdc'), binary.rule.replace('`qa-core-review --diff HEAD`', '`npx --no-install qa-core-review --diff HEAD`'));
+  assert.equal(text('AGENTS.md'), binary.agents.replace('`qa-core-review --diff HEAD`', '`npx --no-install qa-core-review --diff HEAD`'));
+  // The stop hook is the one there already (with the binary): it is not added twice.
+  assert.equal(JSON.parse(text('.cursor/hooks.json')).hooks.stop.length, 1);
+
+  // Edited by the user: kept without --force, even though the command changed.
+  write('.cursor/rules/qa-core-review.mdc', `${binary.rule}Also run the unit tests.\n`);
+  write('AGENTS.md', `# Mine\n\n${binary.agents.replace('5. Run step 1 again', '5. Run the unit tests, then step 1 again')}`);
+  const kept = ok(['init', '--cursor', '--codex'], dir);
+  assert.match(kept, /\n\.cursor\/rules\/qa-core-review\.mdc is already there and was changed, so it was kept\. Use --force to replace it\.\n/);
+  assert.match(kept, /\nAGENTS\.md already has the qa-core-review section \(<!-- qa-core-review -->\), so it was not changed\. Use --force to replace the section\.\n$/);
+  assert.match(text('AGENTS.md'), /5\. Run the unit tests, then step 1 again/);
+  // The section of the AGENTS.md of a project, with the other command and CRLF line ends, is still this tool's own.
+  write('AGENTS.md', `# Mine\r\n\r\n${binary.agents.replace(/\n/g, '\r\n')}`);
+  assert.match(ok(['init', '--codex'], dir), /\nReplaced the qa-core-review section of AGENTS\.md, so it runs the tool the way this project has it\n$/);
+  assert.equal(text('AGENTS.md'), `# Mine\r\n\r\n${binary.agents.replace('`qa-core-review --diff HEAD`', '`npx --no-install qa-core-review --diff HEAD`').replace(/\n/g, '\r\n')}`);
+});
+
 test('init --cursor --codex can run with the other targets, and --help names them', (t) => {
   const { dir } = project(t, MANIFESTS.python);
   const out = ok(['init', '--config', 'yaml', '--cursor', '--codex', '--claude'], dir);
-  assert.match(out, /^Wrote qa-core-review\.config\.yaml\nThe hooks run /);
+  assert.match(out, /^Wrote qa-core-review\.config\.yaml\nThe hooks and the \/qa-review command run /);
   // Detection runs once for both agents.
   assert.equal(out.match(/^Test files of: /gm).length, 1);
   assert.deepEqual(fs.readdirSync(dir).sort(), ['.claude', '.cursor', 'AGENTS.md', 'pyproject.toml', 'qa-core-review.config.yaml', 'shop', 'tests']);

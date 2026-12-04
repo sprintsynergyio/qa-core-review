@@ -84,8 +84,10 @@ try {
 
   // `init --claude` reads the command and the skill from the installed package, and sees that the project has the tool.
   const claude = cli(bin, ['init', '--claude', '--root', installDir]);
-  expect(claude.status === 0 && claude.stdout.startsWith('The hooks run `npx --no-install qa-core-review`'), `init --claude printed "${claude.stdout.trim()}" (exit ${claude.status}):\n${claude.stderr}`);
+  expect(claude.status === 0 && claude.stdout.startsWith('The hooks and the /qa-review command run `npx --no-install qa-core-review`'), `init --claude printed "${claude.stdout.trim()}" (exit ${claude.status}):\n${claude.stderr}`);
   for (const file of ['.claude/settings.json', '.claude/commands/qa-review.md', '.claude/skills/qa-core-review/SKILL.md']) expect(fs.existsSync(path.join(installDir, ...file.split('/'))), `init --claude did not write ${file}`);
+  const commandFile = fs.readFileSync(path.join(installDir, '.claude', 'commands', 'qa-review.md'), 'utf8');
+  expect(commandFile.includes('1. Run `npx --no-install qa-core-review --diff HEAD --stdout markdown`.') && !commandFile.includes('{{'), 'the /qa-review command does not run the command that init detected');
   const hookRun = spawnSync(process.execPath, [bin, 'hook', 'claude-post-edit'], { input: JSON.stringify({ cwd: installDir, tool_input: { file_path: path.join(installDir, 'package.json') } }), encoding: 'utf8', windowsHide: true, shell: false });
   expect(hookRun.status === 0 && hookRun.stdout === '' && hookRun.stderr === '', `the post-edit hook on a file that is not a test exited ${hookRun.status}:\n${hookRun.stderr}`);
 

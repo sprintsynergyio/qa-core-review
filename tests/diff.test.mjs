@@ -219,6 +219,52 @@ test('--staged: only what git add has staged', needsGit, async () => {
   }
 });
 
+test('--diff and --staged that select no test file say why and what to run instead, with exit 0 and the same report shape', needsGit, async () => {
+  const repoDir = makeRepo();
+  try {
+    const head = 'No test files changed since HEAD. Run qa-core-review without --diff to review all test files, or --diff HEAD~1 to include the last commit.';
+    // A change that is not to a test file does not count.
+    repoDir.write('notes.md', 'Not a test file.\n');
+    const pretty = repoDir.run('--diff', 'HEAD', '--no-color');
+    assert.equal(pretty.status, 0, pretty.stderr);
+    assert.match(pretty.stdout, new RegExp(`^qa-core-review \\S+ . changes since HEAD . 0 files . 0 tests . static rules\\n\\n${head.replace(/[.+?()~]/g, '\\$&')}\\n\\nSummary: 0 pass, 0 review, 0 fail\\. 0 errors, 0 warnings, 0 info\\. 0 suppressed\\.\\nReports: \\.qa-core/review/report\\.json\\n$`));
+
+    // Markdown, as /qa-review reads it: the same reason, with the commands as code.
+    const markdown = repoDir.run('--diff', 'HEAD', '--stdout', 'markdown');
+    assert.equal(markdown.status, 0, markdown.stderr);
+    assert.equal(markdown.stdout.split('\n')[3], 'No test files changed since `HEAD`. Run `qa-core-review` without `--diff` to review all test files, or `--diff HEAD~1` to include the last commit.');
+    assert.doesNotMatch(markdown.stdout, /No tests were reviewed/);
+
+    // Only report files asked for: the reason comes before the summary line.
+    const files = repoDir.run('--diff', 'HEAD', '--format', 'json');
+    assert.equal(files.stdout, `${head}\nSummary: 0 pass, 0 review, 0 fail. 0 errors, 0 warnings, 0 info. 0 suppressed.\nReports: .qa-core/review/report.json\n`);
+    // --quiet stays one line, and the JSON report has no new key.
+    assert.equal(repoDir.run('--diff', 'HEAD', '--quiet').stdout, 'Summary: 0 pass, 0 review, 0 fail. 0 errors, 0 warnings, 0 info. 0 suppressed.\n');
+    const json = JSON.parse(repoDir.run('--diff', 'HEAD', '--stdout', 'json').stdout);
+    assert.deepEqual([json.files, json.findings, json.mode.diffBase], [[], [], 'HEAD']);
+    assert.deepEqual(schemaErrors('report.schema.json', json), []);
+
+    // Another base: no HEAD~1 hint. --staged: what to stage.
+    assert.match(repoDir.run('--diff', 'main', '--no-color').stdout, /\n\nNo test files changed since main\. Run qa-core-review without --diff to review all test files\.\n\n/);
+    const staged = repoDir.run('--staged', '--no-color');
+    assert.equal(staged.status, 0);
+    assert.match(staged.stdout, /\n\nNo staged test files\. Stage test files with git add, or run qa-core-review without --staged to review all test files\.\n\n/);
+    assert.match(repoDir.run('--staged', '--stdout', 'markdown').stdout, /\nNo staged test files\. Stage test files with `git add`, or run `qa-core-review` without `--staged` to review all test files\.\n/);
+
+    // ui (and ui --gate, as /qa-review ui runs it) opens no page and says the same.
+    const ui = repoDir.run('ui', '--diff', 'HEAD', '--gate', '--no-open');
+    assert.deepEqual([ui.status, ui.stdout], [0, '']);
+    assert.match(ui.stderr, new RegExp(`\\nNothing to review, so the review page was not opened\\. ${head.replace(/[.+?()~]/g, '\\$&')}\\n$`));
+
+    // A review with no diff, and a diff review with test files, have no such line.
+    assert.doesNotMatch(repoDir.run('--no-color').stdout, /No test files changed|No staged test files/);
+    repoDir.edit('tests/login.spec.ts', 'waitForTimeout(500)', 'waitForTimeout(700)');
+    assert.doesNotMatch(repoDir.run('--diff', 'HEAD', '--no-color').stdout, /No test files changed/);
+  } finally {
+    repoDir.remove();
+  }
+});
+
 test('not a git repo, a base git does not know, or both flags: exit 2 with a clear message', needsGit, () => {
   const plain = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'qcr-nogit-')));
   const repoDir = makeRepo();

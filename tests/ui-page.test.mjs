@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { reviewItems, newSession, startUiServer, LANGUAGE_IDS } from '../dist/index.js';
 import {
-  CHIPS, LANGUAGE_NAMES, buildItems, countsOf, createApi, findingsByLine, groupItems, languageName, neighbourId, nextUndecidedId, progressText, rangesFor, verdictOf, visibleItems,
+  CHIPS, LANGUAGE_NAMES, approvedMessage, buildItems, countsOf, createApi, findingsByLine, groupItems, languageName, neighbourId, nextUndecidedId, progressText, rangesFor, undecidedPassing, verdictOf, visibleItems,
 } from '../ui/app.js';
 import { LANGUAGES, highlightLines, languageOf } from '../ui/highlight.js';
 import { repoRoot } from './helpers/schema.mjs';
@@ -172,6 +172,29 @@ test('the page builds the same items as the session, with a verdict for each', a
   assert.deepEqual(titles({ chip: 'Undecided' }), ['shows the badge cart', 'Whole file cart', 'Whole file empt']);
   assert.deepEqual(titles({ chip: 'All', language: 'python' }), []);
   assert.equal(visibleItems(items, session, { chip: 'Pass', language: 'typescript' }).length, 3);
+});
+
+test('"Approve all passing" approves the undecided passing items, says what it did, and is off when none is left', async () => {
+  const { report, tests } = await sampleReport();
+  const session = newSession(report);
+  const items = buildItems(report, session);
+  const ids = () => undecidedPassing(items, session).map((item) => item.id);
+  // The passing test and the two passing file-level items. Failing and review tests are never approved by it.
+  assert.deepEqual(ids(), [tests['opens the cart'].id, 'file:tests/cart.spec.ts', 'file:tests/empty.spec.ts']);
+  session.tests['file:tests/empty.spec.ts'].decision = 'rejected';
+  assert.deepEqual(ids(), [tests['opens the cart'].id, 'file:tests/cart.spec.ts']);
+  for (const id of ids()) session.tests[id].decision = 'approved';
+  // Nothing left: the page turns the button off (drawChrome uses the same list).
+  assert.deepEqual(ids(), []);
+  assert.match(uiFile('app.js'), /byId\('approve-passing'\)\.disabled = state\.finished \|\| state\.session === null \|\| undecidedPassing\(state\.items, state\.session\)\.length === 0;/);
+
+  assert.deepEqual([approvedMessage(0, 0), approvedMessage(1, 0), approvedMessage(3, 0), approvedMessage(0, 1), approvedMessage(0, 2), approvedMessage(1, 2), approvedMessage(2, 1)], [
+    'No undecided passing tests to approve.', 'Approved 1 passing test.', 'Approved 3 passing tests.', 'Approved 1 passing file-level item.',
+    'Approved 2 passing file-level items.', 'Approved 1 passing test and 2 file-level items.', 'Approved 2 passing tests and 1 file-level item.',
+  ]);
+  // The message goes to a status region, which screen readers read out without moving the focus.
+  assert.match(uiFile('index.html'), /<p id="status" class="status" role="status"><\/p>/);
+  assert.match(uiFile('app.js'), /byId\('status'\)\.textContent = approvedMessage\(approved\.test, approved\.file\);/);
 });
 
 test('items are grouped by language and file, and J, K and the next undecided test move through the list', () => {
