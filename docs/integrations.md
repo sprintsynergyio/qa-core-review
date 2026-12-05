@@ -16,6 +16,8 @@ Running `init` again is always safe: it adds nothing that is already there and s
 
 ## Claude Code
 
+Checked in a real Claude Code session (v2.1.336, macOS) on 2026-12-04: the post-edit hook, `/qa-review`, and the review page as the Stop gate with a reject and an approve.
+
 Claude Code docs last checked: 2026-11-30 (hooks reference at https://code.claude.com/docs/en/hooks, slash commands and skills at https://code.claude.com/docs/en/slash-commands).
 
 `qa-core-review init --claude` sets up three things in your project:
@@ -126,6 +128,8 @@ The command runs the tool the same way as the hooks: `npx --no-install qa-core-r
 
 ## Cursor
 
+Beta: the rule and the stop hook pass their tests, but have not yet been checked in a real Cursor session.
+
 Cursor docs last checked: 2026-11-30 (project rules at https://cursor.com/docs/context/rules, hooks at https://cursor.com/docs/agent/hooks).
 
 `qa-core-review init --cursor` sets up two things in your project:
@@ -198,6 +202,8 @@ Running `init --cursor` again is safe: it says "Nothing to do" when the rule and
 - The `afterFileEdit` hook gets the edited file, but the docs describe no output that reaches the agent, so qa-core-review does not add one. The rule covers fast feedback after an edit.
 
 ## Codex
+
+Beta: the `AGENTS.md` section passes its tests, but has not yet been checked in a real Codex session.
 
 Codex docs last checked: 2026-11-30 (AGENTS.md at https://learn.chatgpt.com/docs/agent-configuration/agents-md, hooks at https://learn.chatgpt.com/docs/hooks; the old developers.openai.com links redirect there).
 
