@@ -19,7 +19,7 @@
 
 ## Repo rules (never break these)
 
-- Repo: `github.com/sprintsynergyio/qa-core-review`. Use only the `sprintsynergyio` org. Never use `sprintsynergyhq`, `sprint-synergy` or any other org name in URLs, image names or package metadata, even if an older SprintSynergy repo does. The Docker image is `ghcr.io/sprintsynergyio/qa-core-review`.
+- Repo: `github.com/sprintsynergyio/qa-core-review`. Use only the `sprintsynergyio` org. Never use `sprintsynergyhq`, `sprint-synergy` or any other org name in URLs, image names or package metadata, even if an older SprintSynergy repo does. The Docker image is `ghcr.io/sprintsynergyio/qa-core-review`. One exception: the company X account `@sprintsynergyhq` (`https://x.com/sprintsynergyhq`) may be linked in the README and docs; it is a social handle, not a code org, so leave that link as it is.
 - Commit author: `SprintSynergy <usman@sprintsynergy.com>`. Set it for this repo only: `git config user.name "SprintSynergy"` and `git config user.email "usman@sprintsynergy.com"`.
 - **Never push to `main`.** Never merge, force-push, tag, create a release, run `npm publish`, push a Docker image, or upload binaries. Muhammad merges, tags and publishes. The release workflow may only trigger on tags.
 - No secrets in the repo: no API keys, tokens or `.env` files. Keys come only from environment variables. Never print a token.

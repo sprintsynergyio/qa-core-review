@@ -21,7 +21,7 @@
 
 ---
 
-Works with Claude Code, Cursor and Codex. Static rules for JS/TS, Python and Java (Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO, pytest, unittest, Selenium, JUnit, TestNG, RestAssured), LLM review for any other language. No LLM or API key needed for static review.
+Works with Claude Code (Cursor and Codex setup in beta). Static rules for JS/TS, Python and Java (Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO, pytest, unittest, Selenium, JUnit, TestNG, RestAssured), LLM review for any other language. No LLM or API key needed for static review.
 
 AI coding agents write a large share of test code now, and many of those tests pass while proving nothing: `expect(true).toBe(true)`, `assert badge` on an element that always exists, a `time.sleep(2)` in place of a wait, an assertion inside a `try` block that swallows the failure, a mock of the very code under test. qa-core-review reads the tests, without running them, and flags these before they are merged. You then approve or reject each test on a local review page, and your decisions go back to the agent as a prompt it can act on.
 
@@ -306,7 +306,9 @@ Fix these test problems before you continue. Do not delete tests or weaken asser
 
 Copied from a real run on 2026-11-30: the hook input of a `Write` was piped into `npx --no-install qa-core-review hook claude-post-edit` in the same folder. Warnings do not block here; the Stop hook and the review page show them.
 
-### Cursor and Codex
+### Cursor and Codex (beta)
+
+Beta: the setup files and the Cursor stop hook pass their tests, but have not yet been checked in a real Cursor or Codex session. If you try them, please open an issue with what worked and what did not.
 
 - `npx qa-core-review init --cursor` writes a project rule (`.cursor/rules/qa-core-review.mdc`) with the test file globs of your languages, and a stop hook in `.cursor/hooks.json` that sends error findings back to the agent.
 - `npx qa-core-review init --codex` adds a section to `AGENTS.md` that tells Codex to run the review after it writes tests. An optional Codex Stop hook is described in the docs.
@@ -401,7 +403,7 @@ A finding can also be suppressed in the code, with a reason: `// qa-core-review-
 
 ## LLM deep review and privacy
 
-The static rules find tests that check nothing by their structure. The optional LLM review adds what only a reader can say: this assertion checks the wrong thing, this case is missing. It is the only review for Tier 3 files. It is off by default.
+The static rules find tests that check nothing by their structure. The optional LLM review adds what only a reader can say: this assertion checks the wrong thing, this case is missing. It is the only review for Tier 3 files. It is off by default, and it is in beta: the provider modes (`anthropic`, `openai`) are tested against recorded replies, not yet against a live provider.
 
 | Mode | Network | What happens |
 | --- | --- | --- |

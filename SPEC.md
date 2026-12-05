@@ -2073,7 +2073,7 @@ Follow the style of the `qa-core-prcheck` and `qa-core-verify` READMEs: plain En
 1. `# qa-core-review` and one line: "Review AI-written tests before merge, in any language. Finds tests that stay green while checking nothing, and sends your feedback back to the agent."
 2. Badges: npm version, CI, MIT license.
 3. Demo GIF (`docs/images/demo.gif`).
-4. "Works with Claude Code, Cursor and Codex. Static rules for JS/TS, Python and Java (Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO, pytest, unittest, Selenium, JUnit, TestNG, RestAssured), LLM review for any other language. No LLM or API key needed for static review."
+4. "Works with Claude Code (Cursor and Codex setup in beta). Static rules for JS/TS, Python and Java (Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO, pytest, unittest, Selenium, JUnit, TestNG, RestAssured), LLM review for any other language. No LLM or API key needed for static review."
 5. Quick start: `npx qa-core-review`, `npx qa-core-review ui`; no Node? the binary or `docker run`.
 6. Example output (copied, dated) from a mixed-language project.
 7. Supported languages: the Section 7.5 tier table and a link to `docs/languages.md`.
@@ -2107,7 +2107,7 @@ Release, after Milestone 26 is merged:
 5. Make the GHCR package public and the repo public if they are still private.
 
 Repo setup:
-- Description: "Review AI-written tests before merge, in any language. Flags tests that stay green while checking nothing. Works with Claude Code, Cursor and Codex."
+- Description: "Review AI-written tests before merge, in any language. Flags tests that stay green while checking nothing. Works with Claude Code."
 - Topics (max 20): `testing`, `test-automation`, `qa`, `code-review`, `static-analysis`, `test-quality`, `ai-agents`, `claude-code`, `cursor`, `codex`, `playwright`, `cypress`, `jest`, `pytest`, `junit`, `selenium`, `tree-sitter`, `sarif`, `github-actions`, `cli`.
 - Homepage: the npm page. Social preview: a real screenshot of the review page.
 

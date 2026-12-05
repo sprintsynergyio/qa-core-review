@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.1.0 (date set when tagged)
+
+The first release. qa-core-review reads test files without running them and flags tests that stay green while checking nothing: no assertion, a check that cannot fail, a hard wait, a swallowed failure, a focused or skipped test, a brittle selector, a mock of the code under test, missing cleanup and copied tests.
+Full static rules cover JavaScript and TypeScript, Python and Java (Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO, pytest, unittest, Selenium, JUnit, TestNG, REST Assured). Test files in any other language are listed, and get a review by an LLM when you turn that on.
+It writes JSON, SARIF, Markdown and JUnit reports, and serves a local review page where you approve or reject each test and copy your feedback to the coding agent.
+It sets up Claude Code (Cursor and Codex in beta), runs as a GitHub Action and in GitLab, Azure DevOps, Jenkins, Bitbucket and pre-commit, and ships as an npm package, a standalone binary for Linux, macOS and Windows, and a Docker image.
+Static review needs no API key and sends nothing over the network.
+
+Changes from the test session before the release (2026-12-03 and 2026-12-04):
+
 - Review page: the header counts and the "N of M tests decided" line count tests only, so they match the terminal summary. The items that stand for a whole file are counted apart ("0 of 3 file-level items decided"). They still appear in the list, can be decided, and still take part in the outcome rule.
 - `QCR-A001` no-assertion: the fix no longer names only web results (the URL, a visible element). It now reads "Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.", which fits unit, API and UI tests.
 - Feedback prompt: the counts line says who put each test in each section: "rejected 5 (2 by the reviewer, 3 not decided with open errors), comments 5 (5 not decided with open warnings only), not decided with nothing to fix 5". The numbers add up to the tests plus the file-level items. In the Claude Code Stop hook's "report" mode the line reads "Rejected 4 (with errors), comments 2 (with warnings only), no findings 3".
@@ -10,14 +20,9 @@
 - `--diff` and `--staged` that select no test file now say why and what to run instead, in the text view, the summary-only output and Markdown: "No test files changed since HEAD. Run qa-core-review without --diff to review all test files, or --diff HEAD~1 to include the last commit." (or "No staged test files. Stage test files with git add, ..."). `ui` says the same when it opens no page. The exit code (0) and `report.json` do not change.
 - `init --claude`, `init --cursor` and `init --codex`: the `/qa-review` command, the Cursor rule and the `AGENTS.md` section now run the tool with the command `init` picked for the hooks (`npx --no-install qa-core-review` or `qa-core-review`), so a project that uses the standalone binary never gets an `npx` call. A file that differs only by that command (the project switched between the binary and npx) is replaced without `--force`; a file you edited is kept. The first line of `init` names what the command is for ("The hooks and the /qa-review command run ...", "The stop hook and the rule run ...", "The AGENTS.md section runs ...").
 - `detect`: a `package.json` script that runs `node --test` now shows the `node-test` runner. A project whose manifests name no framework now says "no framework named in the manifests, so the runner of each test file is read from the file itself" instead of "no framework found", because the review still finds each file's runner from its imports.
+- Launch wording: the README, the docs and the repo description say "Works with Claude Code", and mark the Cursor and Codex setup and the LLM provider modes as beta, because they pass their tests but were not yet checked in a real session. `CLAUDE.md` allows the company X link.
 
-## 0.1.0 (date set when tagged)
-
-The first release. qa-core-review reads test files without running them and flags tests that stay green while checking nothing: no assertion, a check that cannot fail, a hard wait, a swallowed failure, a focused or skipped test, a brittle selector, a mock of the code under test, missing cleanup and copied tests.
-Full static rules cover JavaScript and TypeScript, Python and Java (Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO, pytest, unittest, Selenium, JUnit, TestNG, REST Assured). Test files in any other language are listed, and get a review by an LLM when you turn that on.
-It writes JSON, SARIF, Markdown and JUnit reports, and serves a local review page where you approve or reject each test and copy your feedback to the coding agent.
-It sets up Claude Code, Cursor and Codex, runs as a GitHub Action and in GitLab, Azure DevOps, Jenkins, Bitbucket and pre-commit, and ships as an npm package, a standalone binary for Linux, macOS and Windows, and a Docker image.
-Static review needs no API key and sends nothing over the network.
+Milestones:
 
 - Milestone 0, repo scaffolding and CI: `package.json`, TypeScript build to `dist/`, a CLI stub that answers `--version` and `--help` and exits 2 on an unknown flag, tests with `node:test`, the text hygiene check (`scripts/check-text.mjs`), the pack smoke test (`scripts/pack-smoke.mjs`), an eval placeholder, the MIT license, and a CI workflow for Linux, Windows and macOS with Node 22 and 24.
 - Milestone 1, normalized model and adapter interface: the normalized test model (`src/model/types.ts`) with its JSON Schema (`schemas/model.schema.json`), the language adapter interface and registry, the rule and report types, and capability gating: a rule runs on a file only when the file has every capability the rule requires, and a skipped rule is listed with the reason. A toy adapter in the tests proves the interface end to end without a parser. Adds the golden file test helper (`UPDATE_GOLDEN=1 npm test`).

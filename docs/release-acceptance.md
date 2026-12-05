@@ -14,7 +14,7 @@ Nothing was published, tagged, released or pushed to a registry while preparing 
 
 | Item | Result | Evidence |
 | --- | --- | --- |
-| Milestones 0 to 26 merged | Open (this PR) | Milestones 0 to 25 are merged (PRs #1 to #37 and #39), with the fixes #38 and #40. Milestone 26 is this PR; Muhammad merges it. |
+| Milestones 0 to 26 merged | Passed | Milestones 0 to 26 are merged (PRs #1 to #41), with the fixes #38, #40, #43, #44 and #45 and the README link #42. |
 | CI green on three OSes with Node 22 and 24 | Passed on `main`; this PR: see its checks | `main` at `2d61905`: all 7 jobs green (Test on ubuntu, windows and macos with Node 22 and 24, and the Docker job), run https://github.com/sprintsynergyio/qa-core-review/actions/runs/46470664503. The CI result of this PR is in the PR description. |
 | Coverage at or above the thresholds | Passed | `npm run coverage` on 2026-11-30: lines 99.87% (14611/14629), functions 99.25% (803/809), branches 96.37% (7753/8045). Thresholds: lines 90, functions 90, branches 85. |
 | Eval thresholds met for every Tier 1 language | Passed | `npm run eval` on 2026-11-30: "Eval ok" (error findings precision at least 0.95, warn findings at least 0.85, every error rule recall at least 0.85, in each Tier 1 language). Per language, all rules: TypeScript/JavaScript precision 1.00, recall 0.99; Python 1.00, 0.95; Java 1.00, 0.93. See "Known limits" for what these numbers mean. |
@@ -62,10 +62,10 @@ On Linux with Node 22.23.5 and npm 10.9.9, after `npm ci`:
 
 These were not done and are not counted as passed:
 
-1. Browser check of the review page, and of Finish and Copy prompt (PRs #32 and #35). The page was tested by its server and API tests and with `--no-open` on a machine with no desktop, not in a real browser.
-2. A run with a real LLM key, `--llm anthropic` or `--llm openai` (PR #33). The provider calls were tested against local fake servers only.
-3. A real Claude Code session with the hooks from `init --claude`, including the `ui` gate of the Stop hook (PRs #34 and #35, and the fix in #38).
-4. Real Cursor and Codex sessions with the files from `init --cursor` and `init --codex` (PR #36).
+1. Done 2026-12-03: browser check of the review page, Finish and Copy prompt, in Chrome (driven by Claude in Chrome) and Safari on macOS, with the `ui --gate` exit codes 1 and 0. Problems found were fixed in #44.
+2. A run with a real LLM key, `--llm anthropic` or `--llm openai` (PR #33). Not done: the provider modes ship as beta, and the README and docs say so.
+3. Done 2026-12-04: a real Claude Code session (v2.1.336, macOS) with the hooks from `init --claude`: the post-edit hook made Claude add an assertion, `/qa-review` ran, and the `ui` gate worked with a reject after 2 min 50 s and an approve. Problems found were fixed in #45.
+4. Real Cursor and Codex sessions with the files from `init --cursor` and `init --codex` (PR #36). Not done: they ship as beta, and the README and docs say so.
 5. The demo GIF (PR #39). The README has a placeholder where `docs/images/demo.gif` goes; the steps are in SPEC.md Section 19 and `docs/demo.tape`.
 6. The `NPM_TOKEN` repository secret, and the GHCR permissions for the release workflow (PR #37). Without the secret, `release.yml` publishes nothing to npm and Muhammad runs `npm publish` by hand.
 7. Every publishing step: the tag, the GitHub Release, `npm publish`, the Docker image push (done by `release.yml` on the tag), making the GHCR package public (the repo is already public), and the repo setup.

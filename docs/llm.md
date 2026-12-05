@@ -4,6 +4,8 @@ The static rules find tests that check nothing by reading their structure. The L
 
 Read [privacy.md](privacy.md) first if your code must not leave your machine.
 
+Beta: the `anthropic` and `openai` modes are tested against recorded replies from local stand-in servers, not yet against a live provider.
+
 ## The modes
 
 | Mode | Key | What happens |
