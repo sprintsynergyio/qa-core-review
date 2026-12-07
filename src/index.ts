@@ -24,6 +24,7 @@ export { VOCAB_SURFACE as JS_VOCAB_SURFACE } from './adapters/js/vocab.js';
 export { javaAdapter } from './adapters/java/adapter.js';
 export { JAVA_VOCAB_SURFACE } from './adapters/java/vocab.js';
 export { pythonAdapter } from './adapters/python/adapter.js';
+export { robotAdapter } from './adapters/robot/adapter.js';
 export { PYTHON_VOCAB_SURFACE } from './adapters/python/vocab.js';
 export type {
   AdapterContext, AdapterProfile, DetectedProject, FrameworkDescriptor, FrameworkGuess, HelperDef, HelperIndex, LanguageAdapter,

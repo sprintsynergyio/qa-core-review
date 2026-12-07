@@ -1,0 +1,129 @@
+{
+  "path": "tests/tasks.robot",
+  "language": "robot",
+  "languageHint": null,
+  "adapter": "robot",
+  "tier": 2,
+  "runner": "robot",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "Tasks",
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 13
+      },
+      "modifiers": [
+        "skip"
+      ],
+      "hooks": [],
+      "testIds": [
+        "f46af1719e3d",
+        "166b0261e0ed"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "f46af1719e3d",
+      "title": "Clean the cart",
+      "fullTitle": "Clean the cart",
+      "suitePath": [],
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 6,
+        "endColumn": 20
+      },
+      "bodySpan": {
+        "startLine": 6,
+        "startColumn": 5,
+        "endLine": 6,
+        "endColumn": 20
+      },
+      "kind": "keyword-test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "762c9c3ed9cb1cbb91c16608ddb44247f38b1c35"
+    },
+    {
+      "id": "166b0261e0ed",
+      "title": "Archive orders",
+      "fullTitle": "Archive orders",
+      "suitePath": [],
+      "span": {
+        "startLine": 9,
+        "startColumn": 1,
+        "endLine": 10,
+        "endColumn": 21
+      },
+      "bodySpan": {
+        "startLine": 10,
+        "startColumn": 5,
+        "endLine": 10,
+        "endColumn": 21
+      },
+      "kind": "keyword-test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "05d98655d7ddb1921830a8b7854eb30065e04d74"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

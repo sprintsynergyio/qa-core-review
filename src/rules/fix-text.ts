@@ -5,8 +5,8 @@
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java' };
+type Family = 'js' | 'python' | 'java' | 'robot';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -631,11 +631,80 @@ const JAVA: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+/** Robot Framework wording. A keyword check, not a function call. */
+const ROBOT: Readonly<Record<string, { fix?: string; bad?: string; good?: string }>> = {
+  'QCR-A001': {
+    bad: 'User can check out\n    Go To    https://www.saucedemo.com',
+    good: 'User can check out\n    Go To    https://www.saucedemo.com\n    Should Be Equal    ${total}    32.39',
+  },
+  'QCR-A002': {
+    bad: 'Should Be Equal    1    1',
+    good: 'Should Be Equal    ${total}    32.39',
+  },
+  'QCR-W001': {
+    fix: 'Wait for the page to contain the text, or for an element to be visible. Sleep always waits the full time.',
+    bad: 'Sleep    2s',
+    good: 'Wait Until Page Contains    Products',
+  },
+  'QCR-S001/xpath': {
+    fix: 'Prefer an id or a test id. An XPath that walks from /html/body breaks when the layout changes.',
+    bad: 'Click Element    xpath=/html/body/div/div[1]/button',
+    good: 'Click Element    id=login-button',
+  },
+  'QCR-A003/incomplete': {
+    fix: 'Give the keyword the value it must compare with. A `...` row continues the row above, so a long expected value can go there.',
+    bad: 'Should Be Equal    ${message}',
+    good: 'Should Be Equal    ${message}\n    ...    Epic sadface: Username is required',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the check before Fail, Pass Execution or RETURN, or remove the early exit.',
+    bad: 'Pass Execution    done\n    Element Text Should Be    css=.shopping_cart_badge    1',
+    good: 'Element Text Should Be    css=.shopping_cart_badge    1',
+  },
+  'QCR-A003/count': {
+    bad: 'Get Element Count    css=.inventory_item    >=    0',
+    good: 'Get Element Count    css=.inventory_item    ==    6',
+  },
+  'QCR-A004': {
+    fix: 'Check outside the IF or FOR, or fail when the branch is not taken. Run Keyword If is an IF too.',
+    bad: 'IF    ${tax_shown}\n        Element Should Contain    css=.summary_tax_label    Tax\n    END',
+    good: 'Element Should Contain    css=.summary_tax_label    Tax',
+  },
+  'QCR-E001': {
+    fix: 'Take the check out of TRY, Run Keyword And Ignore Error or Run Keyword And Return Status, or check the result they give back. A handler that only logs lets the test pass.',
+    bad: 'Run Keyword And Ignore Error    Title Should Be    Swag Labs',
+    good: 'Title Should Be    Swag Labs',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or make it test another case. For many rows of the same steps, use a Test Template.',
+    bad: 'Add the backpack\n    Add To Cart    sauce-labs-backpack\n    Cart Badge Should Show "1"\n\nAdd the backpack again\n    Add To Cart    sauce-labs-backpack\n    Cart Badge Should Show "1"',
+    good: 'Add the backpack\n    Add To Cart    sauce-labs-backpack\n    Cart Badge Should Show "1"\n\nAdd the bike light\n    Add To Cart    sauce-labs-bike-light\n    Cart Badge Should Show "1"',
+  },
+  'QCR-N001': {
+    bad: '*** Test Cases ***\nStandard user logs in\n    Login As    standard_user\n    Login Should Succeed\n\nProblem user logs in\n    Login As    problem_user\n    Login Should Succeed',
+    good: '*** Test Cases ***\nStandard user logs in\n    Login As    standard_user\n    Login Should Succeed\n\nLocked user is rejected\n    Login As    locked_out_user\n    Login Should Fail With "Sorry, this user has been locked out."',
+  },
+  'QCR-F002': {
+    fix: 'Remove the robot:skip tag, or skip only when a condition holds, with Skip If and the reason.',
+    bad: '[Tags]    robot:skip',
+    good: "Skip If    '${BROWSER}' == 'firefox'    the coupon field differs on Firefox",
+  },
+  'QCR-C001/handle': {
+    fix: 'Close the browser in the test or in Test Teardown, so it is closed when the test fails too.',
+    bad: 'Open Browser    https://www.saucedemo.com    chrome',
+    good: 'Open Browser    https://www.saucedemo.com    chrome\n    Title Should Be    Swag Labs\n    Close Browser',
+  },
+  'QCR-X002': {
+    bad: '# qa-core-review-disable-next-line QCR-W001\n    Sleep    1s',
+    good: '# qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\n    Sleep    1s',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
@@ -645,7 +714,9 @@ export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Obje
 
 /** Words of a rule message that another language names differently. */
 const TERMS: Readonly<Record<string, Partial<Record<Family, string>>>> = {
-  'catch block': { python: 'except block' },
+  'catch block': { python: 'except block', robot: 'error handling' },
+  // A Robot check is a keyword with arguments: one that is not finished lacks its expected value.
+  'no matcher is called': { robot: 'the keyword has no expected value' },
   // `System.setProperty` changes a system property, which is what a Java test uses where others use the environment.
   'environment variable': { java: 'system property' },
   // `mockStatic(Clock.class)` is what stays in place in Java, where Python has a patch.

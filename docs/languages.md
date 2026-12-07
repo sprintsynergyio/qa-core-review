@@ -21,7 +21,7 @@ A test file in a language with no static adapter is still found, so no test file
 - A `generic` entry in the config matches it (any extension).
 - It has a known source extension and a common test name: `*Test.*`, `*Tests.*`, `*Spec.*`, `*_test.*`, `*_spec.*`, `*.test.*`, `*.spec.*`, `test_*.*`, or any file in a `test`, `tests`, `spec` or `specs` folder.
 
-The known extensions are `.scala .swift .rs .dart .ex .exs .cpp .cc .c .m .lua .r .jl .clj .sh .bats .ps1`, and until v0.2.0 also the Tier 2 ones: `.cs .go .rb .kt .kts .php .robot .feature .jmx .postman_collection.json`.
+The known extensions are `.scala .swift .rs .dart .ex .exs .cpp .cc .c .m .lua .r .jl .clj .sh .bats .ps1`, and until v0.2.0 also the Tier 2 ones that do not have an adapter yet: `.cs .go .rb .kt .kts .php .feature .jmx .postman_collection.json`. Robot Framework (`.robot`) has a static adapter.
 
 **What you get by default.** The file is listed in every report with `parseStatus: "llm-only"` and one info finding:
 

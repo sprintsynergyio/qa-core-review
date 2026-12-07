@@ -47,7 +47,9 @@ export const LANGUAGES = {
   },
   robot: {
     ...HASH_COMMENTS, strings: [], keywords: words(''),
-    linePrefix: ['*** Settings ***', '*** Variables ***', '*** Test Cases ***', '*** Tasks ***', '*** Keywords ***', '*** Comments ***', '[Documentation]', '[Tags]', '[Setup]', '[Teardown]', '[Template]', '[Timeout]', '[Arguments]', '[Return]', 'Library', 'Resource', 'Variables', 'Suite Setup', 'Suite Teardown', 'Test Setup', 'Test Teardown', 'FOR', 'END', 'IF', 'ELSE IF', 'ELSE', 'TRY', 'EXCEPT', 'FINALLY', 'WHILE'],
+    linePrefix: ['*** Settings ***', '*** Setting ***', '*** Variables ***', '*** Variable ***', '*** Test Cases ***', '*** Test Case ***', '*** Tasks ***', '*** Task ***', '*** Keywords ***', '*** Keyword ***', '*** Comments ***', '*** Comment ***',
+      '[Documentation]', '[Tags]', '[Setup]', '[Teardown]', '[Template]', '[Timeout]', '[Arguments]', '[Return]', 'Library', 'Resource', 'Variables', 'Suite Setup', 'Suite Teardown', 'Test Setup', 'Test Teardown',
+      'Test Tags', 'Test Template', 'Force Tags', 'Default Tags', 'FOR', 'END', 'IF', 'ELSE IF', 'ELSE', 'TRY', 'EXCEPT', 'FINALLY', 'WHILE', 'GROUP', 'RETURN', 'VAR', 'BREAK', 'CONTINUE', '...'],
   },
   gherkin: {
     ...HASH_COMMENTS, strings: [['"""', '"""', true], ['"', '"', false]], keywords: words(''),

@@ -36,10 +36,13 @@ export const pythonProfile: AdapterProfile = {
   defaultInclude: ['**/test_*.py', '**/*_test.py', '**/tests/**/*.py', '**/test/**/*.py'],
   defaultExclude: [],
   languageOf: () => 'python',
-  detectProject: (probe) =>
-    detectFromMarkers(probe, pythonProfile, {
-      manifests: [...DEPENDENCY_FILES, 'poetry.lock', 'pytest.ini'],
-      weakManifests: ['conftest.py'],
-      fallbackRunner: { id: 'unittest', evidence: 'no test runner in the manifests: unittest assumed' },
-    }),
+  detectProject(probe) {
+    const fallbackRunner = { id: 'unittest', evidence: 'no test runner in the manifests: unittest assumed' } as const;
+    const manifests = [...DEPENDENCY_FILES, 'poetry.lock', 'pytest.ini'];
+    const project = detectFromMarkers(probe, pythonProfile, { manifests, weakManifests: ['conftest.py'], fallbackRunner });
+    if (!project || project.frameworks.length !== 1 || project.evidence[0] !== fallbackRunner.evidence) return project;
+    // A requirements file that only installs Robot Framework and its libraries belongs to the robot adapter.
+    const found = manifests.flatMap((name) => (name.includes('*') ? probe.list(name, 20) : probe.hasFile(name) ? [name] : []));
+    return found.every((file) => file.startsWith('requirements') && /^robotframework\b/im.test(probe.readText(file) ?? '')) ? null : project;
+  },
 };

@@ -1,6 +1,6 @@
 // Writes the rule support matrix into docs/rules.md, between the two marker comments.
 //
-// The matrix has one row per rule and one column per Tier 1 language. A cell says "yes" when
+// The matrix has one row per rule and one column per language with a static adapter (Tier 1 and 2). A cell says "yes" when
 // the adapter of that language fills in every capability the rule needs, "no" when it lacks
 // one, and "planned" when the adapter is not built yet. It is made from the code, so it cannot
 // go stale: `npm run lint` runs this script with --check and fails when the file is behind.
@@ -19,12 +19,12 @@ const file = path.resolve(args.includes('--file') ? args[args.indexOf('--file') 
 
 const START = '<!-- support-matrix:start -->';
 const END = '<!-- support-matrix:end -->';
-const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java' };
+const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework' };
 
 const { builtinAdapters, builtinProfiles, builtinRules } = await import(new URL('../dist/index.js', import.meta.url).href);
 
 function supportMatrix() {
-  const columns = builtinProfiles.filter((profile) => profile.tier === 1).map((profile) => ({
+  const columns = builtinProfiles.filter((profile) => profile.tier !== 3).map((profile) => ({
     title: profile.languages.map((language) => NAMES[language] ?? language).join(', '),
     capabilities: builtinAdapters.find((adapter) => adapter.id === profile.id)?.capabilities ?? null,
   }));

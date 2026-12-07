@@ -1,0 +1,259 @@
+{
+  "path": "tests/data_tasks.robot",
+  "language": "robot",
+  "languageHint": null,
+  "adapter": "robot",
+  "tier": 2,
+  "runner": "robot",
+  "libraries": [
+    "selenium"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "Data Tasks",
+      "span": {
+        "startLine": 12,
+        "startColumn": 1,
+        "endLine": 12,
+        "endColumn": 49
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "f10526b1901a",
+        "037dc9b5908b",
+        "0a8905638287"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "f10526b1901a",
+      "title": "Locked user",
+      "fullTitle": "Locked user",
+      "suitePath": [],
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 13,
+        "endColumn": 53
+      },
+      "bodySpan": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 13,
+        "endColumn": 53
+      },
+      "kind": "keyword-test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": {
+        "source": "table",
+        "cases": 1
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 1,
+            "endLine": 13,
+            "endColumn": 53
+          },
+          "text": "locked_out_user secret_sauce",
+          "library": "robot",
+          "soft": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "matcher": "Login should fail",
+          "negated": false,
+          "viaHelper": "Login should fail",
+          "kind": "other",
+          "actual": null,
+          "expected": null,
+          "complete": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "6239dbb45cf6d2fc6981447077e38db068b36b3d"
+    },
+    {
+      "id": "037dc9b5908b",
+      "title": "Wrong password",
+      "fullTitle": "Wrong password",
+      "suitePath": [],
+      "span": {
+        "startLine": 14,
+        "startColumn": 1,
+        "endLine": 15,
+        "endColumn": 20
+      },
+      "bodySpan": {
+        "startLine": 14,
+        "startColumn": 1,
+        "endLine": 15,
+        "endColumn": 20
+      },
+      "kind": "keyword-test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": 1
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 1,
+            "endLine": 14,
+            "endColumn": 46
+          },
+          "text": "standard_user wrong",
+          "library": "robot",
+          "soft": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "matcher": "Login should fail",
+          "negated": false,
+          "viaHelper": "Login should fail",
+          "kind": "other",
+          "actual": null,
+          "expected": null,
+          "complete": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "8b63244e258517aeea7953839027dbafce11a930"
+    },
+    {
+      "id": "0a8905638287",
+      "title": "No template here",
+      "fullTitle": "No template here",
+      "suitePath": [],
+      "span": {
+        "startLine": 17,
+        "startColumn": 1,
+        "endLine": 21,
+        "endColumn": 33
+      },
+      "bodySpan": {
+        "startLine": 18,
+        "startColumn": 5,
+        "endLine": 21,
+        "endColumn": 33
+      },
+      "kind": "keyword-test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 5,
+            "endLine": 21,
+            "endColumn": 33
+          },
+          "text": "Title Should Be Swag Labs",
+          "library": "robot",
+          "soft": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "matcher": "Title Should Be",
+          "negated": false,
+          "viaHelper": null,
+          "kind": "equality",
+          "actual": {
+            "text": "title",
+            "normalized": "title",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Swag Labs",
+            "normalized": "Swag Labs",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "complete": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "50a84240f59f5aa0c88c997db950218e8557d7f5"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

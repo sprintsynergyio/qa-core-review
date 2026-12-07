@@ -2,7 +2,7 @@
 // never go red. Each sub-case has its own message and fix. One finding per assertion: the
 // first sub-case that matches.
 import type { NAssertion } from '../model/types.js';
-import { fixFor } from './fix-text.js';
+import { fixFor, termFor } from './fix-text.js';
 import type { FindingDraft, Rule } from './types.js';
 import { hooksOf } from './util.js';
 
@@ -56,7 +56,7 @@ export const cannotFailAssertion: Rule = {
     const scan = (assertions: readonly NAssertion[], testId: string | null): void => {
       for (const assertion of assertions) {
         const found = assertion.viaHelper === null ? SUB_CASES.find((subCase) => subCase.matches(assertion)) : undefined;
-        if (found) drafts.push({ message: found.message, evidence: assertion.text, span: assertion.span, testId, ...fixFor(`QCR-A003/${found.key}`, file.language) });
+        if (found) drafts.push({ message: found.message.replace('no matcher is called', termFor('no matcher is called', file.language)), evidence: assertion.text, span: assertion.span, testId, ...fixFor(`QCR-A003/${found.key}`, file.language) });
       }
     };
     for (const test of file.tests) scan(test.assertions, test.id);
