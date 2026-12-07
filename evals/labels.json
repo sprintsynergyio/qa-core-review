@@ -146,7 +146,7 @@
     "go/testify/checkout/checkout_suite_test.go": [{ "rule": "QCR-A001", "line": 61 }, { "rule": "QCR-F002", "line": 69 }],
     "go/testify/inventory/inventory_test.go": [{ "rule": "QCR-A004", "line": 33 }, { "rule": "QCR-A003", "line": 40 }],
     "go/testify/notify/notify_test.go": [{ "rule": "QCR-A003", "line": 54 }, { "rule": "QCR-A003", "line": 55 }, { "rule": "QCR-A001", "line": 58 }],
-    "go/testify/orders/orders_api_test.go": [{ "rule": "QCR-C001", "line": 25 }, { "rule": "QCR-W001", "line": 47 }, { "rule": "QCR-C001", "line": 83 }],
+    "go/testify/orders/orders_api_test.go": [{ "rule": "QCR-C001", "line": 25 }, { "rule": "QCR-W001", "line": 47 }, { "rule": "QCR-N001", "line": 68 }, { "rule": "QCR-C001", "line": 83 }],
     "go/testify/payments/payment_test.go": [],
     "go/testify/search/search_test.go": [{ "rule": "QCR-D001", "line": 40 }, { "rule": "QCR-A003", "line": 78 }],
     "go/testify/users/users_mock_test.go": [{ "rule": "QCR-F002", "line": 42 }, { "rule": "QCR-A001", "line": 62 }]
