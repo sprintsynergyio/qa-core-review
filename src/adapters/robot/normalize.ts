@@ -245,9 +245,23 @@ function isLiteral(text: string): NExpr['literal'] | null {
   return quoted ? { type: 'string', value: quoted[2]! } : null;
 }
 
-function isLocator(text: string): boolean {
+/**
+ * The locator prefix of a cell, as written in LOCATOR_PREFIXES. SeleniumLibrary also takes
+ * `strategy:value` (`xpath://div`, `css:.item`), read here as `strategy=`. A space after the
+ * colon is not a locator, so `name: John` stays plain text.
+ */
+function locatorPrefix(text: string): { prefix: string; length: number } | null {
   const lower = text.toLowerCase();
-  return V.LOCATOR_PREFIXES.some((prefix) => lower.startsWith(prefix)) || /^\(*\/\//.test(lower);
+  for (const prefix of V.LOCATOR_PREFIXES) {
+    if (lower.startsWith(prefix)) return { prefix, length: prefix.length };
+    const colon = `${prefix.slice(0, -1)}:`;
+    if (lower.startsWith(colon) && lower.length > colon.length && !/\s/.test(lower[colon.length]!)) return { prefix, length: colon.length };
+  }
+  return null;
+}
+
+function isLocator(text: string): boolean {
+  return locatorPrefix(text) !== null || /^\(*\/\//.test(text);
 }
 
 function expr(text: string, isCount = false, kind?: NExpr['kind']): NExpr {
@@ -372,11 +386,10 @@ function sleepMs(arg: string | undefined): number | null {
 function selectorOf(atom: Atom): NSelector | null {
   const value = atom.args[0];
   if (value === undefined || !isLocator(value)) return null;
-  const lower = value.toLowerCase();
-  const prefix = V.LOCATOR_PREFIXES.find((item) => lower.startsWith(item));
+  const found = locatorPrefix(value);
   const strategies: Record<string, NSelector['strategy']> = { 'xpath=': 'xpath', 'id=': 'id', 'name=': 'name', 'class=': 'class', 'link=': 'link-text', 'text=': 'text' };
-  const strategy = prefix ? strategies[prefix] ?? 'css' : 'xpath';
-  return { span: rowSpan(atom.row), text: clipText(value), api: atom.name, strategy, value: clipText(prefix ? value.slice(prefix.length) : value) };
+  const strategy = found ? strategies[found.prefix] ?? 'css' : 'xpath';
+  return { span: rowSpan(atom.row), text: clipText(value), api: atom.name, strategy, value: clipText(found ? value.slice(found.length) : value) };
 }
 
 function waitsOf(atoms: Atom[]): NWait[] {

@@ -214,6 +214,12 @@ test('the suite is named after the file, as Robot names it', () => {
   assert.deepEqual(['tests/login_tests.robot', 'tests/01__cart.robot', 'tests/MixedCase_api.robot'].map(suiteName), ['Login Tests', 'Cart', 'MixedCase api']);
 });
 
+test('locators: strategy=value and the SeleniumLibrary strategy:value form; a space after the colon is text', async () => {
+  const sel = async (value) => (await model(suite('T', `    Click Element    ${value}`))).tests[0].selectors.map((s) => [s.strategy, s.value]);
+  assert.deepEqual(await Promise.all(['xpath=//a[2]', 'xpath://a[2]', 'css:.item', 'id:login', 'ID:login', '//div/a', 'name: John', 'css:'].map(sel)),
+    [[['xpath', '//a[2]']], [['xpath', '//a[2]']], [['css', '.item']], [['id', 'login']], [['id', 'login']], [['xpath', '//div/a']], [], []]);
+});
+
 test('Robot time strings give the sleep length', async () => {
   const ms = async (value) => (await model(suite('T', `    Sleep    ${value}`))).tests[0].waits[0].ms;
   assert.deepEqual(await Promise.all(['2', '1.5s', '3 seconds', '1 min 30 s', '500 ms', '${DELAY}', '2 parsecs'].map(ms)), [2000, 1500, 3000, 90000, 500, null, null]);
