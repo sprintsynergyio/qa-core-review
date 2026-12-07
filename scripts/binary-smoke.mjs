@@ -87,6 +87,7 @@ try {
 
   const version = viaBinary(['--version']);
   expect(version.status === 0 && version.stdout.trim() === pkg.version, `--version printed "${version.stdout.trim()}" (exit ${version.status ?? version.error?.message}), expected ${pkg.version}:\n${version.stderr}`);
+  expect(version.stderr === '', `--version printed on stderr, expected nothing:\n${version.stderr}`);
   const help = viaBinary(['--help']);
   expect(help.status === 0 && help.stdout.includes('Usage:'), `--help did not print usage (exit ${help.status}):\n${help.stderr}`);
 

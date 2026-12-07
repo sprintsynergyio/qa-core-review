@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Standalone binary: built without the V8 code cache. The 0.1.0 binaries printed "Warning: Code cache data rejected." on every run on a machine other than the one that built them, also as the first line of the Claude Code hook output. Without the cache the warning is gone and startup is no slower. The binary smoke test now fails when `--version` writes anything on stderr.
+
 ## 0.1.0 (date set when tagged)
 
 The first release. qa-core-review reads test files without running them and flags tests that stay green while checking nothing: no assertion, a check that cannot fail, a hard wait, a swallowed failure, a focused or skipped test, a brittle selector, a mock of the code under test, missing cleanup and copied tests.
