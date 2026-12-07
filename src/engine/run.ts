@@ -18,6 +18,7 @@ import type { FileResult, Finding, Location, Report, Rule, SkippedRule } from '.
 import { VERSION } from '../version.js';
 import { selectRules } from './capabilities.js';
 import { fingerprint } from './fingerprint.js';
+import { attachPatches } from '../report/patches.js';
 import { applySuppressions } from './suppress.js';
 import { sortFindings, summarize } from './summary.js';
 import { verdictOf } from './verdict.js';
@@ -84,6 +85,7 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
   // Read and parse every file that has an adapter. A file that makes its adapter throw is kept as a failed file.
   const loaded: Loaded[] = [];
   const models = new Map<string, NFile>();
+  const sources = new Map<string, string>();
   const failed = (found: DiscoveredFile, error: unknown): void => {
     notices.push(`${found.path}: the ${found.adapterId} adapter stopped with an error (${error instanceof Error ? error.message : String(error)}). The file is reported as not parsed.`);
     models.set(found.path, unread(found, registry.get(found.adapterId), 'failed'));
@@ -102,6 +104,7 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
       notices.push(`${found.path}: skipped, because it is larger than 1 MB or cannot be read.`);
       continue;
     }
+    sources.set(found.path, source.text);
     // A file with a NUL character is not source text. Only the generic adapter is asked about files of any kind.
     if (adapter.tier === 3 && source.text.slice(0, BINARY_SNIFF).includes('\u0000')) {
       notices.push(`${found.path}: skipped, because it looks like a binary file.`);
@@ -235,6 +238,7 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
     });
   }
   sortFindings(findings);
+  attachPatches(findings, sources);
 
   const report: Report = {
     schemaVersion: 2,

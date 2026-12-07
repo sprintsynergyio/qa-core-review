@@ -44,7 +44,8 @@ function idiom(result: FileResult | undefined): string {
 function findingLine(finding: Finding, comment: string): string {
   const fix = finding.fix === '' ? '' : ` Fix: ${sentence(clip(lowerFirst(oneLine(finding.fix))))}`;
   const said = comment.trim() === '' ? '' : ` Reviewer comment: ${oneLine(comment)}`;
-  return `- ${finding.ruleId} (line ${finding.location.startLine}): ${sentence(clip(oneLine(finding.message)))}${fix}${said}`;
+  const patch = finding.patch ? `\n  Patch:\n${finding.patch.split('\n').map((row) => `  ${row}`).join('\n')}` : '';
+  return `- ${finding.ruleId} (line ${finding.location.startLine}): ${sentence(clip(oneLine(finding.message)))}${fix}${said}${patch}`;
 }
 
 /**
