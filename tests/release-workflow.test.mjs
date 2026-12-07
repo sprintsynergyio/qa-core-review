@@ -115,3 +115,9 @@ test('the SEA build embeds every asset under the name src/assets.ts asks for, an
   assert.ok(assets['grammars/python.wasm'] && assets['ui/index.html'] && assets['schemas/config.schema.json'] && assets['templates/ci/github.yml'] && assets['skill/SKILL.md']);
   assert.match(hostTarget(), /^(linux|darwin|win)-(x64|arm64)$/);
 });
+
+test('the binary is built without the V8 code cache, which V8 rejects on other machines with a warning', () => {
+  const script = read('scripts/build-sea.mjs');
+  assert.match(script, /useCodeCache: false/);
+  assert.doesNotMatch(script, /useCodeCache: true/);
+});

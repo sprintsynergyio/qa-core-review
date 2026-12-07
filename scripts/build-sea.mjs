@@ -82,10 +82,11 @@ export async function buildSea({ out = path.join(root, 'build-bin') } = {}) {
     logLevel: 'warning',
   });
 
-  // 2. The blob.
+  // 2. The blob. No V8 code cache: V8 rejects a cache made on another machine and then prints
+  // "Warning: Code cache data rejected." on every run, which would also land in the hook output.
   const blob = path.join(work, 'sea-prep.blob');
   const config = path.join(work, 'sea-config.json');
-  fs.writeFileSync(config, `${JSON.stringify({ main: bundle, output: blob, disableExperimentalSEAWarning: true, useCodeCache: true, assets: assetMap() }, null, 2)}\n`);
+  fs.writeFileSync(config, `${JSON.stringify({ main: bundle, output: blob, disableExperimentalSEAWarning: true, useCodeCache: false, assets: assetMap() }, null, 2)}\n`);
   run(process.execPath, ['--experimental-sea-config', config]);
 
   // 3. The binary.
