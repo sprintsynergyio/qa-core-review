@@ -1,7 +1,7 @@
 // QCR-N001 missing-negative-case (SPEC.md Section 10.11): a suite, or a file with no suite,
 // where every test is a happy path. A heuristic on titles and assertions, so it is info with
 // low confidence.
-import type { NFile, NSuite, NTest, Span } from '../model/types.js';
+import type { NAssertion, NFile, NSuite, NTest, Span } from '../model/types.js';
 import { fixFor } from './fix-text.js';
 import type { FindingDraft, Rule } from './types.js';
 import { atStart, suitesOf } from './util.js';
@@ -11,6 +11,12 @@ const NEGATIVE_WORD = /^(invalid|error|fail|reject|wrong|empty|missing|denied|un
 const NOT_FOUND = /not.?found/i;
 /** Text in an assertion that says an error is being checked. */
 const ERROR_TEXT = /error|invalid|required/i;
+/**
+ * What an assertion compares, or its whole text when the adapter knows no operands. The name of
+ * the check is left out: Go fails with `t.Errorf` and checks for no error with `NoError`, and
+ * neither says that an error is the expected outcome.
+ */
+const checkedText = (assertion: NAssertion): string => (assertion.actual || assertion.expected ? `${assertion.actual?.text ?? ''} ${assertion.expected?.text ?? ''}` : assertion.text);
 const FIRST_ERROR_STATUS = 400;
 const MIN_TESTS = 2;
 
@@ -20,7 +26,7 @@ const wordsOf = (title: string): string[] => title.replace(/([a-z0-9])([A-Z])/g,
 function isNegative(test: NTest): boolean {
   const words = wordsOf(test.fullTitle);
   return words.some((word) => NEGATIVE_WORD.test(word)) || NOT_FOUND.test(words.join(' ')) || test.expectsException
-    || test.assertions.some((assertion) => assertion.kind === 'throws' || (assertion.statusCodes ?? []).some((code) => code >= FIRST_ERROR_STATUS) || ERROR_TEXT.test(assertion.text));
+    || test.assertions.some((assertion) => assertion.kind === 'throws' || (assertion.statusCodes ?? []).some((code) => code >= FIRST_ERROR_STATUS) || ERROR_TEXT.test(checkedText(assertion)));
 }
 
 /** Negative cases to suggest, by a word in the title of the group. The first match wins. */

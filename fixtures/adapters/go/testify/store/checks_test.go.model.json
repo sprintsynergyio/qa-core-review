@@ -1,0 +1,2547 @@
+{
+  "path": "store/checks_test.go",
+  "language": "go",
+  "languageHint": null,
+  "adapter": "go",
+  "tier": 2,
+  "runner": "go-testing",
+  "libraries": [
+    "testify"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "mocks",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "eacdd8dff8a0",
+      "title": "TestEqualities",
+      "fullTitle": "TestEqualities",
+      "suitePath": [],
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 29,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 13,
+        "startColumn": 35,
+        "endLine": 29,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: !race"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 2,
+            "endLine": 15,
+            "endColumn": 29
+          },
+          "text": "assert.Equal(t, 2, c.Len())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Equal",
+          "negated": false,
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "2"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 2,
+            "endLine": 16,
+            "endColumn": 35
+          },
+          "text": "assert.EqualValues(t, 2, c.Len())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "EqualValues",
+          "negated": false,
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "2"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 2,
+            "endLine": 17,
+            "endColumn": 43
+          },
+          "text": "assert.Exactly(t, int64(2999), c.Total())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Exactly",
+          "negated": false,
+          "actual": {
+            "text": "c.Total()",
+            "normalized": "c.Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "int64(2999)",
+            "normalized": "int64(2999)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 2,
+            "endLine": 18,
+            "endColumn": 29
+          },
+          "text": "assert.Same(t, c, c.Self())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Same",
+          "negated": false,
+          "actual": {
+            "text": "c.Self()",
+            "normalized": "c.Self()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "c",
+            "normalized": "c",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 2,
+            "endLine": 19,
+            "endColumn": 46
+          },
+          "text": "assert.JSONEq(t, `{\"total\":2999}`, c.JSON())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "JSONEq",
+          "negated": false,
+          "actual": {
+            "text": "c.JSON()",
+            "normalized": "c.JSON()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "`{\"total\":2999}`",
+            "normalized": "`{\"total\":2999}`",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "{\"total\":2999}"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 2,
+            "endLine": 20,
+            "endColumn": 43
+          },
+          "text": "assert.YAMLEq(t, \"total: 2999\", c.YAML())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "YAMLEq",
+          "negated": false,
+          "actual": {
+            "text": "c.YAML()",
+            "normalized": "c.YAML()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"total: 2999\"",
+            "normalized": "\"total: 2999\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "total: 2999"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 2,
+            "endLine": 21,
+            "endColumn": 45
+          },
+          "text": "assert.InDelta(t, 29.99, c.Amount(), 0.001)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "InDelta",
+          "negated": false,
+          "actual": {
+            "text": "c.Amount()",
+            "normalized": "c.Amount()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "29.99",
+            "normalized": "29.99",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "29.99"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 22,
+            "startColumn": 2,
+            "endLine": 22,
+            "endColumn": 46
+          },
+          "text": "assert.InEpsilon(t, 29.99, c.Amount(), 0.01)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "InEpsilon",
+          "negated": false,
+          "actual": {
+            "text": "c.Amount()",
+            "normalized": "c.Amount()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "29.99",
+            "normalized": "29.99",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "29.99"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 2,
+            "endLine": 23,
+            "endColumn": 32
+          },
+          "text": "assert.NotEqual(t, 0, c.Len())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "NotEqual",
+          "negated": true,
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 2,
+            "endLine": 24,
+            "endColumn": 38
+          },
+          "text": "assert.NotEqualValues(t, 0, c.Len())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "NotEqualValues",
+          "negated": true,
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 2,
+            "endLine": 25,
+            "endColumn": 33
+          },
+          "text": "assert.NotSame(t, c, NewCart())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "NotSame",
+          "negated": true,
+          "actual": {
+            "text": "NewCart()",
+            "normalized": "NewCart()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "c",
+            "normalized": "c",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 2,
+            "endLine": 26,
+            "endColumn": 53
+          },
+          "text": "assert.Equalf(t, 2, c.Size(), \"size of %s\", \"cart\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Equalf",
+          "negated": false,
+          "actual": {
+            "text": "c.Size()",
+            "normalized": "c.Size()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "2"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 2,
+            "endLine": 27,
+            "endColumn": 23
+          },
+          "text": "assert.Equal(t, 1, 1)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Equal",
+          "negated": false,
+          "actual": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 2,
+            "endLine": 28,
+            "endColumn": 39
+          },
+          "text": "assert.Equal(t, c.Total(), c.Total())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Equal",
+          "negated": false,
+          "actual": {
+            "text": "c.Total()",
+            "normalized": "c.Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "c.Total()",
+            "normalized": "c.Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 15,
+      "bodyHash": "c6e63e7988e914c38917c13aefc366cbd674d04d"
+    },
+    {
+      "id": "86ab50341024",
+      "title": "TestTruthAndNil",
+      "fullTitle": "TestTruthAndNil",
+      "suitePath": [],
+      "span": {
+        "startLine": 31,
+        "startColumn": 1,
+        "endLine": 61,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 31,
+        "startColumn": 36,
+        "endLine": 61,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: !race"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 2,
+            "endLine": 33,
+            "endColumn": 27
+          },
+          "text": "assert.True(t, c.Empty())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "testify",
+          "matcher": "True",
+          "negated": false,
+          "actual": {
+            "text": "c.Empty()",
+            "normalized": "c.Empty()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 2,
+            "endLine": 34,
+            "endColumn": 29
+          },
+          "text": "assert.False(t, c.Locked())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "testify",
+          "matcher": "False",
+          "negated": true,
+          "actual": {
+            "text": "c.Locked()",
+            "normalized": "c.Locked()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 2,
+            "endLine": 35,
+            "endColumn": 30
+          },
+          "text": "assert.True(t, c.Len() >= 0)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "True",
+          "negated": false,
+          "operator": ">=",
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 2,
+            "endLine": 36,
+            "endColumn": 30
+          },
+          "text": "assert.False(t, c.Len() < 0)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "False",
+          "negated": false,
+          "operator": ">=",
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 2,
+            "endLine": 37,
+            "endColumn": 27
+          },
+          "text": "assert.Nil(t, c.Coupon())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "testify",
+          "matcher": "Nil",
+          "negated": false,
+          "actual": {
+            "text": "c.Coupon()",
+            "normalized": "c.Coupon()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 2,
+            "endLine": 38,
+            "endColumn": 29
+          },
+          "text": "assert.NotNil(t, c.Items())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "testify",
+          "matcher": "NotNil",
+          "negated": true,
+          "actual": {
+            "text": "c.Items()",
+            "normalized": "c.Items()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 2,
+            "endLine": 39,
+            "endColumn": 26
+          },
+          "text": "req.NoError(t, c.Save())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "testify",
+          "matcher": "NoError",
+          "negated": false,
+          "actual": {
+            "text": "c.Save()",
+            "normalized": "c.Save()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 2,
+            "endLine": 40,
+            "endColumn": 25
+          },
+          "text": "assert.Zero(t, c.Len())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Zero",
+          "negated": false,
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 2,
+            "endLine": 41,
+            "endColumn": 27
+          },
+          "text": "assert.NotZero(t, c.ID())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "NotZero",
+          "negated": true,
+          "actual": {
+            "text": "c.ID()",
+            "normalized": "c.ID()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 2,
+            "endLine": 42,
+            "endColumn": 28
+          },
+          "text": "assert.Empty(t, c.Items())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "count",
+          "library": "testify",
+          "matcher": "Empty",
+          "negated": false,
+          "actual": {
+            "text": "c.Items()",
+            "normalized": "c.Items()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 2,
+            "endLine": 43,
+            "endColumn": 28
+          },
+          "text": "assert.NotEmpty(t, c.ID())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "count",
+          "library": "testify",
+          "matcher": "NotEmpty",
+          "negated": true,
+          "actual": {
+            "text": "c.ID()",
+            "normalized": "c.ID()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 2,
+            "endLine": 44,
+            "endColumn": 29
+          },
+          "text": "assert.Len(t, c.Items(), 0)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "count",
+          "library": "testify",
+          "matcher": "Len",
+          "negated": false,
+          "actual": {
+            "text": "c.Items()",
+            "normalized": "c.Items()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 2,
+            "endLine": 45,
+            "endColumn": 39
+          },
+          "text": "assert.Contains(t, c.Notes(), \"gift\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "testify",
+          "matcher": "Contains",
+          "negated": false,
+          "actual": {
+            "text": "c.Notes()",
+            "normalized": "c.Notes()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"gift\"",
+            "normalized": "\"gift\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "gift"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 2,
+            "endLine": 46,
+            "endColumn": 42
+          },
+          "text": "assert.NotContains(t, c.Notes(), \"spam\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "testify",
+          "matcher": "NotContains",
+          "negated": true,
+          "actual": {
+            "text": "c.Notes()",
+            "normalized": "c.Notes()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"spam\"",
+            "normalized": "\"spam\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "spam"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 2,
+            "endLine": 47,
+            "endColumn": 53
+          },
+          "text": "assert.Subset(t, []string{\"a\", \"b\"}, []string{\"a\"})",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "testify",
+          "matcher": "Subset",
+          "negated": false,
+          "actual": {
+            "text": "[]string{\"a\", \"b\"}",
+            "normalized": "[]string{\"a\", \"b\"}",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "[]string{\"a\"}",
+            "normalized": "[]string{\"a\"}",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 48,
+            "startColumn": 2,
+            "endLine": 48,
+            "endColumn": 55
+          },
+          "text": "assert.ElementsMatch(t, []string{\"b\", \"a\"}, c.SKUs())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "ElementsMatch",
+          "negated": false,
+          "actual": {
+            "text": "[]string{\"b\", \"a\"}",
+            "normalized": "[]string{\"b\", \"a\"}",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "c.SKUs()",
+            "normalized": "c.SKUs()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 2,
+            "endLine": 49,
+            "endColumn": 40
+          },
+          "text": "assert.Greater(t, c.Total(), int64(0))",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "Greater",
+          "negated": false,
+          "operator": ">",
+          "actual": {
+            "text": "c.Total()",
+            "normalized": "c.Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "int64(0)",
+            "normalized": "int64(0)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 2,
+            "endLine": 50,
+            "endColumn": 45
+          },
+          "text": "assert.GreaterOrEqual(t, len(c.Items()), 0)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "GreaterOrEqual",
+          "negated": false,
+          "operator": ">=",
+          "actual": {
+            "text": "len(c.Items())",
+            "normalized": "len(c.Items())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 2,
+            "endLine": 51,
+            "endColumn": 41
+          },
+          "text": "assert.Less(t, c.Total(), int64(10000))",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "Less",
+          "negated": false,
+          "operator": "<",
+          "actual": {
+            "text": "c.Total()",
+            "normalized": "c.Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "int64(10000)",
+            "normalized": "int64(10000)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 2,
+            "endLine": 52,
+            "endColumn": 36
+          },
+          "text": "assert.LessOrEqual(t, c.Len(), 10)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "LessOrEqual",
+          "negated": false,
+          "operator": "<=",
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "10",
+            "normalized": "10",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "10"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 2,
+            "endLine": 53,
+            "endColumn": 31
+          },
+          "text": "assert.Positive(t, c.Total())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "Positive",
+          "negated": false,
+          "operator": ">",
+          "actual": {
+            "text": "c.Total()",
+            "normalized": "c.Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 2,
+            "endLine": 54,
+            "endColumn": 32
+          },
+          "text": "assert.Negative(t, c.Refund())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "Negative",
+          "negated": false,
+          "operator": "<",
+          "actual": {
+            "text": "c.Refund()",
+            "normalized": "c.Refund()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 55,
+            "startColumn": 2,
+            "endLine": 55,
+            "endColumn": 30
+          },
+          "text": "assert.IsType(t, &Cart{}, c)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "testify",
+          "matcher": "IsType",
+          "negated": false,
+          "actual": {
+            "text": "c",
+            "normalized": "c",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "&Cart{}",
+            "normalized": "&Cart{}",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 56,
+            "startColumn": 2,
+            "endLine": 56,
+            "endColumn": 42
+          },
+          "text": "assert.Implements(t, (*Totaler)(nil), c)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "testify",
+          "matcher": "Implements",
+          "negated": false,
+          "actual": {
+            "text": "c",
+            "normalized": "c",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "(*Totaler)(nil)",
+            "normalized": "(*Totaler)(nil)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 2,
+            "endLine": 57,
+            "endColumn": 37
+          },
+          "text": "assert.Regexp(t, `^c-\\d+$`, c.ID())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "testify",
+          "matcher": "Regexp",
+          "negated": false,
+          "actual": {
+            "text": "c.ID()",
+            "normalized": "c.ID()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "`^c-\\d+$`",
+            "normalized": "`^c-\\d+$`",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "^c-\\d+$"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 2,
+            "endLine": 58,
+            "endColumn": 38
+          },
+          "text": "assert.FileExists(t, c.ExportPath())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "testify",
+          "matcher": "FileExists",
+          "negated": false,
+          "actual": {
+            "text": "c.ExportPath()",
+            "normalized": "c.ExportPath()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 2,
+            "endLine": 59,
+            "endColumn": 64
+          },
+          "text": "assert.WithinDuration(t, time.Now(), c.Created(), time.Minute)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testify",
+          "matcher": "WithinDuration",
+          "negated": false,
+          "actual": {
+            "text": "c.Created()",
+            "normalized": "c.Created()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "time.Now()",
+            "normalized": "time.Now()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 2,
+            "endLine": 60,
+            "endColumn": 58
+          },
+          "text": "assert.Condition(t, func() bool { return c.Len() == 0 })",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "testify",
+          "matcher": "Condition",
+          "negated": false,
+          "actual": {
+            "text": "func() bool { return c.Len() == 0 }",
+            "normalized": "func() bool { return c.Len() == 0 }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 29,
+      "bodyHash": "e556dc089ade0c44f9094cc4f61bd4e7ab3483c7"
+    },
+    {
+      "id": "1b3dff579857",
+      "title": "TestErrors",
+      "fullTitle": "TestErrors",
+      "suitePath": [],
+      "span": {
+        "startLine": 63,
+        "startColumn": 1,
+        "endLine": 77,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 63,
+        "startColumn": 31,
+        "endLine": 77,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: !race"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 2,
+            "endLine": 66,
+            "endColumn": 22
+          },
+          "text": "assert.Error(t, err)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "Error",
+          "negated": false,
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 67,
+            "startColumn": 2,
+            "endLine": 67,
+            "endColumn": 43
+          },
+          "text": "assert.EqualError(t, err, \"sku is empty\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "EqualError",
+          "negated": false,
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"sku is empty\"",
+            "normalized": "\"sku is empty\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "sku is empty"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 2,
+            "endLine": 68,
+            "endColumn": 32
+          },
+          "text": "assert.ErrorIs(t, err, ErrSKU)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "ErrorIs",
+          "negated": false,
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "ErrSKU",
+            "normalized": "ErrSKU",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 2,
+            "endLine": 69,
+            "endColumn": 42
+          },
+          "text": "assert.ErrorAs(t, err, new(*InputError))",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "ErrorAs",
+          "negated": false,
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "new(*InputError)",
+            "normalized": "new(*InputError)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 2,
+            "endLine": 70,
+            "endColumn": 39
+          },
+          "text": "assert.ErrorContains(t, err, \"empty\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "ErrorContains",
+          "negated": false,
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"empty\"",
+            "normalized": "\"empty\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "empty"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 2,
+            "endLine": 71,
+            "endColumn": 40
+          },
+          "text": "assert.NotErrorIs(t, err, ErrQuantity)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "NotErrorIs",
+          "negated": true,
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "ErrQuantity",
+            "normalized": "ErrQuantity",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 72,
+            "startColumn": 2,
+            "endLine": 72,
+            "endColumn": 47
+          },
+          "text": "assert.Panics(t, func() { c.MustAdd(\"\", 1) })",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "Panics",
+          "negated": false,
+          "actual": {
+            "text": "func() { c.MustAdd(\"\", 1) }",
+            "normalized": "func() { c.MustAdd(\"\", 1) }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 2,
+            "endLine": 73,
+            "endColumn": 72
+          },
+          "text": "assert.PanicsWithValue(t, \"sku is empty\", func() { c.MustAdd(\"\", 1) })",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "PanicsWithValue",
+          "negated": false,
+          "actual": {
+            "text": "func() { c.MustAdd(\"\", 1) }",
+            "normalized": "func() { c.MustAdd(\"\", 1) }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"sku is empty\"",
+            "normalized": "\"sku is empty\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "sku is empty"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 2,
+            "endLine": 74,
+            "endColumn": 72
+          },
+          "text": "assert.PanicsWithError(t, \"sku is empty\", func() { c.MustAdd(\"\", 1) })",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "PanicsWithError",
+          "negated": false,
+          "actual": {
+            "text": "func() { c.MustAdd(\"\", 1) }",
+            "normalized": "func() { c.MustAdd(\"\", 1) }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"sku is empty\"",
+            "normalized": "\"sku is empty\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "sku is empty"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 2,
+            "endLine": 75,
+            "endColumn": 69
+          },
+          "text": "assert.NotPanics(t, func() { c.MustAdd(\"sauce-labs-backpack\", 1) })",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testify",
+          "matcher": "NotPanics",
+          "negated": true,
+          "actual": {
+            "text": "func() { c.MustAdd(\"sauce-labs-backpack\", 1) }",
+            "normalized": "func() { c.MustAdd(\"sauce-labs-backpack\", 1) }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 2,
+            "endLine": 76,
+            "endColumn": 63
+          },
+          "text": "assert.HTTPStatusCode(t, c.Handler, \"GET\", \"/cart\", nil, 200)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "testify",
+          "matcher": "HTTPStatusCode",
+          "negated": false,
+          "actual": {
+            "text": "c.Handler",
+            "normalized": "c.Handler",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "200"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 13,
+      "bodyHash": "f91cd715585ba34a978a49ee6578187661794bda"
+    },
+    {
+      "id": "01b820d69e7a",
+      "title": "TestWaitsAndStops",
+      "fullTitle": "TestWaitsAndStops",
+      "suitePath": [],
+      "span": {
+        "startLine": 79,
+        "startColumn": 1,
+        "endLine": 89,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 79,
+        "startColumn": 38,
+        "endLine": 89,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: !race"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 2,
+            "endLine": 81,
+            "endColumn": 91
+          },
+          "text": "assert.Eventually(t, func() bool { return c.Synced() }, time.Second, 10*time.Millisecond)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "testify",
+          "matcher": "Eventually",
+          "negated": false,
+          "actual": {
+            "text": "func() bool { return c.Synced() }",
+            "normalized": "func() bool { return c.Synced() }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 82,
+            "startColumn": 2,
+            "endLine": 82,
+            "endColumn": 130
+          },
+          "text": "assert.EventuallyWithT(t, func(collect *assert.CollectT) { assert.True(collect, c.Synced()) }, time.Second, 10*time.Millisecond)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "testify",
+          "matcher": "EventuallyWithT",
+          "negated": false,
+          "actual": {
+            "text": "func(collect *assert.CollectT) { assert.True(collect, c.Synced()) }",
+            "normalized": "func(collect *assert.CollectT) { assert.True(collect, c.Synced()) }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 82,
+            "startColumn": 61,
+            "endLine": 82,
+            "endColumn": 93
+          },
+          "text": "assert.True(collect, c.Synced())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "testify",
+          "matcher": "True",
+          "negated": false,
+          "actual": {
+            "text": "c.Synced()",
+            "normalized": "c.Synced()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 2,
+            "endLine": 83,
+            "endColumn": 94
+          },
+          "text": "assert.Never(t, func() bool { return c.Locked() }, 50*time.Millisecond, 10*time.Millisecond)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "testify",
+          "matcher": "Never",
+          "negated": true,
+          "actual": {
+            "text": "func() bool { return c.Locked() }",
+            "normalized": "func() bool { return c.Locked() }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 85,
+            "startColumn": 3,
+            "endLine": 85,
+            "endColumn": 38
+          },
+          "text": "assert.Fail(t, \"cart is not empty\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "fail-call",
+          "library": "testify",
+          "matcher": "Fail",
+          "negated": false,
+          "actual": null,
+          "expected": null,
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 2,
+            "endLine": 87,
+            "endColumn": 26
+          },
+          "text": "req.Fail(t, \"not built\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "fail-call",
+          "library": "testify",
+          "matcher": "Fail",
+          "negated": false,
+          "actual": null,
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 2,
+            "endLine": 88,
+            "endColumn": 29
+          },
+          "text": "assert.Equal(t, 0, c.Len())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Equal",
+          "negated": false,
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": false
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 2,
+            "endLine": 81,
+            "endColumn": 91
+          },
+          "text": "assert.Eventually(t, func() bool { return c.Synced() }, time.Second, 10*time.Millisecond)",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 82,
+            "startColumn": 2,
+            "endLine": 82,
+            "endColumn": 130
+          },
+          "text": "assert.EventuallyWithT(t, func(collect *assert.CollectT) { assert.True(collect, c.Synced()) }, time.Second, 10*time.Millisecond)",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 2,
+            "endLine": 83,
+            "endColumn": 94
+          },
+          "text": "assert.Never(t, func() bool { return c.Locked() }, 50*time.Millisecond, 10*time.Millisecond)",
+          "kind": "condition",
+          "ms": null
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 7,
+      "bodyHash": "de95597130d9dd3f6d8b5a00c8599e9244f92d38"
+    },
+    {
+      "id": "a0b68b780e7f",
+      "title": "TestObjects",
+      "fullTitle": "TestObjects",
+      "suitePath": [],
+      "span": {
+        "startLine": 91,
+        "startColumn": 1,
+        "endLine": 100,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 91,
+        "startColumn": 32,
+        "endLine": 100,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: !race"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 95,
+            "startColumn": 2,
+            "endLine": 95,
+            "endColumn": 45
+          },
+          "text": "must.NoError(c.Add(\"sauce-labs-onesie\", 1))",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "testify",
+          "matcher": "NoError",
+          "negated": false,
+          "actual": {
+            "text": "c.Add(\"sauce-labs-onesie\", 1)",
+            "normalized": "c.Add(\"sauce-labs-onesie\", 1)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 96,
+            "startColumn": 2,
+            "endLine": 96,
+            "endColumn": 22
+          },
+          "text": "is.Equal(1, c.Len())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Equal",
+          "negated": false,
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 97,
+            "startColumn": 2,
+            "endLine": 97,
+            "endColumn": 44
+          },
+          "text": "is.Contains(c.SKUs(), \"sauce-labs-onesie\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "testify",
+          "matcher": "Contains",
+          "negated": false,
+          "actual": {
+            "text": "c.SKUs()",
+            "normalized": "c.SKUs()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"sauce-labs-onesie\"",
+            "normalized": "\"sauce-labs-onesie\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "sauce-labs-onesie"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 98,
+            "startColumn": 2,
+            "endLine": 98,
+            "endColumn": 32
+          },
+          "text": "assert.FailNow(t, \"stop here\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "fail-call",
+          "library": "testify",
+          "matcher": "FailNow",
+          "negated": false,
+          "actual": null,
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 2,
+            "endLine": 99,
+            "endColumn": 21
+          },
+          "text": "is.Len(c.SKUs(), 1)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "count",
+          "library": "testify",
+          "matcher": "Len",
+          "negated": false,
+          "actual": {
+            "text": "c.SKUs()",
+            "normalized": "c.SKUs()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": false
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 8,
+      "bodyHash": "af2d35588c61113762316ee97f040524eb6dc1b7"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 2,
+        "endLine": 6,
+        "endColumn": 11
+      },
+      "source": "testing",
+      "names": [
+        "testing"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 2,
+        "endLine": 7,
+        "endColumn": 8
+      },
+      "source": "time",
+      "names": [
+        "time"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 2,
+        "endLine": 9,
+        "endColumn": 38
+      },
+      "source": "github.com/stretchr/testify/assert",
+      "names": [
+        "assert"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 2,
+        "endLine": 10,
+        "endColumn": 43
+      },
+      "source": "github.com/stretchr/testify/require",
+      "names": [
+        "req"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

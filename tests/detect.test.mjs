@@ -118,6 +118,11 @@ const EXPECTED = {
     projects: [['.', 'java', ['junit5', 'selenium', 'restassured'], ['pom.xml: org.junit.jupiter', 'pom.xml: org.seleniumhq.selenium', 'pom.xml: io.rest-assured'], 3]],
     adapters: [['java', 1, 3, { java: 3 }]],
   },
+  // vendor/ and testdata/ are left out, and cart.go is code, not a test file.
+  'go-shop': {
+    projects: [['.', 'go', ['go-testing', 'testify'], ['go.mod', 'go.mod: github.com/stretchr/testify'], 1]],
+    adapters: [['go', 2, 1, { go: 1 }]],
+  },
   'monorepo-mixed': {
     projects: [
       ['.', 'js', [], ['package.json'], 0],

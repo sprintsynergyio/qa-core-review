@@ -1,0 +1,49 @@
+{
+  "path": "shop/helpers_test.go",
+  "language": "go",
+  "languageHint": null,
+  "adapter": "go",
+  "tier": 2,
+  "runner": "go-testing",
+  "libraries": [],
+  "role": "support",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "mocks",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 8,
+        "endLine": 3,
+        "endColumn": 17
+      },
+      "source": "testing",
+      "names": [
+        "testing"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}
