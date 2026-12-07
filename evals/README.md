@@ -11,6 +11,7 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | TypeScript and JavaScript | 35 | Playwright 10, Cypress 5, Jest 6, Vitest 6, Mocha 4, WebdriverIO 4 |
 | Python | 22 | pytest 8, unittest 4, Playwright for Python 5, Selenium 5 |
 | Java | 23 | JUnit 5 6, JUnit 4 3, TestNG 4, Selenium 5, REST Assured 5 |
+| Ruby | 23 | RSpec 13 (models, services with rspec-mocks, a Rack API, shared examples), Capybara 10 (feature specs with page objects, one plain Selenium spec) |
 | Robot Framework | 49 | SeleniumLibrary, Browser library and RequestsLibrary suites, with shared `.resource` files |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 
