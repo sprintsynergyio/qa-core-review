@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Standalone binary: built without the V8 code cache. The 0.1.0 binaries printed "Warning: Code cache data rejected." on every run on a machine other than the one that built them, also as the first line of the Claude Code hook output. Without the cache the warning is gone and startup is no slower. The binary smoke test now fails when `--version` writes anything on stderr.
+- `--baseline <file>` accepts findings recorded in that file, so a suite fails only when a finding is new. `baseline update` writes the current findings into the file (default `qa-core-review.baseline.json`). `baseline prune` removes entries the review no longer reports and does not add new ones. A baselined finding stays in `report.json` and does not change the verdict or the exit code.
 
 ## 0.1.0 (date set when tagged)
 

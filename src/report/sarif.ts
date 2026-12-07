@@ -22,7 +22,7 @@ const uriOf = (file: string): string => file.split('/').map(encodeURIComponent).
  * each rule id.
  */
 export function formatSarif(report: Report, rules: ReadonlyArray<Pick<Rule, 'id' | 'name' | 'description' | 'defaultSeverity'>>): object {
-  const open = report.findings.filter((finding) => !finding.suppressed);
+  const open = report.findings.filter((finding) => !finding.suppressed && finding.baselined !== true);
   const known = new Map(rules.map((rule) => [rule.id, rule]));
   // A rule that gave a finding is listed even when it is not in rulesRun (a finding from the LLM review, for example).
   const ids = [...new Set([...report.rulesRun, ...open.map((finding) => finding.ruleId)])];

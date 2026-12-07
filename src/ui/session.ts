@@ -39,7 +39,7 @@ export const fileItemId = (file: string): string => `file:${file}`;
  * with no test boundaries (`parseStatus: 'llm-only'`).
  */
 export function reviewItems(report: Report): ReviewItem[] {
-  const open = report.findings.filter((finding) => !finding.suppressed);
+  const open = report.findings.filter((finding) => !finding.suppressed && finding.baselined !== true);
   const items: ReviewItem[] = [];
   const files = [...new Set([...report.files.map((file) => file.file), ...open.map((finding) => finding.location.file)])];
   for (const file of files) {

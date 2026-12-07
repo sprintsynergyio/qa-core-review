@@ -14,7 +14,7 @@ export interface ReportEntry {
 
 /** The entries of one file: its tests in order, then one entry for its file findings, if any. */
 export function entriesOf(report: Report, file: FileResult): ReportEntry[] {
-  const open = report.findings.filter((finding) => !finding.suppressed && finding.location.file === file.file);
+  const open = report.findings.filter((finding) => !finding.suppressed && finding.baselined !== true && finding.location.file === file.file);
   const byId = new Map(open.map((finding) => [finding.id, finding]));
   const entries: ReportEntry[] = file.tests.map((test) => ({ file, test, line: test.location.startLine, findings: test.findingIds.flatMap((id) => byId.get(id) ?? []) }));
   const own = open.filter((finding) => finding.testId === null);
