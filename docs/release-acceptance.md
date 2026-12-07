@@ -58,6 +58,24 @@ On Linux with Node 22.23.5 and npm 10.9.9, after `npm ci`:
 | Repo setup: description, topics, homepage, social preview | Open (Muhammad) |
 | Launch posts and website entry | Open (the team, after the release) |
 
+## Checked again before the tag (2026-12-07)
+
+On Linux with Node 22.23.5, after `npm ci`, on the release-readiness branch:
+
+| Command | Result |
+| --- | --- |
+| `npm run lint` | ok: typecheck, `check-text ok (1641 files)`, `check-links ok (142 links)`, `support matrix ok (17 rules)` |
+| `npm run coverage` | ok. Lines 99.86% (14777/14797), functions 99.26% (812/818), branches 96.36% (7830/8125). Thresholds: lines 90, functions 90, branches 85. |
+| `npm run eval` | ok. Error findings at least 0.95 precision, warn findings at least 0.85, every error rule at least 0.85 recall, in each Tier 1 language. |
+| `npm run pack:smoke` | ok. 380 files, 913169 bytes packed, 6122978 bytes unpacked. The tarball was installed in a temp folder and reviewed the example projects. |
+| `npm publish --dry-run` | ok, a dry run. npm printed `Publishing to https://registry.npmjs.org/ with tag latest and public access (dry-run)` and `+ qa-core-review@0.1.0`. 380 files, package size 913.2 kB, unpacked 6.1 MB. Nothing was published. npm also warned that the machine is not logged in to the registry, which a dry run does not need. |
+
+`npm view qa-core-review` returns 404. The name is free on the public registry. `git tag` is empty. No Release exists yet.
+
+Package metadata checked in `tests/release-workflow.test.mjs`: name, version 0.1.0, MIT license, author SprintSynergy, contributor URL `https://github.com/sardar-usman`, homepage, bugs and repository under `github.com/sprintsynergyio/qa-core-review`, public access, bin `dist/cli.js`, Node `>=22.6`. The package.json text names `sprintsynergyio` and `sardar-usman` only.
+
+`release.yml` still runs only on a pushed `v*` tag. Each job checks the ref again. The five binary targets are linux-x64, linux-arm64, darwin-x64, darwin-arm64 and win-x64. The image name is `ghcr.io/sprintsynergyio/qa-core-review`. `npm publish` runs only when `NPM_TOKEN` is set. The runner label `macos-15-intel` is a standard GitHub-hosted Intel runner (free on public repositories). It is scheduled to be retired on 2027-11-29, which is after this release.
+
 ## Open items that need Muhammad
 
 These were not done and are not counted as passed:
