@@ -1,8 +1,11 @@
-require "order"
+# frozen_string_literal: true
 
 RSpec.describe Order do
-  it "ships an order", focus: true do # expect: QCR-F001
-    order = Order.new("backpack")
-    expect(order.ship.status).to eq("shipped")
+  it 'is placed', :focus do # expect: QCR-F001
+    expect(Order.new(total: 1).place!.state).to eq(:placed)
+  end
+
+  focus 'is paid' do # expect: QCR-F001
+    expect(Order.new(total: 2).pay!.state).to eq(:paid)
   end
 end

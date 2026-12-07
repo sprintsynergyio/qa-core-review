@@ -1,7 +1,13 @@
-require "checkout"
+# frozen_string_literal: true
 
-RSpec.describe Checkout do
-  it "pays the order", :focus do # expect: QCR-F001
-    expect(Checkout.new.pay("4111", 29.99).status).to eq("paid")
+RSpec.fdescribe Checkout do # expect: QCR-F001
+  it 'totals the cart' do
+    expect(Checkout.new.total).to eq(0)
+  end
+
+  context 'with tax', focus: true do # expect: QCR-F001
+    it 'adds the tax' do
+      expect(Checkout.new(tax: 0.08).total_for(10)).to eq(10.8)
+    end
   end
 end
