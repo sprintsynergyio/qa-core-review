@@ -72,6 +72,25 @@ test('the Dockerfile pins its base by digest, installs git, trusts /src only and
   assert.deepEqual(ignore.filter((line) => /env|node_modules|\.git$/.test(line)), []);
 });
 
+test('package metadata names sprintsynergyio and the sardar-usman account', () => {
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.name, 'qa-core-review');
+  assert.equal(pkg.version, '0.1.0');
+  assert.equal(pkg.license, 'MIT');
+  assert.deepEqual(pkg.author, { name: 'SprintSynergy', url: 'https://sprintsynergy.com' });
+  assert.deepEqual(pkg.contributors, [{ name: 'Muhammad Usman', url: 'https://github.com/sardar-usman' }]);
+  assert.equal(pkg.homepage, 'https://github.com/sprintsynergyio/qa-core-review#readme');
+  assert.equal(pkg.bugs.url, 'https://github.com/sprintsynergyio/qa-core-review/issues');
+  assert.equal(pkg.repository.url, 'git+https://github.com/sprintsynergyio/qa-core-review.git');
+  assert.equal(pkg.publishConfig.access, 'public');
+  assert.equal(pkg.bin['qa-core-review'], 'dist/cli.js');
+  assert.equal(pkg.engines.node, '>=22.6');
+  assert.ok(pkg.files.includes('dist') && pkg.files.includes('grammars') && pkg.files.includes('ui'));
+  const text = JSON.stringify(pkg);
+  assert.equal(text.includes('sprintsynergyhq'), false);
+  assert.equal(text.includes('sdet-muhammadusman'), false);
+});
+
 test('the binary build output stays out of git and out of the npm package', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.deepEqual(pkg.files.filter((entry) => /build-bin|sea/.test(entry)), []);

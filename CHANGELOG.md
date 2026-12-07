@@ -21,6 +21,7 @@ Changes from the test session before the release (2026-12-03 and 2026-12-04):
 - `init --claude`, `init --cursor` and `init --codex`: the `/qa-review` command, the Cursor rule and the `AGENTS.md` section now run the tool with the command `init` picked for the hooks (`npx --no-install qa-core-review` or `qa-core-review`), so a project that uses the standalone binary never gets an `npx` call. A file that differs only by that command (the project switched between the binary and npx) is replaced without `--force`; a file you edited is kept. The first line of `init` names what the command is for ("The hooks and the /qa-review command run ...", "The stop hook and the rule run ...", "The AGENTS.md section runs ...").
 - `detect`: a `package.json` script that runs `node --test` now shows the `node-test` runner. A project whose manifests name no framework now says "no framework named in the manifests, so the runner of each test file is read from the file itself" instead of "no framework found", because the review still finds each file's runner from its imports.
 - Launch wording: the README, the docs and the repo description say "Works with Claude Code", and mark the Cursor and Codex setup and the LLM provider modes as beta, because they pass their tests but were not yet checked in a real session. `CLAUDE.md` allows the company X link.
+- Package metadata: the contributor URL is `https://github.com/sardar-usman`.
 
 Milestones:
 
