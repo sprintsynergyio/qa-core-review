@@ -651,15 +651,43 @@ const ROBOT: Readonly<Record<string, { fix?: string; bad?: string; good?: string
     bad: 'Click Element    xpath=/html/body/div/div[1]/button',
     good: 'Click Element    id=login-button',
   },
+  'QCR-A003/incomplete': {
+    fix: 'Give the keyword the value it must compare with. A `...` row continues the row above, so a long expected value can go there.',
+    bad: 'Should Be Equal    ${message}',
+    good: 'Should Be Equal    ${message}\n    ...    Epic sadface: Username is required',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the check before Fail, Pass Execution or RETURN, or remove the early exit.',
+    bad: 'Pass Execution    done\n    Element Text Should Be    css=.shopping_cart_badge    1',
+    good: 'Element Text Should Be    css=.shopping_cart_badge    1',
+  },
+  'QCR-A003/count': {
+    bad: 'Get Element Count    css=.inventory_item    >=    0',
+    good: 'Get Element Count    css=.inventory_item    ==    6',
+  },
+  'QCR-A004': {
+    fix: 'Check outside the IF or FOR, or fail when the branch is not taken. Run Keyword If is an IF too.',
+    bad: 'IF    ${tax_shown}\n        Element Should Contain    css=.summary_tax_label    Tax\n    END',
+    good: 'Element Should Contain    css=.summary_tax_label    Tax',
+  },
   'QCR-E001': {
-    fix: 'Take the check out of TRY, or Fail again in EXCEPT. A handler that only logs lets the test pass.',
-    bad: 'TRY\n    Should Be Equal    ${total}    32.39\nEXCEPT\n    Log    ignored\nEND',
-    good: 'Should Be Equal    ${total}    32.39',
+    fix: 'Take the check out of TRY, Run Keyword And Ignore Error or Run Keyword And Return Status, or check the result they give back. A handler that only logs lets the test pass.',
+    bad: 'Run Keyword And Ignore Error    Title Should Be    Swag Labs',
+    good: 'Title Should Be    Swag Labs',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or make it test another case. For many rows of the same steps, use a Test Template.',
+    bad: 'Add the backpack\n    Add To Cart    sauce-labs-backpack\n    Cart Badge Should Show "1"\n\nAdd the backpack again\n    Add To Cart    sauce-labs-backpack\n    Cart Badge Should Show "1"',
+    good: 'Add the backpack\n    Add To Cart    sauce-labs-backpack\n    Cart Badge Should Show "1"\n\nAdd the bike light\n    Add To Cart    sauce-labs-bike-light\n    Cart Badge Should Show "1"',
+  },
+  'QCR-N001': {
+    bad: '*** Test Cases ***\nStandard user logs in\n    Login As    standard_user\n    Login Should Succeed\n\nProblem user logs in\n    Login As    problem_user\n    Login Should Succeed',
+    good: '*** Test Cases ***\nStandard user logs in\n    Login As    standard_user\n    Login Should Succeed\n\nLocked user is rejected\n    Login As    locked_out_user\n    Login Should Fail With "Sorry, this user has been locked out."',
   },
   'QCR-F002': {
-    fix: 'Remove the robot:skip tag, or name the ticket after it: robot:skip:SHOP-123.',
+    fix: 'Remove the robot:skip tag, or skip only when a condition holds, with Skip If and the reason.',
     bad: '[Tags]    robot:skip',
-    good: '[Tags]    slow',
+    good: "Skip If    '${BROWSER}' == 'firefox'    the coupon field differs on Firefox",
   },
   'QCR-C001/handle': {
     fix: 'Close the browser in the test or in Test Teardown, so it is closed when the test fails too.',
@@ -686,7 +714,9 @@ export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Obje
 
 /** Words of a rule message that another language names differently. */
 const TERMS: Readonly<Record<string, Partial<Record<Family, string>>>> = {
-  'catch block': { python: 'except block', robot: 'EXCEPT block' },
+  'catch block': { python: 'except block', robot: 'error handling' },
+  // A Robot check is a keyword with arguments: one that is not finished lacks its expected value.
+  'no matcher is called': { robot: 'the keyword has no expected value' },
   // `System.setProperty` changes a system property, which is what a Java test uses where others use the environment.
   'environment variable': { java: 'system property' },
   // `mockStatic(Clock.class)` is what stays in place in Java, where Python has a patch.

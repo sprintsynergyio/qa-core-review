@@ -1,6 +1,7 @@
 *** Settings ***
 Library    SeleniumLibrary
-Resource    pages.resource
+Resource    ../resources/pages.resource
+Test Tags    smoke    checkout
 Test Setup    Open The Shop
 Test Teardown    Close Browser
 Suite Setup    Start The Suite
@@ -33,6 +34,9 @@ User can check out
     Should End With    ${title}    Labs
     Should Match    ${title}    Swag*
     Should Be Equal As Numbers    ${count}    1
+    Should Be Equal As Integers    ${count}    1
+    Should Match Regexp    ${title}    ^Swag
+    Textfield Value Should Be    id=postal-code    10115
     Status Should Be    201
     Element Should Be Visible    id=checkout
     Element Should Not Be Visible    id=error
@@ -50,10 +54,19 @@ User can check out
 
 Cart shows a badge
     [Template]    The badge is
-    ${badge}=    Get Text    css=.shopping_cart_badge
+    1
+    2
+
+Skips when sold out
+    Skip If    ${sold_out}    nothing to buy
+    IF    ${maintenance}
+        Skip    the shop is down
+    END
     Should Be True    ${badge}
-    Skip
-    Skip If    ${sold_out}
+
+Skips always
+    Skip    waiting for the new checkout
+    Should Be True    ${badge}
 
 Hidden failure
     TRY
@@ -70,6 +83,16 @@ Opens a browser
 Uses a keyword
     Open The Shop
 
+Passes early
+    Pass Execution    nothing to check here
+    Should Be Equal    ${total}    1
+
+*** Variables ***
+${total}    32.39
+
+*** Comments ***
+The sections above are what a SauceDemo suite usually has.
+
 *** Keywords ***
 Open The Shop
     Go To    https://www.saucedemo.com
@@ -78,3 +101,12 @@ Open The Shop
 The badge is
     [Arguments]    ${expected}
     Should Be Equal    ${badge}    ${expected}
+
+Badge Should Show
+    [Arguments]    ${count}
+    Element Text Should Be    css=.shopping_cart_badge    ${count}
+    Return From Keyword    ${count}
+
+Read The Total
+    ${total}=    Get Text    css=.summary_total_label
+    RETURN    ${total}

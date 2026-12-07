@@ -36,25 +36,25 @@ Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java |
-| --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework |
+| --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -2435,9 +2435,9 @@ Turn it off: `"rules": { "QCR-L002": "off" }` in the config, or `--disable QCR-L
 
 ## Robot Framework examples
 
-The same rules, in Robot Framework. A keyword that starts with `Should` is a check. `Sleep` is a fixed wait. `[Tags]    robot:skip` turns a test off.
+The same rules, in Robot Framework. A check is a keyword with the word `should` in its name (`Element Text Should Be`, `Login Should Succeed`), a user keyword that runs a check at any depth, a Browser library getter with an assertion operator (`Get Title    ==    Swag Labs`), or a request with `expected_status`. `Sleep` is a fixed wait. `[Tags]    robot:skip` turns a test off; a plain `skip` tag does not.
 
-A test with no assertion:
+A test with no assertion (`QCR-A001`). Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
 
 ```
 User can check out
@@ -2450,7 +2450,7 @@ User can check out
     Should Be Equal    ${total}    32.39
 ```
 
-An assertion whose result is fixed:
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
 
 ```
 Should Be Equal    1    1
@@ -2460,7 +2460,51 @@ Should Be Equal    1    1
 Should Be Equal    ${total}    32.39
 ```
 
-A fixed sleep. Wait for the page to contain the text, or for an element to be visible. Sleep always waits the full time.
+An assertion that is started and never finished (`QCR-A003/incomplete`). Give the keyword the value it must compare with. A `...` row continues the row above, so a long expected value can go there.
+
+```
+Should Be Equal    ${message}
+```
+
+```
+Should Be Equal    ${message}
+    ...    Epic sadface: Username is required
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the check before Fail, Pass Execution or RETURN, or remove the early exit.
+
+```
+Pass Execution    done
+    Element Text Should Be    css=.shopping_cart_badge    1
+```
+
+```
+Element Text Should Be    css=.shopping_cart_badge    1
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```
+Get Element Count    css=.inventory_item    >=    0
+```
+
+```
+Get Element Count    css=.inventory_item    ==    6
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Check outside the IF or FOR, or fail when the branch is not taken. Run Keyword If is an IF too.
+
+```
+IF    ${tax_shown}
+        Element Should Contain    css=.summary_tax_label    Tax
+    END
+```
+
+```
+Element Should Contain    css=.summary_tax_label    Tax
+```
+
+A fixed sleep (`QCR-W001`). Wait for the page to contain the text, or for an element to be visible. Sleep always waits the full time.
 
 ```
 Sleep    2s
@@ -2470,7 +2514,7 @@ Sleep    2s
 Wait Until Page Contains    Products
 ```
 
-An XPath that walks the page. Prefer an id or a test id. An XPath that walks from /html/body breaks when the layout changes.
+An XPath that depends on layout (`QCR-S001/xpath`). Prefer an id or a test id. An XPath that walks from /html/body breaks when the layout changes.
 
 ```
 Click Element    xpath=/html/body/div/div[1]/button
@@ -2480,31 +2524,49 @@ Click Element    xpath=/html/body/div/div[1]/button
 Click Element    id=login-button
 ```
 
-A check inside `TRY`/`EXCEPT`. Take the check out of TRY, or Fail again in EXCEPT. A handler that only logs lets the test pass.
+A catch block that hides a failed assertion (`QCR-E001`). Take the check out of TRY, Run Keyword And Ignore Error or Run Keyword And Return Status, or check the result they give back. A handler that only logs lets the test pass.
 
 ```
-TRY
-    Should Be Equal    ${total}    32.39
-EXCEPT
-    Log    ignored
-END
+Run Keyword And Ignore Error    Title Should Be    Swag Labs
 ```
 
 ```
-Should Be Equal    ${total}    32.39
+Title Should Be    Swag Labs
 ```
 
-A skipped test. Remove the robot:skip tag, or name the ticket after it: robot:skip:SHOP-123.
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Remove the robot:skip tag, or skip only when a condition holds, with Skip If and the reason.
 
 ```
 [Tags]    robot:skip
 ```
 
 ```
-[Tags]    slow
+Skip If    '${BROWSER}' == 'firefox'    the coupon field differs on Firefox
 ```
 
-A browser that is not closed. Close the browser in the test or in Test Teardown, so it is closed when the test fails too.
+A test with the same body as another test (`QCR-D001`). Delete the copy, or make it test another case. For many rows of the same steps, use a Test Template.
+
+```
+Add the backpack
+    Add To Cart    sauce-labs-backpack
+    Cart Badge Should Show "1"
+
+Add the backpack again
+    Add To Cart    sauce-labs-backpack
+    Cart Badge Should Show "1"
+```
+
+```
+Add the backpack
+    Add To Cart    sauce-labs-backpack
+    Cart Badge Should Show "1"
+
+Add the bike light
+    Add To Cart    sauce-labs-bike-light
+    Cart Badge Should Show "1"
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Close the browser in the test or in Test Teardown, so it is closed when the test fails too.
 
 ```
 Open Browser    https://www.saucedemo.com    chrome
@@ -2516,7 +2578,31 @@ Open Browser    https://www.saucedemo.com    chrome
     Close Browser
 ```
 
-A suppression with no reason:
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```
+*** Test Cases ***
+Standard user logs in
+    Login As    standard_user
+    Login Should Succeed
+
+Problem user logs in
+    Login As    problem_user
+    Login Should Succeed
+```
+
+```
+*** Test Cases ***
+Standard user logs in
+    Login As    standard_user
+    Login Should Succeed
+
+Locked user is rejected
+    Login As    locked_out_user
+    Login Should Fail With "Sorry, this user has been locked out."
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
 
 ```
 # qa-core-review-disable-next-line QCR-W001
@@ -2527,4 +2613,3 @@ A suppression with no reason:
 # qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
     Sleep    1s
 ```
-

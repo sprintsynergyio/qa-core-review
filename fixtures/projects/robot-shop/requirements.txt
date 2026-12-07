@@ -1,1 +1,2 @@
 robotframework==7.1
+robotframework-seleniumlibrary==6.6.1
