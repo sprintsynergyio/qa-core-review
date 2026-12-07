@@ -1,0 +1,2866 @@
+{
+  "path": "spec/shop/checkout_spec.rb",
+  "language": "ruby",
+  "languageHint": null,
+  "adapter": "ruby",
+  "tier": 2,
+  "runner": "rspec",
+  "libraries": [
+    "selenium"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "Shop::Checkout",
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 156,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 3,
+            "endLine": 31,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "9800280c7c9c",
+        "b1bfe6fb47ab",
+        "102a7256f8da",
+        "42d0e283d12d",
+        "45bdf3199d51",
+        "7a337cbe0064",
+        "d15c072dfa7b",
+        "073f9b7925c1"
+      ],
+      "suites": [
+        {
+          "title": "with an environment",
+          "span": {
+            "startLine": 140,
+            "startColumn": 3,
+            "endLine": 147,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [
+            {
+              "span": {
+                "startLine": 141,
+                "startColumn": 5,
+                "endLine": 141,
+                "endColumn": 44
+              },
+              "kind": "beforeEach",
+              "scope": "suite",
+              "releases": [],
+              "assertions": [],
+              "waits": [],
+              "selectors": [],
+              "data": []
+            },
+            {
+              "span": {
+                "startLine": 142,
+                "startColumn": 5,
+                "endLine": 142,
+                "endColumn": 43
+              },
+              "kind": "afterEach",
+              "scope": "suite",
+              "releases": [
+                "ENV[SHOP_CURRENCY]"
+              ],
+              "assertions": [],
+              "waits": [],
+              "selectors": [],
+              "data": []
+            }
+          ],
+          "testIds": [
+            "d09da4f3d86b"
+          ],
+          "suites": []
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "9800280c7c9c",
+      "title": "charges and mails",
+      "fullTitle": "Shop::Checkout > charges and mails",
+      "suitePath": [
+        "Shop::Checkout"
+      ],
+      "span": {
+        "startLine": 33,
+        "startColumn": 3,
+        "endLine": 46,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 33,
+        "startColumn": 26,
+        "endLine": 46,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 5,
+            "endLine": 42,
+            "endColumn": 76
+          },
+          "text": "expect(mailer).to receive(:deliver).with(hash_including(status: :paid))",
+          "actual": {
+            "text": "mailer",
+            "normalized": "mailer",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": {
+            "text": ":deliver",
+            "normalized": ":deliver",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "deliver"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "receive",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "rspec-mocks"
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 5,
+            "endLine": 43,
+            "endColumn": 61
+          },
+          "text": "expect_any_instance_of(Shop::Receipt).to receive(:print)",
+          "actual": {
+            "text": "Shop::Receipt",
+            "normalized": "Shop::Receipt",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":print",
+            "normalized": ":print",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "print"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "receive",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "rspec-mocks"
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 5,
+            "endLine": 45,
+            "endColumn": 46
+          },
+          "text": "expect(gateway).to have_received(:charge)",
+          "actual": {
+            "text": "gateway",
+            "normalized": "gateway",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": {
+            "text": ":charge",
+            "normalized": ":charge",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "charge"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_received",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "rspec-mocks"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 5,
+            "endLine": 34,
+            "endColumn": 68
+          },
+          "text": "allow(mailer).to receive_messages(deliver: true, queue: :mails)",
+          "kind": "function",
+          "target": "mailer.deliver",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 5,
+            "endLine": 34,
+            "endColumn": 68
+          },
+          "text": "allow(mailer).to receive_messages(deliver: true, queue: :mails)",
+          "kind": "function",
+          "target": "mailer.queue",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 5,
+            "endLine": 35,
+            "endColumn": 82
+          },
+          "text": "allow_any_instance_of(Shop::Tax).to receive(:rate).and_raise(Shop::Tax::Down)",
+          "kind": "function",
+          "target": "Shop::Tax.rate",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 51
+          },
+          "text": "allow(clock).to receive(:now).and_throw(:stop)",
+          "kind": "function",
+          "target": "clock.now",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 48
+          },
+          "text": "allow(store).to receive(:each).and_yield(1)",
+          "kind": "function",
+          "target": "store.each",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 63
+          },
+          "text": "allow(events).to receive(:emit).and_invoke(->(*) { true })",
+          "kind": "function",
+          "target": "events.emit",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 5,
+            "endLine": 39,
+            "endColumn": 52
+          },
+          "text": "allow(audit).to receive(:log).and_call_original",
+          "kind": "function",
+          "target": "audit.log",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 40,
+            "endColumn": 97
+          },
+          "text": "allow(logger).to receive(:info).and_wrap_original { |original, *args| original.call(*args) }",
+          "kind": "function",
+          "target": "logger.info",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 5,
+            "endLine": 41,
+            "endColumn": 55
+          },
+          "text": "allow(tax).to receive_message_chain(:table, :rate)",
+          "kind": "function",
+          "target": "tax.table",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 5,
+            "endLine": 42,
+            "endColumn": 76
+          },
+          "text": "expect(mailer).to receive(:deliver).with(hash_including(status: :paid))",
+          "kind": "function",
+          "target": "mailer.deliver",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 5,
+            "endLine": 43,
+            "endColumn": 61
+          },
+          "text": "expect_any_instance_of(Shop::Receipt).to receive(:print)",
+          "kind": "function",
+          "target": "Shop::Receipt.print",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 12,
+      "bodyHash": "63e2354429fe1884f3ec06cb54a6daa15c23157d"
+    },
+    {
+      "id": "b1bfe6fb47ab",
+      "title": "stubs the code under test",
+      "fullTitle": "Shop::Checkout > stubs the code under test",
+      "suitePath": [
+        "Shop::Checkout"
+      ],
+      "span": {
+        "startLine": 48,
+        "startColumn": 3,
+        "endLine": 51,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 48,
+        "startColumn": 34,
+        "endLine": 51,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 5,
+            "endLine": 50,
+            "endColumn": 40
+          },
+          "text": "expect(checkout.total).to eq(32.39)",
+          "actual": {
+            "text": "checkout.total",
+            "normalized": "checkout.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "32.39",
+            "normalized": "32.39",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "32.39"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 5,
+            "endLine": 49,
+            "endColumn": 57
+          },
+          "text": "allow(checkout).to receive(:total).and_return(32.39)",
+          "kind": "function",
+          "target": "checkout.total",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "1167522b675a075ba161cc10a4d5db3b965f4e93"
+    },
+    {
+      "id": "102a7256f8da",
+      "title": "swallows a failed check",
+      "fullTitle": "Shop::Checkout > swallows a failed check",
+      "suitePath": [
+        "Shop::Checkout"
+      ],
+      "span": {
+        "startLine": 53,
+        "startColumn": 3,
+        "endLine": 75,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 53,
+        "startColumn": 32,
+        "endLine": 75,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 55,
+            "startColumn": 7,
+            "endLine": 55,
+            "endColumn": 42
+          },
+          "text": "expect(checkout.total).to eq(32.39)",
+          "actual": {
+            "text": "checkout.total",
+            "normalized": "checkout.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "32.39",
+            "normalized": "32.39",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "32.39"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 7,
+            "endLine": 60,
+            "endColumn": 38
+          },
+          "text": "expect(checkout.total).to eq(1)",
+          "actual": {
+            "text": "checkout.total",
+            "normalized": "checkout.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 65,
+            "startColumn": 7,
+            "endLine": 65,
+            "endColumn": 48
+          },
+          "text": "expect(gateway).to have_received(:refund)",
+          "actual": {
+            "text": "gateway",
+            "normalized": "gateway",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": {
+            "text": ":refund",
+            "normalized": ":refund",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "refund"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_received",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "rspec-mocks"
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 7,
+            "endLine": 70,
+            "endColumn": 38
+          },
+          "text": "expect(checkout.total).to eq(2)",
+          "actual": {
+            "text": "checkout.total",
+            "normalized": "checkout.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "2"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 5,
+            "endLine": 74,
+            "endColumn": 36
+          },
+          "text": "expect(checkout.total).to eq(3)",
+          "actual": {
+            "text": "checkout.total",
+            "normalized": "checkout.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "3",
+            "normalized": "3",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "3"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 5,
+            "endLine": 58,
+            "endColumn": 8
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "Exception"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 5,
+            "endLine": 63,
+            "endColumn": 8
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "RSpec::Expectations::ExpectationNotMetError",
+            "RSpec::Expectations::MultipleExpectationsNotMetError"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 64,
+            "startColumn": 5,
+            "endLine": 68,
+            "endColumn": 8
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "RSpec::Mocks::MockExpectationError",
+            "Minitest::Assertion"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": true,
+          "handlerFails": false,
+          "handlerAsserts": true
+        },
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 5,
+            "endLine": 73,
+            "endColumn": 8
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "StandardError"
+          ],
+          "catchesAssertionFailures": false,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 5,
+            "endLine": 74,
+            "endColumn": 47
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "StandardError"
+          ],
+          "catchesAssertionFailures": false,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 5,
+      "bodyHash": "bd8dd612f159c2152ee56e9cbef938f346362423"
+    },
+    {
+      "id": "42d0e283d12d",
+      "title": "gives a check a second chance",
+      "fullTitle": "Shop::Checkout > gives a check a second chance",
+      "suitePath": [
+        "Shop::Checkout"
+      ],
+      "span": {
+        "startLine": 77,
+        "startColumn": 3,
+        "endLine": 81,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 77,
+        "startColumn": 38,
+        "endLine": 81,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 78,
+            "startColumn": 5,
+            "endLine": 78,
+            "endColumn": 40
+          },
+          "text": "expect(checkout.total).to eq(32.39)",
+          "actual": {
+            "text": "checkout.total",
+            "normalized": "checkout.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "32.39",
+            "normalized": "32.39",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "32.39"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 38,
+            "endLine": 81,
+            "endColumn": 6
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "Exception"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": true,
+          "handlerFails": false,
+          "handlerAsserts": true
+        }
+      ],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "f94f920b5805babd5f1a2c48ecee52424823295f"
+    },
+    {
+      "id": "45bdf3199d51",
+      "title": "leaks state",
+      "fullTitle": "Shop::Checkout > leaks state",
+      "suitePath": [
+        "Shop::Checkout"
+      ],
+      "span": {
+        "startLine": 83,
+        "startColumn": 3,
+        "endLine": 95,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 83,
+        "startColumn": 20,
+        "endLine": 95,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 91,
+            "startColumn": 5,
+            "endLine": 91,
+            "endColumn": 60
+          },
+          "text": "expect(checkout.host).to eq('https://api.example.test')",
+          "actual": {
+            "text": "checkout.host",
+            "normalized": "checkout.host()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'https://api.example.test'",
+            "normalized": "'https://api.example.test'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "https://api.example.test"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        }
+      ],
+      "resources": [
+        {
+          "span": {
+            "startLine": 84,
+            "startColumn": 5,
+            "endLine": 84,
+            "endColumn": 54
+          },
+          "text": "ENV['SHOP_API_HOST'] = 'https://api.example.test'",
+          "kind": "env",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 85,
+            "startColumn": 5,
+            "endLine": 85,
+            "endColumn": 42
+          },
+          "text": "Timecop.freeze(Time.utc(2026, 12, 1))",
+          "kind": "fake-timers",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 86,
+            "startColumn": 5,
+            "endLine": 86,
+            "endColumn": 42
+          },
+          "text": "Timecop.travel(Time.utc(2026, 12, 2))",
+          "kind": "fake-timers",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 12,
+            "endLine": 87,
+            "endColumn": 35
+          },
+          "text": "file = Tempfile.new('receipt')",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 11,
+            "endLine": 88,
+            "endColumn": 41
+          },
+          "text": "log = File.open('checkout.log', 'w')",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 89,
+            "startColumn": 12,
+            "endLine": 89,
+            "endColumn": 36
+          },
+          "text": "temp = Tempfile.create('flags')",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 90,
+            "startColumn": 14,
+            "endLine": 90,
+            "endColumn": 45
+          },
+          "text": "driver = Selenium::WebDriver.for :chrome",
+          "kind": "driver",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 11,
+      "bodyHash": "4c1e517c5a5200581d7f7f0af4373dc1235add27"
+    },
+    {
+      "id": "7a337cbe0064",
+      "title": "cleans up after itself",
+      "fullTitle": "Shop::Checkout > cleans up after itself",
+      "suitePath": [
+        "Shop::Checkout"
+      ],
+      "span": {
+        "startLine": 97,
+        "startColumn": 3,
+        "endLine": 114,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 97,
+        "startColumn": 31,
+        "endLine": 114,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 98,
+            "startColumn": 45,
+            "endLine": 98,
+            "endColumn": 72
+          },
+          "text": "expect(checkout).to be_open",
+          "actual": {
+            "text": "checkout",
+            "normalized": "checkout",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_open",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 39,
+            "endLine": 99,
+            "endColumn": 74
+          },
+          "text": "expect(log.read).to include('paid')",
+          "actual": {
+            "text": "log.read",
+            "normalized": "log.read()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'paid'",
+            "normalized": "'paid'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "paid"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "include",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 100,
+            "startColumn": 39,
+            "endLine": 100,
+            "endColumn": 70
+          },
+          "text": "expect(temp.path).not_to be_nil",
+          "actual": {
+            "text": "temp.path",
+            "normalized": "temp.path()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_nil",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 5,
+            "endLine": 102,
+            "endColumn": 40
+          },
+          "text": "expect(checkout.locale).to eq('en')",
+          "actual": {
+            "text": "checkout.locale",
+            "normalized": "checkout.locale()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'en'",
+            "normalized": "'en'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "en"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        }
+      ],
+      "resources": [
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 5,
+            "endLine": 101,
+            "endColumn": 30
+          },
+          "text": "ENV['SHOP_LOCALE'] = 'en'",
+          "kind": "env",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 104,
+            "startColumn": 15,
+            "endLine": 104,
+            "endColumn": 47
+          },
+          "text": "@driver = Selenium::WebDriver.for :firefox",
+          "kind": "driver",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 106,
+            "startColumn": 14,
+            "endLine": 106,
+            "endColumn": 43
+          },
+          "text": "@other = Selenium::WebDriver.for :edge",
+          "kind": "driver",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 108,
+            "startColumn": 15,
+            "endLine": 108,
+            "endColumn": 38
+          },
+          "text": "scratch = Tempfile.new('scratch')",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 18,
+            "endLine": 110,
+            "endColumn": 39
+          },
+          "text": "store_file = Tempfile.new('store')",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 112,
+            "startColumn": 5,
+            "endLine": 112,
+            "endColumn": 42
+          },
+          "text": "Timecop.freeze(Time.utc(2026, 12, 4))",
+          "kind": "fake-timers",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 16,
+      "bodyHash": "91cc2b9741004c3094f89b53df0e019c088b0a99"
+    },
+    {
+      "id": "d15c072dfa7b",
+      "title": "talks to the API",
+      "fullTitle": "Shop::Checkout > talks to the API",
+      "suitePath": [
+        "Shop::Checkout"
+      ],
+      "span": {
+        "startLine": 116,
+        "startColumn": 3,
+        "endLine": 138,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 116,
+        "startColumn": 25,
+        "endLine": 138,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 122,
+            "startColumn": 5,
+            "endLine": 122,
+            "endColumn": 44
+          },
+          "text": "expect(last_response.status).to eq(200)",
+          "actual": {
+            "text": "last_response.status",
+            "normalized": "last_response.status()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "200"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 123,
+            "startColumn": 5,
+            "endLine": 123,
+            "endColumn": 37
+          },
+          "text": "expect(response.code).to eq(204)",
+          "actual": {
+            "text": "response.code",
+            "normalized": "response.code()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "204",
+            "normalized": "204",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "204"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            204
+          ]
+        },
+        {
+          "span": {
+            "startLine": 124,
+            "startColumn": 5,
+            "endLine": 124,
+            "endColumn": 51
+          },
+          "text": "expect(last_response).to have_http_status(:ok)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":ok",
+            "normalized": ":ok",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "ok"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 5,
+            "endLine": 125,
+            "endColumn": 56
+          },
+          "text": "expect(last_response).to have_http_status(:created)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":created",
+            "normalized": ":created",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "created"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            201
+          ]
+        },
+        {
+          "span": {
+            "startLine": 126,
+            "startColumn": 5,
+            "endLine": 126,
+            "endColumn": 57
+          },
+          "text": "expect(last_response).to have_http_status(:accepted)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":accepted",
+            "normalized": ":accepted",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "accepted"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            202
+          ]
+        },
+        {
+          "span": {
+            "startLine": 127,
+            "startColumn": 5,
+            "endLine": 127,
+            "endColumn": 59
+          },
+          "text": "expect(last_response).to have_http_status(:no_content)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":no_content",
+            "normalized": ":no_content",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "no_content"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            204
+          ]
+        },
+        {
+          "span": {
+            "startLine": 128,
+            "startColumn": 5,
+            "endLine": 128,
+            "endColumn": 54
+          },
+          "text": "expect(last_response).to have_http_status(:found)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":found",
+            "normalized": ":found",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "found"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            302
+          ]
+        },
+        {
+          "span": {
+            "startLine": 129,
+            "startColumn": 5,
+            "endLine": 129,
+            "endColumn": 60
+          },
+          "text": "expect(last_response).to have_http_status(:bad_request)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":bad_request",
+            "normalized": ":bad_request",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "bad_request"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "span": {
+            "startLine": 130,
+            "startColumn": 5,
+            "endLine": 130,
+            "endColumn": 61
+          },
+          "text": "expect(last_response).to have_http_status(:unauthorized)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":unauthorized",
+            "normalized": ":unauthorized",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "unauthorized"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            401
+          ]
+        },
+        {
+          "span": {
+            "startLine": 131,
+            "startColumn": 5,
+            "endLine": 131,
+            "endColumn": 58
+          },
+          "text": "expect(last_response).to have_http_status(:forbidden)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":forbidden",
+            "normalized": ":forbidden",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "forbidden"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "span": {
+            "startLine": 132,
+            "startColumn": 5,
+            "endLine": 132,
+            "endColumn": 58
+          },
+          "text": "expect(last_response).to have_http_status(:not_found)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":not_found",
+            "normalized": ":not_found",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "not_found"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            404
+          ]
+        },
+        {
+          "span": {
+            "startLine": 133,
+            "startColumn": 5,
+            "endLine": 133,
+            "endColumn": 57
+          },
+          "text": "expect(last_response).to have_http_status(:conflict)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":conflict",
+            "normalized": ":conflict",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "conflict"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            409
+          ]
+        },
+        {
+          "span": {
+            "startLine": 134,
+            "startColumn": 5,
+            "endLine": 134,
+            "endColumn": 69
+          },
+          "text": "expect(last_response).to have_http_status(:unprocessable_entity)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":unprocessable_entity",
+            "normalized": ":unprocessable_entity",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "unprocessable_entity"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            422
+          ]
+        },
+        {
+          "span": {
+            "startLine": 135,
+            "startColumn": 5,
+            "endLine": 135,
+            "endColumn": 70
+          },
+          "text": "expect(last_response).to have_http_status(:unprocessable_content)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":unprocessable_content",
+            "normalized": ":unprocessable_content",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "unprocessable_content"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            422
+          ]
+        },
+        {
+          "span": {
+            "startLine": 136,
+            "startColumn": 5,
+            "endLine": 136,
+            "endColumn": 70
+          },
+          "text": "expect(last_response).to have_http_status(:internal_server_error)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":internal_server_error",
+            "normalized": ":internal_server_error",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "internal_server_error"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "span": {
+            "startLine": 137,
+            "startColumn": 5,
+            "endLine": 137,
+            "endColumn": 51
+          },
+          "text": "expect(last_response).to have_http_status(418)",
+          "actual": {
+            "text": "last_response",
+            "normalized": "last_response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "418",
+            "normalized": "418",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "418"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_http_status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "rspec",
+          "statusCodes": [
+            418
+          ]
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        }
+      ],
+      "resources": [],
+      "data": [
+        {
+          "span": {
+            "startLine": 117,
+            "startColumn": 5,
+            "endLine": 117,
+            "endColumn": 59
+          },
+          "text": "post '/orders', { sku: 'sauce-labs-backpack' }.to_json",
+          "op": "create",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 118,
+            "startColumn": 5,
+            "endLine": 118,
+            "endColumn": 45
+          },
+          "text": "put '/orders/1', { quantity: 2 }.to_json",
+          "op": "update",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 119,
+            "startColumn": 5,
+            "endLine": 119,
+            "endColumn": 47
+          },
+          "text": "patch '/orders/1', { quantity: 3 }.to_json",
+          "op": "update",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 120,
+            "startColumn": 5,
+            "endLine": 120,
+            "endColumn": 23
+          },
+          "text": "delete '/orders/1'",
+          "op": "delete",
+          "via": "http"
+        }
+      ],
+      "steps": [],
+      "statementCount": 21,
+      "bodyHash": "8aa1e08947ae472b23c5e8fbd5bf9d1d71acd435"
+    },
+    {
+      "id": "d09da4f3d86b",
+      "title": "reads the currency",
+      "fullTitle": "Shop::Checkout > with an environment > reads the currency",
+      "suitePath": [
+        "Shop::Checkout",
+        "with an environment"
+      ],
+      "span": {
+        "startLine": 144,
+        "startColumn": 5,
+        "endLine": 146,
+        "endColumn": 8
+      },
+      "bodySpan": {
+        "startLine": 144,
+        "startColumn": 29,
+        "endLine": 146,
+        "endColumn": 8
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 145,
+            "startColumn": 7,
+            "endLine": 145,
+            "endColumn": 45
+          },
+          "text": "expect(checkout.currency).to eq('EUR')",
+          "actual": {
+            "text": "checkout.currency",
+            "normalized": "checkout.currency()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'EUR'",
+            "normalized": "'EUR'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "EUR"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "d86d6261811500935e19c6ff6ae19bddf5e8683d"
+    },
+    {
+      "id": "073f9b7925c1",
+      "title": "sleeps",
+      "fullTitle": "Shop::Checkout > sleeps",
+      "suitePath": [
+        "Shop::Checkout"
+      ],
+      "span": {
+        "startLine": 149,
+        "startColumn": 3,
+        "endLine": 155,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 149,
+        "startColumn": 15,
+        "endLine": 155,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 154,
+            "startColumn": 5,
+            "endLine": 154,
+            "endColumn": 32
+          },
+          "text": "expect(checkout).to be_open",
+          "actual": {
+            "text": "checkout",
+            "normalized": "checkout",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_open",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 150,
+            "startColumn": 5,
+            "endLine": 150,
+            "endColumn": 12
+          },
+          "text": "sleep 1",
+          "kind": "fixed-sleep",
+          "ms": 1000
+        },
+        {
+          "span": {
+            "startLine": 151,
+            "startColumn": 5,
+            "endLine": 151,
+            "endColumn": 16
+          },
+          "text": "sleep(0.25)",
+          "kind": "fixed-sleep",
+          "ms": 250
+        },
+        {
+          "span": {
+            "startLine": 152,
+            "startColumn": 5,
+            "endLine": 152,
+            "endColumn": 19
+          },
+          "text": "Kernel.sleep 2",
+          "kind": "fixed-sleep",
+          "ms": 2000
+        },
+        {
+          "span": {
+            "startLine": 153,
+            "startColumn": 5,
+            "endLine": 153,
+            "endColumn": 10
+          },
+          "text": "sleep",
+          "kind": "fixed-sleep",
+          "ms": null
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 84
+          },
+          "text": "allow(gateway).to receive(:charge).and_return(Shop::Receipt.new(status: :paid))",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 29
+          },
+          "text": "stub_request(:any, /.*/)",
+          "kind": "network",
+          "target": "/.*/",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 5,
+      "bodyHash": "73fe7c311fec6ef3f474b59c1dd1abc3a73a9535"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [
+    {
+      "span": {
+        "startLine": 18,
+        "startColumn": 19,
+        "endLine": 18,
+        "endColumn": 49
+      },
+      "text": "instance_double(Shop::Gateway)",
+      "kind": "object",
+      "target": "Shop::Gateway",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 19,
+        "startColumn": 18,
+        "endLine": 19,
+        "endColumn": 49
+      },
+      "text": "double('mailer', deliver: true)",
+      "kind": "object",
+      "target": "mailer",
+      "targetsSubject": null,
+      "passthrough": false,
+      "stubbedReturn": true,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 20,
+        "startColumn": 15,
+        "endLine": 20,
+        "endColumn": 50
+      },
+      "text": "class_double(Shop::Tax, rate: 0.08)",
+      "kind": "class",
+      "target": "Shop::Tax",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": true,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 21,
+        "startColumn": 17,
+        "endLine": 21,
+        "endColumn": 47
+      },
+      "text": "object_double(Shop::Clock.new)",
+      "kind": "object",
+      "target": "Shop::Clock.new",
+      "targetsSubject": null,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 22,
+        "startColumn": 17,
+        "endLine": 22,
+        "endColumn": 29
+      },
+      "text": "spy('audit')",
+      "kind": "object",
+      "target": "audit",
+      "targetsSubject": null,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 23,
+        "startColumn": 18,
+        "endLine": 23,
+        "endColumn": 38
+      },
+      "text": "instance_spy(Logger)",
+      "kind": "object",
+      "target": "Logger",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 24,
+        "startColumn": 18,
+        "endLine": 24,
+        "endColumn": 41
+      },
+      "text": "class_spy(Shop::Events)",
+      "kind": "class",
+      "target": "Shop::Events",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 25,
+        "startColumn": 17,
+        "endLine": 25,
+        "endColumn": 44
+      },
+      "text": "object_spy(Shop::Store.new)",
+      "kind": "object",
+      "target": "Shop::Store.new",
+      "targetsSubject": null,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    }
+  ],
+  "fileResources": [
+    {
+      "span": {
+        "startLine": 141,
+        "startColumn": 14,
+        "endLine": 141,
+        "endColumn": 42
+      },
+      "text": "ENV['SHOP_CURRENCY'] = 'EUR'",
+      "kind": "env",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    }
+  ],
+  "imports": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 23
+      },
+      "source": "rails_helper",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 16
+      },
+      "source": "rspec",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 20
+      },
+      "source": "rack/test",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 6,
+        "endColumn": 24
+      },
+      "source": "webmock/rspec",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 7,
+        "endColumn": 18
+      },
+      "source": "timecop",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 1,
+        "endLine": 8,
+        "endColumn": 26
+      },
+      "source": "climate_control",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 1,
+        "endLine": 9,
+        "endColumn": 25
+      },
+      "source": "capybara/rspec",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 1,
+        "endLine": 10,
+        "endColumn": 29
+      },
+      "source": "selenium-webdriver",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 1,
+        "endLine": 11,
+        "endColumn": 43
+      },
+      "source": "../../lib/shop/checkout",
+      "names": [],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "Shop::Checkout",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

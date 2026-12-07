@@ -58,7 +58,7 @@ test('the generic adapter is registered last, for Tier 3, with what line pattern
 
 test('listed: every fixture matches its golden model and the schema, and is left to the LLM review', async () => {
   const results = await modelsOf(LISTED);
-  assert.equal(results.length, 27);
+  assert.equal(results.length, 26);
   for (const { file, model } of results) {
     assert.deepEqual(schemaErrors('model.schema.json', model), [], file);
     expectGolden(model, path.join(LISTED, `${file}.model.json`));
@@ -206,9 +206,9 @@ test('acceptance: Scala, Rust and Swift files are listed as llm-only with one QC
 });
 
 test('acceptance: with patterns, QCR-A001, QCR-W001, QCR-F001 and QCR-F002 run at low confidence and match the fixture markers', async () => {
-  const folders = ruleFixtureFolders().filter((entry) => /^(scala|rust|ruby|swift)-/.test(entry.name));
+  const folders = ruleFixtureFolders().filter((entry) => /^(scala|rust|swift)-/.test(entry.name));
   assert.deepEqual(folders.map((entry) => `${entry.ruleId}/${entry.name}`), [
-    'QCR-A001/rust-cargotest', 'QCR-A001/scala-scalatest', 'QCR-F001/ruby-rspec', 'QCR-F001/swift-quick', 'QCR-F002/rust-cargotest', 'QCR-F002/scala-scalatest', 'QCR-W001/rust-cargotest', 'QCR-W001/scala-scalatest',
+    'QCR-A001/rust-cargotest', 'QCR-A001/scala-scalatest', 'QCR-F001/swift-quick', 'QCR-F002/rust-cargotest', 'QCR-F002/scala-scalatest', 'QCR-W001/rust-cargotest', 'QCR-W001/scala-scalatest',
   ]);
   for (const { ruleId, name, dir } of folders) {
     const { report, bad, good } = await runRuleFixtures(dir);
@@ -230,10 +230,10 @@ test('acceptance: with patterns, QCR-A001, QCR-W001, QCR-F001 and QCR-F002 run a
   // The messages, on a file with one of each. The skip has a reason, because the pattern names it.
   const { lines, report } = await reviewFiles({
     'tests/cart_test.rs': '#[test]\nfn clears_the_cart() {\n    let mut cart = Cart::new();\n    cart.clear();\n}\n\n#[test]\n#[ignore = "needs the payment sandbox"]\nfn pays_the_order() {\n    sleep(Duration::from_secs(2));\n    assert!(Checkout::new().pay("4111", 29.99).is_ok());\n}\n',
-    'spec/cart_spec.rb': 'RSpec.describe Cart do\n  fit "adds an item" do\n    expect(Cart.new.add("backpack").size).to eq(1)\n  end\nend\n',
-  }, { config: { generic: [RUST, JSON.parse(fs.readFileSync(path.join(ruleFixtureFolders().find((entry) => entry.name === 'ruby-rspec').dir, 'qa-core-review.config.json'), 'utf8')).generic[0]] } });
+    'Tests/CartSpec.swift': 'final class CartSpec: QuickSpec {\n  override class func spec() {\n    fit("adds an item") {\n      expect(Cart().add("backpack").count).to(equal(1))\n    }\n  }\n}\n',
+  }, { config: { generic: [RUST, JSON.parse(fs.readFileSync(path.join(ruleFixtureFolders().find((entry) => entry.name === 'swift-quick').dir, 'qa-core-review.config.json'), 'utf8')).generic[0]] } });
   assert.deepEqual(lines, [
-    'spec/cart_spec.rb:2 F001 error: This test is focused, so the runner skips every other test.',
+    'Tests/CartSpec.swift:3 F001 error: This test is focused, so the runner skips every other test.',
     'tests/cart_test.rs:1 A001 error: This test has no assertion, so it passes whatever the code does.',
     'tests/cart_test.rs:7 F002 warn: This test is skipped: needs the payment sandbox.',
     'tests/cart_test.rs:10 W001 warn: Hard wait: the test sleeps for a fixed time.',
@@ -241,9 +241,9 @@ test('acceptance: with patterns, QCR-A001, QCR-W001, QCR-F001 and QCR-F002 run a
   assert.deepEqual(report.findings.map((finding) => finding.confidence), ['low', 'low', 'low', 'low']);
   assert.deepEqual(report.files.map((file) => file.tests.map((entry) => entry.verdict)), [['fail'], ['fail', 'review']]);
   // The rules that line patterns cannot feed never run, and a rule whose pattern is missing is skipped for that reason.
-  const ruby = Object.fromEntries(report.files[0].rulesSkipped.map((rule) => [rule.ruleId, rule.reason]));
-  assert.deepEqual(Object.keys(ruby).sort(), builtinRules.map((rule) => rule.id).filter((id) => !GENERIC_RULES.includes(id)).sort());
-  assert.equal(ruby['QCR-N001'], 'is not one of the rules that run on files of the generic adapter');
+  const swift = Object.fromEntries(report.files[0].rulesSkipped.map((rule) => [rule.ruleId, rule.reason]));
+  assert.deepEqual(Object.keys(swift).sort(), builtinRules.map((rule) => rule.id).filter((id) => !GENERIC_RULES.includes(id)).sort());
+  assert.equal(swift['QCR-N001'], 'is not one of the rules that run on files of the generic adapter');
   const rust = Object.fromEntries(report.files[1].rulesSkipped.map((rule) => [rule.ruleId, rule.reason]));
   assert.equal(rust['QCR-F001'], undefined); // a skip pattern is enough for the modifiers: no test is focused, and the rule says nothing
   const noSleep = await reviewFiles({ 'tests/cart_test.rs': '#[test]\nfn waits() {\n    sleep(1);\n}\n' }, { config: { generic: [{ ...RUST, patterns: { testPattern: RUST.patterns.testPattern } }] } });

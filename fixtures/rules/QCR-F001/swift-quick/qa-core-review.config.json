@@ -7,6 +7,7 @@
       "patterns": {
         "testPattern": "^\\s*[fx]?it\\s*\\(\\s*\"(?<title>[^\"]*)\"",
         "assertionPattern": "\\bexpect\\(",
+        "sleepPattern": "\\bThread\\.sleep\\(",
         "skipPattern": "^\\s*xit\\s*\\(",
         "focusPattern": "^\\s*fit\\s*\\("
       }

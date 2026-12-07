@@ -36,4 +36,13 @@ export const BIG_FILES = {
     }
 `)}}\n`,
   },
+  ruby: {
+    name: 'big_spec.rb',
+    text: `# frozen_string_literal: true\n\nRSpec.describe Shop::Cart do\n  subject(:cart) { described_class.new }\n\n${repeat(166, (n) => `  it 'adds item ${n} to the cart' do
+    cart.add('sauce-labs-backpack', quantity: ${n})
+    expect(cart.total).to eq(${n} * 29.99)
+    expect(cart.items.size).to eq(1)
+  end
+`)}end\n`,
+  },
 };

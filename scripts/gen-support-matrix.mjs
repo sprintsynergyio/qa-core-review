@@ -19,7 +19,7 @@ const file = path.resolve(args.includes('--file') ? args[args.indexOf('--file') 
 
 const START = '<!-- support-matrix:start -->';
 const END = '<!-- support-matrix:end -->';
-const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework' };
+const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', ruby: 'Ruby', robot: 'Robot Framework' };
 
 const { builtinAdapters, builtinProfiles, builtinRules } = await import(new URL('../dist/index.js', import.meta.url).href);
 

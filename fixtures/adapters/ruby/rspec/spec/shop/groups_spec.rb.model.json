@@ -1,0 +1,2428 @@
+{
+  "path": "spec/shop/groups_spec.rb",
+  "language": "ruby",
+  "languageHint": null,
+  "adapter": "ruby",
+  "tier": 2,
+  "runner": "rspec",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "a priced item",
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 9,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "1ecfaf58d286"
+      ],
+      "suites": []
+    },
+    {
+      "title": "a named item",
+      "span": {
+        "startLine": 11,
+        "startColumn": 1,
+        "endLine": 15,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "2f7bc682b6ca"
+      ],
+      "suites": []
+    },
+    {
+      "title": "with a logged in user",
+      "span": {
+        "startLine": 17,
+        "startColumn": 1,
+        "endLine": 19,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [],
+      "suites": []
+    },
+    {
+      "title": "Order",
+      "span": {
+        "startLine": 22,
+        "startColumn": 3,
+        "endLine": 145,
+        "endColumn": 6
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "9b43f9883b13",
+        "340be32a6f9d"
+      ],
+      "suites": [
+        {
+          "title": "when placed",
+          "span": {
+            "startLine": 25,
+            "startColumn": 5,
+            "endLine": 49,
+            "endColumn": 8
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "53f50e7c9c5d",
+            "edc01e730570",
+            "02a26d17187f",
+            "48d21ad4f421",
+            "5e74bc1955ee",
+            "d85dfdffd4e8"
+          ],
+          "suites": []
+        },
+        {
+          "title": "when skipped",
+          "span": {
+            "startLine": 51,
+            "startColumn": 5,
+            "endLine": 95,
+            "endColumn": 8
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "34456557f9ab",
+            "60adf0c9c933",
+            "4420c00e590d",
+            "478919aa1492",
+            "a524f9017319",
+            "5be1a5061d0f",
+            "d5ea7ed27b44",
+            "17a26a2d134e",
+            "88837a79a87b",
+            "caf593246e1e",
+            "8768731f8780"
+          ],
+          "suites": []
+        },
+        {
+          "title": "when expected to fail",
+          "span": {
+            "startLine": 97,
+            "startColumn": 5,
+            "endLine": 110,
+            "endColumn": 8
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "efe2338ec9d0",
+            "cbac2c306630",
+            "c99f803076a7"
+          ],
+          "suites": []
+        },
+        {
+          "title": "focused group",
+          "span": {
+            "startLine": 112,
+            "startColumn": 5,
+            "endLine": 114,
+            "endColumn": 8
+          },
+          "modifiers": [
+            "only"
+          ],
+          "hooks": [],
+          "testIds": [
+            "219417c88c99"
+          ],
+          "suites": []
+        },
+        {
+          "title": "focused context",
+          "span": {
+            "startLine": 116,
+            "startColumn": 5,
+            "endLine": 118,
+            "endColumn": 8
+          },
+          "modifiers": [
+            "only"
+          ],
+          "hooks": [],
+          "testIds": [
+            "c4f107a2c66a"
+          ],
+          "suites": []
+        },
+        {
+          "title": "skipped group",
+          "span": {
+            "startLine": 120,
+            "startColumn": 5,
+            "endLine": 122,
+            "endColumn": 8
+          },
+          "modifiers": [
+            "skip"
+          ],
+          "hooks": [],
+          "testIds": [
+            "7178444a4df9"
+          ],
+          "suites": []
+        },
+        {
+          "title": "skipped context",
+          "span": {
+            "startLine": 124,
+            "startColumn": 5,
+            "endLine": 126,
+            "endColumn": 8
+          },
+          "modifiers": [
+            "skip"
+          ],
+          "hooks": [],
+          "testIds": [
+            "22ff05c82d24"
+          ],
+          "suites": []
+        },
+        {
+          "title": "an example group",
+          "span": {
+            "startLine": 128,
+            "startColumn": 5,
+            "endLine": 132,
+            "endColumn": 8
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [],
+          "suites": []
+        }
+      ]
+    },
+    {
+      "title": "Suite hooks",
+      "span": {
+        "startLine": 148,
+        "startColumn": 1,
+        "endLine": 158,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 151,
+            "startColumn": 3,
+            "endLine": 151,
+            "endColumn": 31
+          },
+          "kind": "beforeAll",
+          "scope": "global",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 152,
+            "startColumn": 3,
+            "endLine": 152,
+            "endColumn": 34
+          },
+          "kind": "afterAll",
+          "scope": "global",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 153,
+            "startColumn": 3,
+            "endLine": 153,
+            "endColumn": 33
+          },
+          "kind": "afterAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "5f6159b96437"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "1ecfaf58d286",
+      "title": "has a price",
+      "fullTitle": "a priced item > has a price",
+      "suitePath": [
+        "a priced item"
+      ],
+      "span": {
+        "startLine": 6,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 6,
+        "startColumn": 20,
+        "endLine": 8,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 5,
+            "endLine": 7,
+            "endColumn": 40
+          },
+          "text": "expect(item.price).to be_a(Numeric)",
+          "actual": {
+            "text": "item.price",
+            "normalized": "item.price()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Numeric",
+            "normalized": "Numeric",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be_a",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "e6e4cd01246e32fa22d4bf8830460145527a6bee"
+    },
+    {
+      "id": "2f7bc682b6ca",
+      "title": "has a name",
+      "fullTitle": "a named item > has a name",
+      "suitePath": [
+        "a named item"
+      ],
+      "span": {
+        "startLine": 12,
+        "startColumn": 3,
+        "endLine": 14,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 12,
+        "startColumn": 19,
+        "endLine": 14,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 36
+          },
+          "text": "expect(item.name).not_to be_nil",
+          "actual": {
+            "text": "item.name",
+            "normalized": "item.name()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_nil",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "f3efa112249fce20f45e5d3b8e4281d266f26756"
+    },
+    {
+      "id": "53f50e7c9c5d",
+      "title": "is placed",
+      "fullTitle": "Order > when placed > is placed",
+      "suitePath": [
+        "Order",
+        "when placed"
+      ],
+      "span": {
+        "startLine": 26,
+        "startColumn": 7,
+        "endLine": 28,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 26,
+        "startColumn": 30,
+        "endLine": 28,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 9,
+            "endLine": 27,
+            "endColumn": 46
+          },
+          "text": "expect(Order.new.place!).to be_placed",
+          "actual": {
+            "text": "Order.new.place!",
+            "normalized": "Order.new().place!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_placed",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c318960a0b95ff1641d5e70aaa70b9ea50fa4e05"
+    },
+    {
+      "id": "edc01e730570",
+      "title": "is paid",
+      "fullTitle": "Order > when placed > is paid",
+      "suitePath": [
+        "Order",
+        "when placed"
+      ],
+      "span": {
+        "startLine": 30,
+        "startColumn": 7,
+        "endLine": 32,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 30,
+        "startColumn": 21,
+        "endLine": 32,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 31,
+            "startColumn": 9,
+            "endLine": 31,
+            "endColumn": 42
+          },
+          "text": "expect(Order.new.pay!).to be_paid",
+          "actual": {
+            "text": "Order.new.pay!",
+            "normalized": "Order.new().pay!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_paid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "82aec09627cee130f8cb4f8edb8111e969b8df2f"
+    },
+    {
+      "id": "02a26d17187f",
+      "title": "is shipped",
+      "fullTitle": "Order > when placed > is shipped",
+      "suitePath": [
+        "Order",
+        "when placed"
+      ],
+      "span": {
+        "startLine": 34,
+        "startColumn": 7,
+        "endLine": 36,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 34,
+        "startColumn": 29,
+        "endLine": 36,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 9,
+            "endLine": 35,
+            "endColumn": 46
+          },
+          "text": "expect(Order.new.ship!).to be_shipped",
+          "actual": {
+            "text": "Order.new.ship!",
+            "normalized": "Order.new().ship!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_shipped",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "a5972e7f874798714fba4cec4eef6413f5763a10"
+    },
+    {
+      "id": "48d21ad4f421",
+      "title": "is delivered",
+      "fullTitle": "Order > when placed > is delivered",
+      "suitePath": [
+        "Order",
+        "when placed"
+      ],
+      "span": {
+        "startLine": 38,
+        "startColumn": 7,
+        "endLine": 40,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 38,
+        "startColumn": 31,
+        "endLine": 40,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 9,
+            "endLine": 39,
+            "endColumn": 51
+          },
+          "text": "expect(Order.new.deliver!).to be_delivered",
+          "actual": {
+            "text": "Order.new.deliver!",
+            "normalized": "Order.new().deliver!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_delivered",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c3a088832495718b4317330920875b19f0e4f4a3"
+    },
+    {
+      "id": "5e74bc1955ee",
+      "title": "is closed",
+      "fullTitle": "Order > when placed > is closed",
+      "suitePath": [
+        "Order",
+        "when placed"
+      ],
+      "span": {
+        "startLine": 42,
+        "startColumn": 7,
+        "endLine": 44,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 42,
+        "startColumn": 25,
+        "endLine": 44,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 9,
+            "endLine": 43,
+            "endColumn": 46
+          },
+          "text": "expect(Order.new.close!).to be_closed",
+          "actual": {
+            "text": "Order.new.close!",
+            "normalized": "Order.new().close!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_closed",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "11490f2813d4572203966b06e12f9230c6e5ddc6"
+    },
+    {
+      "id": "d85dfdffd4e8",
+      "title": "is refunded",
+      "fullTitle": "Order > when placed > is refunded",
+      "suitePath": [
+        "Order",
+        "when placed"
+      ],
+      "span": {
+        "startLine": 46,
+        "startColumn": 7,
+        "endLine": 48,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 46,
+        "startColumn": 75,
+        "endLine": 48,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "only",
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "refunds wait for the sandbox"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 9,
+            "endLine": 47,
+            "endColumn": 49
+          },
+          "text": "expect(Order.new.refund!).to be_refunded",
+          "actual": {
+            "text": "Order.new.refund!",
+            "normalized": "Order.new().refund!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_refunded",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "7feb070aa7592a11a631de05ddce0748454b6c29"
+    },
+    {
+      "id": "34456557f9ab",
+      "title": "is cancelled",
+      "fullTitle": "Order > when skipped > is cancelled",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 52,
+        "startColumn": 7,
+        "endLine": 54,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 52,
+        "startColumn": 26,
+        "endLine": 54,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 9,
+            "endLine": 53,
+            "endColumn": 50
+          },
+          "text": "expect(Order.new.cancel!).to be_cancelled",
+          "actual": {
+            "text": "Order.new.cancel!",
+            "normalized": "Order.new().cancel!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_cancelled",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "e133a9a9c3af9dcd35117b1c998334a3dfd4371d"
+    },
+    {
+      "id": "60adf0c9c933",
+      "title": "is archived",
+      "fullTitle": "Order > when skipped > is archived",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 56,
+        "startColumn": 7,
+        "endLine": 58,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 56,
+        "startColumn": 30,
+        "endLine": 58,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 9,
+            "endLine": 57,
+            "endColumn": 50
+          },
+          "text": "expect(Order.new.archive!).to be_archived",
+          "actual": {
+            "text": "Order.new.archive!",
+            "normalized": "Order.new().archive!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_archived",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "ec7c6c5cfdf41ae6efc86047a5823b9942709f10"
+    },
+    {
+      "id": "4420c00e590d",
+      "title": "is restored",
+      "fullTitle": "Order > when skipped > is restored",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 60,
+        "startColumn": 7,
+        "endLine": 62,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 60,
+        "startColumn": 30,
+        "endLine": 62,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 9,
+            "endLine": 61,
+            "endColumn": 50
+          },
+          "text": "expect(Order.new.restore!).to be_restored",
+          "actual": {
+            "text": "Order.new.restore!",
+            "normalized": "Order.new().restore!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_restored",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "da505d2ca66c100e4cc7fc74494bddbe0ea9f075"
+    },
+    {
+      "id": "478919aa1492",
+      "title": "is split",
+      "fullTitle": "Order > when skipped > is split",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 64,
+        "startColumn": 7,
+        "endLine": 66,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 64,
+        "startColumn": 23,
+        "endLine": 66,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 65,
+            "startColumn": 9,
+            "endLine": 65,
+            "endColumn": 45
+          },
+          "text": "expect(Order.new.split!).to be_split",
+          "actual": {
+            "text": "Order.new.split!",
+            "normalized": "Order.new().split!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_split",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "4272d269794afc394d0c9202af63a53541cda016"
+    },
+    {
+      "id": "a524f9017319",
+      "title": "is merged",
+      "fullTitle": "Order > when skipped > is merged",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 68,
+        "startColumn": 7,
+        "endLine": 70,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 68,
+        "startColumn": 29,
+        "endLine": 70,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 9,
+            "endLine": 69,
+            "endColumn": 46
+          },
+          "text": "expect(Order.new.merge!).to be_merged",
+          "actual": {
+            "text": "Order.new.merge!",
+            "normalized": "Order.new().merge!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_merged",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "2e972090855e03c36b96b41a78dff3bdf32e88aa"
+    },
+    {
+      "id": "5be1a5061d0f",
+      "title": "is reopened",
+      "fullTitle": "Order > when skipped > is reopened",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 72,
+        "startColumn": 7,
+        "endLine": 74,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 72,
+        "startColumn": 41,
+        "endLine": 74,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 9,
+            "endLine": 73,
+            "endColumn": 45
+          },
+          "text": "expect(Order.new.reopen!).to be_open",
+          "actual": {
+            "text": "Order.new.reopen!",
+            "normalized": "Order.new().reopen!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_open",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "0278791af480b1d59cd1adda45b124af2be28748"
+    },
+    {
+      "id": "d5ea7ed27b44",
+      "title": "is copied",
+      "fullTitle": "Order > when skipped > is copied",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 76,
+        "startColumn": 7,
+        "endLine": 78,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 76,
+        "startColumn": 49,
+        "endLine": 78,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 9,
+            "endLine": 77,
+            "endColumn": 45
+          },
+          "text": "expect(Order.new.copy!).to be_copied",
+          "actual": {
+            "text": "Order.new.copy!",
+            "normalized": "Order.new().copy!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_copied",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "cfa8069d930b7f12096f7af1be3cef32918ef11f"
+    },
+    {
+      "id": "17a26a2d134e",
+      "title": "is printed",
+      "fullTitle": "Order > when skipped > is printed",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 80,
+        "startColumn": 7,
+        "endLine": 82,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 80,
+        "startColumn": 48,
+        "endLine": 82,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 9,
+            "endLine": 81,
+            "endColumn": 47
+          },
+          "text": "expect(Order.new.print!).to be_printed",
+          "actual": {
+            "text": "Order.new.print!",
+            "normalized": "Order.new().print!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_printed",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "d8112f713347fb49a65056066f5d5d990b1b87ea"
+    },
+    {
+      "id": "88837a79a87b",
+      "title": "is exported",
+      "fullTitle": "Order > when skipped > is exported",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 84,
+        "startColumn": 7,
+        "endLine": 87,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 84,
+        "startColumn": 24,
+        "endLine": 87,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "the exporter is not ready"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 86,
+            "startColumn": 9,
+            "endLine": 86,
+            "endColumn": 49
+          },
+          "text": "expect(Order.new.export!).to be_exported",
+          "actual": {
+            "text": "Order.new.export!",
+            "normalized": "Order.new().export!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_exported",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "e616f311887959c60851a76caadf4684fbd523f4"
+    },
+    {
+      "id": "caf593246e1e",
+      "title": "is imported",
+      "fullTitle": "Order > when skipped > is imported",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 89,
+        "startColumn": 7,
+        "endLine": 92,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 89,
+        "startColumn": 24,
+        "endLine": 92,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "only on CI"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 91,
+            "startColumn": 9,
+            "endLine": 91,
+            "endColumn": 49
+          },
+          "text": "expect(Order.new.import!).to be_imported",
+          "actual": {
+            "text": "Order.new.import!",
+            "normalized": "Order.new().import!()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_imported",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "a391e1f4746762fd322c03fe3a4379f8013f278e"
+    },
+    {
+      "id": "8768731f8780",
+      "title": "is not built yet",
+      "fullTitle": "Order > when skipped > is not built yet",
+      "suitePath": [
+        "Order",
+        "when skipped"
+      ],
+      "span": {
+        "startLine": 94,
+        "startColumn": 7,
+        "endLine": 94,
+        "endColumn": 28
+      },
+      "bodySpan": {
+        "startLine": 94,
+        "startColumn": 7,
+        "endLine": 94,
+        "endColumn": 28
+      },
+      "kind": "test",
+      "modifiers": [
+        "todo"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 0,
+      "bodyHash": null
+    },
+    {
+      "id": "efe2338ec9d0",
+      "title": "rounds the tax up",
+      "fullTitle": "Order > when expected to fail > rounds the tax up",
+      "suitePath": [
+        "Order",
+        "when expected to fail"
+      ],
+      "span": {
+        "startLine": 98,
+        "startColumn": 7,
+        "endLine": 100,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 98,
+        "startColumn": 35,
+        "endLine": 100,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "xfail"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 9,
+            "endLine": 99,
+            "endColumn": 41
+          },
+          "text": "expect(Order.new.tax).to eq(2.6)",
+          "actual": {
+            "text": "Order.new.tax",
+            "normalized": "Order.new().tax()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2.6",
+            "normalized": "2.6",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "2.6"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "7b4f71ff0ce2b62358e87713d096baa5ecef56ad"
+    },
+    {
+      "id": "cbac2c306630",
+      "title": "rounds the shipping up",
+      "fullTitle": "Order > when expected to fail > rounds the shipping up",
+      "suitePath": [
+        "Order",
+        "when expected to fail"
+      ],
+      "span": {
+        "startLine": 102,
+        "startColumn": 7,
+        "endLine": 104,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 102,
+        "startColumn": 63,
+        "endLine": 104,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "xfail"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 103,
+            "startColumn": 9,
+            "endLine": 103,
+            "endColumn": 46
+          },
+          "text": "expect(Order.new.shipping).to eq(5.0)",
+          "actual": {
+            "text": "Order.new.shipping",
+            "normalized": "Order.new().shipping()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5.0",
+            "normalized": "5.0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "5.0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "0ec4f0f5d2659d1142a95148adfd143b42e8735a"
+    },
+    {
+      "id": "c99f803076a7",
+      "title": "rounds the total up",
+      "fullTitle": "Order > when expected to fail > rounds the total up",
+      "suitePath": [
+        "Order",
+        "when expected to fail"
+      ],
+      "span": {
+        "startLine": 106,
+        "startColumn": 7,
+        "endLine": 109,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 106,
+        "startColumn": 32,
+        "endLine": 109,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [
+        "xfail"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 108,
+            "startColumn": 9,
+            "endLine": 108,
+            "endColumn": 44
+          },
+          "text": "expect(Order.new.total).to eq(33.0)",
+          "actual": {
+            "text": "Order.new.total",
+            "normalized": "Order.new().total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "33.0",
+            "normalized": "33.0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "33.0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "8e57a08ed56704f802044759bce8bbcdbda59b7c"
+    },
+    {
+      "id": "219417c88c99",
+      "title": "runs alone",
+      "fullTitle": "Order > focused group > runs alone",
+      "suitePath": [
+        "Order",
+        "focused group"
+      ],
+      "span": {
+        "startLine": 113,
+        "startColumn": 7,
+        "endLine": 113,
+        "endColumn": 57
+      },
+      "bodySpan": {
+        "startLine": 113,
+        "startColumn": 24,
+        "endLine": 113,
+        "endColumn": 57
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 113,
+            "startColumn": 26,
+            "endLine": 113,
+            "endColumn": 55
+          },
+          "text": "expect(Order.new).to be_valid",
+          "actual": {
+            "text": "Order.new",
+            "normalized": "Order.new()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "985f13141a8ed7939f97291bc8701721b5614eba"
+    },
+    {
+      "id": "c4f107a2c66a",
+      "title": "runs alone too",
+      "fullTitle": "Order > focused context > runs alone too",
+      "suitePath": [
+        "Order",
+        "focused context"
+      ],
+      "span": {
+        "startLine": 117,
+        "startColumn": 7,
+        "endLine": 117,
+        "endColumn": 61
+      },
+      "bodySpan": {
+        "startLine": 117,
+        "startColumn": 28,
+        "endLine": 117,
+        "endColumn": 61
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 117,
+            "startColumn": 30,
+            "endLine": 117,
+            "endColumn": 59
+          },
+          "text": "expect(Order.new).to be_valid",
+          "actual": {
+            "text": "Order.new",
+            "normalized": "Order.new()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "985f13141a8ed7939f97291bc8701721b5614eba"
+    },
+    {
+      "id": "7178444a4df9",
+      "title": "is skipped",
+      "fullTitle": "Order > skipped group > is skipped",
+      "suitePath": [
+        "Order",
+        "skipped group"
+      ],
+      "span": {
+        "startLine": 121,
+        "startColumn": 7,
+        "endLine": 121,
+        "endColumn": 57
+      },
+      "bodySpan": {
+        "startLine": 121,
+        "startColumn": 24,
+        "endLine": 121,
+        "endColumn": 57
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 121,
+            "startColumn": 26,
+            "endLine": 121,
+            "endColumn": 55
+          },
+          "text": "expect(Order.new).to be_valid",
+          "actual": {
+            "text": "Order.new",
+            "normalized": "Order.new()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "985f13141a8ed7939f97291bc8701721b5614eba"
+    },
+    {
+      "id": "22ff05c82d24",
+      "title": "is skipped too",
+      "fullTitle": "Order > skipped context > is skipped too",
+      "suitePath": [
+        "Order",
+        "skipped context"
+      ],
+      "span": {
+        "startLine": 125,
+        "startColumn": 7,
+        "endLine": 125,
+        "endColumn": 61
+      },
+      "bodySpan": {
+        "startLine": 125,
+        "startColumn": 28,
+        "endLine": 125,
+        "endColumn": 61
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 30,
+            "endLine": 125,
+            "endColumn": 59
+          },
+          "text": "expect(Order.new).to be_valid",
+          "actual": {
+            "text": "Order.new",
+            "normalized": "Order.new()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "985f13141a8ed7939f97291bc8701721b5614eba"
+    },
+    {
+      "id": "9b43f9883b13",
+      "title": "ships by #{method}",
+      "fullTitle": "Order > ships by #{method}",
+      "suitePath": [
+        "Order"
+      ],
+      "span": {
+        "startLine": 135,
+        "startColumn": 7,
+        "endLine": 137,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 135,
+        "startColumn": 31,
+        "endLine": 137,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "loop",
+        "cases": 2
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 136,
+            "startColumn": 9,
+            "endLine": 136,
+            "endColumn": 68
+          },
+          "text": "expect(Order.new(shipping: method).shipping_cost).to be > 0",
+          "actual": {
+            "text": "Order.new(shipping: method).shipping_cost",
+            "normalized": "Order.new(shipping: method).shipping_cost()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "626d5fcd1078ed2c45eb0a51e22d6d76c8801f62"
+    },
+    {
+      "id": "340be32a6f9d",
+      "title": "applies #{code}",
+      "fullTitle": "Order > applies #{code}",
+      "suitePath": [
+        "Order"
+      ],
+      "span": {
+        "startLine": 141,
+        "startColumn": 7,
+        "endLine": 143,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 141,
+        "startColumn": 28,
+        "endLine": 143,
+        "endColumn": 10
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "loop",
+        "cases": 1
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 142,
+            "startColumn": 9,
+            "endLine": 142,
+            "endColumn": 69
+          },
+          "text": "expect(Order.new(total: 100).apply(code).total).to eq(total)",
+          "actual": {
+            "text": "Order.new(total: 100).apply(code).total",
+            "normalized": "Order.new(total: 100).apply(code).total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "58ea0cc90e692df88d950f9064c2558ae223eb2a"
+    },
+    {
+      "id": "5f6159b96437",
+      "title": "boots",
+      "fullTitle": "Suite hooks > boots",
+      "suitePath": [
+        "Suite hooks"
+      ],
+      "span": {
+        "startLine": 155,
+        "startColumn": 3,
+        "endLine": 157,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 155,
+        "startColumn": 14,
+        "endLine": 157,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 156,
+            "startColumn": 5,
+            "endLine": 156,
+            "endColumn": 30
+          },
+          "text": "expect(Shop).to be_booted",
+          "actual": {
+            "text": "Shop",
+            "normalized": "Shop",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_booted",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "28c26b677145a749c0dd10f91f30dfbd683d0b64"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 21
+      },
+      "source": "shop/order",
+      "names": [],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "Order",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}
