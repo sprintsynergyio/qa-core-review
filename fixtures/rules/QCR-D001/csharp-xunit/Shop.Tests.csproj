@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="xunit" Version="1.0.0" />
+    <PackageReference Include="NSubstitute" Version="1.0.0" />
+    <PackageReference Include="FluentAssertions" Version="1.0.0" />
+    <PackageReference Include="Verify.Xunit" Version="1.0.0" />
+  </ItemGroup>
+</Project>
