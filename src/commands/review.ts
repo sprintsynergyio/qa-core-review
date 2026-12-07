@@ -23,6 +23,7 @@ import { emptyDiffNote, formatPretty, formatSummary, useColor } from '../report/
 import { formatSarif } from '../report/sarif.js';
 import { builtinRules } from '../rules/index.js';
 import type { Report } from '../rules/types.js';
+import { applyBaseline, readBaseline, BaselineError } from '../baseline.js';
 import { choiceFlag, listFlag, parse, UsageError, type OptionName } from './args.js';
 
 export const REVIEW_USAGE = `Usage: qa-core-review review [paths...] [flags]
@@ -55,6 +56,8 @@ Flags:
   --max-findings <n>    Stop printing findings after n. The report file keeps all of them. Default: 200.
   --quiet               Print only the summary line.
   --no-color            No colors. Colors are also off with NO_COLOR set and when the output is not a terminal.
+  --baseline <file>     Accept findings recorded in this file. The run fails only when a finding is not in it.
+                        Record them with "qa-core-review baseline update". Prune stale entries with "baseline prune".
   --root <dir>          Project root. Report paths are relative to it. Default: the current folder.
   --config <file>       Config file. Default: found from the root upward.
   --help, -h            Print this help.
@@ -62,7 +65,7 @@ Flags:
 Exit codes: 0 no finding at or above --fail-on, 1 findings, 2 usage or config error, 3 internal error.
 `;
 
-export const REVIEW_FLAGS = ['help', 'diff', 'staged', 'format', 'root', 'config', 'output', 'stdout', 'fail-on', 'rules', 'disable', 'language', 'framework', 'dump-model', 'max-findings', 'no-color', 'quiet', 'llm', 'llm-model', 'yes-send-code'] as const;
+export const REVIEW_FLAGS = ['help', 'diff', 'staged', 'format', 'root', 'config', 'output', 'stdout', 'fail-on', 'rules', 'disable', 'language', 'framework', 'dump-model', 'max-findings', 'no-color', 'quiet', 'llm', 'llm-model', 'yes-send-code', 'baseline'] as const;
 const FILE_FORMATS = ['json', 'sarif', 'markdown', 'junit'] as const;
 const posix = (value: string): string => value.split(path.sep).join('/');
 
@@ -174,6 +177,21 @@ export async function runFromFlags(values: Partial<Record<OptionName, string | b
     }
     sending = { key, model, endpoint, agreed };
   }
+  const baselinePath = typeof values.baseline === 'string' ? values.baseline : undefined;
+  let baselineFile: ReturnType<typeof readBaseline> | undefined;
+  if (baselinePath !== undefined) {
+    const absolute = path.resolve(root, baselinePath);
+    try {
+      baselineFile = readBaseline(absolute);
+    } catch (error) {
+      if (error instanceof BaselineError) {
+        const message = error.message.replaceAll(absolute, baselinePath);
+        const hint = message.startsWith('no baseline file') ? ` Record the current findings with: qa-core-review baseline update --baseline ${baselinePath}` : '';
+        throw new UsageError(`${message}.${hint}`);
+      }
+      throw error;
+    }
+  }
   const paths = selectPaths(positionals, root);
   const parser = createTreeSitterService();
   const { report, models, notices } = await runReview({
@@ -189,6 +207,11 @@ export async function runFromFlags(values: Partial<Record<OptionName, string | b
     dropNoAdapterFindings(report, plan);
     notices.push(...skipNotices(plan, config, ['unreadable', 'over-limit']));
     promptText = promptDocument(plan.entries, readAssetText('schemas/llm-output.schema.json'), skipNotices(plan, config));
+  }
+  if (baselineFile && baselinePath !== undefined) {
+    const relative = posix(path.relative(root, path.resolve(root, baselinePath)));
+    const shownBaseline = relative.startsWith('..') || path.isAbsolute(relative) ? posix(path.resolve(root, baselinePath)) : relative;
+    applyBaseline(report, baselineFile, shownBaseline);
   }
   for (const notice of notices) process.stderr.write(`qa-core-review: ${notice}\n`);
 

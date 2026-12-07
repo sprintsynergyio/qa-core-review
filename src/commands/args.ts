@@ -38,6 +38,7 @@ export const OPTIONS = {
   llm: { type: 'string' },
   'llm-model': { type: 'string' },
   'yes-send-code': { type: 'boolean' },
+  baseline: { type: 'string' },
 } as const;
 
 export type OptionName = keyof typeof OPTIONS;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `--baseline <file>` accepts findings recorded in that file, so a suite fails only when a finding is new. `baseline update` writes the current findings into the file (default `qa-core-review.baseline.json`). `baseline prune` removes entries the review no longer reports and does not add new ones. A baselined finding stays in `report.json` and does not change the verdict or the exit code.
+
 ## 0.1.0 (date set when tagged)
 
 The first release. qa-core-review reads test files without running them and flags tests that stay green while checking nothing: no assertion, a check that cannot fail, a hard wait, a swallowed failure, a focused or skipped test, a brittle selector, a mock of the code under test, missing cleanup and copied tests.
