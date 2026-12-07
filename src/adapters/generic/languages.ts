@@ -12,7 +12,7 @@ export const GENERIC_LANGUAGES: Readonly<Record<string, string>> = {
   '.clj': 'clojure', '.sh': 'shell', '.bats': 'bats', '.ps1': 'powershell',
   // Tier 2 languages, until their own adapters arrive in v0.2.0.
   '.cs': 'csharp', '.go': 'go', '.rb': 'ruby', '.kt': 'kotlin', '.kts': 'kotlin', '.php': 'php',
-  '.robot': 'robot', '.feature': 'gherkin', '.jmx': 'jmeter', '.postman_collection.json': 'postman',
+  '.feature': 'gherkin', '.jmx': 'jmeter', '.postman_collection.json': 'postman',
 };
 
 /** The language hint for a file, from its extension, or null when the extension is not known. */
@@ -53,7 +53,6 @@ export const GENERIC_SYNTAX: Readonly<Record<string, LexicalSyntax>> = {
   ruby: { line: ['#'], strings: [DOUBLE, SINGLE] },
   kotlin: { ...SLASH, strings: [TRIPLE, DOUBLE, SINGLE] },
   php: { ...SLASH, strings: [DOUBLE, SINGLE] },
-  robot: { line: ['#'], strings: [] },
   gherkin: { line: ['#'], strings: [DOUBLE] },
   jmeter: { line: [], block: [['<!--', '-->']], strings: [DOUBLE] },
   postman: { line: [], strings: [DOUBLE] },

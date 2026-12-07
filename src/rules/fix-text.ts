@@ -5,8 +5,8 @@
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java' };
+type Family = 'js' | 'python' | 'java' | 'robot';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -631,11 +631,52 @@ const JAVA: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+/** Robot Framework wording. A keyword check, not a function call. */
+const ROBOT: Readonly<Record<string, { fix?: string; bad?: string; good?: string }>> = {
+  'QCR-A001': {
+    bad: 'User can check out\n    Go To    https://www.saucedemo.com',
+    good: 'User can check out\n    Go To    https://www.saucedemo.com\n    Should Be Equal    ${total}    32.39',
+  },
+  'QCR-A002': {
+    bad: 'Should Be Equal    1    1',
+    good: 'Should Be Equal    ${total}    32.39',
+  },
+  'QCR-W001': {
+    fix: 'Wait for the page to contain the text, or for an element to be visible. Sleep always waits the full time.',
+    bad: 'Sleep    2s',
+    good: 'Wait Until Page Contains    Products',
+  },
+  'QCR-S001/xpath': {
+    fix: 'Prefer an id or a test id. An XPath that walks from /html/body breaks when the layout changes.',
+    bad: 'Click Element    xpath=/html/body/div/div[1]/button',
+    good: 'Click Element    id=login-button',
+  },
+  'QCR-E001': {
+    fix: 'Take the check out of TRY, or Fail again in EXCEPT. A handler that only logs lets the test pass.',
+    bad: 'TRY\n    Should Be Equal    ${total}    32.39\nEXCEPT\n    Log    ignored\nEND',
+    good: 'Should Be Equal    ${total}    32.39',
+  },
+  'QCR-F002': {
+    fix: 'Remove the robot:skip tag, or name the ticket after it: robot:skip:SHOP-123.',
+    bad: '[Tags]    robot:skip',
+    good: '[Tags]    slow',
+  },
+  'QCR-C001/handle': {
+    fix: 'Close the browser in the test or in Test Teardown, so it is closed when the test fails too.',
+    bad: 'Open Browser    https://www.saucedemo.com    chrome',
+    good: 'Open Browser    https://www.saucedemo.com    chrome\n    Title Should Be    Swag Labs\n    Close Browser',
+  },
+  'QCR-X002': {
+    bad: '# qa-core-review-disable-next-line QCR-W001\n    Sleep    1s',
+    good: '# qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\n    Sleep    1s',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
@@ -645,7 +686,7 @@ export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Obje
 
 /** Words of a rule message that another language names differently. */
 const TERMS: Readonly<Record<string, Partial<Record<Family, string>>>> = {
-  'catch block': { python: 'except block' },
+  'catch block': { python: 'except block', robot: 'EXCEPT block' },
   // `System.setProperty` changes a system property, which is what a Java test uses where others use the environment.
   'environment variable': { java: 'system property' },
   // `mockStatic(Clock.class)` is what stays in place in Java, where Python has a patch.

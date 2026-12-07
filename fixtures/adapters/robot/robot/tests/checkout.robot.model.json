@@ -1,0 +1,1572 @@
+{
+  "path": "tests/checkout.robot",
+  "language": "robot",
+  "languageHint": null,
+  "adapter": "robot",
+  "tier": 2,
+  "runner": "robot",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "Test Cases",
+      "span": {
+        "startLine": 9,
+        "startColumn": 1,
+        "endLine": 9,
+        "endColumn": 19
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "8ebc94a90295",
+        "4082c8332413",
+        "30058ec0adbf",
+        "0153beb0b544",
+        "117b34370b7d"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "8ebc94a90295",
+      "title": "User can check out",
+      "fullTitle": "User can check out",
+      "suitePath": [],
+      "span": {
+        "startLine": 10,
+        "startColumn": 1,
+        "endLine": 47,
+        "endColumn": 37
+      },
+      "bodySpan": {
+        "startLine": 11,
+        "startColumn": 5,
+        "endLine": 47,
+        "endColumn": 37
+      },
+      "kind": "keyword-test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 5,
+            "endLine": 21,
+            "endColumn": 41
+          },
+          "text": "Should Be Equal ${total} 32.39",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "${total}",
+            "normalized": "${total}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "32.39",
+            "normalized": "32.39",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "32.39"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Be Equal",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 22,
+            "startColumn": 5,
+            "endLine": 22,
+            "endColumn": 52
+          },
+          "text": "Should Be Equal As Strings ${label} Total",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "${label}",
+            "normalized": "${label}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Total",
+            "normalized": "Total",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Be Equal As Strings",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 5,
+            "endLine": 23,
+            "endColumn": 41
+          },
+          "text": "Should Not Be Equal ${total} 0",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "${total}",
+            "normalized": "${total}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Not Be Equal",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 36
+          },
+          "text": "Should Be ${status} ready",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "${status}",
+            "normalized": "${status}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "ready",
+            "normalized": "ready",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 5,
+            "endLine": 25,
+            "endColumn": 45
+          },
+          "text": "Should Not Be ${status} ${missing}",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "${status}",
+            "normalized": "${status}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "${missing}",
+            "normalized": "${missing}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Not Be",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 5,
+            "endLine": 26,
+            "endColumn": 31
+          },
+          "text": "Should Be True ${badge}",
+          "kind": "truthiness",
+          "library": "robot",
+          "actual": {
+            "text": "${badge}",
+            "normalized": "${badge}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Should Be True",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 35
+          },
+          "text": "Should Not Be True ${empty}",
+          "kind": "truthiness",
+          "library": "robot",
+          "actual": {
+            "text": "${empty}",
+            "normalized": "${empty}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Should Not Be True",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 33
+          },
+          "text": "Should Be Empty ${errors}",
+          "kind": "nullness",
+          "library": "robot",
+          "actual": {
+            "text": "${errors}",
+            "normalized": "${errors}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Should Be Empty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 36
+          },
+          "text": "Should Not Be Empty ${items}",
+          "kind": "nullness",
+          "library": "robot",
+          "actual": {
+            "text": "${items}",
+            "normalized": "${items}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Should Not Be Empty",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 39
+          },
+          "text": "Should Contain ${title} Swag",
+          "kind": "contains",
+          "library": "robot",
+          "actual": {
+            "text": "${title}",
+            "normalized": "${title}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Swag",
+            "normalized": "Swag",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Contain",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 31,
+            "startColumn": 5,
+            "endLine": 31,
+            "endColumn": 46
+          },
+          "text": "Should Not Contain ${title} missing",
+          "kind": "contains",
+          "library": "robot",
+          "actual": {
+            "text": "${title}",
+            "normalized": "${title}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "missing",
+            "normalized": "missing",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Not Contain",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 5,
+            "endLine": 32,
+            "endColumn": 42
+          },
+          "text": "Should Start With ${title} Swag",
+          "kind": "other",
+          "library": "robot",
+          "actual": {
+            "text": "${title}",
+            "normalized": "${title}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Swag",
+            "normalized": "Swag",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Start With",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 5,
+            "endLine": 33,
+            "endColumn": 40
+          },
+          "text": "Should End With ${title} Labs",
+          "kind": "other",
+          "library": "robot",
+          "actual": {
+            "text": "${title}",
+            "normalized": "${title}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Labs",
+            "normalized": "Labs",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should End With",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 5,
+            "endLine": 34,
+            "endColumn": 38
+          },
+          "text": "Should Match ${title} Swag*",
+          "kind": "other",
+          "library": "robot",
+          "actual": {
+            "text": "${title}",
+            "normalized": "${title}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Swag*",
+            "normalized": "Swag*",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Match",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 5,
+            "endLine": 35,
+            "endColumn": 48
+          },
+          "text": "Should Be Equal As Numbers ${count} 1",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "${count}",
+            "normalized": "${count}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Be Equal As Numbers",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 45
+          },
+          "text": "Element Should Be Visible id=checkout",
+          "kind": "ui-state",
+          "library": "robot",
+          "actual": {
+            "text": "id=checkout",
+            "normalized": "id=checkout",
+            "kind": "other",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Element Should Be Visible",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 46
+          },
+          "text": "Element Should Not Be Visible id=error",
+          "kind": "ui-state",
+          "library": "robot",
+          "actual": {
+            "text": "id=error",
+            "normalized": "id=error",
+            "kind": "other",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Element Should Not Be Visible",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 48
+          },
+          "text": "Element Should Contain id=total 32.39",
+          "kind": "ui-state",
+          "library": "robot",
+          "actual": {
+            "text": "id=total",
+            "normalized": "id=total",
+            "kind": "other",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Element Should Contain",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 5,
+            "endLine": 39,
+            "endColumn": 36
+          },
+          "text": "Page Should Contain Checkout",
+          "kind": "ui-state",
+          "library": "robot",
+          "actual": {
+            "text": "Checkout",
+            "normalized": "Checkout",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Page Should Contain",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 40,
+            "endColumn": 47
+          },
+          "text": "Page Should Contain Element id=checkout",
+          "kind": "ui-state",
+          "library": "robot",
+          "actual": {
+            "text": "id=checkout",
+            "normalized": "id=checkout",
+            "kind": "other",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Page Should Contain Element",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 5,
+            "endLine": 41,
+            "endColumn": 33
+          },
+          "text": "Title Should Be Swag Labs",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "title",
+            "normalized": "title",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Swag Labs",
+            "normalized": "Swag Labs",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Title Should Be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 5,
+            "endLine": 42,
+            "endColumn": 75
+          },
+          "text": "Location Should Be https://www.saucedemo.com/checkout-step-two.html",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "location",
+            "normalized": "location",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "https://www.saucedemo.com/checkout-step-two.html",
+            "normalized": "https://www.saucedemo.com/checkout-step-two.html",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Location Should Be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 5,
+            "endLine": 43,
+            "endColumn": 40
+          },
+          "text": "Location Should Contain checkout",
+          "kind": "contains",
+          "library": "robot",
+          "actual": {
+            "text": "location",
+            "normalized": "location",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "checkout",
+            "normalized": "checkout",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Location Should Contain",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 5,
+            "endLine": 44,
+            "endColumn": 53
+          },
+          "text": "Wait Until Element Contains id=total 32.39",
+          "kind": "contains",
+          "library": "robot",
+          "actual": {
+            "text": "id=total",
+            "normalized": "id=total",
+            "kind": "other",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "32.39",
+            "normalized": "32.39",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "32.39"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Wait Until Element Contains",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 5,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "Wait Until Page Contains Checkout",
+          "kind": "contains",
+          "library": "robot",
+          "actual": {
+            "text": "Checkout",
+            "normalized": "Checkout",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Wait Until Page Contains",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 5,
+            "endLine": 46,
+            "endColumn": 22
+          },
+          "text": "Fail stop here",
+          "kind": "fail-call",
+          "library": "robot",
+          "actual": {
+            "text": "stop here",
+            "normalized": "stop here",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 5,
+            "endLine": 47,
+            "endColumn": 37
+          },
+          "text": "Should Be Equal ${after} 1",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "${after}",
+            "normalized": "${after}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Be Equal",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": false,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 16
+          },
+          "text": "Sleep 2s",
+          "kind": "fixed-sleep",
+          "ms": 2000
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 5,
+            "endLine": 44,
+            "endColumn": 53
+          },
+          "text": "Wait Until Element Contains id=total 32.39",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 5,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "Wait Until Page Contains Checkout",
+          "kind": "condition",
+          "ms": null
+        }
+      ],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 56
+          },
+          "text": "xpath=/html/body/div/div[1]/button",
+          "api": "Click Element",
+          "strategy": "xpath",
+          "value": "/html/body/div/div[1]/button"
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 5,
+            "endLine": 15,
+            "endColumn": 41
+          },
+          "text": "css=.inventory_item",
+          "api": "Click Element",
+          "strategy": "css",
+          "value": ".inventory_item"
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 5,
+            "endLine": 16,
+            "endColumn": 37
+          },
+          "text": "id=login-button",
+          "api": "Click Element",
+          "strategy": "id",
+          "value": "login-button"
+        },
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 5,
+            "endLine": 17,
+            "endColumn": 36
+          },
+          "text": "name=user-name",
+          "api": "Click Element",
+          "strategy": "name",
+          "value": "user-name"
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 18,
+            "endColumn": 39
+          },
+          "text": "class=btn_primary",
+          "api": "Click Element",
+          "strategy": "class",
+          "value": "btn_primary"
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 32
+          },
+          "text": "link=About",
+          "api": "Click Element",
+          "strategy": "link-text",
+          "value": "About"
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 5,
+            "endLine": 20,
+            "endColumn": 32
+          },
+          "text": "tag=button",
+          "api": "Click Element",
+          "strategy": "css",
+          "value": "button"
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 45
+          },
+          "text": "id=checkout",
+          "api": "Element Should Be Visible",
+          "strategy": "id",
+          "value": "checkout"
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 46
+          },
+          "text": "id=error",
+          "api": "Element Should Not Be Visible",
+          "strategy": "id",
+          "value": "error"
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 48
+          },
+          "text": "id=total",
+          "api": "Element Should Contain",
+          "strategy": "id",
+          "value": "total"
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 40,
+            "endColumn": 47
+          },
+          "text": "id=checkout",
+          "api": "Page Should Contain Element",
+          "strategy": "id",
+          "value": "checkout"
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 5,
+            "endLine": 44,
+            "endColumn": 53
+          },
+          "text": "id=total",
+          "api": "Wait Until Element Contains",
+          "strategy": "id",
+          "value": "total"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 36,
+      "bodyHash": "2e7e4f43e415bad6c444b332d3560d2e84991a1e"
+    },
+    {
+      "id": "4082c8332413",
+      "title": "Cart shows a badge",
+      "fullTitle": "Cart shows a badge",
+      "suitePath": [],
+      "span": {
+        "startLine": 49,
+        "startColumn": 1,
+        "endLine": 54,
+        "endColumn": 27
+      },
+      "bodySpan": {
+        "startLine": 50,
+        "startColumn": 5,
+        "endLine": 54,
+        "endColumn": 27
+      },
+      "kind": "keyword-test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 5,
+            "endLine": 52,
+            "endColumn": 31
+          },
+          "text": "Should Be True ${badge}",
+          "kind": "truthiness",
+          "library": "robot",
+          "actual": {
+            "text": "${badge}",
+            "normalized": "${badge}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Should Be True",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 5,
+            "endLine": 51,
+            "endColumn": 54
+          },
+          "text": "css=.shopping_cart_badge",
+          "api": "Get Text",
+          "strategy": "css",
+          "value": ".shopping_cart_badge"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 4,
+      "bodyHash": "0d0bfbbae49910a674bf9b7327aa80bb06bf1203"
+    },
+    {
+      "id": "30058ec0adbf",
+      "title": "Hidden failure",
+      "fullTitle": "Hidden failure",
+      "suitePath": [],
+      "span": {
+        "startLine": 56,
+        "startColumn": 1,
+        "endLine": 61,
+        "endColumn": 8
+      },
+      "bodySpan": {
+        "startLine": 57,
+        "startColumn": 5,
+        "endLine": 61,
+        "endColumn": 8
+      },
+      "kind": "keyword-test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 9,
+            "endLine": 58,
+            "endColumn": 42
+          },
+          "text": "Should Be Equal ${total} 10",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "${total}",
+            "normalized": "${total}",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "10",
+            "normalized": "10",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "10"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Should Be Equal",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 5,
+            "endLine": 61,
+            "endColumn": 8
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "*"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "391e9bf1e04e1acb98f459320ce25416fd9e76b5"
+    },
+    {
+      "id": "0153beb0b544",
+      "title": "Opens a browser",
+      "fullTitle": "Opens a browser",
+      "suitePath": [],
+      "span": {
+        "startLine": 63,
+        "startColumn": 1,
+        "endLine": 66,
+        "endColumn": 23
+      },
+      "bodySpan": {
+        "startLine": 64,
+        "startColumn": 5,
+        "endLine": 66,
+        "endColumn": 23
+      },
+      "kind": "keyword-test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 65,
+            "startColumn": 5,
+            "endLine": 65,
+            "endColumn": 33
+          },
+          "text": "Title Should Be Swag Labs",
+          "kind": "equality",
+          "library": "robot",
+          "actual": {
+            "text": "title",
+            "normalized": "title",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Swag Labs",
+            "normalized": "Swag Labs",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Title Should Be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [
+        {
+          "span": {
+            "startLine": 64,
+            "startColumn": 5,
+            "endLine": 64,
+            "endColumn": 56
+          },
+          "text": "Open Browser https://www.saucedemo.com chrome",
+          "kind": "driver",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "a245dd325094ad6fdb0f32770058cc341d414f38"
+    },
+    {
+      "id": "117b34370b7d",
+      "title": "Uses a keyword",
+      "fullTitle": "Uses a keyword",
+      "suitePath": [],
+      "span": {
+        "startLine": 68,
+        "startColumn": 1,
+        "endLine": 69,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 69,
+        "startColumn": 5,
+        "endLine": 69,
+        "endColumn": 18
+      },
+      "kind": "keyword-test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 5,
+            "endLine": 69,
+            "endColumn": 18
+          },
+          "text": "Open The Shop",
+          "kind": "other",
+          "library": "robot",
+          "actual": null,
+          "expected": null,
+          "matcher": "Should Be True",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "Open The Shop"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "1dbc2c2449e41957513c1d4f7f03dc2d24f5b021"
+    }
+  ],
+  "fileHooks": [
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 28
+      },
+      "kind": "beforeEach",
+      "scope": "file",
+      "releases": [],
+      "assertions": [],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    },
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 31
+      },
+      "kind": "afterEach",
+      "scope": "file",
+      "releases": [
+        "driver"
+      ],
+      "assertions": [],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 6,
+        "endColumn": 31
+      },
+      "kind": "beforeAll",
+      "scope": "file",
+      "releases": [],
+      "assertions": [],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 7,
+        "endColumn": 33
+      },
+      "kind": "afterAll",
+      "scope": "file",
+      "releases": [],
+      "assertions": [],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    }
+  ],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 1
+      },
+      "source": "pages.resource",
+      "names": [],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

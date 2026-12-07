@@ -83,6 +83,14 @@
     "typescript/webdriverio/test/specs/checkout.e2e.ts": [{ "rule": "QCR-A004", "line": 34 }, { "rule": "QCR-F002", "line": 38 }],
     "typescript/webdriverio/test/specs/inventory.e2e.ts": [{ "rule": "QCR-N001", "line": 4 }, { "rule": "QCR-S001", "line": 14 }, { "rule": "QCR-A001", "line": 18 }],
     "typescript/webdriverio/test/specs/login.e2e.ts": [{ "rule": "QCR-W001", "line": 12 }, { "rule": "QCR-A003", "line": 25 }],
-    "typescript/webdriverio/test/specs/menu.e2e.ts": [{ "rule": "QCR-N001", "line": 4 }, { "rule": "QCR-E001", "line": 19 }, { "rule": "QCR-S001", "line": 27 }, { "rule": "QCR-W001", "line": 28 }]
+    "typescript/webdriverio/test/specs/menu.e2e.ts": [{ "rule": "QCR-N001", "line": 4 }, { "rule": "QCR-E001", "line": 19 }, { "rule": "QCR-S001", "line": 27 }, { "rule": "QCR-W001", "line": 28 }],
+    "robot/robot/browser.robot": [{ "rule": "QCR-C001", "line": 3 }],
+    "robot/robot/copies.robot": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-D001", "line": 5 }],
+    "robot/robot/no_assert.robot": [{ "rule": "QCR-A001", "line": 2 }],
+    "robot/robot/skipped.robot": [{ "rule": "QCR-F002", "line": 2 }],
+    "robot/robot/sleep.robot": [{ "rule": "QCR-W001", "line": 3 }],
+    "robot/robot/swallowed.robot": [{ "rule": "QCR-E001", "line": 3 }],
+    "robot/robot/trivial.robot": [{ "rule": "QCR-A002", "line": 3 }],
+    "robot/robot/xpath.robot": [{ "rule": "QCR-S001", "line": 3 }]
   }
 }

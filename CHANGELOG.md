@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `--baseline <file>` accepts findings recorded in that file, so a suite fails only when a finding is new. `baseline update` writes the current findings into the file (default `qa-core-review.baseline.json`). `baseline prune` removes entries the review no longer reports and does not add new ones. A baselined finding stays in `report.json` and does not change the verdict or the exit code.
+- Robot Framework (`.robot` and `.resource`) is a static adapter. It reads test cases, `Should` keywords, `Sleep`, locators, `TRY`/`EXCEPT`, `[Tags]    robot:skip`, user keywords and `Open Browser` without `Close Browser`. Files are no longer listed under the generic adapter.
 
 ## 0.1.0 (date set when tagged)
 
