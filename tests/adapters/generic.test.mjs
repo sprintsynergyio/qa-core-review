@@ -230,10 +230,10 @@ test('acceptance: with patterns, QCR-A001, QCR-W001, QCR-F001 and QCR-F002 run a
   // The messages, on a file with one of each. The skip has a reason, because the pattern names it.
   const { lines, report } = await reviewFiles({
     'tests/cart_test.rs': '#[test]\nfn clears_the_cart() {\n    let mut cart = Cart::new();\n    cart.clear();\n}\n\n#[test]\n#[ignore = "needs the payment sandbox"]\nfn pays_the_order() {\n    sleep(Duration::from_secs(2));\n    assert!(Checkout::new().pay("4111", 29.99).is_ok());\n}\n',
-    'Tests/CartSpec.swift': 'final class CartSpec: QuickSpec {\n  override class func spec() {\n    fit("adds an item") {\n      expect(Cart().add("backpack").count).to(equal(1))\n    }\n  }\n}\n',
+    'tests/CartSpec.swift': 'final class CartSpec: QuickSpec {\n  override class func spec() {\n    fit("adds an item") {\n      expect(Cart().add("backpack").count).to(equal(1))\n    }\n  }\n}\n',
   }, { config: { generic: [RUST, JSON.parse(fs.readFileSync(path.join(ruleFixtureFolders().find((entry) => entry.name === 'swift-quick').dir, 'qa-core-review.config.json'), 'utf8')).generic[0]] } });
   assert.deepEqual(lines, [
-    'Tests/CartSpec.swift:3 F001 error: This test is focused, so the runner skips every other test.',
+    'tests/CartSpec.swift:3 F001 error: This test is focused, so the runner skips every other test.',
     'tests/cart_test.rs:1 A001 error: This test has no assertion, so it passes whatever the code does.',
     'tests/cart_test.rs:7 F002 warn: This test is skipped: needs the payment sandbox.',
     'tests/cart_test.rs:10 W001 warn: Hard wait: the test sleeps for a fixed time.',
