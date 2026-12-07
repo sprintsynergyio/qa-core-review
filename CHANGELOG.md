@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Standalone binary: built without the V8 code cache. The 0.1.0 binaries printed "Warning: Code cache data rejected." on every run on a machine other than the one that built them, also as the first line of the Claude Code hook output. Without the cache the warning is gone and startup is no slower. The binary smoke test now fails when `--version` writes anything on stderr.
+- Robot Framework (`.robot` and `.resource`) is a static adapter. It reads test cases, `Should` keywords, `Sleep`, locators, `TRY`/`EXCEPT`, `[Tags]    robot:skip`, user keywords and `Open Browser` without `Close Browser`. Files are no longer listed under the generic adapter.
 
 ## 0.1.0 (date set when tagged)
 

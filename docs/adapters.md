@@ -235,6 +235,10 @@ The `java` adapter reads JUnit 5, JUnit 4 and TestNG files, with Selenium, REST 
 
 What each rule reads in Java is in the "In Java" notes of [rules.md](rules.md).
 
+## The Robot Framework adapter (`robot`)
+
+The `robot` adapter reads `.robot` and `.resource` files with a line parser. There is no grammar: a test is a name at the left margin under `*** Test Cases ***` or `*** Tasks ***`, and the keywords under it are the body. User keywords that contain a `Should` check are helpers. `Sleep` is a fixed wait. `Open Browser` without `Close Browser` or a teardown that closes it is a driver that is not released. `TRY` / `EXCEPT` is a try block. `[Tags]    robot:skip` is an unconditional skip. A locator argument (`xpath=`, `css=`, `id=`) is a selector.
+
 ## The generic adapter (`generic`)
 
 The `generic` adapter takes every test file in a language with no static adapter. It has no grammar. A file is listed with `parseStatus: "llm-only"` and `QCR-X003`, and the LLM review is the only review for it, unless a `generic` entry in the config gives line patterns. Then the lexical scanner finds its tests and four rules run at low confidence. See [languages.md](languages.md).

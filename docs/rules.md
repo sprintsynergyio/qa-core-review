@@ -2432,3 +2432,99 @@ QCR-L002  info   1:1  A case is not tested: POST /login with a wrong password
 The finding is on the line of the suite the model named, when the file has a suite with that title, and on line 1 otherwise. It is about the file, not about one test, so it changes no verdict. At most 10 per file.
 
 Turn it off: `"rules": { "QCR-L002": "off" }` in the config, or `--disable QCR-L002` on the command line.
+
+## Robot Framework examples
+
+The same rules, in Robot Framework. A keyword that starts with `Should` is a check. `Sleep` is a fixed wait. `[Tags]    robot:skip` turns a test off.
+
+A test with no assertion:
+
+```
+User can check out
+    Go To    https://www.saucedemo.com
+```
+
+```
+User can check out
+    Go To    https://www.saucedemo.com
+    Should Be Equal    ${total}    32.39
+```
+
+An assertion whose result is fixed:
+
+```
+Should Be Equal    1    1
+```
+
+```
+Should Be Equal    ${total}    32.39
+```
+
+A fixed sleep. Wait for the page to contain the text, or for an element to be visible. Sleep always waits the full time.
+
+```
+Sleep    2s
+```
+
+```
+Wait Until Page Contains    Products
+```
+
+An XPath that walks the page. Prefer an id or a test id. An XPath that walks from /html/body breaks when the layout changes.
+
+```
+Click Element    xpath=/html/body/div/div[1]/button
+```
+
+```
+Click Element    id=login-button
+```
+
+A check inside `TRY`/`EXCEPT`. Take the check out of TRY, or Fail again in EXCEPT. A handler that only logs lets the test pass.
+
+```
+TRY
+    Should Be Equal    ${total}    32.39
+EXCEPT
+    Log    ignored
+END
+```
+
+```
+Should Be Equal    ${total}    32.39
+```
+
+A skipped test. Remove the robot:skip tag, or name the ticket after it: robot:skip:SHOP-123.
+
+```
+[Tags]    robot:skip
+```
+
+```
+[Tags]    slow
+```
+
+A browser that is not closed. Close the browser in the test or in Test Teardown, so it is closed when the test fails too.
+
+```
+Open Browser    https://www.saucedemo.com    chrome
+```
+
+```
+Open Browser    https://www.saucedemo.com    chrome
+    Title Should Be    Swag Labs
+    Close Browser
+```
+
+A suppression with no reason:
+
+```
+# qa-core-review-disable-next-line QCR-W001
+    Sleep    1s
+```
+
+```
+# qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
+    Sleep    1s
+```
+

@@ -36,12 +36,13 @@ const corpus = path.join(here, 'corpus');
 const details = process.argv.includes('--details');
 const option = (name, fallback) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : path.join(here, fallback));
 
-const LANGUAGES = { typescript: 'TypeScript/JavaScript', python: 'Python', java: 'Java' };
+const LANGUAGES = { typescript: 'TypeScript/JavaScript', python: 'Python', java: 'Java', robot: 'Robot Framework' };
 /** The smallest number of test files per folder (Section 17.5). */
 const MINIMUM_FILES = {
   typescript: { playwright: 10, cypress: 5, jest: 6, vitest: 6, mocha: 4, webdriverio: 4 },
   python: { pytest: 8, unittest: 4, 'playwright-python': 5, selenium: 5 },
   java: { junit5: 6, junit4: 3, testng: 4, selenium: 5, restassured: 5 },
+  robot: { robot: 30 },
   generic: { scala: 1, rust: 1, swift: 1 },
 };
 const THRESHOLDS = { error: { precision: 0.95, recall: 0.85 }, warn: { precision: 0.85, recall: null }, info: { precision: null, recall: null } };
