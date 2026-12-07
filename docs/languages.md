@@ -7,8 +7,8 @@ qa-core-review reviews test files in any language. How much it can say about a f
 | Tier | Ships in | Languages and frameworks | Review type |
 | --- | --- | --- | --- |
 | 1 | v0.1.0 | JS/TS: Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO. Python: pytest, unittest, Playwright for Python, Selenium. Java: JUnit 4, JUnit 5, TestNG, Selenium, RestAssured | Full static rules + optional LLM |
-| 2 | v0.2.0 | C#/.NET: NUnit, xUnit, MSTest, Playwright for .NET. Go: `testing`, testify. Ruby: RSpec, Capybara. Robot Framework. Gherkin/Cucumber feature files plus step definitions. k6 and JMeter. Postman/Newman collections. Kotlin. PHP: PHPUnit | Full static rules + optional LLM |
-| 3 | v0.1.0 | Anything else (Scala, Swift, Rust, Dart, Elixir, C++, shell test suites, Tier 2 before v0.2.0, and so on) through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks |
+| 2 | v0.2.0 | Robot Framework | Full static rules + optional LLM |
+| 3 | v0.1.0 | Anything else, including C#/.NET, Go, Ruby, Kotlin, PHP, Gherkin/Cucumber, k6, JMeter and Postman until each gets an adapter, through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks |
 
 Which rule runs on which Tier 1 language is in the [support matrix](rules.md#which-rules-run-on-which-language), which is made from the code. `qa-core-review adapters` prints the adapters of your build, and `qa-core-review detect` shows which files of your project go to which adapter.
 
@@ -21,7 +21,7 @@ A test file in a language with no static adapter is still found, so no test file
 - A `generic` entry in the config matches it (any extension).
 - It has a known source extension and a common test name: `*Test.*`, `*Tests.*`, `*Spec.*`, `*_test.*`, `*_spec.*`, `*.test.*`, `*.spec.*`, `test_*.*`, or any file in a `test`, `tests`, `spec` or `specs` folder.
 
-The known extensions are `.scala .swift .rs .dart .ex .exs .cpp .cc .c .m .lua .r .jl .clj .sh .bats .ps1`, and until v0.2.0 also the Tier 2 ones that do not have an adapter yet: `.cs .go .rb .kt .kts .php .feature .jmx .postman_collection.json`. Robot Framework (`.robot`) has a static adapter.
+The known extensions are `.scala .swift .rs .dart .ex .exs .cpp .cc .c .m .lua .r .jl .clj .sh .bats .ps1`, plus the Tier 2 extensions that still use this adapter: `.cs .go .rb .kt .kts .php .feature .jmx .postman_collection.json`. Robot Framework (`.robot`) has its own adapter.
 
 **What you get by default.** The file is listed in every report with `parseStatus: "llm-only"` and one info finding:
 

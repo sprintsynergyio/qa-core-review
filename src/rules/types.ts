@@ -32,6 +32,11 @@ export interface Finding {
   fix: string;
   /** A short code snippet in the file's language. */
   goodExample?: string;
+  /**
+   * A unified diff for a local edit the rule can name, such as removing `.only` or a fixed sleep.
+   * Left out when the rule can only describe the fix in words.
+   */
+  patch?: string;
   location: Location;
   /** NTest.id, or null for a file-level finding. */
   testId: string | null;

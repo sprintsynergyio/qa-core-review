@@ -1,4 +1,4 @@
   - repo: https://github.com/sprintsynergyio/qa-core-review
-    rev: v0.1.0
+    rev: v0.2.0
     hooks:
       - id: qa-core-review

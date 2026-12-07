@@ -68,6 +68,7 @@ export { FIX_TEXT, examplesFor, fixFor, termFor } from './rules/fix-text.js';
 export { classifySelector, isGeneratedName } from './rules/selectors.js';
 export type { Brittle, BrittleReason } from './rules/selectors.js';
 export { LANGUAGE_NAMES, formatPretty, formatSummary, languageName, useColor } from './report/pretty.js';
+export { attachPatches, patchFor, patchRows } from './report/patches.js';
 export type { PrettyOptions } from './report/pretty.js';
 // The report files (SPEC.md Sections 11.5 to 11.7).
 export { SARIF_SCHEMA_URL, formatSarif } from './report/sarif.js';

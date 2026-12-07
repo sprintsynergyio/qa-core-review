@@ -75,7 +75,7 @@ test('the Dockerfile pins its base by digest, installs git, trusts /src only and
 test('package metadata names sprintsynergyio and the sardar-usman account', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.name, 'qa-core-review');
-  assert.equal(pkg.version, '0.1.0');
+  assert.equal(pkg.version, '0.2.0');
   assert.equal(pkg.license, 'MIT');
   assert.deepEqual(pkg.author, { name: 'SprintSynergy', url: 'https://sprintsynergy.com' });
   assert.deepEqual(pkg.contributors, [{ name: 'Muhammad Usman', url: 'https://github.com/sardar-usman' }]);

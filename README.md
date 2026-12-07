@@ -44,7 +44,7 @@ npx qa-core-review ui     # review, then open the review page in your browser
 No Node on the machine? Use the standalone binary or the Docker image. Both run the same code and write the same `report.json`. They are published with each release, starting with 0.1.0:
 
 - Binary for Linux, macOS and Windows, from [GitHub Releases](https://github.com/sprintsynergyio/qa-core-review/releases). Install steps with checksum checks: [docs/binary.md](docs/binary.md).
-- Docker: `docker run --rm -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.1.0`. Details: [docs/docker.md](docs/docker.md).
+- Docker: `docker run --rm -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.2.0`. Details: [docs/docker.md](docs/docker.md).
 
 ## Example output
 
@@ -143,8 +143,8 @@ Copied from a real run on 2026-12-04, in a git copy of `example-project/python` 
 | Tier | Ships in | Languages and frameworks | Review type |
 | --- | --- | --- | --- |
 | 1 | v0.1.0 | JS/TS: Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO. Python: pytest, unittest, Playwright for Python, Selenium. Java: JUnit 4, JUnit 5, TestNG, Selenium, RestAssured | Full static rules + optional LLM |
-| 2 | v0.2.0 | C#/.NET: NUnit, xUnit, MSTest, Playwright for .NET. Go: `testing`, testify. Ruby: RSpec, Capybara. Robot Framework. Gherkin/Cucumber feature files plus step definitions. k6 and JMeter. Postman/Newman collections. Kotlin. PHP: PHPUnit | Full static rules + optional LLM |
-| 3 | v0.1.0 | Anything else (Scala, Swift, Rust, Dart, Elixir, C++, shell test suites, Tier 2 before v0.2.0, and so on) through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks |
+| 2 | v0.2.0 | Robot Framework | Full static rules + optional LLM |
+| 3 | v0.1.0 | Anything else, including C#/.NET, Go, Ruby, Kotlin, PHP, Gherkin/Cucumber, k6, JMeter and Postman until each gets an adapter, through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks |
 
 Every static rule runs on all three Tier 1 languages. The [support matrix](docs/rules.md#which-rules-run-on-which-language) is made from the code, and CI checks that it is current. How Tier 3 files are found, and how to give a Tier 3 language a few static checks with line patterns, is in [docs/languages.md](docs/languages.md).
 
@@ -347,7 +347,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: sprintsynergyio/qa-core-review@v0.1.0
+      - uses: sprintsynergyio/qa-core-review@v0.2.0
         with:
           fail-on: error
 ```
