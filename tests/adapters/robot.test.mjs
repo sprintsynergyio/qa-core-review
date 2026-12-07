@@ -2,11 +2,12 @@
 // rule fixtures live in tests/rules.test.mjs, detection and robustness.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { robotAdapter } from '../../dist/adapters/robot/adapter.js';
 import { ASSERTION_KEYWORDS, BROWSER_KEYWORDS, BROWSER_RELEASE_KEYWORDS, FILE_HOOKS, LOCATOR_PREFIXES, SKIP_KEYWORDS, SKIP_TAGS, SLEEP_KEYWORDS } from '../../dist/adapters/robot/vocab.js';
-import { builtinAdapters, discover, resolveConfig } from '../../dist/index.js';
+import { builtinAdapters, discover, resolveConfig, runReview } from '../../dist/index.js';
 import { capabilityFilled, fixtureRoot, normalizeProject, normalizeText } from '../helpers/adapter-suite.mjs';
 import { expectGolden } from '../helpers/golden.mjs';
 import { repoRoot, schemaErrors } from '../helpers/schema.mjs';
@@ -53,6 +54,32 @@ test('an empty file, a broken section, CRLF, a BOM and a non-ASCII title are rea
   assert.equal(bom.tests[0].assertions.length, 1);
   const title = await normalizeText(robotAdapter, 'tests/unicode.robot', '*** Test Cases ***\nutilisateur peut vérifier le total\n    Should Be Equal    ${total}    1\n');
   assert.equal(title.tests[0].title, 'utilisateur peut vérifier le total');
+});
+
+test('a keyword in a .resource file counts as a check for the test that calls it', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qcr-robot-resource-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, 'resources'));
+  fs.mkdirSync(path.join(dir, 'tests'));
+  fs.writeFileSync(path.join(dir, 'resources', 'shop.resource'), [
+    '*** Keywords ***',
+    'Open The Shop',
+    '    Go To    https://www.saucedemo.com',
+    '    Title Should Be    Swag Labs',
+    '',
+  ].join('\n'));
+  fs.writeFileSync(path.join(dir, 'tests', 'checkout.robot'), [
+    '*** Settings ***',
+    'Resource    ../resources/shop.resource',
+    '',
+    '*** Test Cases ***',
+    'User reaches the shop',
+    '    Open The Shop',
+    '',
+  ].join('\n'));
+  const { report } = await runReview({ root: dir, config: resolveConfig({}).config, git: false });
+  const errors = report.findings.filter((finding) => finding.ruleId === 'QCR-A001' && finding.location.file === 'tests/checkout.robot');
+  assert.deepEqual(errors, []);
 });
 
 test('a 1,000 line file is normalized well under the post-edit budget', async () => {

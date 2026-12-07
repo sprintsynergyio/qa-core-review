@@ -33,9 +33,11 @@ User can check out
     Should End With    ${title}    Labs
     Should Match    ${title}    Swag*
     Should Be Equal As Numbers    ${count}    1
+    Status Should Be    201
     Element Should Be Visible    id=checkout
     Element Should Not Be Visible    id=error
     Element Should Contain    id=total    32.39
+    Element Text Should Be    css=.summary_total_label    Total: $32.39
     Page Should Contain    Checkout
     Page Should Contain Element    id=checkout
     Title Should Be    Swag Labs

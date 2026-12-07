@@ -124,6 +124,7 @@ function isLocator(text: string): boolean {
 
 function assertionKind(name: string): NAssertion['kind'] {
   const key = keyOf(name);
+  if (key === 'status should be') return 'status';
   if (key === 'fail') return 'fail-call';
   if (key.startsWith('element should') || key.startsWith('page should')) return 'ui-state';
   if (key.includes('contain')) return 'contains';
@@ -186,6 +187,7 @@ function makeAssertion(call: Call, guarded: boolean, reachable: boolean, viaHelp
     matcher: call.name, negated: key.includes(' not '), soft: false,
     complete: call.args.length >= minArgs(call.name),
     awaited: 'not-needed', guarded, reachable, viaHelper,
+    ...(kind === 'status' && typeof actualText === 'string' && /^[+-]?\d+$/.test(actualText) ? { statusCodes: [Number(actualText)] } : {}),
   };
 }
 
@@ -275,8 +277,8 @@ function hookKind(name: string): NHook['kind'] {
   return 'afterAll';
 }
 
-/** Parses one Robot file. `helpers` are user keywords that contain an assertion. */
-export function parseRobot(filePath: string, text: string): RobotModel {
+/** Parses one Robot file. `isKnownHelper` is true for a user keyword from another file, such as a `.resource`. */
+export function parseRobot(filePath: string, text: string, isKnownHelper: (name: string) => boolean = () => false): RobotModel {
   const { lines, broken } = linesOf(text);
   const suppressions = lines.flatMap((line) => (line.comment ? parseSuppression(line.comment, spanAt(line.line, Math.max(line.raw.indexOf('#'), 0) + 1, line.comment)) ?? [] : []));
   let section = '';
@@ -337,7 +339,7 @@ export function parseRobot(filePath: string, text: string): RobotModel {
       statements += 1;
       tokens.push(entry.call.name, ...entry.call.args);
       const key = keyOf(entry.call.name);
-      if (helperNames.has(key)) {
+      if (helperNames.has(key) || isKnownHelper(entry.call.name)) {
         assertions.push(makeAssertion({ ...entry.call, name: 'Should Be True', args: [] }, entry.guarded, entry.reachable, entry.call.name));
         // The helper call is the check. Drop the invented empty actual by marking it complete through the helper.
         const added = assertions.at(-1)!;
@@ -367,6 +369,15 @@ export function parseRobot(filePath: string, text: string): RobotModel {
     model.modifiers = modifiers;
     model.skip = skip;
     model.parameterized = template ? { source: 'table', cases: null } : null;
+    const templateName = test.body.find((line) => keyOf(line.cells[0] ?? '') === '[template]')?.cells[1];
+    if (templateName && (helperNames.has(keyOf(templateName)) || isKnownHelper(templateName) || isAssertion(templateName))) {
+      const templateLine = test.body.find((line) => keyOf(line.cells[0] ?? '') === '[template]')!;
+      assertions.push({
+        span: lineSpan(templateLine), text: clipText(templateLine.cells.join('  ')), kind: 'other', library: 'robot',
+        actual: null, expected: null, matcher: templateName, negated: false, soft: false, complete: true,
+        awaited: 'not-needed', guarded: false, reachable: true, viaHelper: templateName,
+      });
+    }
     model.assertions = assertions;
     model.waits = waits;
     model.selectors = selectors;

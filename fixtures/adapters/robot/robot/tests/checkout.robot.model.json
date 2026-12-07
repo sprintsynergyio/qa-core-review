@@ -54,13 +54,13 @@
       "span": {
         "startLine": 10,
         "startColumn": 1,
-        "endLine": 47,
+        "endLine": 49,
         "endColumn": 37
       },
       "bodySpan": {
         "startLine": 11,
         "startColumn": 5,
-        "endLine": 47,
+        "endLine": 49,
         "endColumn": 37
       },
       "kind": "keyword-test",
@@ -588,6 +588,41 @@
             "startLine": 36,
             "startColumn": 5,
             "endLine": 36,
+            "endColumn": 28
+          },
+          "text": "Status Should Be 201",
+          "kind": "status",
+          "library": "robot",
+          "actual": {
+            "text": "201",
+            "normalized": "201",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "201"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Status Should Be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            201
+          ]
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
             "endColumn": 45
           },
           "text": "Element Should Be Visible id=checkout",
@@ -613,9 +648,9 @@
         },
         {
           "span": {
-            "startLine": 37,
+            "startLine": 38,
             "startColumn": 5,
-            "endLine": 37,
+            "endLine": 38,
             "endColumn": 46
           },
           "text": "Element Should Not Be Visible id=error",
@@ -641,9 +676,9 @@
         },
         {
           "span": {
-            "startLine": 38,
+            "startLine": 39,
             "startColumn": 5,
-            "endLine": 38,
+            "endLine": 39,
             "endColumn": 48
           },
           "text": "Element Should Contain id=total 32.39",
@@ -669,9 +704,44 @@
         },
         {
           "span": {
-            "startLine": 39,
+            "startLine": 40,
             "startColumn": 5,
-            "endLine": 39,
+            "endLine": 40,
+            "endColumn": 72
+          },
+          "text": "Element Text Should Be css=.summary_total_label Total: $32.39",
+          "kind": "other",
+          "library": "robot",
+          "actual": {
+            "text": "css=.summary_total_label",
+            "normalized": "css=.summary_total_label",
+            "kind": "other",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Total: $32.39",
+            "normalized": "Total: $32.39",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Element Text Should Be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 5,
+            "endLine": 41,
             "endColumn": 36
           },
           "text": "Page Should Contain Checkout",
@@ -697,9 +767,9 @@
         },
         {
           "span": {
-            "startLine": 40,
+            "startLine": 42,
             "startColumn": 5,
-            "endLine": 40,
+            "endLine": 42,
             "endColumn": 47
           },
           "text": "Page Should Contain Element id=checkout",
@@ -725,9 +795,9 @@
         },
         {
           "span": {
-            "startLine": 41,
+            "startLine": 43,
             "startColumn": 5,
-            "endLine": 41,
+            "endLine": 43,
             "endColumn": 33
           },
           "text": "Title Should Be Swag Labs",
@@ -760,9 +830,9 @@
         },
         {
           "span": {
-            "startLine": 42,
+            "startLine": 44,
             "startColumn": 5,
-            "endLine": 42,
+            "endLine": 44,
             "endColumn": 75
           },
           "text": "Location Should Be https://www.saucedemo.com/checkout-step-two.html",
@@ -795,9 +865,9 @@
         },
         {
           "span": {
-            "startLine": 43,
+            "startLine": 45,
             "startColumn": 5,
-            "endLine": 43,
+            "endLine": 45,
             "endColumn": 40
           },
           "text": "Location Should Contain checkout",
@@ -830,9 +900,9 @@
         },
         {
           "span": {
-            "startLine": 44,
+            "startLine": 46,
             "startColumn": 5,
-            "endLine": 44,
+            "endLine": 46,
             "endColumn": 53
           },
           "text": "Wait Until Element Contains id=total 32.39",
@@ -869,9 +939,9 @@
         },
         {
           "span": {
-            "startLine": 45,
+            "startLine": 47,
             "startColumn": 5,
-            "endLine": 45,
+            "endLine": 47,
             "endColumn": 41
           },
           "text": "Wait Until Page Contains Checkout",
@@ -897,9 +967,9 @@
         },
         {
           "span": {
-            "startLine": 46,
+            "startLine": 48,
             "startColumn": 5,
-            "endLine": 46,
+            "endLine": 48,
             "endColumn": 22
           },
           "text": "Fail stop here",
@@ -925,9 +995,9 @@
         },
         {
           "span": {
-            "startLine": 47,
+            "startLine": 49,
             "startColumn": 5,
-            "endLine": 47,
+            "endLine": 49,
             "endColumn": 37
           },
           "text": "Should Be Equal ${after} 1",
@@ -982,9 +1052,9 @@
         },
         {
           "span": {
-            "startLine": 44,
+            "startLine": 46,
             "startColumn": 5,
-            "endLine": 44,
+            "endLine": 46,
             "endColumn": 53
           },
           "text": "Wait Until Element Contains id=total 32.39",
@@ -993,9 +1063,9 @@
         },
         {
           "span": {
-            "startLine": 45,
+            "startLine": 47,
             "startColumn": 5,
-            "endLine": 45,
+            "endLine": 47,
             "endColumn": 41
           },
           "text": "Wait Until Page Contains Checkout",
@@ -1090,9 +1160,9 @@
         },
         {
           "span": {
-            "startLine": 36,
+            "startLine": 37,
             "startColumn": 5,
-            "endLine": 36,
+            "endLine": 37,
             "endColumn": 45
           },
           "text": "id=checkout",
@@ -1102,9 +1172,9 @@
         },
         {
           "span": {
-            "startLine": 37,
+            "startLine": 38,
             "startColumn": 5,
-            "endLine": 37,
+            "endLine": 38,
             "endColumn": 46
           },
           "text": "id=error",
@@ -1114,9 +1184,9 @@
         },
         {
           "span": {
-            "startLine": 38,
+            "startLine": 39,
             "startColumn": 5,
-            "endLine": 38,
+            "endLine": 39,
             "endColumn": 48
           },
           "text": "id=total",
@@ -1129,6 +1199,18 @@
             "startLine": 40,
             "startColumn": 5,
             "endLine": 40,
+            "endColumn": 72
+          },
+          "text": "css=.summary_total_label",
+          "api": "Element Text Should Be",
+          "strategy": "css",
+          "value": ".summary_total_label"
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 5,
+            "endLine": 42,
             "endColumn": 47
           },
           "text": "id=checkout",
@@ -1138,9 +1220,9 @@
         },
         {
           "span": {
-            "startLine": 44,
+            "startLine": 46,
             "startColumn": 5,
-            "endLine": 44,
+            "endLine": 46,
             "endColumn": 53
           },
           "text": "id=total",
@@ -1154,8 +1236,8 @@
       "resources": [],
       "data": [],
       "steps": [],
-      "statementCount": 36,
-      "bodyHash": "2e7e4f43e415bad6c444b332d3560d2e84991a1e"
+      "statementCount": 38,
+      "bodyHash": "04b7d15fbcaab84891297259cd623488d1e24c02"
     },
     {
       "id": "4082c8332413",
@@ -1163,15 +1245,15 @@
       "fullTitle": "Cart shows a badge",
       "suitePath": [],
       "span": {
-        "startLine": 49,
+        "startLine": 51,
         "startColumn": 1,
-        "endLine": 54,
+        "endLine": 56,
         "endColumn": 27
       },
       "bodySpan": {
-        "startLine": 50,
+        "startLine": 52,
         "startColumn": 5,
-        "endLine": 54,
+        "endLine": 56,
         "endColumn": 27
       },
       "kind": "keyword-test",
@@ -1190,9 +1272,9 @@
       "assertions": [
         {
           "span": {
-            "startLine": 52,
+            "startLine": 54,
             "startColumn": 5,
-            "endLine": 52,
+            "endLine": 54,
             "endColumn": 31
           },
           "text": "Should Be True ${badge}",
@@ -1215,6 +1297,27 @@
           "guarded": false,
           "reachable": true,
           "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 5,
+            "endLine": 52,
+            "endColumn": 31
+          },
+          "text": "[Template] The badge is",
+          "kind": "other",
+          "library": "robot",
+          "actual": null,
+          "expected": null,
+          "matcher": "The badge is",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "The badge is"
         }
       ],
       "assertionGuards": {
@@ -1226,9 +1329,9 @@
       "selectors": [
         {
           "span": {
-            "startLine": 51,
+            "startLine": 53,
             "startColumn": 5,
-            "endLine": 51,
+            "endLine": 53,
             "endColumn": 54
           },
           "text": "css=.shopping_cart_badge",
@@ -1251,15 +1354,15 @@
       "fullTitle": "Hidden failure",
       "suitePath": [],
       "span": {
-        "startLine": 56,
+        "startLine": 58,
         "startColumn": 1,
-        "endLine": 61,
+        "endLine": 63,
         "endColumn": 8
       },
       "bodySpan": {
-        "startLine": 57,
+        "startLine": 59,
         "startColumn": 5,
-        "endLine": 61,
+        "endLine": 63,
         "endColumn": 8
       },
       "kind": "keyword-test",
@@ -1269,9 +1372,9 @@
       "assertions": [
         {
           "span": {
-            "startLine": 58,
+            "startLine": 60,
             "startColumn": 9,
-            "endLine": 58,
+            "endLine": 60,
             "endColumn": 42
           },
           "text": "Should Be Equal ${total} 10",
@@ -1317,9 +1420,9 @@
       "tryBlocks": [
         {
           "span": {
-            "startLine": 57,
+            "startLine": 59,
             "startColumn": 5,
-            "endLine": 61,
+            "endLine": 63,
             "endColumn": 8
           },
           "kind": "try-catch",
@@ -1346,15 +1449,15 @@
       "fullTitle": "Opens a browser",
       "suitePath": [],
       "span": {
-        "startLine": 63,
+        "startLine": 65,
         "startColumn": 1,
-        "endLine": 66,
+        "endLine": 68,
         "endColumn": 23
       },
       "bodySpan": {
-        "startLine": 64,
+        "startLine": 66,
         "startColumn": 5,
-        "endLine": 66,
+        "endLine": 68,
         "endColumn": 23
       },
       "kind": "keyword-test",
@@ -1364,9 +1467,9 @@
       "assertions": [
         {
           "span": {
-            "startLine": 65,
+            "startLine": 67,
             "startColumn": 5,
-            "endLine": 65,
+            "endLine": 67,
             "endColumn": 33
           },
           "text": "Title Should Be Swag Labs",
@@ -1410,9 +1513,9 @@
       "resources": [
         {
           "span": {
-            "startLine": 64,
+            "startLine": 66,
             "startColumn": 5,
-            "endLine": 64,
+            "endLine": 66,
             "endColumn": 56
           },
           "text": "Open Browser https://www.saucedemo.com chrome",
@@ -1433,15 +1536,15 @@
       "fullTitle": "Uses a keyword",
       "suitePath": [],
       "span": {
-        "startLine": 68,
+        "startLine": 70,
         "startColumn": 1,
-        "endLine": 69,
+        "endLine": 71,
         "endColumn": 18
       },
       "bodySpan": {
-        "startLine": 69,
+        "startLine": 71,
         "startColumn": 5,
-        "endLine": 69,
+        "endLine": 71,
         "endColumn": 18
       },
       "kind": "keyword-test",
@@ -1451,9 +1554,9 @@
       "assertions": [
         {
           "span": {
-            "startLine": 69,
+            "startLine": 71,
             "startColumn": 5,
-            "endLine": 69,
+            "endLine": 71,
             "endColumn": 18
           },
           "text": "Open The Shop",

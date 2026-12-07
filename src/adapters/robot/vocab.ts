@@ -6,9 +6,9 @@ export const ASSERTION_KEYWORDS = [
   'Should Be Equal', 'Should Be Equal As Strings', 'Should Not Be Equal', 'Should Be', 'Should Not Be',
   'Should Be True', 'Should Not Be True', 'Should Be Empty', 'Should Not Be Empty', 'Should Contain',
   'Should Not Contain', 'Should Start With', 'Should End With', 'Should Match', 'Should Be Equal As Numbers',
-  'Element Should Be Visible', 'Element Should Not Be Visible', 'Element Should Contain', 'Page Should Contain',
+  'Element Should Be Visible', 'Element Should Not Be Visible', 'Element Should Contain', 'Element Text Should Be', 'Page Should Contain',
   'Page Should Contain Element', 'Title Should Be', 'Location Should Be', 'Location Should Contain',
-  'Wait Until Element Contains', 'Wait Until Page Contains', 'Fail',
+  'Wait Until Element Contains', 'Wait Until Page Contains', 'Status Should Be', 'Fail',
 ] as const;
 
 /** A fixed sleep. The argument is seconds unless it names a unit. */
