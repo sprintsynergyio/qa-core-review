@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Robot Framework (`.robot` and `.resource`) is a static adapter. It reads test cases, `Should` keywords, `Sleep`, locators, `TRY`/`EXCEPT`, `[Tags]    robot:skip`, user keywords and `Open Browser` without `Close Browser`. Files are no longer listed under the generic adapter.
+
 ## 0.1.0 (date set when tagged)
 
 The first release. qa-core-review reads test files without running them and flags tests that stay green while checking nothing: no assertion, a check that cannot fail, a hard wait, a swallowed failure, a focused or skipped test, a brittle selector, a mock of the code under test, missing cleanup and copied tests.
