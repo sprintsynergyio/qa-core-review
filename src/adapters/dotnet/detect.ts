@@ -18,7 +18,10 @@ export const dotnetProfile: AdapterProfile = {
     { id: 'playwright-dotnet', role: 'library', displayName: 'Playwright for .NET', projectMarkers: declares('Microsoft.Playwright', 'Microsoft.Playwright.NUnit', 'Microsoft.Playwright.MSTest', 'Microsoft.Playwright.Xunit'), fileMarkers: ['Microsoft.Playwright'] },
     { id: 'selenium', role: 'library', displayName: 'Selenium', projectMarkers: declares('Selenium.WebDriver'), fileMarkers: ['OpenQA.Selenium'] },
   ],
-  defaultInclude: ['**/*Tests.cs', '**/*Test.cs', '**/*.Tests/**/*.cs', '**/*.Test/**/*.cs'],
+  // Test projects are often named `*.Tests`, `*.UnitTests` or `*.IntegrationTests`, and xUnit
+  // classes are often named `*Facts`. Every `.cs` file in such a folder is read; helpers and page
+  // objects there give no tests.
+  defaultInclude: ['**/*Tests.cs', '**/*Test.cs', '**/*Facts.cs', '**/*Tests/**/*.cs', '**/*Test/**/*.cs'],
   // Build output holds generated code (`GlobalUsings.g.cs`, `AssemblyInfo.cs`), never tests.
   defaultExclude: ['**/bin/**', '**/obj/**'],
   languageOf: () => 'csharp',

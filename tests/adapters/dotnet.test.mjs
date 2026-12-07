@@ -76,6 +76,19 @@ test('a solution with a .csproj per project gives one project per .csproj, with 
   assert.equal(dotnetAdapter.classifyFile({ path: 'a/CartTests.cs', text: '[NUnit.Framework.TestAttribute] void A() {}' }), 'test');
 });
 
+test('test files: *Tests.cs, *Test.cs, *Facts.cs and every file in a *Tests or *Test folder; bin, obj and app code are left out', (t) => {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'qcr-dotnet-include-')));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const files = ['src/Shop/Cart.cs', 'src/Shop/CartService.cs', 'tests/Shop.UnitTests/CartFacts.cs', 'tests/Shop.UnitTests/Builders/ItemBuilder.cs',
+    'tests/Shop.IntegrationTests/OrderApi.cs', 'tests/Shop.UnitTests/bin/Debug/Gen.cs', 'tests/Shop.UnitTests/obj/AssemblyInfo.cs', 'src/Shop/PriceTest.cs'];
+  for (const file of files) {
+    fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+    fs.writeFileSync(path.join(dir, file), 'class C {}\n');
+  }
+  assert.deepEqual(discover(dir, resolveConfig({}).config, { git: false }).files.map((file) => file.path),
+    ['src/Shop/PriceTest.cs', 'tests/Shop.IntegrationTests/OrderApi.cs', 'tests/Shop.UnitTests/Builders/ItemBuilder.cs', 'tests/Shop.UnitTests/CartFacts.cs']);
+});
+
 test('runner by attribute, with no using (global usings), and libraries from usings and the project', async () => {
   const runner = async (text, project = null) => (await normalizeText(dotnetAdapter, 'CartTests.cs', text, { project })).runner;
   assert.deepEqual(await Promise.all(['class A { [Test] void T() {} }', 'class A { [Fact] void T() {} }', 'class A { [TestMethod] void T() {} }', 'class A { void T() {} }'].map((text) => runner(text))), ['nunit', 'xunit', 'mstest', 'unknown']);
