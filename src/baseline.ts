@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { refreshReport } from './engine/summary.js';
-import type { Finding, Report } from './rules/types.js';
+import type { Report } from './rules/types.js';
+import { shownPath } from './util/paths.js';
 
 export const BASELINE_VERSION = 1;
 /** The file `baseline update` writes when no path is given. It is meant to be committed. */
@@ -82,19 +83,39 @@ export function entriesFrom(report: Report): BaselineEntry[] {
 
 /**
  * Marks findings whose id is in the baseline. They stay in the report and no longer change a
- * verdict or the exit code. `shown` is the baseline path as the user should see it.
+ * verdict or the exit code. Every finding gets `baselined` (true or false), so the summary can
+ * count them again after a later stage changes the findings. `shown` is the baseline path as the
+ * user should see it. Running it again with the same file gives the same report.
  */
 export function applyBaseline(report: Report, baseline: BaselineFile, shown: string): void {
   const ids = new Set(baseline.findings.map((entry) => entry.id));
-  for (const finding of report.findings) {
-    if (!finding.suppressed && ids.has(finding.id)) finding.baselined = true;
-  }
-  refreshReport(report);
-  report.summary.baselined = report.findings.filter((finding) => finding.baselined === true).length;
+  for (const finding of report.findings) finding.baselined = !finding.suppressed && ids.has(finding.id);
   report.mode.baseline = shown;
+  refreshReport(report);
+  report.summary.baselined ??= 0;
 }
 
-/** True when the finding is one `baseline update` would record. */
-export function isRecorded(finding: Finding): boolean {
-  return !finding.suppressed;
+/** The baseline a run uses: the file, as read, and its path as the user should see it. */
+export interface LoadedBaseline {
+  file: BaselineFile;
+  shown: string;
+}
+
+/**
+ * The baseline for a run in `root`. `given` is the --baseline value, `off` is --no-baseline.
+ * With neither, the default file is used when it exists. A given file that is missing, and any
+ * file that is not a baseline, throw BaselineError with the path as the user should see it.
+ * A backslash in `given` is a folder separator on every OS.
+ */
+export function findBaseline(root: string, given: string | undefined, off: boolean): LoadedBaseline | null {
+  if (off) return null;
+  const absolute = path.resolve(root, given === undefined ? DEFAULT_BASELINE : given.replaceAll('\\', '/'));
+  if (given === undefined && !fs.existsSync(absolute)) return null;
+  const shown = shownPath(root, absolute);
+  try {
+    return { file: readBaseline(absolute), shown };
+  } catch (error) {
+    if (error instanceof BaselineError) throw new BaselineError(error.message.replaceAll(absolute, shown));
+    throw error;
+  }
 }

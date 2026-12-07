@@ -30,12 +30,26 @@ export function useColor(input: { noColorFlag: boolean; env: Readonly<Record<str
   return input.isTTY || !['', '0', 'false'].includes(input.env.FORCE_COLOR ?? '');
 }
 
-/** `Summary: 10 pass, 2 review, 2 fail. 3 errors, 4 warnings, 2 info. 0 suppressed.` */
+/**
+ * `Summary: 10 pass, 2 review, 2 fail. 3 errors, 4 warnings, 2 info. 0 suppressed.` When a
+ * baseline was applied, a second line says how many findings it accepted.
+ */
 export function formatSummary(report: Report): string {
   const { summary } = report;
-  const accepted = summary.baselined === undefined ? '' : ` ${summary.baselined} baselined.`;
+  const accepted = baselineNote(report);
   return `Summary: ${summary.pass} pass, ${summary.review} review, ${summary.fail} fail. `
-    + `${plural(summary.errors, 'error', 'errors')}, ${plural(summary.warnings, 'warning', 'warnings')}, ${summary.infos} info. ${summary.suppressed} suppressed.${accepted}`;
+    + `${plural(summary.errors, 'error', 'errors')}, ${plural(summary.warnings, 'warning', 'warnings')}, ${summary.infos} info. ${summary.suppressed} suppressed.${accepted === null ? '' : `\n${accepted}`}`;
+}
+
+/** `19 findings accepted by qa-core-review.baseline.json.`, or null when no baseline was applied. `code` wraps the path. */
+export function baselineNote(report: Report, code: (text: string) => string = (text) => text): string | null {
+  if (report.mode.baseline === undefined) return null;
+  return `${plural(report.summary.baselined ?? 0, 'finding', 'findings')} accepted by ${code(report.mode.baseline)}.`;
+}
+
+/** The rule ids of a test's findings that the baseline accepted, for the tag on its line. */
+export function baselinedRules(report: Report, test: TestResult): string[] {
+  return [...new Set(report.findings.filter((finding) => finding.testId === test.id && finding.baselined === true).map((finding) => finding.ruleId))];
 }
 
 /**
@@ -66,10 +80,7 @@ export function formatPretty(report: Report, options: PrettyOptions): string {
   const names = languages(report).map(([id]) => languageName(id));
   // Diff mode: the counts are of changed files and changed tests only.
   const { diffBase } = report.mode;
-  const scope = [
-    ...(diffBase === null ? [] : [diffBase === 'staged' ? 'staged changes' : `changes since ${diffBase}`]),
-    ...(report.mode.baseline === undefined ? [] : [`baseline ${report.mode.baseline}`]),
-  ];
+  const scope = diffBase === null ? [] : [diffBase === 'staged' ? 'staged changes' : `changes since ${diffBase}`];
   lines.push([`qa-core-review ${report.tool.version}`, ...scope, plural(summary.files, 'file', 'files'), plural(summary.tests, 'test', 'tests'), mode, ...(names.length > 0 ? [names.join(', ')] : [])].join(` ${dot} `), '');
 
   // QCR-X003 says the same of every file of a language. It is printed for the first file, which also says how many more there are.
@@ -99,7 +110,9 @@ export function formatPretty(report: Report, options: PrettyOptions): string {
   const tests = report.files.flatMap((file) => file.tests.map((test): [FileResult, TestResult] => [file, test]));
   for (const verdict of ORDER) {
     for (const [file, test] of tests.filter(([, candidate]) => candidate.verdict === verdict)) {
-      lines.push(`${word(verdict)}  ${file.file}:${test.location.startLine}  ${test.fullTitle}`);
+      // A finding the baseline accepted does not lower the verdict. The tag says it is there.
+      const accepted = baselinedRules(report, test);
+      lines.push(`${word(verdict)}  ${file.file}:${test.location.startLine}  ${test.fullTitle}${accepted.length > 0 ? `  (baselined: ${accepted.join(', ')})` : ''}`);
       show(test.findingIds.flatMap((id) => byId.get(id) ?? []));
       lines.push('');
     }

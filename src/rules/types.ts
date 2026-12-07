@@ -38,8 +38,9 @@ export interface Finding {
   confidence: Confidence;
   suppressed: boolean;
   /**
-   * True when the finding is in the baseline file. It stays in the JSON report and does not
-   * change a verdict or the exit code. Left out when no baseline was used.
+   * Set on every finding when a baseline was applied: true when the finding is in the baseline
+   * file. It then stays in the JSON report and does not change a verdict or the exit code.
+   * Left out when no baseline was used.
    */
   baselined?: boolean;
   docsUrl: string;
@@ -129,7 +130,7 @@ export interface Report {
   mode: {
     diffBase: string | null;
     llm: 'off' | 'anthropic' | 'openai' | 'claude-code';
-    /** The baseline file, as shown to the user. Set only when `--baseline` was used. */
+    /** The baseline file, as shown to the user. Set only when a baseline was applied (the default file or `--baseline`). */
     baseline?: string;
   };
   projects: Array<{ dir: string; adapter: string; frameworks: FrameworkId[] }>;
@@ -147,7 +148,7 @@ export interface Report {
     warnings: number;
     infos: number;
     suppressed: number;
-    /** Findings accepted from the baseline. Set only when `--baseline` was used. */
+    /** Findings accepted from the baseline. Set when a baseline was applied. Not in errors, warnings or infos. */
     baselined?: number;
     byLanguage: Record<string, { files: number; tests: number; errors: number; warnings: number }>;
     llmOnlyFiles: number;

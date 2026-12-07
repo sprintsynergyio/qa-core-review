@@ -40,6 +40,10 @@ inputs:
     description: Also write report.sarif and upload it to code scanning. The job needs security-events write.
     required: false
     default: 'false'
+  baseline:
+    description: The baseline file of accepted findings. Empty means qa-core-review.baseline.json in the root when it exists. 'false' uses none.
+    required: false
+    default: ''
   junit:
     description: Also write report.junit.xml into the report artifact.
     required: false
@@ -103,6 +107,7 @@ runs:
       env:
         QCR_ACTION_PATH: ${{ github.action_path }}
         QCR_BASE_REF: ${{ inputs.base-ref }}
+        QCR_BASELINE: ${{ inputs.baseline }}
         QCR_CLI: ${{ inputs.cli }}
         QCR_FAIL_ON: ${{ inputs.fail-on }}
         QCR_JUNIT: ${{ inputs.junit }}
@@ -135,6 +140,12 @@ runs:
         if [ "$QCR_JUNIT" = "true" ]; then formats="$formats,junit"; fi
 
         args=(review --format "$formats" --output .qa-core/review --fail-on "$QCR_FAIL_ON")
+        # Empty: the tool uses qa-core-review.baseline.json by itself when the file is there.
+        if [ "$QCR_BASELINE" = "false" ]; then
+          args+=(--no-baseline)
+        elif [ -n "$QCR_BASELINE" ]; then
+          args+=(--baseline "$QCR_BASELINE")
+        fi
         if [ -n "$base" ]; then
           args+=(--diff "$base")
         else
@@ -185,7 +196,8 @@ runs:
           run=(npx --yes "qa-core-review@$QCR_VERSION")
         fi
         # The comment is a courtesy. When it cannot be posted, the result of the review still stands.
-        "${run[@]}" comment --report .qa-core/review/report.json --author "$QCR_COMMENT_AUTHOR" \
+        # The report already holds the baseline the review used, so the comment applies none of its own.
+        "${run[@]}" comment --report .qa-core/review/report.json --author "$QCR_COMMENT_AUTHOR" --no-baseline \
           || echo "::warning title=qa-core-review::The pull request comment was not posted. The result of the review is not affected."
 
     - name: Upload SARIF to code scanning

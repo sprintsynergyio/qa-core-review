@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Command line entry point (SPEC.md Section 11): `review` (the default command), `ui`, `detect`,
-// `rules`, `explain`, `adapters`, `init`, `hook`, `comment`, --version and --help.
+// `rules`, `explain`, `adapters`, `init`, `hook`, `comment`, `baseline`, --version and --help.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -18,6 +18,9 @@ import { discover } from './discover/files.js';
 import { VERSION } from './version.js';
 
 const HELP_HINT = 'Run qa-core-review --help';
+/** Commands whose usage errors point to their own help. */
+const OWN_HELP = new Set(['baseline']);
+let helpHint = HELP_HINT;
 const ISSUES_URL = 'https://github.com/sprintsynergyio/qa-core-review/issues';
 
 const USAGE = `qa-core-review ${VERSION}
@@ -34,8 +37,8 @@ Usage:
   qa-core-review init [flags]                Write a config file, a CI file, a pre-commit hook entry, or the Claude Code, Cursor or Codex setup.
   qa-core-review hook <name>                 Run an agent hook: claude-post-edit, claude-stop or cursor-stop (reads stdin).
   qa-core-review comment --report <file>     Post or update the review comment of a pull request (GitHub Actions).
-  qa-core-review baseline update [paths...]  Record the current findings in the baseline file.
-  qa-core-review baseline prune [paths...]   Drop baseline entries the review no longer reports.
+  qa-core-review baseline update             Record the current findings in qa-core-review.baseline.json.
+  qa-core-review baseline prune              Drop baseline entries the review no longer reports.
   qa-core-review --version | -v              Print the version.
   qa-core-review --help | -h                 Print this help. Also: qa-core-review <command> --help
 `;
@@ -86,7 +89,10 @@ async function main(argv: string[]): Promise<number> {
   const command = word?.kind === 'positional' ? word.value : undefined;
   if (command === 'detect') return detect(argv);
   const run = command === undefined ? undefined : COMMANDS[command];
-  if (run && Object.hasOwn(COMMANDS, command!)) return run(argv.filter((_, index) => index !== word!.index));
+  if (run && Object.hasOwn(COMMANDS, command!)) {
+    if (OWN_HELP.has(command!)) helpHint = `Run qa-core-review ${command!} --help`;
+    return run(argv.filter((_, index) => index !== word!.index));
+  }
 
   // No command word: --version, --help, or a review of the given paths.
   if (first.values.version || (first.values.help && command === undefined)) {
@@ -102,7 +108,7 @@ main(process.argv.slice(2)).then((code) => {
   process.exitCode = code;
 }, (error: unknown) => {
   if (error instanceof UsageError) {
-    process.stderr.write(`qa-core-review: ${error.message}\n${HELP_HINT}\n`);
+    process.stderr.write(`qa-core-review: ${error.message}\n${helpHint}\n`);
     process.exitCode = EXIT_USAGE;
   } else if (error instanceof ConfigError) {
     process.stderr.write(`qa-core-review: ${error.message}\n`);

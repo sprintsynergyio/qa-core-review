@@ -27,6 +27,8 @@ export function summarize(results: readonly FileResult[], findings: readonly Fin
     pass: tests.filter((test) => test.verdict === 'pass').length, review: tests.filter((test) => test.verdict === 'review').length,
     fail: tests.filter((test) => test.verdict === 'fail').length,
     errors: count('error'), warnings: count('warn'), infos: count('info'), suppressed: findings.filter((finding) => finding.suppressed).length,
+    // Counted whenever a baseline marked the findings, so a later refresh (the LLM review) keeps the count.
+    ...(findings.some((finding) => finding.baselined !== undefined) ? { baselined: findings.filter((finding) => finding.baselined === true).length } : {}),
     byLanguage, llmOnlyFiles: results.filter((result) => result.parseStatus === 'llm-only').length,
   };
 }
