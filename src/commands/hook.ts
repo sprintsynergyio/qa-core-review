@@ -73,7 +73,7 @@ async function postEdit(input: Record<string, unknown>): Promise<number> {
   const relative = posix(path.relative(root, file));
 
   const report = await reviewEditedFile(root, relative, loadConfig({ root }).config);
-  if (report === null || !report.findings.some((finding) => !finding.suppressed && finding.severity === 'error')) return 0;
+  if (report === null || !hasErrors(report)) return 0;
   process.stderr.write(postEditReport(relative, report, toolCommand(root).prefix));
   return 2;
 }
@@ -117,7 +117,7 @@ async function changedReport(root: string, config: ResolvedConfig, event: string
 
 /** True when the report has an error finding that is not suppressed. */
 function hasErrors(report: Report): boolean {
-  return report.findings.some((finding) => !finding.suppressed && finding.severity === 'error');
+  return report.findings.some((finding) => !finding.suppressed && finding.baselined !== true && finding.severity === 'error');
 }
 
 /** Section 14.1 b): when Claude stops, review what changed and send it back with the findings. */

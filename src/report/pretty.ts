@@ -33,8 +33,9 @@ export function useColor(input: { noColorFlag: boolean; env: Readonly<Record<str
 /** `Summary: 10 pass, 2 review, 2 fail. 3 errors, 4 warnings, 2 info. 0 suppressed.` */
 export function formatSummary(report: Report): string {
   const { summary } = report;
+  const accepted = summary.baselined === undefined ? '' : ` ${summary.baselined} baselined.`;
   return `Summary: ${summary.pass} pass, ${summary.review} review, ${summary.fail} fail. `
-    + `${plural(summary.errors, 'error', 'errors')}, ${plural(summary.warnings, 'warning', 'warnings')}, ${summary.infos} info. ${summary.suppressed} suppressed.`;
+    + `${plural(summary.errors, 'error', 'errors')}, ${plural(summary.warnings, 'warning', 'warnings')}, ${summary.infos} info. ${summary.suppressed} suppressed.${accepted}`;
 }
 
 /**
@@ -65,14 +66,17 @@ export function formatPretty(report: Report, options: PrettyOptions): string {
   const names = languages(report).map(([id]) => languageName(id));
   // Diff mode: the counts are of changed files and changed tests only.
   const { diffBase } = report.mode;
-  const scope = diffBase === null ? [] : [diffBase === 'staged' ? 'staged changes' : `changes since ${diffBase}`];
+  const scope = [
+    ...(diffBase === null ? [] : [diffBase === 'staged' ? 'staged changes' : `changes since ${diffBase}`]),
+    ...(report.mode.baseline === undefined ? [] : [`baseline ${report.mode.baseline}`]),
+  ];
   lines.push([`qa-core-review ${report.tool.version}`, ...scope, plural(summary.files, 'file', 'files'), plural(summary.tests, 'test', 'tests'), mode, ...(names.length > 0 ? [names.join(', ')] : [])].join(` ${dot} `), '');
 
   // QCR-X003 says the same of every file of a language. It is printed for the first file, which also says how many more there are.
   const languageOf = new Map(report.files.map((file) => [file.file, file.languageHint ?? file.language]));
   const unreviewed = new Map<string, number>();
   const open = report.findings.filter((finding) => {
-    if (finding.suppressed) return false;
+    if (finding.suppressed || finding.baselined === true) return false;
     if (finding.ruleId !== 'QCR-X003') return true;
     const language = languageOf.get(finding.location.file)!;
     unreviewed.set(language, (unreviewed.get(language) ?? 0) + 1);

@@ -139,6 +139,20 @@ All globs are relative to the project root and use `/`, on every OS. They suppor
 | `suppressions` | `[]` | Entries `{ file, rules, test?, reason }` that turn rules off for some files or one test. `reason` is required. See [rules.md](rules.md#suppressing-a-finding). |
 | `rules` | see above | Per rule: `"off"`, a severity (`"error"`, `"warn"`, `"info"`), or an object with `severity`, `languages` and the options of that rule. See below. |
 
+### Accepting findings that are already there
+
+`--baseline <file>` keeps a review green when every finding is already in that file. A finding that is not in the file still fails the run at the `--fail-on` level. Findings in the file stay in `report.json` with `"baselined": true`. They are left out of the text view, SARIF, Markdown, JUnit and the review page, and they do not change a verdict.
+
+The default path is `qa-core-review.baseline.json` in the project root. Commit the file. It is not a config key.
+
+```bash
+qa-core-review baseline update          # write every current finding into the file
+qa-core-review --baseline qa-core-review.baseline.json
+qa-core-review baseline prune           # drop entries the review no longer reports
+```
+
+`update` replaces the file. `prune` only removes entries. A new finding stays new until you update. A missing file is an error for `review --baseline` and for `prune`, and `update` creates it.
+
 ### Rules
 
 Each entry under `rules` is keyed by the rule id:

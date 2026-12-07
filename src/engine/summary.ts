@@ -2,7 +2,7 @@
 // test and the summary. The engine builds them once. A later stage that adds or removes
 // findings (the LLM review) calls `refreshReport` to bring them up to date.
 import type { FileResult, Finding, Report } from '../rules/types.js';
-import { verdictOf } from './verdict.js';
+import { countsTowardVerdict, verdictOf } from './verdict.js';
 
 const order = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -13,7 +13,7 @@ export function sortFindings(findings: Finding[]): void {
 
 export function summarize(results: readonly FileResult[], findings: readonly Finding[]): Report['summary'] {
   const tests = results.flatMap((result) => result.tests);
-  const open = findings.filter((finding) => !finding.suppressed);
+  const open = findings.filter(countsTowardVerdict);
   const count = (severity: Finding['severity'], list = open): number => list.filter((finding) => finding.severity === severity).length;
   const byLanguage: Report['summary']['byLanguage'] = {};
   for (const result of results) {
@@ -26,7 +26,7 @@ export function summarize(results: readonly FileResult[], findings: readonly Fin
     files: results.length, tests: tests.length,
     pass: tests.filter((test) => test.verdict === 'pass').length, review: tests.filter((test) => test.verdict === 'review').length,
     fail: tests.filter((test) => test.verdict === 'fail').length,
-    errors: count('error'), warnings: count('warn'), infos: count('info'), suppressed: findings.length - open.length,
+    errors: count('error'), warnings: count('warn'), infos: count('info'), suppressed: findings.filter((finding) => finding.suppressed).length,
     byLanguage, llmOnlyFiles: results.filter((result) => result.parseStatus === 'llm-only').length,
   };
 }

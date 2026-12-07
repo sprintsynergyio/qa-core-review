@@ -20,7 +20,11 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["diffBase", "llm"],
-      "properties": { "diffBase": { "type": ["string", "null"] }, "llm": { "enum": ["off", "anthropic", "openai", "claude-code"] } }
+      "properties": {
+        "diffBase": { "type": ["string", "null"] },
+        "llm": { "enum": ["off", "anthropic", "openai", "claude-code"] },
+        "baseline": { "type": "string", "minLength": 1, "description": "The baseline file, as shown to the user. Present only when --baseline was used." }
+      }
     },
     "projects": {
       "type": "array",
@@ -77,6 +81,7 @@
         "warnings": { "type": "integer", "minimum": 0 },
         "infos": { "type": "integer", "minimum": 0 },
         "suppressed": { "type": "integer", "minimum": 0 },
+        "baselined": { "type": "integer", "minimum": 0, "description": "Findings accepted from the baseline file. Present only when --baseline was used." },
         "byLanguage": {
           "type": "object",
           "description": "Keyed by language id, or by the language hint for files with no static adapter.",
@@ -175,6 +180,7 @@
         "testId": { "type": ["string", "null"], "description": "The id of the test, or null for a finding about the whole file." },
         "confidence": { "enum": ["high", "medium", "low"] },
         "suppressed": { "type": "boolean" },
+        "baselined": { "type": "boolean", "description": "True when the finding is in the baseline file. It does not change the verdict or the exit code." },
         "docsUrl": { "type": "string", "pattern": "^https://" }
       }
     },

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { OPTIONS, parse, UsageError } from './commands/args.js';
+import { baseline } from './commands/baseline.js';
 import { comment } from './commands/comment.js';
 import { hook } from './commands/hook.js';
 import { adapters, explain, rules } from './commands/info.js';
@@ -33,11 +34,13 @@ Usage:
   qa-core-review init [flags]                Write a config file, a CI file, a pre-commit hook entry, or the Claude Code, Cursor or Codex setup.
   qa-core-review hook <name>                 Run an agent hook: claude-post-edit, claude-stop or cursor-stop (reads stdin).
   qa-core-review comment --report <file>     Post or update the review comment of a pull request (GitHub Actions).
+  qa-core-review baseline update [paths...]  Record the current findings in the baseline file.
+  qa-core-review baseline prune [paths...]   Drop baseline entries the review no longer reports.
   qa-core-review --version | -v              Print the version.
   qa-core-review --help | -h                 Print this help. Also: qa-core-review <command> --help
 `;
 
-const COMMANDS: Readonly<Record<string, (argv: string[]) => number | Promise<number>>> = { review, ui, rules, explain, adapters, init, hook, comment };
+const COMMANDS: Readonly<Record<string, (argv: string[]) => number | Promise<number>>> = { review, ui, rules, explain, adapters, init, hook, comment, baseline };
 
 const DETECT_USAGE = `Usage: qa-core-review detect [flags]
 
