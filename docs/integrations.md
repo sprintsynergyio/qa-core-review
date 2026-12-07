@@ -83,7 +83,9 @@ Running `init --claude` again is safe: it adds no hook that is already there (wi
 - With error findings, it prints `{"decision":"block","reason":"..."}` on stdout and exits 0. The reason is a feedback prompt in the same shape as the one the review page writes: the outcome, a "Rejected" section for each test with an error, a "Comments" section for tests with only warnings, each with the language and framework, and the command to run when done. Claude Code then keeps Claude working on the fixes.
 - With no error finding, it exits 0 and prints nothing.
 
-If a hook runs into a problem of its own (bad input, an invalid config, a bug), it prints one line to stderr and exits 0, so the tool never blocks your agent.
+If a hook runs into a problem of its own (bad input, an invalid config, a baseline file that cannot be read, a bug), it prints one line to stderr and exits 0, so the tool never blocks your agent.
+
+**With a baseline.** When `qa-core-review.baseline.json` is in the project root, both hooks accept the findings in it, like `qa-core-review` does. Only a finding that is not in the file blocks Claude, so an old suite with known problems does not keep Claude busy with them. See [config.md](config.md#accepting-findings-that-are-already-there).
 
 ### The Stop gate setting
 
@@ -191,7 +193,7 @@ Running `init --cursor` again is safe: it says "Nothing to do" when the rule and
 - When `status` is `aborted` or `error`, it does nothing.
 - It reviews the test files changed since the last commit, plus files git does not track yet, in the first folder of `workspace_roots` (or the folder it runs in). This is the same review as the Claude Code Stop hook.
 - With error findings, it prints `{"followup_message":"..."}` and exits 0. The message is the same feedback prompt as for Claude Code. Cursor sends it to the agent as the next user message.
-- With no error finding, it prints nothing.
+- With no error finding, it prints nothing. Findings in `qa-core-review.baseline.json`, when the project has one, do not count.
 - A problem of its own prints one line to stderr and exits 0, so it never blocks the agent.
 
 ### Notes from the Cursor docs

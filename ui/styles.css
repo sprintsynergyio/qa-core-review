@@ -112,6 +112,8 @@ textarea { width: 100%; padding: 0.4rem 0.5rem; resize: vertical; }
 .finding pre { margin: 0.4rem 0; padding: 0.5rem; overflow-x: auto; background: var(--panel); border-radius: 4px; }
 .finding-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; margin-top: 0.4rem; }
 .finding-actions textarea { flex: 1; min-width: 14rem; }
+.accepted { margin: 0.6rem 0; }
+.accepted > .finding { margin-left: 0; opacity: 0.8; }
 button.approve[aria-pressed="true"] { border-color: var(--pass); color: var(--pass); }
 button.reject[aria-pressed="true"] { border-color: var(--fail); color: var(--fail); }
 

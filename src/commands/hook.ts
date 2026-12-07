@@ -4,6 +4,7 @@
 // finding prints one line and exits 0.
 import fs from 'node:fs';
 import path from 'node:path';
+import { applyBaseline, BaselineError, DEFAULT_BASELINE, findBaseline } from '../baseline.js';
 import { loadConfig } from '../config/load.js';
 import type { ResolvedConfig } from '../config/types.js';
 import { changedLines, type ChangedLines } from '../discover/diff.js';
@@ -31,7 +32,9 @@ them up with qa-core-review init --claude or init --cursor.
   cursor-stop        When the Cursor agent finishes: the same review. With error findings it
                      prints {"followup_message":...}, which Cursor sends to the agent.
 
-Any internal error prints one line to stderr and exits 0, so the hook never blocks the agent.
+When ${DEFAULT_BASELINE} is in the project root, the findings in it are accepted and do not
+block. Any internal error, and a baseline file that cannot be read, prints one line to stderr and
+exits 0, so the hook never blocks the agent.
 `;
 
 const say = (line: string): void => void process.stderr.write(`qa-core-review: ${line}\n`);
@@ -73,7 +76,9 @@ async function postEdit(input: Record<string, unknown>): Promise<number> {
   const relative = posix(path.relative(root, file));
 
   const report = await reviewEditedFile(root, relative, loadConfig({ root }).config);
-  if (report === null || !report.findings.some((finding) => !finding.suppressed && finding.severity === 'error')) return 0;
+  if (report === null) return 0;
+  withBaseline(root, report);
+  if (!hasErrors(report)) return 0;
   process.stderr.write(postEditReport(relative, report, toolCommand(root).prefix));
   return 2;
 }
@@ -112,12 +117,20 @@ async function changedReport(root: string, config: ResolvedConfig, event: string
   }
   if (lines.size === 0) return null;
   const { report } = await runReview({ root, config: { ...config, failOn: 'error' }, diff: { base: 'HEAD', lines } });
-  return report.files.length === 0 ? null : report;
+  if (report.files.length === 0) return null;
+  withBaseline(root, report);
+  return report;
 }
 
-/** True when the report has an error finding that is not suppressed. */
+/** Accepts the findings of the project's baseline file, when it has one, as review does by default. */
+function withBaseline(root: string, report: Report): void {
+  const found = findBaseline(root, undefined, false);
+  if (found) applyBaseline(report, found.file, found.shown);
+}
+
+/** True when the report has an error finding that is not suppressed and not in the baseline. */
 function hasErrors(report: Report): boolean {
-  return report.findings.some((finding) => !finding.suppressed && finding.severity === 'error');
+  return report.findings.some((finding) => !finding.suppressed && finding.baselined !== true && finding.severity === 'error');
 }
 
 /** Section 14.1 b): when Claude stops, review what changed and send it back with the findings. */
@@ -185,6 +198,10 @@ export async function hook(argv: string[]): Promise<number> {
     return await HOOKS[name]!(await readStdin());
   } catch (error) {
     // One line, and exit 0: the user's agent goes on as if the hook were not there.
+    if (error instanceof BaselineError) {
+      say(`hook ${name} skipped: ${oneLine(error.message)}. Fix it, or write it again with qa-core-review baseline update.`);
+      return 0;
+    }
     const message = error instanceof Error ? error.message : String(error);
     say(`hook ${name} skipped because of an internal error: ${oneLine(message)}`);
     return 0;

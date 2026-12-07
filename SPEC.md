@@ -557,6 +557,7 @@ export interface Finding {
   testId: string | null; // NTest.id, null for file-level findings
   confidence: 'high' | 'medium' | 'low';
   suppressed: boolean;
+  baselined?: boolean;   // set on every finding when a baseline was applied (Section 11.8): true when its id is in the file
   docsUrl: string;       // https://github.com/sprintsynergyio/qa-core-review/blob/main/docs/rules.md#qcr-a001
 }
 
@@ -565,7 +566,7 @@ export interface TestResult {
   location: Location; bodyLocation: Location;
   modifiers: Modifier[];
   assertionCount: number;
-  verdict: Verdict;      // 'fail' if any error, 'review' if any warn, else 'pass'; info does not lower it
+  verdict: Verdict;      // 'fail' if any error, 'review' if any warn, else 'pass'; info, suppressed and baselined findings do not lower it
   findingIds: string[];
 }
 
@@ -587,7 +588,7 @@ export interface Report {
   tool: { name: 'qa-core-review'; version: string };
   createdAt: string;     // ISO 8601 UTC
   root: string;          // absolute path, display only
-  mode: { diffBase: string | null; llm: 'off' | 'anthropic' | 'openai' | 'claude-code' };
+  mode: { diffBase: string | null; llm: 'off' | 'anthropic' | 'openai' | 'claude-code'; baseline?: string };  // baseline: the file as shown, when one was applied
   projects: Array<{ dir: string; adapter: string; frameworks: FrameworkId[] }>;
   rulesRun: string[];
   files: FileResult[];
@@ -597,6 +598,7 @@ export interface Report {
     pass: number; review: number; fail: number;
     errors: number; warnings: number; infos: number;
     suppressed: number;
+    baselined?: number;  // when a baseline was applied; errors, warnings and infos do not count these
     byLanguage: Record<string, { files: number; tests: number; errors: number; warnings: number }>;
     llmOnlyFiles: number;
   };
@@ -1215,6 +1217,8 @@ qa-core-review adapters                       # list adapters, tier, languages, 
 qa-core-review hook claude-post-edit          # reads Claude Code hook JSON on stdin (Section 14.1)
 qa-core-review hook claude-stop               # reads Claude Code hook JSON on stdin (Section 14.1)
 qa-core-review comment --report <file>        # post or update the sticky PR comment (Section 14.3)
+qa-core-review baseline update [--baseline <file>]   # record every current finding (Section 11.8)
+qa-core-review baseline prune [--baseline <file>]    # drop entries that are no longer reported (Section 11.8)
 qa-core-review --version | -v
 qa-core-review --help | -h                    # also `qa-core-review <command> --help`
 ```
@@ -1237,6 +1241,8 @@ With no paths, `review` uses the include globs of all detected adapters (or conf
 | `--framework <name>` | auto | Force a runner for all reviewed files (for single-framework repos with odd layouts). |
 | `--config <file>` | auto | Config path. |
 | `--root <dir>` | cwd | Project root. Report paths are relative to it. |
+| `--baseline <file>` | `qa-core-review.baseline.json` in the root, when it exists | Accept the findings recorded in this file (Section 11.8). A file given here that is missing is exit 2. |
+| `--no-baseline` | off | Use no baseline file, also when the default one exists. With `--baseline` it is exit 2. |
 | `--llm <mode>` | `off` | `off`, `anthropic`, `openai` or `claude-code` (Section 16). |
 | `--llm-model <id>` | config | Model id for the provider. |
 | `--yes-send-code` | off | Confirms code may be sent in `anthropic`/`openai` mode in a non-interactive run. |
@@ -1295,11 +1301,11 @@ Reports: .qa-core/review/report.json
 Next: run `npx qa-core-review ui` to approve or reject each test.
 ```
 
-Order: fail tests, then review, then pass, each sorted by file and line. File-level findings (no test) print under a `file  <path>` heading. X003 prints once per language in pretty output. Verdict words are colored (fail red, review yellow, pass green) only when color is on. Use `/` in all printed paths on every OS. If the terminal does not support UTF-8 (`process.platform === 'win32'` and no `WT_SESSION`), print `-` instead of `·`. When the tool runs as the standalone binary or in Docker, the "Next:" line says `qa-core-review ui` instead of `npx qa-core-review ui`.
+With a baseline (Section 11.8), a test line that has findings the baseline accepted ends with `  (baselined: QCR-A001, QCR-W001)`, and the summary line is followed by `19 findings accepted by qa-core-review.baseline.json.` (also with `--quiet`). Order: fail tests, then review, then pass, each sorted by file and line. File-level findings (no test) print under a `file  <path>` heading. X003 prints once per language in pretty output. Verdict words are colored (fail red, review yellow, pass green) only when color is on. Use `/` in all printed paths on every OS. If the terminal does not support UTF-8 (`process.platform === 'win32'` and no `WT_SESSION`), print `-` instead of `·`. When the tool runs as the standalone binary or in Docker, the "Next:" line says `qa-core-review ui` instead of `npx qa-core-review ui`.
 
 ### 11.5 SARIF
 
-SARIF 2.1.0, one `run`, `tool.driver.name = "qa-core-review"`, `tool.driver.version`, `informationUri` = repo URL, one `rules[]` entry per rule run with `id`, `name`, `shortDescription`, `fullDescription`, `helpUri` (docs anchor) and `defaultConfiguration.level` (`error` -> `error`, `warn` -> `warning`, `info` -> `note`). Each result has `ruleId`, `ruleIndex`, `level`, `message.text` (message plus fix), one `physicalLocation` with `artifactLocation.uri` relative to the root and `uriBaseId: "%SRCROOT%"`, a `region`, and `partialFingerprints["qaCoreReview/v1"] = Finding.id`. Suppressed findings are left out. Tests validate output against the official SARIF 2.1.0 JSON schema, committed at `tests/schemas/sarif-2.1.0.json` with its source URL in `tests/schemas/README.md`.
+SARIF 2.1.0, one `run`, `tool.driver.name = "qa-core-review"`, `tool.driver.version`, `informationUri` = repo URL, one `rules[]` entry per rule run with `id`, `name`, `shortDescription`, `fullDescription`, `helpUri` (docs anchor) and `defaultConfiguration.level` (`error` -> `error`, `warn` -> `warning`, `info` -> `note`). Each result has `ruleId`, `ruleIndex`, `level`, `message.text` (message plus fix), one `physicalLocation` with `artifactLocation.uri` relative to the root and `uriBaseId: "%SRCROOT%"`, a `region`, and `partialFingerprints["qaCoreReview/v1"] = Finding.id`. Suppressed findings are left out. A finding the baseline accepted is kept, with `suppressions: [{ "kind": "external", "justification": "baseline" }]`, so code scanning does not close its alert. Tests validate output against the official SARIF 2.1.0 JSON schema, committed at `tests/schemas/sarif-2.1.0.json` with its source URL in `tests/schemas/README.md`.
 
 Each SARIF result also has `properties: { language, framework, testTitle, source }`.
 
@@ -1310,8 +1316,9 @@ Used for the PR comment and `report.md`. It:
 2. Has a heading `## Test review` and a one-line verdict ("2 tests need changes, 2 need review, 5 pass." or "All 9 tests pass review.").
 3. Has a table of fail and review tests: verdict, `file:line`, language (short names: TS, JS, Py, Java, C#, Go, Rb, Kt, PHP, Robot, Gherkin, k6, JMeter, Postman, or the Tier 3 hint), test title, rule ids. A line under the table lists Tier 3 files reviewed by LLM only, or not reviewed when LLM mode is off.
 4. Has a collapsed `<details>` per fail or review test with each finding: rule id, line, message, evidence in inline code, fix.
-5. Is at most 60,000 characters. If longer, keep the table, drop the details, and add "Full report in the job artifact `.qa-core/review/report.json`."
-6. Ends with: "Reviewed by [qa-core-review](https://github.com/sprintsynergyio/qa-core-review), an open-source tool by SprintSynergy."
+5. With a baseline (Section 11.8), has the line "19 findings accepted by `qa-core-review.baseline.json`. They are not in the table and do not change a verdict." under the table, and a collapsed `<details>` "Accepted by baseline" that lists each test or file with accepted findings and their rule ids. The line stays when the details are dropped.
+6. Is at most 60,000 characters. If longer, keep the table, drop the details, and add "Full report in the job artifact `.qa-core/review/report.json`."
+7. Ends with: "Reviewed by [qa-core-review](https://github.com/sprintsynergyio/qa-core-review), an open-source tool by SprintSynergy."
 
 Escape `|`, `<` and backticks in user code shown inside the table.
 
@@ -1325,6 +1332,32 @@ For CI systems that show test results natively (GitLab, Azure DevOps, Jenkins, B
 - File-level findings go in a `<testcase name="(file)">`. Tier 3 files with only X003 get a `<testcase name="(file)">` with `<skipped message="No static adapter"/>`.
 - Escape XML properly and strip characters that are invalid in XML 1.0.
 - Tests validate output against a committed JUnit XSD (`tests/schemas/junit.xsd`, source URL in `tests/schemas/README.md`) with a small structural checker (no XML dependency: parse with a minimal test-only reader).
+
+### 11.8 Baseline
+
+A baseline file lists findings that a team accepts for now, so that a suite with known problems can turn the review on and still fail on every new finding. It is meant to be committed.
+
+**File.** `qa-core-review.baseline.json` in the project root (`--root`), unless `--baseline <file>` names another one. A relative `--baseline` is relative to the root, and `\` in it is read as `/` on every OS. The content, LF, 2-space JSON with a final newline:
+
+```json
+{
+  "version": 1,
+  "findings": [
+    { "id": "3f2a9c0d1e4b5a67", "ruleId": "QCR-A001", "file": "tests/test_cart.py", "test": "test_total", "evidence": "def test_total():" }
+  ]
+}
+```
+
+Entries are sorted by `file`, then `ruleId`, then `id`, so two runs on the same code write the same bytes. Only `id` is used to match: it is `Finding.id` (Section 8.3), which has no line number. `ruleId`, `file`, `test` (the full title, or `null` for a file finding) and `evidence` make the file readable in a code review and are not used. So a finding stays accepted when lines move, and becomes new again when its file or test is renamed, when its evidence changes, or when a later version of a rule words its evidence differently. The same finding written again in one test is new, because its id has an occurrence number (Section 8.3).
+
+**Applying it.** `review`, `ui`, `comment` and the hooks `claude-post-edit`, `claude-stop` and `cursor-stop` apply the default file when it exists. `--baseline <file>` uses another file (`review`, `ui`, `comment`), and `--no-baseline` uses none. A `--baseline` file that is missing, and any baseline file that is not valid JSON of the shape above, is exit 2 for `review`, `ui` and `comment`; the hooks print one line and exit 0. There is no config key. Applying a baseline sets `baselined` on every finding: `true` for a finding that is not suppressed and whose id is in the file, else `false`. A baselined finding:
+- stays in `report.json` and is counted in `summary.baselined`, not in `errors`, `warnings` or `infos`;
+- does not change the verdict of its test, the exit code (`--fail-on`) or the outcome of a hook;
+- is shown as described in Sections 11.4 (pretty), 11.5 (SARIF) and 11.6 (Markdown), and on the review page in a collapsed "Accepted by baseline" group under its test, read only, with the count in the header. JUnit leaves it out.
+
+`review` applies the baseline after the LLM review, so LLM findings are matched too. `comment` applies the default file only when the report has no baseline yet (`mode.baseline` is not set); a given `--baseline` always applies.
+
+**Writing it.** `baseline update` reviews every test file with the static rules and replaces the file with one entry per finding that is not suppressed. `baseline prune` reviews the same way and removes the entries that are no longer reported; it never adds one, and a missing file is exit 2. Both write `report.json` like `review`, print one line (`Recorded 19 findings in qa-core-review.baseline.json.`, `Removed 2 findings that are no longer reported. 17 remain in qa-core-review.baseline.json.`) and exit 0. They never apply a baseline to themselves, and run with LLM mode off whatever the config says. They take `--baseline`, `--root`, `--config` and `--output` only: paths, `--diff`, `--staged`, `--rules`, `--disable`, `--language`, `--framework`, `--llm`, `--llm-model` and `--yes-send-code` are exit 2, because the file must hold the findings of the whole project. A usage error under `baseline` points to `qa-core-review baseline --help`.
 
 ---
 
@@ -1554,13 +1587,13 @@ And it copies `skill/SKILL.md` to `.claude/skills/qa-core-review/SKILL.md`. Writ
 
 `action.yml` is a composite action. Follow `qa-core-prcheck/action.yml`: inputs reach scripts only through `env:` and are used as quoted shell variables, never as `${{ }}` expressions inside `run:`. It works in repos of any language, because it sets up Node itself.
 
-Inputs: `base-ref` (default empty, meaning `origin/` plus `GITHUB_BASE_REF`), `paths` (default empty, meaning detected include globs), `fail-on` (default `error`), `comment` (default `true`), `github-token` (default `${{ github.token }}`), `comment-author` (default `github-actions[bot]`), `sarif` (default `false`), `junit` (default `false`), `version` (npm version to run, default the version matching the action tag), `node-version` (default `22`; the action runs `actions/setup-node` only if `node --version` is missing or older than 22.6).
+Inputs: `base-ref` (default empty, meaning `origin/` plus `GITHUB_BASE_REF`), `paths` (default empty, meaning detected include globs), `fail-on` (default `error`), `comment` (default `true`), `github-token` (default `${{ github.token }}`), `comment-author` (default `github-actions[bot]`), `sarif` (default `false`), `junit` (default `false`), `baseline` (default empty, meaning the default file of Section 11.8 when it exists; `false` passes `--no-baseline`; anything else is passed as `--baseline`), `version` (npm version to run, default the version matching the action tag), `node-version` (default `22`; the action runs `actions/setup-node` only if `node --version` is missing or older than 22.6).
 
 Steps:
 1. Ensure Node (above).
 2. Run `npx --yes qa-core-review@"$VERSION" review --diff "$BASE_REF" --format json,sarif,markdown,junit`, keeping its exit code.
 3. Append `report.md` to `$GITHUB_STEP_SUMMARY`.
-4. If `comment` is true, run `qa-core-review comment --report .qa-core/review/report.json`. It finds the comment by the marker and `comment-author`, updates it, or creates one. It skips fork PRs with a notice. A 403 becomes a warning, not a failure. Use `GITHUB_API_URL`, `GITHUB_REPOSITORY` and the PR number from `GITHUB_EVENT_PATH`.
+4. If `comment` is true, run `qa-core-review comment --report .qa-core/review/report.json --no-baseline` (the report already holds the baseline of step 2). It finds the comment by the marker and `comment-author`, updates it, or creates one. It skips fork PRs with a notice. A 403 becomes a warning, not a failure. Use `GITHUB_API_URL`, `GITHUB_REPOSITORY` and the PR number from `GITHUB_EVENT_PATH`.
 5. If `sarif` is true, upload `report.sarif` with `github/codeql-action/upload-sarif` (needs `security-events: write`; document it).
 6. Upload `.qa-core/review/` as an artifact.
 7. Exit with the exit code from step 2.
@@ -2125,7 +2158,6 @@ v0.2.0 follows the same steps after Milestone 35.
 ## 21. Roadmap (after v0.2.0)
 
 - Static adapters for more Tier 3 languages, in order of demand: Scala (ScalaTest), Swift (XCTest), Rust, Dart (Flutter tests), Elixir (ExUnit).
-- A `--baseline` file to accept existing findings and fail only on new ones.
 - Fix suggestions as code patches in the review page.
 - Read a `qa-core-verify` report and show runtime proof next to static findings.
 - A requirements-to-test-cases gap view (spec in, missing cases out).
