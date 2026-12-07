@@ -401,6 +401,53 @@ suppressions:
 
 A finding can also be suppressed in the code, with a reason: `// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for` (or `#` in Python). Every key: [docs/config.md](docs/config.md).
 
+## Accept the findings you have today
+
+An older suite can have many findings. To turn the review on without fixing them all first, record them in a baseline file and commit it. From then on only a new finding fails, in the terminal, in CI and in the Claude Code and Cursor hooks:
+
+```text
+$ qa-core-review --quiet
+Summary: 3 pass, 6 review, 5 fail. 5 errors, 10 warnings, 4 info. 0 suppressed.
+$ qa-core-review baseline update
+Recorded 19 findings in qa-core-review.baseline.json.
+$ qa-core-review --quiet
+Summary: 14 pass, 0 review, 0 fail. 0 errors, 0 warnings, 0 info. 0 suppressed.
+19 findings accepted by qa-core-review.baseline.json.
+```
+
+Then a new test with no assertion is added to `tests/test_cart.py`:
+
+```text
+$ qa-core-review tests/test_cart.py
+qa-core-review 0.1.0 · 1 file · 8 tests · static rules · Python
+
+fail  tests/test_cart.py:54  test_clear
+  QCR-A001  error  54:1  This test has no assertion, so it passes whatever the code does.
+    Evidence: test_clear
+    Fix: Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
+
+pass  tests/test_cart.py:6  test_add_item
+
+pass  tests/test_cart.py:12  test_remove_item  (baselined: QCR-A001)
+
+pass  tests/test_cart.py:19  test_total  (baselined: QCR-A002)
+
+pass  tests/test_cart.py:27  test_total_of_two_items
+
+pass  tests/test_cart.py:34  test_total_of_two_products  (baselined: QCR-D001)
+
+pass  tests/test_cart.py:41  test_cart_looks_as_before  (baselined: QCR-P001)
+
+pass  tests/test_cart.py:47  test_remove_unknown_item  (baselined: QCR-F002)
+
+Summary: 7 pass, 0 review, 1 fail. 1 error, 0 warnings, 0 info. 0 suppressed.
+6 findings accepted by qa-core-review.baseline.json.
+By language: Python 8 tests.
+Reports: .qa-core/review/report.json
+```
+
+Copied from a real run on 2026-12-07, in a git copy of `example-project/python`. The tool uses `qa-core-review.baseline.json` in the project root by itself; `--no-baseline` turns it off. Run `qa-core-review baseline prune` after fixing old findings to drop their entries. A finding stays accepted when lines move, and is new again when its file or test is renamed. Details: [docs/config.md](docs/config.md#accepting-findings-that-are-already-there).
+
 ## LLM deep review and privacy
 
 The static rules find tests that check nothing by their structure. The optional LLM review adds what only a reader can say: this assertion checks the wrong thing, this case is missing. It is the only review for Tier 3 files. It is off by default, and it is in beta: the provider modes (`anthropic`, `openai`) are tested against recorded replies, not yet against a live provider.
@@ -461,7 +508,6 @@ v0.2.0 adds Tier 2 static adapters: C#/.NET, Go, Ruby, Kotlin, PHP, Robot Framew
 After v0.2.0:
 
 - Static adapters for more Tier 3 languages, in order of demand: Scala (ScalaTest), Swift (XCTest), Rust, Dart (Flutter tests), Elixir (ExUnit).
-- A `--baseline` file to accept existing findings and fail only on new ones.
 - Fix suggestions as code patches in the review page.
 - Read a qa-core-verify report and show runtime proof next to static findings.
 - A requirements-to-test-cases gap view (spec in, missing cases out).
@@ -474,7 +520,7 @@ After v0.2.0:
 | --- | --- |
 | [docs/rules.md](docs/rules.md) | Every rule with examples per language, options, suppression, the support matrix |
 | [docs/languages.md](docs/languages.md) | Coverage tiers, Tier 3 files and line patterns |
-| [docs/config.md](docs/config.md) | Every config key with its default |
+| [docs/config.md](docs/config.md) | Every config key with its default, and the baseline file |
 | [docs/integrations.md](docs/integrations.md) | Claude Code, Cursor, Codex and pre-commit setup |
 | [docs/github-action.md](docs/github-action.md) | The GitHub Action and the pull request comment |
 | [docs/ci.md](docs/ci.md) | GitLab, Azure DevOps, Jenkins, Bitbucket, pre-commit, Husky, Lefthook |

@@ -4,6 +4,7 @@
 //
 // This is the only command that uses the network when LLM mode is off.
 import fs from 'node:fs';
+import { applyBaseline, BaselineError, DEFAULT_BASELINE, findBaseline } from '../baseline.js';
 import { apiBase, checkRepository, DEFAULT_API_URL, DEFAULT_COMMENT_AUTHOR, GitHubError, GitHubSetupError, pullRequestOf, upsertComment } from '../integrations/github.js';
 import { formatMarkdown } from '../report/markdown.js';
 import type { Report } from '../rules/types.js';
@@ -18,6 +19,9 @@ its comment by the first line (<!-- qa-core-review -->) and by the account that 
 Flags:
   --report <file>    The report.json a review wrote. Required.
   --author <login>   Only a comment by this account is updated. Default: ${DEFAULT_COMMENT_AUTHOR}
+  --baseline <file>  Accept the findings in this file. Default: ${DEFAULT_BASELINE} in the current
+                     folder, when it exists and the review did not use a baseline already.
+  --no-baseline      Post the report as the review wrote it.
   --help, -h         Print this help.
 
 Environment:
@@ -57,12 +61,29 @@ function readJson(file: string, what: string): unknown {
 }
 
 /** The comment text of a report file. A file that is not a version 2 report is a usage error. */
-function bodyOf(file: string): string {
+function bodyOf(file: string, baseline: { given: string | undefined; off: boolean }): string {
   const report = readJson(file, '--report') as Partial<Report> | null;
   const shown = file.split('\\').join('/');
   const usable = typeof report === 'object' && report !== null && report.schemaVersion === 2 && Array.isArray(report.files) && Array.isArray(report.findings)
     && typeof report.summary === 'object' && report.summary !== null && typeof report.mode === 'object' && report.mode !== null;
   if (usable) {
+    // The review applied a baseline already, unless it had none or was run with --no-baseline. A given file always applies.
+    if (baseline.given !== undefined || (!baseline.off && (report as Report).mode.baseline === undefined)) {
+      let found;
+      try {
+        found = findBaseline(process.cwd(), baseline.given, baseline.off);
+      } catch (error) {
+        if (error instanceof BaselineError) throw new UsageError(error.message);
+        throw error;
+      }
+      if (found) {
+        try {
+          applyBaseline(report as Report, found.file, found.shown);
+        } catch {
+          throw new UsageError(`--report is not a report this version can read (schemaVersion 2): ${shown}`);
+        }
+      }
+    }
     try {
       return formatMarkdown(report as Report, { reportPath: shown });
     } catch {
@@ -73,7 +94,7 @@ function bodyOf(file: string): string {
 }
 
 export async function comment(argv: string[]): Promise<number> {
-  const { values, positionals } = parse(argv, ['help', 'report', 'author']);
+  const { values, positionals } = parse(argv, ['help', 'report', 'author', 'baseline', 'no-baseline']);
   if (values.help) {
     process.stdout.write(COMMENT_USAGE);
     return 0;
@@ -81,7 +102,8 @@ export async function comment(argv: string[]): Promise<number> {
   if (positionals.length > 0) throw new UsageError(`comment takes no paths (got "${positionals[0]}"). Use --report <file>`);
   if (typeof values.report !== 'string' || values.report === '') throw new UsageError('comment needs --report <file>, the report.json of a review');
   const author = typeof values.author === 'string' && values.author !== '' ? values.author : DEFAULT_COMMENT_AUTHOR;
-  const body = bodyOf(values.report);
+  if (typeof values.baseline === 'string' && values['no-baseline']) throw new UsageError('use --baseline or --no-baseline, not both');
+  const body = bodyOf(values.report, { given: typeof values.baseline === 'string' ? values.baseline : undefined, off: values['no-baseline'] === true });
 
   const env = process.env;
   const needed = (name: string): string => {

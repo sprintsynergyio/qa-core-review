@@ -30,11 +30,26 @@ export function useColor(input: { noColorFlag: boolean; env: Readonly<Record<str
   return input.isTTY || !['', '0', 'false'].includes(input.env.FORCE_COLOR ?? '');
 }
 
-/** `Summary: 10 pass, 2 review, 2 fail. 3 errors, 4 warnings, 2 info. 0 suppressed.` */
+/**
+ * `Summary: 10 pass, 2 review, 2 fail. 3 errors, 4 warnings, 2 info. 0 suppressed.` When a
+ * baseline was applied, a second line says how many findings it accepted.
+ */
 export function formatSummary(report: Report): string {
   const { summary } = report;
+  const accepted = baselineNote(report);
   return `Summary: ${summary.pass} pass, ${summary.review} review, ${summary.fail} fail. `
-    + `${plural(summary.errors, 'error', 'errors')}, ${plural(summary.warnings, 'warning', 'warnings')}, ${summary.infos} info. ${summary.suppressed} suppressed.`;
+    + `${plural(summary.errors, 'error', 'errors')}, ${plural(summary.warnings, 'warning', 'warnings')}, ${summary.infos} info. ${summary.suppressed} suppressed.${accepted === null ? '' : `\n${accepted}`}`;
+}
+
+/** `19 findings accepted by qa-core-review.baseline.json.`, or null when no baseline was applied. `code` wraps the path. */
+export function baselineNote(report: Report, code: (text: string) => string = (text) => text): string | null {
+  if (report.mode.baseline === undefined) return null;
+  return `${plural(report.summary.baselined ?? 0, 'finding', 'findings')} accepted by ${code(report.mode.baseline)}.`;
+}
+
+/** The rule ids of a test's findings that the baseline accepted, for the tag on its line. */
+export function baselinedRules(report: Report, test: TestResult): string[] {
+  return [...new Set(report.findings.filter((finding) => finding.testId === test.id && finding.baselined === true).map((finding) => finding.ruleId))];
 }
 
 /**
@@ -72,7 +87,7 @@ export function formatPretty(report: Report, options: PrettyOptions): string {
   const languageOf = new Map(report.files.map((file) => [file.file, file.languageHint ?? file.language]));
   const unreviewed = new Map<string, number>();
   const open = report.findings.filter((finding) => {
-    if (finding.suppressed) return false;
+    if (finding.suppressed || finding.baselined === true) return false;
     if (finding.ruleId !== 'QCR-X003') return true;
     const language = languageOf.get(finding.location.file)!;
     unreviewed.set(language, (unreviewed.get(language) ?? 0) + 1);
@@ -95,7 +110,9 @@ export function formatPretty(report: Report, options: PrettyOptions): string {
   const tests = report.files.flatMap((file) => file.tests.map((test): [FileResult, TestResult] => [file, test]));
   for (const verdict of ORDER) {
     for (const [file, test] of tests.filter(([, candidate]) => candidate.verdict === verdict)) {
-      lines.push(`${word(verdict)}  ${file.file}:${test.location.startLine}  ${test.fullTitle}`);
+      // A finding the baseline accepted does not lower the verdict. The tag says it is there.
+      const accepted = baselinedRules(report, test);
+      lines.push(`${word(verdict)}  ${file.file}:${test.location.startLine}  ${test.fullTitle}${accepted.length > 0 ? `  (baselined: ${accepted.join(', ')})` : ''}`);
       show(test.findingIds.flatMap((id) => byId.get(id) ?? []));
       lines.push('');
     }

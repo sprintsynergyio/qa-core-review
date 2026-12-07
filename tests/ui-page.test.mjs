@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { reviewItems, newSession, startUiServer, LANGUAGE_IDS } from '../dist/index.js';
 import {
-  CHIPS, LANGUAGE_NAMES, approvedMessage, buildItems, countsOf, createApi, findingsByLine, groupItems, languageName, neighbourId, nextUndecidedId, progressText, rangesFor, undecidedPassing, verdictOf, visibleItems,
+  CHIPS, LANGUAGE_NAMES, approvedMessage, baselineText, buildItems, countsOf, createApi, findingsByLine, groupItems, languageName, neighbourId, nextUndecidedId, progressText, rangesFor, undecidedPassing, verdictOf, visibleItems,
 } from '../ui/app.js';
 import { LANGUAGES, highlightLines, languageOf } from '../ui/highlight.js';
 import { repoRoot } from './helpers/schema.mjs';
@@ -135,6 +135,25 @@ test('the server serves the page files with their types and the security headers
   }
   const head = await call(server, 'HEAD', '/app.js', { token: null });
   assert.deepEqual([head.status, head.text], [200, '']);
+});
+
+test('findings the baseline accepted are kept apart on the page, and the header says how many there are', async () => {
+  const { report, tests } = await sampleReport();
+  assert.equal(baselineText(report), null);
+  const { applyBaseline } = await import('../dist/baseline.js');
+  const accepted = report.findings.filter((finding) => finding.testId === tests['adds a backpack'].id || finding.ruleId === 'QCR-N001');
+  applyBaseline(report, { version: 1, findings: accepted.map((finding) => ({ id: finding.id, ruleId: finding.ruleId, file: finding.location.file, test: null, evidence: finding.evidence })) }, 'qa-core-review.baseline.json');
+  const session = newSession(report);
+  const items = buildItems(report, session);
+  // The page and the session agree on the items: a file whose only findings are accepted has none.
+  assert.deepEqual(items.map((item) => item.id), reviewItems(report).map((item) => item.id));
+  assert.deepEqual(items.map((item) => [item.title, item.verdict, item.findings.map((entry) => entry.ruleId).join(' '), item.accepted.map((entry) => entry.ruleId).join(' ')]), [
+    ['adds a backpack', 'pass', '', 'QCR-A001 QCR-W001'],
+    ['shows the badge', 'review', 'QCR-W001', ''],
+    ['opens the cart', 'pass', '', ''],
+    ['Whole file', 'pass', 'QCR-X001', ''],
+  ]);
+  assert.equal(baselineText(report), '3 findings accepted by qa-core-review.baseline.json');
 });
 
 test('the page builds the same items as the session, with a verdict for each', async () => {

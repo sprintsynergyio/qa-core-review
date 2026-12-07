@@ -1,5 +1,5 @@
 // The SARIF 2.1.0 report (SPEC.md Section 11.5), for GitHub code scanning and other viewers.
-// Suppressed findings are left out.
+// Suppressed findings are left out. Findings the baseline accepted carry an external suppression.
 import { docsUrlFor } from '../rules/index.js';
 import type { Finding, Report, Rule, Severity } from '../rules/types.js';
 
@@ -18,8 +18,9 @@ const uriOf = (file: string): string => file.split('/').map(encodeURIComponent).
 
 /**
  * The report as a SARIF log: one run, one `rules` entry per rule that ran, one result per
- * finding that is not suppressed. `rules` gives the name, description and default level of
- * each rule id.
+ * finding that is not suppressed. A finding the baseline accepted is a result with an external
+ * suppression, so code scanning shows its alert as suppressed and does not close it. `rules`
+ * gives the name, description and default level of each rule id.
  */
 export function formatSarif(report: Report, rules: ReadonlyArray<Pick<Rule, 'id' | 'name' | 'description' | 'defaultSeverity'>>): object {
   const open = report.findings.filter((finding) => !finding.suppressed);
@@ -72,6 +73,7 @@ export function formatSarif(report: Report, rules: ReadonlyArray<Pick<Rule, 'id'
             },
           }],
           partialFingerprints: { 'qaCoreReview/v1': finding.id },
+          ...(finding.baselined === true ? { suppressions: [{ kind: 'external', justification: 'baseline' }] } : {}),
           properties: {
             language: file ? file.languageHint ?? file.language : null,
             framework: file?.runner ?? null,

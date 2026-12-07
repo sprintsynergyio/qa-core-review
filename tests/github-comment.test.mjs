@@ -77,6 +77,28 @@ test('comment creates a comment, then updates the same one', async (t) => {
   assert.deepEqual(calls(api).slice(4), ['GET /repos/example-org/shop/issues/7/comments']);
 });
 
+test('comment applies qa-core-review.baseline.json of the current folder when the review used none; --no-baseline and a report with a baseline keep it as it is', async (t) => {
+  const api = await fakeGitHub(t);
+  const space = workspace(t, api);
+  const finding = badReport.findings.find((entry) => entry.ruleId === 'QCR-A001');
+  const entry = { id: finding.id, ruleId: finding.ruleId, file: finding.location.file, test: 'adds an item to the cart', evidence: finding.evidence };
+  fs.writeFileSync(path.join(space.dir, 'qa-core-review.baseline.json'), JSON.stringify({ version: 1, findings: [entry] }));
+  const posted = async (extra = []) => {
+    const ran = await runCli(['comment', '--report', space.reportFile, ...extra], space.env, space.dir);
+    assert.deepEqual([ran.status, ran.stderr], [0, '']);
+    return api.comments[0].body;
+  };
+  assert.match(await posted(), /\n0 tests need changes, 1 needs review, 0 pass\.\n[^]*\n1 finding accepted by `qa-core-review\.baseline\.json`\. They are not in the table/);
+  assert.equal((await posted(['--no-baseline'])).includes('accepted by'), false);
+  // A report that a review with a baseline wrote is posted as it is.
+  space.set({ ...badReport, mode: { ...badReport.mode, baseline: 'other.json' }, summary: { ...badReport.summary, baselined: 0 } });
+  assert.match(await posted(), /\n0 findings accepted by `other\.json`\./);
+  const both = await runCli(['comment', '--report', space.reportFile, '--baseline', 'a.json', '--no-baseline'], space.env, space.dir);
+  assert.deepEqual([both.status, both.stderr], [2, 'qa-core-review: use --baseline or --no-baseline, not both\nRun qa-core-review --help\n']);
+  const missing = await runCli(['comment', '--report', space.reportFile, '--baseline', 'missing.json'], space.env, space.dir);
+  assert.deepEqual([missing.status, missing.stderr], [2, 'qa-core-review: no baseline file at missing.json\nRun qa-core-review --help\n']);
+});
+
 test('every request carries the token in the Authorization header, and the token is never printed', async (t) => {
   const api = await fakeGitHub(t);
   const space = workspace(t, api);

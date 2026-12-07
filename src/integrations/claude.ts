@@ -16,7 +16,7 @@ export const STOP_MAX_ITEMS = 30;
 const TOOL = 'qa-core-review';
 const oneLine = (text: string): string => text.replace(/\s+/g, ' ').trim();
 const clip = (text: string, max = 400): string => (text.length > max ? `${text.slice(0, max - 3)}...` : text);
-const open = (findings: readonly Finding[]): Finding[] => findings.filter((finding) => !finding.suppressed);
+const open = (findings: readonly Finding[]): Finding[] => findings.filter((finding) => !finding.suppressed && finding.baselined !== true);
 
 /** How the project runs the tool: from its own node_modules, or the binary on PATH. */
 export interface ToolCommand {

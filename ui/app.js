@@ -16,9 +16,13 @@ export const languageName = (id) => LANGUAGE_NAMES[id] ?? id;
 /** The verdict of an item with no verdict of its own (a whole file): fail on an error, review on a warning. */
 export const verdictOf = (findings) => (findings.some((entry) => entry.severity === 'error') ? 'fail' : findings.some((entry) => entry.severity === 'warn') ? 'review' : 'pass');
 
-/** The things to decide on, in the order of the report: each test, then the item for its file when the session has one. */
+/**
+ * The things to decide on, in the order of the report: each test, then the item for its file when
+ * the session has one. Findings the baseline accepted are kept apart in `accepted`.
+ */
 export function buildItems(report, session) {
-  const open = report.findings.filter((entry) => !entry.suppressed);
+  const open = report.findings.filter((entry) => !entry.suppressed && entry.baselined !== true);
+  const acceptedOf = (match) => report.findings.filter((entry) => entry.baselined === true && match(entry));
   const items = [];
   const files = [...new Set([...report.files.map((file) => file.file), ...open.map((entry) => entry.location.file)])];
   for (const name of files) {
@@ -27,17 +31,24 @@ export function buildItems(report, session) {
     const framework = file?.runner ?? '';
     for (const test of file?.tests ?? []) {
       if (!Object.hasOwn(session.tests, test.id)) continue;
-      items.push({ id: test.id, kind: 'test', file: name, language, framework, title: test.fullTitle, line: test.location.startLine, endLine: test.location.endLine, verdict: test.verdict, findings: open.filter((entry) => entry.testId === test.id) });
+      items.push({ id: test.id, kind: 'test', file: name, language, framework, title: test.fullTitle, line: test.location.startLine, endLine: test.location.endLine, verdict: test.verdict, findings: open.filter((entry) => entry.testId === test.id), accepted: acceptedOf((entry) => entry.testId === test.id) });
     }
     const id = `file:${name}`;
     if (!Object.hasOwn(session.tests, id)) continue;
     const findings = open.filter((entry) => entry.testId === null && entry.location.file === name);
-    items.push({ id, kind: 'file', file: name, language, framework, title: 'Whole file', line: 1, endLine: null, verdict: verdictOf(findings), findings });
+    items.push({ id, kind: 'file', file: name, language, framework, title: 'Whole file', line: 1, endLine: null, verdict: verdictOf(findings), findings, accepted: acceptedOf((entry) => entry.testId === null && entry.location.file === name) });
   }
   return items;
 }
 
 export const decisionOf = (session, id) => session.tests[id]?.decision ?? 'pending';
+
+/** "19 findings accepted by qa-core-review.baseline.json", or null when the review used no baseline. */
+export function baselineText(report) {
+  if (report.mode?.baseline === undefined) return null;
+  const count = report.summary?.baselined ?? 0;
+  return `${count} ${count === 1 ? 'finding' : 'findings'} accepted by ${report.mode.baseline}`;
+}
 
 /**
  * The numbers of the header. The verdicts and `total` count tests only, as the terminal summary
@@ -243,6 +254,7 @@ function startPage() {
     const counts = countsOf(state.items, state.session);
     byId('counts').replaceChildren(
       el('span', { class: 'badge fail', text: `Fail ${counts.fail}` }), ' ', el('span', { class: 'badge review', text: `Review ${counts.review}` }), ' ', el('span', { class: 'badge pass', text: `Pass ${counts.pass}` }),
+      state.report && baselineText(state.report) ? el('span', { class: 'muted', text: ` · ${baselineText(state.report)}` }) : null,
     );
     byId('progress').textContent = progressText(counts);
     // Off when nothing is left for it to approve, so a click always does something.
@@ -314,6 +326,12 @@ function startPage() {
       el('p', { class: 'muted' }, el('code', { text: `${item.file}:${item.line}` }), ` · ${languageName(item.language)}${item.framework ? `, ${item.framework}` : ''} · `, el('span', { class: `badge ${item.verdict}`, text: item.verdict }), ` · ${word}`),
       source === undefined ? el('p', { class: 'muted', text: 'The source of this file is not available.' }) : el('div', { class: 'code' }, rows),
       (byLine.get(null) ?? []).map((finding) => findingBox(item, finding)),
+      // Accepted by the baseline: shown folded and read only. They do not change the verdict.
+      item.accepted.length > 0 ? el('details', { class: 'accepted' }, el('summary', { text: `Accepted by baseline (${item.accepted.length})` }),
+        item.accepted.map((finding) => el('div', { class: `finding ${finding.severity}` },
+          el('p', { class: 'finding-head' }, el('span', { class: `badge ${finding.severity}`, text: finding.severity }), ' ', el('span', { text: finding.ruleId }), ' ', el('span', { class: 'muted', text: `line ${finding.location.startLine}` })),
+          el('p', { text: finding.message }),
+          finding.evidence ? el('p', {}, el('span', { class: 'label', text: 'Evidence: ' }), el('code', { text: finding.evidence })) : null))) : null,
       el('label', { for: 'test-comment', text: item.kind === 'file' ? 'Comment on this file' : 'Comment on this test' }),
       commentBox('Comment for the coding agent', entry.comment, (comment) => changeTest(item.id, { comment }), 'test-comment'),
       el('div', { class: 'actions' },

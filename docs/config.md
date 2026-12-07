@@ -139,6 +139,28 @@ All globs are relative to the project root and use `/`, on every OS. They suppor
 | `suppressions` | `[]` | Entries `{ file, rules, test?, reason }` that turn rules off for some files or one test. `reason` is required. See [rules.md](rules.md#suppressing-a-finding). |
 | `rules` | see above | Per rule: `"off"`, a severity (`"error"`, `"warn"`, `"info"`), or an object with `severity`, `languages` and the options of that rule. See below. |
 
+### Accepting findings that are already there
+
+A baseline file lists the findings you accept for now, so you can turn the review on in a suite with known problems and still fail on every new finding. Write it once and commit it:
+
+```bash
+qa-core-review baseline update          # record every current finding in qa-core-review.baseline.json
+qa-core-review                          # uses the file by itself: only a new finding fails
+qa-core-review baseline prune           # later: drop entries for findings that are fixed
+```
+
+`review`, `ui`, `comment` and the Claude Code and Cursor hooks use `qa-core-review.baseline.json` in the project root whenever it exists. `--baseline <file>` uses another file, and `--no-baseline` uses none. There is no config key for it. A file given with `--baseline` that is missing, or a baseline file that is not valid, stops the review with exit code 2. The hooks print one line and do not block the agent.
+
+A finding in the file:
+
+- stays in `report.json` with `"baselined": true`, and is counted in `summary.baselined`, not in the errors, warnings or infos;
+- does not change the verdict of its test, the exit code or the hooks. A test whose only finding is accepted shows `pass`, with a tag: `pass  tests/test_cart.py:4  test_total  (baselined: QCR-A001)`;
+- is counted on one line under the summary (`19 findings accepted by qa-core-review.baseline.json.`), listed in a folded block of the Markdown report and the PR comment, shown folded under its test on the review page, and kept in SARIF with an external suppression. JUnit leaves it out.
+
+`update` reviews every test file with the static rules and replaces the file. `prune` only removes entries; a new finding stays new until you run `update`. Both review the whole project, so they take no paths and no `--diff`, `--staged`, `--rules`, `--disable`, `--language`, `--framework` or `--llm`. They never apply the baseline to themselves.
+
+How a finding is matched: only by its `id`, a fingerprint of the rule, the file, the full test title and the evidence. It has no line number, so a finding stays accepted when lines move. It becomes new again when you rename its file or its test, when its evidence changes, or when a later version of the tool words a rule's evidence differently; run `baseline update` after such a change if you still accept it. The same finding written again in one test (a third identical sleep) is new. The other fields of an entry, `ruleId`, `file`, `test` and `evidence`, are not used to match. They are there so the file can be read in a code review.
+
 ### Rules
 
 Each entry under `rules` is keyed by the rule id:

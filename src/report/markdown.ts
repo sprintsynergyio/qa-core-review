@@ -3,7 +3,7 @@
 import type { FileResult, Report, Verdict } from '../rules/types.js';
 import { verdictOf } from '../engine/verdict.js';
 import { entriesOf, titleOf, type ReportEntry } from './entries.js';
-import { emptyDiffNote, languageName } from './pretty.js';
+import { baselinedRules, baselineNote, emptyDiffNote, languageName } from './pretty.js';
 
 /** The first line. The `comment` command finds its own comment by it. */
 export const MARKDOWN_MARKER = '<!-- qa-core-review -->';
@@ -92,8 +92,17 @@ export function formatMarkdown(report: Report, options: MarkdownOptions = {}): s
       + `${finding.evidence === '' ? '' : ` Evidence: ${markdownCode(finding.evidence)}.`}${finding.fix === '' ? '' : ` Fix: ${markdownText(finding.fix)}`}`),
     '', '</details>']);
 
-  const build = (tableRows: string[], more: string[]): string => [...head, ...(tableRows.length > 0 ? [...tableHead, ...tableRows] : []), ...unreadLine, ...more, '', FOOTER].join('\n') + '\n';
-  const full = build(rows, details);
+  // Findings the baseline accepted: a count that always stays, and a collapsed list of where they are.
+  const note = baselineNote(report, markdownCode);
+  const acceptedLine = note === null ? [] : ['', `${note} They are not in the table and do not change a verdict.`];
+  const acceptedRows = report.files.flatMap((file) => [
+    ...file.tests.map((test): [string, string[]] => [`${markdownCode(`${file.file}:${test.location.startLine}`)} ${markdownText(test.fullTitle)}`, baselinedRules(report, test)]),
+    [`${markdownCode(file.file)} (file)`, [...new Set(report.findings.filter((finding) => finding.baselined === true && finding.testId === null && finding.location.file === file.file).map((finding) => finding.ruleId))]] as [string, string[]],
+  ]).filter(([, rules]) => rules.length > 0).map(([where, rules]) => `- ${where}: ${rules.join(', ')}`);
+  const accepted = acceptedRows.length === 0 ? [] : ['', '<details>', `<summary>Accepted by baseline: ${plural(acceptedRows.length, 'test or file', 'tests or files')}</summary>`, '', ...acceptedRows, '', '</details>'];
+
+  const build = (tableRows: string[], more: string[]): string => [...head, ...(tableRows.length > 0 ? [...tableHead, ...tableRows] : []), ...unreadLine, ...acceptedLine, ...more, '', FOOTER].join('\n') + '\n';
+  const full = build(rows, [...details, ...accepted]);
   if (full.length <= MARKDOWN_LIMIT) return full;
 
   // Too long for a comment: the table stays and the details go. If the table alone is too long, its last rows go too.

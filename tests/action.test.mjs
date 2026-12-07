@@ -55,7 +55,7 @@ test('the inputs and their defaults are the documented ones', () => {
   assert.equal(action.runs.using, 'composite');
   assert.deepEqual(Object.fromEntries(Object.entries(action.inputs).map(([name, input]) => [name, input.default])), {
     'base-ref': '', paths: '', 'fail-on': 'error', comment: 'true', 'github-token': '${{ github.token }}', 'comment-author': 'github-actions[bot]',
-    sarif: 'false', junit: 'false', version: '', 'node-version': '22', cli: '',
+    sarif: 'false', baseline: '', junit: 'false', version: '', 'node-version': '22', cli: '',
   });
   assert.deepEqual(Object.values(action.inputs).filter((input) => typeof input.description !== 'string' || input.description.length < 20 || input.required !== false), []);
   assert.deepEqual(Object.keys(action.outputs), ['exit-code']);
@@ -177,7 +177,7 @@ function makeRepo(t) {
   return dir;
 }
 
-const reviewEnv = (extra = {}) => ({ QCR_ACTION_PATH: repoRoot, QCR_BASE_REF: 'main', QCR_CLI: cliPath, QCR_FAIL_ON: 'error', QCR_JUNIT: 'false', QCR_PATHS: '', QCR_SARIF: 'false', QCR_VERSION: '', ...extra });
+const reviewEnv = (extra = {}) => ({ QCR_ACTION_PATH: repoRoot, QCR_BASE_REF: 'main', QCR_BASELINE: '', QCR_CLI: cliPath, QCR_FAIL_ON: 'error', QCR_JUNIT: 'false', QCR_PATHS: '', QCR_SARIF: 'false', QCR_VERSION: '', ...extra });
 const reportFiles = (dir) => (fs.existsSync(path.join(dir, '.qa-core', 'review')) ? fs.readdirSync(path.join(dir, '.qa-core', 'review')).sort() : []);
 
 test('the steps of the action: review, job summary, comment and the exit code', needsBashAndGit, async (t) => {
@@ -222,6 +222,18 @@ test('the steps of the action: review, job summary, comment and the exit code', 
   // The last step ends the job with the exit code of the review.
   const result = async (code) => (await runStep(t, 'Result', { env: code === undefined ? {} : { QCR_EXIT_CODE: code } })).status;
   assert.deepEqual([await result('0'), await result('1'), await result('2'), await result('')], [0, 1, 2, 3]);
+});
+
+test('the baseline input: empty uses qa-core-review.baseline.json when it is there, false uses none, a path uses that file', needsBashAndGit, async (t) => {
+  const repo = makeRepo(t);
+  const recorded = spawnSync(process.execPath, [cliPath, 'baseline', 'update', '--baseline', 'kept.json'], { cwd: repo, encoding: 'utf8' });
+  assert.equal(recorded.status, 0, recorded.stderr);
+  const exitWith = async (value) => (await runStep(t, 'Review the tests', { cwd: repo, env: reviewEnv({ QCR_BASELINE: value }) })).output['exit-code'];
+  assert.deepEqual([await exitWith(''), await exitWith('kept.json'), await exitWith('missing.json')], ['1', '0', '2']);
+  fs.copyFileSync(path.join(repo, 'kept.json'), path.join(repo, 'qa-core-review.baseline.json'));
+  assert.deepEqual([await exitWith(''), await exitWith('false')], ['0', '1']);
+  // The comment step posts the report as the review wrote it.
+  assert.match(stepNamed('Comment on the pull request').run, / comment --report \.qa-core\/review\/report\.json --author "\$QCR_COMMENT_AUTHOR" --no-baseline /);
 });
 
 test('the steps of the action when things go wrong: a usage error, no base, and a comment that fails', needsBashAndGit, async (t) => {

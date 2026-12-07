@@ -30,6 +30,8 @@ Three rules hold for every target:
 3. It hands the findings to the CI system in the form that system shows natively: a pull request comment, a test report, or an artifact.
 4. It fails the job when a finding is an error. Change `--fail-on` to `warn`, `info` or `never` if you want another gate.
 
+To turn the gate on in a suite that already has findings, commit a baseline: run `qa-core-review baseline update` and commit `qa-core-review.baseline.json`. Every template then fails only on a new finding, with no change to the CI file, because the tool uses that file by itself. See [config.md](config.md#accepting-findings-that-are-already-there).
+
 The report files are in `.qa-core/review/`: `report.json`, `report.sarif`, `report.md` and `report.junit.xml`.
 
 Node 22.6 or later is needed where the tool runs. The templates use the `node:22` image or the Node setup task of the CI system. The project itself can be in any language.

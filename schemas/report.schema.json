@@ -20,7 +20,11 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["diffBase", "llm"],
-      "properties": { "diffBase": { "type": ["string", "null"] }, "llm": { "enum": ["off", "anthropic", "openai", "claude-code"] } }
+      "properties": {
+        "diffBase": { "type": ["string", "null"] },
+        "llm": { "enum": ["off", "anthropic", "openai", "claude-code"] },
+        "baseline": { "type": "string", "minLength": 1, "description": "The baseline file, as shown to the user. Present only when a baseline was applied: qa-core-review.baseline.json in the root, or --baseline." }
+      }
     },
     "projects": {
       "type": "array",
@@ -77,6 +81,7 @@
         "warnings": { "type": "integer", "minimum": 0 },
         "infos": { "type": "integer", "minimum": 0 },
         "suppressed": { "type": "integer", "minimum": 0 },
+        "baselined": { "type": "integer", "minimum": 0, "description": "Findings accepted from the baseline file. Present when a baseline was applied. errors, warnings and infos do not count them." },
         "byLanguage": {
           "type": "object",
           "description": "Keyed by language id, or by the language hint for files with no static adapter.",
@@ -175,6 +180,7 @@
         "testId": { "type": ["string", "null"], "description": "The id of the test, or null for a finding about the whole file." },
         "confidence": { "enum": ["high", "medium", "low"] },
         "suppressed": { "type": "boolean" },
+        "baselined": { "type": "boolean", "description": "Set on every finding when a baseline was applied: true when the finding is in the baseline file. It then does not change the verdict or the exit code." },
         "docsUrl": { "type": "string", "pattern": "^https://" }
       }
     },
@@ -190,7 +196,7 @@
         "bodyLocation": { "$ref": "#/$defs/Location" },
         "modifiers": { "type": "array", "items": { "$ref": "#/$defs/Modifier" } },
         "assertionCount": { "type": "integer", "minimum": 0 },
-        "verdict": { "enum": ["pass", "review", "fail"], "description": "'fail' with any error, 'review' with any warning, else 'pass'." },
+        "verdict": { "enum": ["pass", "review", "fail"], "description": "'fail' with any error, 'review' with any warning, else 'pass'. Suppressed findings and findings the baseline accepted do not count." },
         "findingIds": { "type": "array", "items": { "type": "string" } }
       }
     },

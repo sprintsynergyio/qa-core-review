@@ -29,7 +29,8 @@ Flags:
                         report, for when no browser opens. The file is removed when the page closes.
   Every flag of "review" that chooses what is reviewed and where the report goes also works here:
   --diff, --staged, --rules, --disable, --language, --framework, --format, --output, --dump-model,
-  --llm, --llm-model, --yes-send-code, --root, --config. See: qa-core-review review --help
+  --llm, --llm-model, --yes-send-code, --baseline, --no-baseline, --root, --config.
+  See: qa-core-review review --help
   --help, -h            Print this help.
 
 The page closes when you click Finish, when you press Ctrl+C here, or after 2 hours with no request.
