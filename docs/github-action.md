@@ -38,7 +38,7 @@ Two lines matter:
 1. Checks Node. When the runner has Node 22.6 or later, nothing is installed. When it has an older Node or none, the action runs `actions/setup-node` with `node-version`.
 2. Runs `npx --yes qa-core-review@<version> review --diff <base> --format json,markdown --output .qa-core/review --fail-on <level>` and keeps the exit code. With `sarif: true` and `junit: true` those formats are added to the list.
 3. Adds `report.md` to the job summary.
-4. Posts the report as one comment on the pull request, or updates the comment it posted before (`qa-core-review comment --report .qa-core/review/report.json`).
+4. Posts the report as one comment on the pull request, or updates the comment it posted before (`qa-core-review comment --report .qa-core/review/report.json --no-baseline`; the report already holds the baseline of step 2).
 5. With `sarif: true`, uploads `report.sarif` to code scanning.
 6. Uploads the folder `.qa-core/review/` as the artifact `qa-core-review-report`.
 7. Ends with the exit code of step 2, so the job fails when a finding is at or above `fail-on`.
@@ -56,6 +56,7 @@ Only the tests whose lines changed in the pull request are reviewed. A focused t
 | `github-token` | `${{ github.token }}` | The token that writes the comment. It needs `pull-requests: write`. It is given to the comment step only. |
 | `comment-author` | `github-actions[bot]` | The account the token comments as. Only a comment by this account is updated. Change it when you pass the token of another account or app. |
 | `sarif` | `false` | Also write `report.sarif` and upload it to code scanning. |
+| `baseline` | empty | The baseline file of accepted findings. Empty means `qa-core-review.baseline.json` in the root of the repo when it is there. `false` uses none (`--no-baseline`). Anything else is passed as `--baseline`. See [config.md](config.md#accepting-findings-that-are-already-there). |
 | `junit` | `false` | Also write `report.junit.xml` into the artifact. |
 | `version` | empty | The npm version of `qa-core-review` to run. Empty means the version of the action you use: `@v0.1.0` runs `qa-core-review@0.1.0`. |
 | `node-version` | `22` | The Node version to set up when the runner has no Node 22.6 or later. |
@@ -112,6 +113,8 @@ GITHUB_TOKEN="$TOKEN" npx qa-core-review comment --report .qa-core/review/report
 
 It reads `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `GITHUB_EVENT_PATH` (the pull request number is in the event file) and `GITHUB_API_URL`. GitHub Actions sets the last three. `--author <login>` names the account whose comment is updated.
 
+When the review used no baseline, `comment` applies `qa-core-review.baseline.json` of the current folder if it exists. `--baseline <file>` applies another file, and `--no-baseline` posts the report as it is.
+
 Exit codes: 0 posted, updated or skipped, 1 GitHub could not be reached or answered with an error other than 403, 2 usage error.
 
 `comment` is the only command that uses the network when LLM mode is off. The token is sent in the `Authorization` header of requests to `GITHUB_API_URL` and nowhere else. It is never printed or written to a file. The address must start with `https://`.
@@ -136,6 +139,8 @@ jobs:
 ```
 
 `security-events: write` is needed for the upload. Code scanning is free for public repos. A private repo needs it enabled for the repo.
+
+A finding accepted by the baseline file is in the SARIF file with an external suppression (`"justification": "baseline"`), so code scanning shows its alert as suppressed and does not close it.
 
 ## Use with qa-core-prcheck
 

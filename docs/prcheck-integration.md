@@ -21,7 +21,7 @@ and puts the output under a "Test quality" heading in its summary. `$BASE` is th
 ## What prcheck can rely on
 
 1. **The Markdown.** The output of `--stdout markdown` starts with the line `<!-- qa-core-review -->` and is at most 60,000 characters. After the marker come a `## Test review` heading, a one-line verdict, a table of the tests that fail or need review, and one collapsed block of findings per row. Text from the reviewed code is escaped, and an `@name` in a test title mentions nobody.
-2. **The report file.** The same run writes `.qa-core/review/report.json`. It follows `schemas/report.schema.json` with `schemaVersion: 2`. `summary.fail`, `summary.review` and `summary.pass` hold the counts if prcheck wants one line in place of the whole table.
+2. **The report file.** The same run writes `.qa-core/review/report.json`. It follows `schemas/report.schema.json` with `schemaVersion: 2`. `summary.fail`, `summary.review` and `summary.pass` hold the counts if prcheck wants one line in place of the whole table. When the repo has a baseline file (`qa-core-review.baseline.json`), a test's `verdict` and these counts leave out the findings it accepts: such a finding has `"baselined": true`, and `summary.baselined` counts them. The Markdown then has one line saying how many findings the baseline accepted.
 3. **The exit code.** With `--fail-on never` the exit code is 0 when the review ran, also when it found problems. 2 is a usage or config error (for example a base ref git does not know) and 3 is an internal error. prcheck should treat 2 and 3 as "no test review this time", print the message from stderr as a warning, and go on.
 4. **No network and no secrets.** The review reads files and runs git. It makes no network call and needs no token.
 
