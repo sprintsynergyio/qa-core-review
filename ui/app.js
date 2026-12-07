@@ -134,6 +134,17 @@ export function rangesFor(item, lineCount, { wholeFileUpTo = 200, around = 5 } =
 }
 
 /** The findings of an item by the shown line they sit under. A finding outside the shown lines goes under `null`. */
+/** Lines of a unified diff to draw: additions, deletions and a little context. */
+export function patchRows(patch) {
+  return String(patch).split('\n').flatMap((line) => {
+    if (line.startsWith('+++') || line.startsWith('---') || line.startsWith('@@')) return [];
+    if (line.startsWith('+')) return [{ kind: 'add', text: line.slice(1) }];
+    if (line.startsWith('-')) return [{ kind: 'del', text: line.slice(1) }];
+    if (line.startsWith(' ')) return [{ kind: 'context', text: line.slice(1) }];
+    return [];
+  });
+}
+
 export function findingsByLine(item, ranges) {
   const byLine = new Map();
   for (const finding of item.findings) {
@@ -280,6 +291,7 @@ function startPage() {
       el('p', { text: finding.message }),
       finding.evidence ? el('p', {}, el('span', { class: 'label', text: 'Evidence: ' }), el('code', { text: finding.evidence })) : null,
       finding.fix ? el('p', {}, el('span', { class: 'label', text: 'Fix: ' }), finding.fix) : null,
+      finding.patch ? el('div', { class: 'patch' }, el('p', { class: 'label', text: 'Patch' }), el('pre', {}, patchRows(finding.patch).map((row) => el('span', { class: `patch-${row.kind}`, text: `${row.kind === 'add' ? '+ ' : row.kind === 'del' ? '- ' : '  '}${row.text}\n` }))), el('button', { type: 'button', text: 'Copy patch', onclick: () => navigator.clipboard?.writeText(finding.patch) })) : null,
       finding.goodExample ? el('details', {}, el('summary', { text: 'Good example' }), el('pre', { text: finding.goodExample })) : null,
       el('div', { class: 'finding-actions' },
         el('button', { type: 'button', disabled: state.finished, 'aria-pressed': String(saved.dismissed), text: saved.dismissed ? 'Dismissed: not a problem here' : 'Dismiss: not a problem here', onclick: async () => {

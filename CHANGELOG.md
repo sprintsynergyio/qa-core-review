@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The local review page shows a patch when a rule can name the edit: QCR-F001 removes `.only`, `fit` or `fdescribe`, QCR-W001 removes a line that is only a fixed sleep, and QCR-A003 adds `await` before an unawaited `expect(`. The patch is also in the feedback prompt. The tool does not change the file.
+
 ## 0.1.0 (date set when tagged)
 
 The first release. qa-core-review reads test files without running them and flags tests that stay green while checking nothing: no assertion, a check that cannot fail, a hard wait, a swallowed failure, a focused or skipped test, a brittle selector, a mock of the code under test, missing cleanup and copied tests.
