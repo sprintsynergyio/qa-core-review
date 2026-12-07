@@ -1,7 +1,3 @@
 *** Test Cases ***
 Hides the failure 3
-    TRY    # expect: QCR-E001
-        Should Be Equal    ${total}    30
-    EXCEPT
-        Log    ignored 3
-    END
+    Run Keyword And Return Status    Should Be Equal    ${total}    30    # expect: QCR-E001

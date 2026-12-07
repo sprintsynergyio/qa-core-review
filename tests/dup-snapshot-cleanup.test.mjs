@@ -190,13 +190,13 @@ test('creates', async ({ request }) => { const created = await request.post('/or
 test('QCR-C001: every case has a bad fixture, and every bad fixture has a fixed twin of the same name', async () => {
   const seen = new Set();
   // The Python and Java folders have the same check in tests/adapters/python-rules.test.mjs and java-rules.test.mjs.
-  const folders = ruleFixtureFolders().filter((entry) => entry.ruleId === 'QCR-C001' && !/^(python|java|robot)-/.test(entry.name));
-  assert.deepEqual(folders.map((entry) => entry.name), ['javascript-mocha', 'typescript-jest', 'typescript-playwright', 'typescript-vitest']);
+  const folders = ruleFixtureFolders().filter((entry) => entry.ruleId === 'QCR-C001' && !/^(python|java)-/.test(entry.name));
+  assert.deepEqual(folders.map((entry) => entry.name), ['javascript-mocha', 'robot-robot', 'typescript-jest', 'typescript-playwright', 'typescript-vitest']);
   for (const { name, dir } of folders) {
     const { bad, good, report } = await runRuleFixtures(dir);
     assert.deepEqual(good.map((entry) => entry.file.replace('good/', '')), bad.map((entry) => entry.file.replace('bad/', '')), `${name}: one good twin per bad file`);
     assert.ok(bad.every((entry) => entry.expected.length > 0) && good.every((entry) => entry.actual.length === 0), name);
-    for (const finding of report.findings) seen.add(Object.keys(FIX_TEXT).find((key) => key.startsWith('QCR-C001/') && FIX_TEXT[key].fix === finding.fix));
+    for (const finding of report.findings) seen.add(Object.keys(FIX_TEXT).find((key) => key.startsWith('QCR-C001/') && [FIX_TEXT[key].fix, ...Object.values(FIX_TEXT[key].fixes ?? {})].includes(finding.fix)));
   }
   assert.deepEqual([...seen].sort(), Object.keys(FIX_TEXT).filter((key) => key.startsWith('QCR-C001/')).sort());
 });

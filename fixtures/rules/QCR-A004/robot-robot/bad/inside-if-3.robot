@@ -1,5 +1,7 @@
 *** Test Cases ***
-Tax is inside a condition 3
-    IF    ${tax} > 3
-        Should Be Equal    ${tax}    3.40    # expect: QCR-A004
+Every price looks like money 3
+    @{prices}=    Get WebElements    css=.inventory_item_price
+    FOR    ${price}    IN    @{prices}
+        ${text}=    Get Text    ${price}
+        Should Match Regexp    ${text}    ^\\$\\d+\\.\\d{2}$    # expect: QCR-A004
     END

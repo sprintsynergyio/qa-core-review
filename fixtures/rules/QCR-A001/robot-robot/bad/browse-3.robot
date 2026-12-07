@@ -1,3 +1,4 @@
 *** Test Cases ***
-User opens the shop 3    # expect: QCR-A001
-    Go To    https://www.saucedemo.com/cart.html
+Orders are listed 3    # expect: QCR-A001
+    ${response}=    GET On Session    shop    /orders    expected_status=any
+    Log    ${response.text}

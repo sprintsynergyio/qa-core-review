@@ -1,7 +1,3 @@
 *** Test Cases ***
 Hides the failure 2
-    TRY    # expect: QCR-E001
-        Should Be Equal    ${total}    20
-    EXCEPT
-        Log    ignored 2
-    END
+    Run Keyword And Ignore Error    Should Be Equal    ${total}    20    # expect: QCR-E001

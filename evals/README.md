@@ -11,6 +11,7 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | TypeScript and JavaScript | 35 | Playwright 10, Cypress 5, Jest 6, Vitest 6, Mocha 4, WebdriverIO 4 |
 | Python | 22 | pytest 8, unittest 4, Playwright for Python 5, Selenium 5 |
 | Java | 23 | JUnit 5 6, JUnit 4 3, TestNG 4, Selenium 5, REST Assured 5 |
+| Robot Framework | 49 | SeleniumLibrary, Browser library and RequestsLibrary suites, with shared `.resource` files |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 
 The files are written for the eval. None is a copy of a rule fixture, and a test checks that. They mix tests that check nothing with tests that are fine, so about half of the tests in each language carry no label. Many of those look like a problem and are not one: a wait for a condition, a `fail(...)` after a call that must throw, a mock of something the code under test depends on, a check of one exact call on a mock.

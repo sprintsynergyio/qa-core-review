@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Standalone binary: built without the V8 code cache. The 0.1.0 binaries printed "Warning: Code cache data rejected." on every run on a machine other than the one that built them, also as the first line of the Claude Code hook output. Without the cache the warning is gone and startup is no slower. The binary smoke test now fails when `--version` writes anything on stderr.
-- Robot Framework (`.robot` and `.resource`) is a static adapter. It reads test cases, `Should` keywords, `Sleep`, locators, `TRY`/`EXCEPT`, `[Tags]    robot:skip`, user keywords and `Open Browser` without `Close Browser`. Files are no longer listed under the generic adapter.
+- Robot Framework (`.robot`) is a static adapter, with SeleniumLibrary, Browser library and RequestsLibrary checks. It reads `...` continuation rows, every section header form Robot accepts, `Should` keywords in any spelling (library prefix, BDD prefix, underscores), Browser assertion operators, `expected_status`, `Run Keyword` and its variants, user keywords through any number of layers and nested `Resource` imports (`${CURDIR}` included), embedded arguments, `Test Template` and `[Template]`, inline `IF` and nested blocks, `Run Keyword And Ignore Error` and `Run Keyword And Return Status` as swallowed failures, `robot:skip` in `[Tags]`, `Test Tags` and `Force Tags`, and teardowns that close the browser through a user keyword. `.resource` files are read for keywords and are not test files. Files are no longer listed under the generic adapter.
 
 ## 0.1.0 (date set when tagged)
 

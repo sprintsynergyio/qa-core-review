@@ -1,3 +1,6 @@
+*** Settings ***
+Library    Browser
+
 *** Test Cases ***
 Finished check 3
-    Should Be Equal    ${total}    43
+    Get Element Count    css=.inventory_item    ==    43
