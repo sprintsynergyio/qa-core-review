@@ -1,7 +1,7 @@
 {
-  "path": "tests/CartTests.cs",
+  "path": "tests/CartTest.groovy",
   "language": "generic",
-  "languageHint": "csharp",
+  "languageHint": "groovy",
   "adapter": "generic",
   "tier": 3,
   "runner": "unknown",
@@ -17,21 +17,21 @@
   "suites": [],
   "tests": [
     {
-      "id": "18138c886f5d",
-      "title": "public void AddsAnItem()",
-      "fullTitle": "public void AddsAnItem()",
+      "id": "0b526b73f2c0",
+      "title": "void addsAnItem()",
+      "fullTitle": "void addsAnItem()",
       "suitePath": [],
       "span": {
         "startLine": 7,
-        "startColumn": 9,
+        "startColumn": 5,
         "endLine": 13,
-        "endColumn": 10
+        "endColumn": 6
       },
       "bodySpan": {
         "startLine": 10,
-        "startColumn": 13,
+        "startColumn": 9,
         "endLine": 13,
-        "endColumn": 10
+        "endColumn": 6
       },
       "kind": "test",
       "modifiers": [],
@@ -41,11 +41,11 @@
         {
           "span": {
             "startLine": 12,
-            "startColumn": 13,
+            "startColumn": 9,
             "endLine": 12,
-            "endColumn": 52
+            "endColumn": 31
           },
-          "text": "Assert.That(cart.Count, Is.EqualTo(1));",
+          "text": "assert cart.count == 1",
           "kind": "other",
           "library": "unknown",
           "actual": null,
@@ -76,21 +76,21 @@
       "bodyHash": null
     },
     {
-      "id": "2728210d18e0",
-      "title": "public void SyncsWithTheServer()",
-      "fullTitle": "public void SyncsWithTheServer()",
+      "id": "0404b288d0fc",
+      "title": "void syncsWithTheServer()",
+      "fullTitle": "void syncsWithTheServer()",
       "suitePath": [],
       "span": {
         "startLine": 15,
-        "startColumn": 9,
+        "startColumn": 5,
         "endLine": 22,
-        "endColumn": 10
+        "endColumn": 6
       },
       "bodySpan": {
         "startLine": 19,
-        "startColumn": 13,
+        "startColumn": 9,
         "endLine": 22,
-        "endColumn": 10
+        "endColumn": 6
       },
       "kind": "test",
       "modifiers": [
@@ -106,11 +106,11 @@
         {
           "span": {
             "startLine": 21,
-            "startColumn": 13,
+            "startColumn": 9,
             "endLine": 21,
-            "endColumn": 47
+            "endColumn": 27
           },
-          "text": "Assert.That(cart.Sync(), Is.True);",
+          "text": "assert cart.sync()",
           "kind": "other",
           "library": "unknown",
           "actual": null,
@@ -134,11 +134,11 @@
         {
           "span": {
             "startLine": 20,
-            "startColumn": 13,
+            "startColumn": 9,
             "endLine": 20,
-            "endColumn": 32
+            "endColumn": 27
           },
-          "text": "Thread.Sleep(2000);",
+          "text": "Thread.sleep(2000)",
           "kind": "fixed-sleep",
           "ms": null
         }
@@ -153,21 +153,21 @@
       "bodyHash": null
     },
     {
-      "id": "e2be9b5d7a36",
-      "title": "public void TotalsTheCart(int quantity)",
-      "fullTitle": "public void TotalsTheCart(int quantity)",
+      "id": "74cbd20a2d29",
+      "title": "void totalsTheCart(int quantity)",
+      "fullTitle": "void totalsTheCart(int quantity)",
       "suitePath": [],
       "span": {
         "startLine": 24,
-        "startColumn": 9,
+        "startColumn": 5,
         "endLine": 30,
-        "endColumn": 10
+        "endColumn": 6
       },
       "bodySpan": {
         "startLine": 28,
-        "startColumn": 13,
+        "startColumn": 9,
         "endLine": 30,
-        "endColumn": 10
+        "endColumn": 6
       },
       "kind": "test",
       "modifiers": [],

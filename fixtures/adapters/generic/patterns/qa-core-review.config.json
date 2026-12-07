@@ -63,14 +63,14 @@
       }
     },
     {
-      "glob": "**/*Tests.cs",
-      "language": "csharp",
-      "framework": "nunit",
+      "glob": "**/*Test.groovy",
+      "language": "groovy",
+      "framework": "junit5",
       "patterns": {
-        "testPattern": "^\\s*\\[Test(?:Case)?\\b",
-        "assertionPattern": "\\bAssert\\.",
-        "sleepPattern": "Thread\\.Sleep\\(|Task\\.Delay\\(",
-        "skipPattern": "\\[Ignore\\b"
+        "testPattern": "^\\s*@(?:Test|ParameterizedTest|ValueSource)\\b",
+        "assertionPattern": "\\bassert\\b",
+        "sleepPattern": "Thread\\.sleep\\(",
+        "skipPattern": "@Disabled\\b"
       }
     },
     {

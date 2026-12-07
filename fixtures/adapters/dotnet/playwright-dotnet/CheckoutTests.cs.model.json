@@ -1,0 +1,1525 @@
+{
+  "path": "CheckoutTests.cs",
+  "language": "csharp",
+  "languageHint": null,
+  "adapter": "dotnet",
+  "tier": 2,
+  "runner": "nunit",
+  "libraries": [
+    "playwright-dotnet"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "CheckoutTests",
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 117,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 5,
+            "endLine": 21,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [
+            {
+              "span": {
+                "startLine": 20,
+                "startColumn": 15,
+                "endLine": 20,
+                "endColumn": 56
+              },
+              "text": "Page.WaitForURLAsync(\"**/inventory.html\")",
+              "kind": "condition",
+              "ms": null
+            }
+          ],
+          "selectors": [
+            {
+              "span": {
+                "startLine": 17,
+                "startColumn": 15,
+                "endLine": 17,
+                "endColumn": 60
+              },
+              "text": "Page.FillAsync(\"#user-name\", \"standard_user\")",
+              "api": "FillAsync",
+              "strategy": "id",
+              "value": "#user-name"
+            },
+            {
+              "span": {
+                "startLine": 18,
+                "startColumn": 15,
+                "endLine": 18,
+                "endColumn": 58
+              },
+              "text": "Page.FillAsync(\"#password\", \"secret_sauce\")",
+              "api": "FillAsync",
+              "strategy": "id",
+              "value": "#password"
+            },
+            {
+              "span": {
+                "startLine": 19,
+                "startColumn": 15,
+                "endLine": 19,
+                "endColumn": 47
+              },
+              "text": "Page.ClickAsync(\"#login-button\")",
+              "api": "ClickAsync",
+              "strategy": "id",
+              "value": "#login-button"
+            }
+          ],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 63
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [
+            "var:_api"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "2554d62d751f",
+        "07242a33629f",
+        "8e140be6be63",
+        "7316fbf251db",
+        "262aa7b16133",
+        "2250df8b3487",
+        "ef1fb88dd0ca"
+      ],
+      "suites": []
+    },
+    {
+      "title": "BrowserSession",
+      "span": {
+        "startLine": 119,
+        "startColumn": 1,
+        "endLine": 129,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 5,
+            "endLine": 128,
+            "endColumn": 6
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [
+            "var:_browser"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "2554d62d751f",
+      "title": "AddsToCart",
+      "fullTitle": "CheckoutTests > AddsToCart",
+      "suitePath": [
+        "CheckoutTests"
+      ],
+      "span": {
+        "startLine": 28,
+        "startColumn": 5,
+        "endLine": 38,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 30,
+        "startColumn": 5,
+        "endLine": 38,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 15,
+            "endLine": 32,
+            "endColumn": 36
+          },
+          "text": "ExpectBadgeAsync(\"1\")",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "ExpectBadgeAsync"
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 15,
+            "endLine": 33,
+            "endColumn": 81
+          },
+          "text": "Expect(Page.GetByTestId(\"shopping-cart-badge\")).ToBeVisibleAsync()",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "Page.GetByTestId(\"shopping-cart-badge\")",
+            "normalized": "Page.GetByTestId(\"shopping-cart-badge\")",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "ToBeVisibleAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 15,
+            "endLine": 34,
+            "endColumn": 69
+          },
+          "text": "Expect(Page.GetByText(\"Remove\")).Not.ToBeHiddenAsync()",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "Page.GetByText(\"Remove\")",
+            "normalized": "Page.GetByText(\"Remove\")",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "ToBeHiddenAsync",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 15,
+            "endLine": 35,
+            "endColumn": 97
+          },
+          "text": "Assertions.Expect(Page).ToHaveURLAsync(\"https://www.saucedemo.com/inventory.html\")",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "Page",
+            "normalized": "Page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "ToHaveURLAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 9,
+            "endLine": 36,
+            "endColumn": 59
+          },
+          "text": "Expect(Page.GetByLabel(\"Cart\")).ToBeEnabledAsync()",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "Page.GetByLabel(\"Cart\")",
+            "normalized": "Page.GetByLabel(\"Cart\")",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "ToBeEnabledAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "no",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 9,
+            "endLine": 37,
+            "endColumn": 38
+          },
+          "text": "Expect(Page.Locator(\".cart\"))",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "Page.Locator(\".cart\")",
+            "normalized": "Page.Locator(\".cart\")",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 31,
+            "startColumn": 15,
+            "endLine": 31,
+            "endColumn": 78
+          },
+          "text": "Page.GetByRole(AriaRole.Button, new() { Name = \"Add to cart\" })",
+          "api": "GetByRole",
+          "strategy": "role",
+          "value": null,
+          "positional": {
+            "kind": "first",
+            "index": null,
+            "baseStrategy": "role"
+          }
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 22,
+            "endLine": 33,
+            "endColumn": 61
+          },
+          "text": "Page.GetByTestId(\"shopping-cart-badge\")",
+          "api": "GetByTestId",
+          "strategy": "test-id",
+          "value": "shopping-cart-badge"
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 22,
+            "endLine": 34,
+            "endColumn": 46
+          },
+          "text": "Page.GetByText(\"Remove\")",
+          "api": "GetByText",
+          "strategy": "text",
+          "value": "Remove"
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 16,
+            "endLine": 36,
+            "endColumn": 39
+          },
+          "text": "Page.GetByLabel(\"Cart\")",
+          "api": "GetByLabel",
+          "strategy": "label",
+          "value": "Cart"
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 16,
+            "endLine": 37,
+            "endColumn": 37
+          },
+          "text": "Page.Locator(\".cart\")",
+          "api": "Locator",
+          "strategy": "class",
+          "value": ".cart"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 31,
+            "startColumn": 15,
+            "endLine": 31,
+            "endColumn": 97
+          },
+          "text": "Page.GetByRole(AriaRole.Button, new() { Name = \"Add to cart\" }).First.ClickAsync()",
+          "kind": "action"
+        }
+      ],
+      "statementCount": 7,
+      "bodyHash": "c301aa89ccdd8f39a59ba8daee10d12a82d67c90"
+    },
+    {
+      "id": "07242a33629f",
+      "title": "ChecksOutWithPageActions",
+      "fullTitle": "CheckoutTests > ChecksOutWithPageActions",
+      "suitePath": [
+        "CheckoutTests"
+      ],
+      "span": {
+        "startLine": 40,
+        "startColumn": 5,
+        "endLine": 54,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 42,
+        "startColumn": 5,
+        "endLine": 54,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 9,
+            "endLine": 52,
+            "endColumn": 38
+          },
+          "text": "Assert.That(visible, Is.True)",
+          "kind": "truthiness",
+          "library": "nunit",
+          "actual": {
+            "text": "visible",
+            "normalized": "visible",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "Page.IsVisibleAsync(\".title\")"
+          },
+          "expected": null,
+          "matcher": "True",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 9,
+            "endLine": 53,
+            "endColumn": 39
+          },
+          "text": "Assert.That(text, Is.Not.Null)",
+          "kind": "nullness",
+          "library": "nunit",
+          "actual": {
+            "text": "text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "Page.TextContentAsync(\"#root > div > div:nth-child(2) > div > span\")"
+          },
+          "expected": null,
+          "matcher": "Null",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 15,
+            "endLine": 50,
+            "endColumn": 59
+          },
+          "text": "Page.WaitForSelectorAsync(\".inventory_list\")",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 15,
+            "endLine": 51,
+            "endColumn": 45
+          },
+          "text": "Page.WaitForTimeoutAsync(1500)",
+          "kind": "fixed-sleep",
+          "ms": 1500
+        }
+      ],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 15,
+            "endLine": 44,
+            "endColumn": 41
+          },
+          "text": "frame.CheckAsync(\"#terms\")",
+          "api": "CheckAsync",
+          "strategy": "id",
+          "value": "#terms"
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 15,
+            "endLine": 45,
+            "endColumn": 39
+          },
+          "text": "Page.HoverAsync(\".cart\")",
+          "api": "HoverAsync",
+          "strategy": "class",
+          "value": ".cart"
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 15,
+            "endLine": 46,
+            "endColumn": 55
+          },
+          "text": "Page.PressAsync(\"#postal-code\", \"Enter\")",
+          "api": "PressAsync",
+          "strategy": "id",
+          "value": "#postal-code"
+        },
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 15,
+            "endLine": 47,
+            "endColumn": 85
+          },
+          "text": "Page.SelectOptionAsync(\"[data-test='product-sort-container']\", \"lohi\")",
+          "api": "SelectOptionAsync",
+          "strategy": "test-id",
+          "value": "[data-test='product-sort-container']"
+        },
+        {
+          "span": {
+            "startLine": 48,
+            "startColumn": 26,
+            "endLine": 48,
+            "endColumn": 94
+          },
+          "text": "Page.TextContentAsync(\"#root > div > div:nth-child(2) > div > span\")",
+          "api": "TextContentAsync",
+          "strategy": "css",
+          "value": "#root > div > div:nth-child(2) > div > span"
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 29,
+            "endLine": 49,
+            "endColumn": 58
+          },
+          "text": "Page.IsVisibleAsync(\".title\")",
+          "api": "IsVisibleAsync",
+          "strategy": "class",
+          "value": ".title"
+        },
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 15,
+            "endLine": 50,
+            "endColumn": 59
+          },
+          "text": "Page.WaitForSelectorAsync(\".inventory_list\")",
+          "api": "WaitForSelectorAsync",
+          "strategy": "class",
+          "value": ".inventory_list"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 11,
+      "bodyHash": "8923c2ae39aee7ab6370ba57933d211017d8c56f"
+    },
+    {
+      "id": "8e140be6be63",
+      "title": "FindsByEveryLocator",
+      "fullTitle": "CheckoutTests > FindsByEveryLocator",
+      "suitePath": [
+        "CheckoutTests"
+      ],
+      "span": {
+        "startLine": 56,
+        "startColumn": 5,
+        "endLine": 70,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 58,
+        "startColumn": 5,
+        "endLine": 70,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 9,
+            "endLine": 68,
+            "endColumn": 46
+          },
+          "text": "Assert.That(count, Is.GreaterThan(0))",
+          "kind": "comparison",
+          "library": "nunit",
+          "actual": {
+            "text": "count",
+            "normalized": "count",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false,
+            "assignedFrom": "items.CountAsync()"
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "GreaterThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 9,
+            "endLine": 69,
+            "endColumn": 40
+          },
+          "text": "Assert.That(items, Is.Not.Null)",
+          "kind": "nullness",
+          "library": "nunit",
+          "actual": {
+            "text": "items",
+            "normalized": "items",
+            "kind": "identifier",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "Page.Locator(\".inventory_item\")"
+          },
+          "expected": null,
+          "matcher": "Null",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 26,
+            "endLine": 59,
+            "endColumn": 57
+          },
+          "text": "Page.Locator(\".inventory_item\")",
+          "api": "Locator",
+          "strategy": "class",
+          "value": ".inventory_item",
+          "positional": {
+            "kind": "nth",
+            "index": 2,
+            "baseStrategy": "class"
+          }
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 15,
+            "endLine": 60,
+            "endColumn": 48
+          },
+          "text": "Page.GetByPlaceholder(\"Username\")",
+          "api": "GetByPlaceholder",
+          "strategy": "other",
+          "value": "Username"
+        },
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 15,
+            "endLine": 61,
+            "endColumn": 55
+          },
+          "text": "Page.GetByAltText(\"Sauce Labs Backpack\")",
+          "api": "GetByAltText",
+          "strategy": "other",
+          "value": "Sauce Labs Backpack"
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 15,
+            "endLine": 62,
+            "endColumn": 43
+          },
+          "text": "Page.GetByTitle(\"Open Menu\")",
+          "api": "GetByTitle",
+          "strategy": "other",
+          "value": "Open Menu"
+        },
+        {
+          "span": {
+            "startLine": 63,
+            "startColumn": 15,
+            "endLine": 63,
+            "endColumn": 44
+          },
+          "text": "Page.FrameLocator(\"#payment\")",
+          "api": "FrameLocator",
+          "strategy": "id",
+          "value": "#payment"
+        },
+        {
+          "span": {
+            "startLine": 63,
+            "startColumn": 15,
+            "endLine": 63,
+            "endColumn": 61
+          },
+          "text": "Page.FrameLocator(\"#payment\").Locator(\"input\")",
+          "api": "Locator",
+          "strategy": "css",
+          "value": "input"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 15,
+            "endLine": 60,
+            "endColumn": 75
+          },
+          "text": "Page.GetByPlaceholder(\"Username\").FillAsync(\"standard_user\")",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 15,
+            "endLine": 61,
+            "endColumn": 68
+          },
+          "text": "Page.GetByAltText(\"Sauce Labs Backpack\").ClickAsync()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 15,
+            "endLine": 62,
+            "endColumn": 56
+          },
+          "text": "Page.GetByTitle(\"Open Menu\").ClickAsync()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 63,
+            "startColumn": 15,
+            "endLine": 63,
+            "endColumn": 79
+          },
+          "text": "Page.FrameLocator(\"#payment\").Locator(\"input\").FillAsync(\"4111\")",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 64,
+            "startColumn": 15,
+            "endLine": 64,
+            "endColumn": 40
+          },
+          "text": "items.Nth(2).ClickAsync()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 65,
+            "startColumn": 15,
+            "endLine": 65,
+            "endColumn": 38
+          },
+          "text": "items.Last.ClickAsync()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 15,
+            "endLine": 66,
+            "endColumn": 72
+          },
+          "text": "items.Filter(new() { HasText = \"Backpack\" }).ClickAsync()",
+          "kind": "action"
+        }
+      ],
+      "statementCount": 11,
+      "bodyHash": "e2582c4bfec252c3b6d2bc7d72d6af361b3c9b2d"
+    },
+    {
+      "id": "7316fbf251db",
+      "title": "FakesTheNetwork",
+      "fullTitle": "CheckoutTests > FakesTheNetwork",
+      "suitePath": [
+        "CheckoutTests"
+      ],
+      "span": {
+        "startLine": 72,
+        "startColumn": 5,
+        "endLine": 80,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 74,
+        "startColumn": 5,
+        "endLine": 80,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 79,
+            "startColumn": 15,
+            "endLine": 79,
+            "endColumn": 73
+          },
+          "text": "Expect(Page.Locator(\".title\")).ToHaveTextAsync(\"Products\")",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "Page.Locator(\".title\")",
+            "normalized": "Page.Locator(\".title\")",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "ToHaveTextAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 79,
+            "startColumn": 22,
+            "endLine": 79,
+            "endColumn": 44
+          },
+          "text": "Page.Locator(\".title\")",
+          "api": "Locator",
+          "strategy": "class",
+          "value": ".title"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 15,
+            "endLine": 75,
+            "endColumn": 104
+          },
+          "text": "Page.RouteAsync(\"**/*\", route => route.FulfillAsync(new() { Status = 200, Body = \"{}\" }))",
+          "kind": "network",
+          "target": "**/*",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 15,
+            "endLine": 76,
+            "endColumn": 71
+          },
+          "text": "Context.RouteAsync(\"**\", route => route.ContinueAsync())",
+          "kind": "network",
+          "target": "**",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 15,
+            "endLine": 77,
+            "endColumn": 64
+          },
+          "text": "Page.RouteAsync(\"*\", route => route.AbortAsync())",
+          "kind": "network",
+          "target": "*",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 5,
+      "bodyHash": "bbc17b47c0312d9e5066bc8781c19d2b0b3134bf"
+    },
+    {
+      "id": "262aa7b16133",
+      "title": "OpensItsOwnBrowser",
+      "fullTitle": "CheckoutTests > OpensItsOwnBrowser",
+      "suitePath": [
+        "CheckoutTests"
+      ],
+      "span": {
+        "startLine": 82,
+        "startColumn": 5,
+        "endLine": 94,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 84,
+        "startColumn": 5,
+        "endLine": 94,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 92,
+            "startColumn": 15,
+            "endLine": 92,
+            "endColumn": 57
+          },
+          "text": "Expect(page).ToHaveTitleAsync(\"Swag Labs\")",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "context.NewPageAsync()"
+          },
+          "expected": null,
+          "matcher": "ToHaveTitleAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 93,
+            "startColumn": 15,
+            "endLine": 93,
+            "endColumn": 64
+          },
+          "text": "Expect(spare.Locator(\"body\")).ToBeAttachedAsync()",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "spare.Locator(\"body\")",
+            "normalized": "spare.Locator(\"body\")",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "Browser.NewPageAsync()"
+          },
+          "expected": null,
+          "matcher": "ToBeAttachedAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 93,
+            "startColumn": 22,
+            "endLine": 93,
+            "endColumn": 43
+          },
+          "text": "spare.Locator(\"body\")",
+          "api": "Locator",
+          "strategy": "css",
+          "value": "body"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [
+        {
+          "span": {
+            "startLine": 85,
+            "startColumn": 41,
+            "endLine": 85,
+            "endColumn": 74
+          },
+          "text": "Playwright.Chromium.LaunchAsync()",
+          "kind": "browser",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 27,
+            "endLine": 88,
+            "endColumn": 49
+          },
+          "text": "Context.NewPageAsync()",
+          "kind": "page",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": true
+        },
+        {
+          "span": {
+            "startLine": 89,
+            "startColumn": 29,
+            "endLine": 89,
+            "endColumn": 51
+          },
+          "text": "Browser.NewPageAsync()",
+          "kind": "page",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 91,
+            "startColumn": 15,
+            "endLine": 91,
+            "endColumn": 58
+          },
+          "text": "page.GotoAsync(\"https://www.saucedemo.com\")",
+          "kind": "navigate"
+        }
+      ],
+      "statementCount": 9,
+      "bodyHash": "8aa79c61d264fa8da417e4b45283b4453a5c019e"
+    },
+    {
+      "id": "2250df8b3487",
+      "title": "CallsTheApi",
+      "fullTitle": "CheckoutTests > CallsTheApi",
+      "suitePath": [
+        "CheckoutTests"
+      ],
+      "span": {
+        "startLine": 96,
+        "startColumn": 5,
+        "endLine": 103,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 98,
+        "startColumn": 5,
+        "endLine": 103,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 100,
+            "startColumn": 15,
+            "endLine": 100,
+            "endColumn": 45
+          },
+          "text": "Expect(response).ToBeOKAsync()",
+          "kind": "status",
+          "library": "playwright",
+          "actual": {
+            "text": "response",
+            "normalized": "response",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "_api.PostAsync(\"/orders\",new(){DataObject=new{sku=\"backpack\"}})"
+          },
+          "expected": null,
+          "matcher": "ToBeOKAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": []
+        },
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 9,
+            "endLine": 101,
+            "endColumn": 54
+          },
+          "text": "Assert.That(response.Status, Is.EqualTo(201))",
+          "kind": "status",
+          "library": "nunit",
+          "actual": {
+            "text": "response.Status",
+            "normalized": "response.Status",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "_api.PostAsync(\"/orders\",new(){DataObject=new{sku=\"backpack\"}})"
+          },
+          "expected": {
+            "text": "201",
+            "normalized": "201",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "201"
+            }
+          },
+          "matcher": "EqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            201
+          ]
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 30,
+            "endLine": 99,
+            "endColumn": 104
+          },
+          "text": "_api.PostAsync(\"/orders\", new() { DataObject = new { sku = \"backpack\" } })",
+          "op": "create",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 15,
+            "endLine": 102,
+            "endColumn": 44
+          },
+          "text": "_api.DeleteAsync(\"/orders/1\")",
+          "op": "delete",
+          "via": "http"
+        }
+      ],
+      "steps": [
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 30,
+            "endLine": 99,
+            "endColumn": 104
+          },
+          "text": "_api.PostAsync(\"/orders\", new() { DataObject = new { sku = \"backpack\" } })",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 15,
+            "endLine": 102,
+            "endColumn": 44
+          },
+          "text": "_api.DeleteAsync(\"/orders/1\")",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "91485d3edd6813bc03eabf1aebef26083c259e19"
+    },
+    {
+      "id": "ef1fb88dd0ca",
+      "title": "ShowsTheError",
+      "fullTitle": "CheckoutTests > ShowsTheError",
+      "suitePath": [
+        "CheckoutTests"
+      ],
+      "span": {
+        "startLine": 105,
+        "startColumn": 5,
+        "endLine": 116,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 107,
+        "startColumn": 5,
+        "endLine": 116,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 19,
+            "endLine": 110,
+            "endColumn": 97
+          },
+          "text": "Expect(Page.Locator(\"[data-test='error']\")).ToContainTextAsync(\"Epic sadface\")",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "Page.Locator(\"[data-test='error']\")",
+            "normalized": "Page.Locator(\"[data-test='error']\")",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "ToContainTextAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 26,
+            "endLine": 110,
+            "endColumn": 61
+          },
+          "text": "Page.Locator(\"[data-test='error']\")",
+          "api": "Locator",
+          "strategy": "test-id",
+          "value": "[data-test='error']"
+        }
+      ],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 108,
+            "startColumn": 9,
+            "endLine": 115,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "PlaywrightException"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "f926c8d5c625ce6f631912625510718a17f7a483"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [
+    {
+      "span": {
+        "startLine": 15,
+        "startColumn": 22,
+        "endLine": 15,
+        "endColumn": 107
+      },
+      "text": "Playwright.APIRequest.NewContextAsync(new() { BaseURL = \"https://api.example.test\" })",
+      "kind": "api-context",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    }
+  ],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 28
+      },
+      "source": "Microsoft.Playwright",
+      "names": [
+        "*"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 34
+      },
+      "source": "Microsoft.Playwright.NUnit",
+      "names": [
+        "*"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 23
+      },
+      "source": "NUnit.Framework",
+      "names": [
+        "*"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": {
+    "module": "Checkout",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

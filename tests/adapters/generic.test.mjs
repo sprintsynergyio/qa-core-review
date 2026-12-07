@@ -58,7 +58,7 @@ test('the generic adapter is registered last, for Tier 3, with what line pattern
 
 test('listed: every fixture matches its golden model and the schema, and is left to the LLM review', async () => {
   const results = await modelsOf(LISTED);
-  assert.equal(results.length, 27);
+  assert.equal(results.length, 26);
   for (const { file, model } of results) {
     assert.deepEqual(schemaErrors('model.schema.json', model), [], file);
     expectGolden(model, path.join(LISTED, `${file}.model.json`));
@@ -97,7 +97,7 @@ test('patterns: every fixture matches its golden model and the schema, and every
   // The capabilities of a file are those of the patterns its entry gives.
   const capabilities = Object.fromEntries(results.map(({ file, model }) => [path.basename(file), model.capabilities.join(' ')]));
   assert.deepEqual(capabilities, {
-    'CartSpec.scala': 'tests modifiers assertions waits', 'HelpersSpec.scala': 'tests modifiers assertions waits', 'CartTests.cs': 'tests modifiers assertions waits',
+    'CartSpec.scala': 'tests modifiers assertions waits', 'HelpersSpec.scala': 'tests modifiers assertions waits', 'CartTest.groovy': 'tests modifiers assertions waits',
     'CartTests.swift': 'tests assertions', 'CheckoutSpec.swift': 'tests modifiers assertions', 'cart.bats': 'tests assertions waits', 'cart_test.clj': 'tests assertions',
     'cart_test.exs': 'tests modifiers assertions waits', 'cart_test.rs': 'tests modifiers assertions waits', 'cart_test.zig': 'tests assertions',
   });
@@ -116,8 +116,8 @@ test('patterns: where a test starts and ends, with braces and with indents', asy
     '32-37 async fn pays_the_order() [skip] asserts:36 waits:', '39-40 fn rejects_a_negative_quantity() [] asserts:40 waits:',
   ]);
   // The brace is on a line of its own. A marker above the test is part of it, and two test markers above one method are one test.
-  assert.deepEqual(summary(await model('CartTests.cs')), [
-    '7-13 public void AddsAnItem() [] asserts:12 waits:', '15-22 public void SyncsWithTheServer() [skip] asserts:21 waits:20', '24-30 public void TotalsTheCart(int quantity) [] asserts: waits:',
+  assert.deepEqual(summary(await model('CartTest.groovy')), [
+    '7-13 void addsAnItem() [] asserts:12 waits:', '15-22 void syncsWithTheServer() [skip] asserts:21 waits:20', '24-30 void totalsTheCart(int quantity) [] asserts: waits:',
   ]);
   // Indents: the test is the deeper lines and the line that closes them. A helper below the last test is not part of it.
   assert.deepEqual(summary(await model('cart_test.exs')), [
