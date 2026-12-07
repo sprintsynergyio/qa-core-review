@@ -10,7 +10,6 @@
     "csharp/mstest/PaymentApiTests.cs": [{ "rule": "QCR-C001", "line": 43 }, { "rule": "QCR-W001", "line": 45 }, { "rule": "QCR-A001", "line": 51 }],
     "csharp/mstest/RecommendationEngineTests.cs": [{ "rule": "QCR-M001", "line": 35 }, { "rule": "QCR-M001", "line": 38 }],
     "csharp/mstest/WishlistServiceTests.cs": [{ "rule": "QCR-E001", "line": 53 }, { "rule": "QCR-A003", "line": 88 }],
-    "csharp/nunit/BaseUiTest.cs": [],
     "csharp/nunit/CartTests.cs": [{ "rule": "QCR-A001", "line": 42 }, { "rule": "QCR-A003", "line": 64 }, { "rule": "QCR-A002", "line": 89 }],
     "csharp/nunit/CheckoutUiTests.cs": [{ "rule": "QCR-A003", "line": 45 }, { "rule": "QCR-W001", "line": 58 }, { "rule": "QCR-S001", "line": 69 }, { "rule": "QCR-E001", "line": 82 }, { "rule": "QCR-A001", "line": 93 }],
     "csharp/nunit/DiscountServiceTests.cs": [{ "rule": "QCR-M001", "line": 52 }, { "rule": "QCR-M001", "line": 55 }],
