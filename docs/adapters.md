@@ -21,6 +21,7 @@ Every adapter is asked about every folder that holds files. An adapter answers f
 | `js` | `package.json`, or a runner config file | `dependencies` and `devDependencies` in `package.json`; `playwright.config.*`, `cypress.config.*`, `jest.config.*`, `vitest.config.*`, `.mocharc*`, `wdio.conf.*` |
 | `python` | `pyproject.toml`, `requirements*.txt`, `setup.cfg`, `setup.py`, `Pipfile`, `poetry.lock`, `tox.ini` or `pytest.ini` | dependency names in those files (not `poetry.lock`); `pytest.ini`; `conftest.py`. With no runner found, `unittest` is assumed. |
 | `java` | `pom.xml`, `build.gradle` or `build.gradle.kts` | Maven and Gradle coordinates in those files, read as text |
+| `go` | `go.mod` | `go-testing` always; `testify` when `go.mod` requires `github.com/stretchr/testify`. `vendor/` and `testdata/` are left out. |
 
 A dependency name must match as a whole name: `@types/mocha` is not Mocha, and the JUnit 5 BOM is not JUnit 4.
 
@@ -73,6 +74,7 @@ A tree lives in WebAssembly memory. Call `tree.delete()` when you are done with 
 | `tsx` | TSX | `tree-sitter-typescript` |
 | `python` | Python | `tree-sitter-python` |
 | `java` | Java | `tree-sitter-java` |
+| `go` | Go | `tree-sitter-go` |
 
 `grammars/manifest.json` is the source of truth. For each grammar it records the npm package and exact version, the integrity hash of the package tarball, the source repository, the license, the ABI version, the size and the sha256 of the `.wasm` file. It also records the `web-tree-sitter` version and the ABI range that version accepts. `grammars/LICENSES.md` holds the license text of every vendored grammar. Only MIT, Apache-2.0 and BSD grammars may be vendored.
 
@@ -238,6 +240,12 @@ What each rule reads in Java is in the "In Java" notes of [rules.md](rules.md).
 ## The Robot Framework adapter (`robot`)
 
 The `robot` adapter reads `.robot` files with a line parser. There is no grammar: a test is a name at the left margin under a `Test Cases` or `Tasks` section (any spelling Robot accepts), and the rows under it are the body; `...` rows continue the row above. User keywords come from the file and from every `Resource` it imports, at any depth, read from the folder of the importing file or from the project root (`${CURDIR}` is that folder; other variables are not guessed). A user keyword checks something when its name has the word `should` or when it calls a check, through any number of keywords; names with `${...}` parts match calls the way Robot matches them. `Run Keyword` and its variants are opened, `Run Keyword If` counts as a condition, and `Run Keyword And Ignore Error` or `Run Keyword And Return Status` is a try block that hides the failure unless the result is read later. With `Test Template` or `[Template]`, the rows are data and the test checks what the template keyword checks. `Sleep` is a fixed wait. `Open Browser` without a close in the test, its teardown or a file teardown (also through a user keyword) is a driver that is not released. `[Tags]`, `Test Tags` and `Force Tags` with `robot:skip` skip; `Skip` inside an IF and `Skip If` are conditional. A locator argument (`xpath=`, `css=`, `id=`, `text=`) is a selector.
+
+## The Go adapter (`go`)
+
+The `go` adapter reads `_test.go` files with the `go` grammar. A test is `func TestX(t *testing.T)` (the letter after `Test` is not lower case), and a `Test` method with no parameters on any type is a test of a testify suite named after that type; `SetupSuite`, `SetupTest`, `TearDownTest` and the other suite methods are its hooks. A test whose `t.Run` subtests all have a name written out is a suite of those subtests, and what the parent does around them is a hook. Subtests in a loop, and a loop over rows written out in the test with a check of each row, make a table test (`parameterized`, source `table`). `TestMain` is a hook of the whole package. Benchmarks, examples and fuzz targets are not tests, and a test that only calls `suite.Run` is not one either.
+
+A check is a fail call (`t.Error`, `t.Errorf`, `t.Fatal`, `t.Fatalf`, `t.Fail`, `t.FailNow`), a testify `assert` or `require` call (also through `assert.New(t)`, `s.Require()` and the suite itself), a gomock `EXPECT()` that is not `AnyTimes()`, a testify mock `Assert*` call, or a helper that checks a value. The `if` right around a fail call is the check: its condition gives the operands and the kind (`if got != want` is an equality check, `if err == nil` expects an error, `if len(x) < 0` is a count that is never below zero), so the call is not guarded by it. `want := got` makes `want` the same value as `got`. `time.Sleep` and `<-time.After(d)` of the test itself are fixed waits; a sleep in a handler or a goroutine the test starts is what that code does. `httptest` servers, `sql.Open`, `net.Listen`, gRPC connections, `os.Create`, `os.MkdirTemp` and `os.Setenv` must be given back by `Close`, `defer`, `t.Cleanup`, `os.RemoveAll`, `os.Unsetenv` or an after hook; `t.Setenv` and `t.TempDir` are managed by the testing package. A `//go:build` line makes every test conditional, with the tag as the reason. With no syntax tree, the lexical scanner finds the tests, the lines that check and the fixed sleeps.
 
 ## The generic adapter (`generic`)
 

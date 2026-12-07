@@ -36,25 +36,25 @@ Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework |
-| --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go |
+| --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -2612,4 +2612,190 @@ A suppression with no reason (`QCR-X002`). Say why the rule does not apply here,
 ```
 # qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
     Sleep    1s
+```
+
+## Go examples
+
+The same rules, in Go. A test is `func TestX(t *testing.T)` in a `_test.go` file, a `t.Run` subtest with a name written out, or a `Test` method of a testify suite. Go has no assertion statement: `if got != want { t.Errorf(...) }` is the check, so the `if` around a fail call is not a condition around the check (`QCR-A004`); a second `if` around it, a loop over results, a handler or a goroutine is. A testify `assert` or `require` call, `s.Equal` in a suite, a gomock `EXPECT()` that is not `AnyTimes()`, and a testify mock `AssertExpectations` are checks too. `t.Log` is not. A helper counts when it checks a value; one that only calls `t.Fatal` when its setup returns an error does not. Go has no try block, and `t.Fatal` and `require` stop a test with `runtime.Goexit`, which `recover` does not catch, so `QCR-E001` does not apply. There is no selector vocabulary for Go yet, so `QCR-S001` does not run.
+
+A test with no assertion (`QCR-A001`). Compare what the code returns with what you expect, and call t.Errorf or t.Fatalf when they differ, or use a testify assert or require check. t.Log only prints.
+
+```go
+func TestAddItem(t *testing.T) {
+    c := cart.New()
+    c.Add("sauce-labs-backpack", 1)
+}
+```
+
+```go
+func TestAddItem(t *testing.T) {
+    c := cart.New()
+    c.Add("sauce-labs-backpack", 1)
+    if got := c.Total(); got != 2999 {
+        t.Errorf("Total() = %d, want 2999", got)
+    }
+}
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```go
+want := got
+if got != want {
+    t.Errorf("got %d, want %d", got, want)
+}
+assert.True(t, true)
+```
+
+```go
+if got := c.Total(); got != 2999 {
+    t.Errorf("Total() = %d, want 2999", got)
+}
+assert.Equal(t, 2999, c.Total())
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the check before the return, t.Fatal or t.FailNow, or remove the early exit.
+
+```go
+t.Fatal("not built yet")
+assert.Equal(t, 1, c.Len())
+```
+
+```go
+assert.Equal(t, 1, c.Len())
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```go
+assert.GreaterOrEqual(t, len(items), 0)
+if len(items) < 0 {
+    t.Error("no items")
+}
+```
+
+```go
+assert.Len(t, items, 6)
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Check the length of the list before the loop, or check outside the condition. In a table test, range over rows written in the test.
+
+```go
+for _, p := range svc.List() {
+    if p.Price <= 0 {
+        t.Errorf("%s has no price", p.SKU)
+    }
+}
+```
+
+```go
+products := svc.List()
+require.Len(t, products, 6)
+for _, p := range products {
+    assert.Positive(t, p.Price, p.SKU)
+}
+```
+
+A fixed sleep (`QCR-W001`). Wait for the condition instead: require.Eventually, a channel the code closes when it is done, or a fake clock. time.Sleep always waits the full time.
+
+```go
+go worker.Run()
+time.Sleep(2 * time.Second)
+assert.Equal(t, "SHIPPED", order.Status())
+```
+
+```go
+go worker.Run()
+require.Eventually(t, func() bool { return order.Status() == "SHIPPED" }, 2*time.Second, 20*time.Millisecond)
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Remove the t.Skip, or skip only when a condition holds, with the reason: if testing.Short() { t.Skip("...") }.
+
+```go
+t.Skip("flaky")
+```
+
+```go
+if testing.Short() {
+    t.Skip("calls https://api.example.test")
+}
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or make it test another case. For many inputs to the same steps, write a table test with t.Run.
+
+```go
+func TestStandardRate(t *testing.T) { ... }
+func TestStandardRateUS(t *testing.T) { ... } // the same body
+```
+
+```go
+for _, tt := range []struct{ name, country string; want int64 }{
+    {"domestic", "US", 599},
+    {"international", "DE", 1899},
+} {
+    t.Run(tt.name, func(t *testing.T) { ... })
+}
+```
+
+An environment variable that is never set back (`QCR-C001/env`). Use t.Setenv, which sets the variable back when the test ends.
+
+```go
+os.Setenv("API_URL", srv.URL)
+```
+
+```go
+t.Setenv("API_URL", srv.URL)
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Close it with defer or t.Cleanup right after it is made, or in TearDownTest of the suite.
+
+```go
+srv := httptest.NewServer(handler)
+```
+
+```go
+srv := httptest.NewServer(handler)
+t.Cleanup(srv.Close)
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```go
+func TestApplyTenPercent(t *testing.T) { ... }
+func TestApplyTwentyPercent(t *testing.T) { ... }
+```
+
+```go
+func TestApplyRejectsUnknownCode(t *testing.T) {
+    _, err := pricing.Apply(10000, "NOPE")
+    require.ErrorIs(t, err, pricing.ErrUnknownCode)
+}
+```
+
+A test that checks only calls on mocks (warn) (`QCR-M001/calls-only`). Also check a result: what the code returns, what it saves, or what the user sees.
+
+```go
+gw.On("Charge", mock.Anything, int64(3239)).Return("ch_1", nil)
+_, _ = svc.Pay(ctx, card, 3239)
+gw.AssertExpectations(t)
+```
+
+```go
+gw.On("Charge", mock.Anything, int64(3239)).Return("ch_1", nil)
+receipt, err := svc.Pay(ctx, card, 3239)
+require.NoError(t, err)
+assert.Equal(t, "ch_1", receipt.ChargeID)
+gw.AssertExpectations(t)
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```go
+// qa-core-review-disable-next-line QCR-W001
+time.Sleep(10 * time.Millisecond)
+```
+
+```go
+// qa-core-review-disable-next-line QCR-W001 -- the cache has no clock to inject
+time.Sleep(10 * time.Millisecond)
 ```
