@@ -31,7 +31,8 @@ const found = (report) => report.findings.map((finding) => `${finding.ruleId} ${
 
 test('the ruby adapter is registered before the generic adapter and claims .rb files', () => {
   assert.equal(builtinAdapters.at(-1).id, 'generic');
-  assert.deepEqual(builtinAdapters.filter((adapter) => adapter.extensions.includes('.rb')).map((adapter) => adapter.id), ['ruby']);
+  // Generic keeps .rb for Ruby test files the Ruby adapter does not read, such as Minitest files.
+  assert.deepEqual(builtinAdapters.filter((adapter) => adapter.extensions.includes('.rb')).map((adapter) => adapter.id), ['ruby', 'generic']);
 });
 
 test('the golden fixtures match their models and the schema, and together fill every capability', async () => {
