@@ -1,0 +1,18 @@
+package shop
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
+)
+
+func TestRenameSaves(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	repo := NewMockRepository(ctrl)
+	repo.EXPECT().Save(gomock.Any(), gomock.Any()).Return(nil) // expect: QCR-M001
+	NewService(repo).Rename("u-1", "problem_user")
+	_ = assert.Equal
+	_ = require.Equal
+}

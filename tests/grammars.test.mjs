@@ -10,7 +10,7 @@ import { readJson, repoRoot } from './helpers/schema.mjs';
 
 const manifest = readJson('grammars', 'manifest.json');
 const grammarsDir = path.join(repoRoot, 'grammars');
-const TIER_1 = ['javascript', 'typescript', 'tsx', 'python', 'java'];
+const GRAMMARS = ['javascript', 'typescript', 'tsx', 'python', 'java', 'go'];
 const ALLOWED_LICENSES = ['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause'];
 
 const SAMPLES = {
@@ -19,11 +19,12 @@ const SAMPLES = {
   tsx: "it('renders', () => {\n  const view = render(<Cart items={[] as Item[]} />);\n  expect(view).toBeDefined();\n});\n",
   python: 'def test_adds(cart):\n    cart.add("backpack")\n    assert cart.total() == 29.99\n',
   java: 'class CartTest {\n    @Test\n    void adds() {\n        assertEquals(1, cart.size());\n    }\n}\n',
+  go: 'package cart\n\nfunc TestAdds(t *testing.T) {\n\tif got := Total(); got != 2999 {\n\t\tt.Errorf("Total() = %d", got)\n\t}\n}\n',
 };
 
-test('the manifest lists the five Tier 1 grammars with unique ids', () => {
+test('the manifest lists the Tier 1 grammars and the Go grammar with unique ids', () => {
   assert.equal(manifest.schemaVersion, 1);
-  assert.deepEqual(manifest.grammars.map((grammar) => grammar.id), TIER_1);
+  assert.deepEqual(manifest.grammars.map((grammar) => grammar.id), GRAMMARS);
   for (const key of ['id', 'file', 'package', 'version', 'sourceFile', 'integrity', 'repo', 'license', 'abi', 'bytes', 'sha256']) {
     for (const grammar of manifest.grammars) assert.ok(grammar[key], `${grammar.id} has no ${key}`);
   }
@@ -58,7 +59,7 @@ test('every grammar loads and parses a sample without errors', async () => {
     assert.ok(tree.rootNode.namedChildCount > 0);
     tree.delete();
   }
-  assert.deepEqual(service.loadedGrammars(), TIER_1);
+  assert.deepEqual(service.loadedGrammars(), GRAMMARS);
 });
 
 test('every grammar has the ABI version the manifest records, inside the range the runtime accepts', async () => {

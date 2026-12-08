@@ -2,6 +2,8 @@
 import { CAPABILITIES, LANGUAGE_IDS } from '../model/types.js';
 import { genericAdapter } from './generic/adapter.js';
 import { genericProfile } from './generic/languages.js';
+import { goAdapter } from './go/adapter.js';
+import { goProfile } from './go/detect.js';
 import { javaAdapter } from './java/adapter.js';
 import { javaProfile } from './java/detect.js';
 import { jsAdapter } from './js/adapter.js';
@@ -72,10 +74,10 @@ export class AdapterRegistry {
  * The detection half of every adapter that ships with the tool: enough to find projects and
  * test files. Generic comes last, so it only gets the files no other adapter claims.
  */
-export const builtinProfiles: AdapterProfile[] = [jsProfile, pythonProfile, javaProfile, robotProfile, genericProfile];
+export const builtinProfiles: AdapterProfile[] = [jsProfile, pythonProfile, javaProfile, robotProfile, goProfile, genericProfile];
 
 /** The full adapters that ship with the tool. Generic comes last, like its profile. */
-export const builtinAdapters: LanguageAdapter[] = [jsAdapter, pythonAdapter, javaAdapter, robotAdapter, genericAdapter];
+export const builtinAdapters: LanguageAdapter[] = [jsAdapter, pythonAdapter, javaAdapter, robotAdapter, goAdapter, genericAdapter];
 
 export function createRegistry(adapters: LanguageAdapter[] = builtinAdapters): AdapterRegistry {
   const registry = new AdapterRegistry();
