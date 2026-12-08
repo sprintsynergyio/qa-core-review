@@ -1,0 +1,50 @@
+{
+	"info": {
+		"_postman_id": "57eefd7c-45c9-4e23-ae84-242ce89eef7e",
+		"name": "self compare",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Get order",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const order = pm.response.json();",
+							"pm.test(\"Total is right\", function () {",
+							"    pm.expect(order.total).to.eql(order.total);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/orders/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"orders",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

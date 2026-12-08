@@ -160,6 +160,11 @@ export interface AdapterProfile {
    * start of each file its include globs match, and gives the file to the next adapter when it answers false.
    */
   claimsFile?(filePath: string, head: string): boolean;
+  /**
+   * A check of the content, for an adapter whose globs also match files that are not its tests:
+   * a file that fails it is not counted by `detect`, and the review passes over it (see `classifyFile`).
+   */
+  acceptsFile?(file: Pick<SourceFile, 'path' | 'text'>): boolean;
 }
 
 export interface LanguageAdapter extends AdapterProfile {

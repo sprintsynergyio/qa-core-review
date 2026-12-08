@@ -2,6 +2,7 @@
 // The parser half of the adapter (queries, vocabulary, normalizer) is added in Milestone 4.
 import { detectFromMarkers } from '../../detect/markers.js';
 import { K6_FRAMEWORK } from '../perf/vocab.js';
+import { declaresNewman } from '../postman/detect.js';
 import type { AdapterProfile, FrameworkDescriptor } from '../types.js';
 
 const PKG = 'package.json';
@@ -59,8 +60,9 @@ export const jsProfile: AdapterProfile = {
   languageOf: (filePath) => (/\.(ts|tsx|mts|cts)$/i.test(filePath) ? 'typescript' : 'javascript'),
   detectProject(probe) {
     const project = detectFromMarkers(probe, jsProfile, { manifests: [PKG], weakManifests: ['tsconfig.json', 'jsconfig.json'], dependencyNames, scriptCommands });
-    // A package.json with no test runner that only serves k6 scripts (their types, `k6 run`) belongs to the perf adapter.
+    // A package.json with no test runner that only serves k6 scripts (their types, `k6 run`) belongs to the perf adapter,
+    // and one with no JS test runner that installs or runs Newman is there for Postman collections: the postman adapter owns it.
     const k6 = project?.frameworks.length === 0 && detectFromMarkers(probe, { id: 'perf', languages: [], frameworks: [K6_FRAMEWORK] }, { manifests: [], dependencyNames, scriptCommands });
-    return k6 ? null : project;
+    return k6 || (project && project.frameworks.length === 0 && declaresNewman(probe.readText(PKG) ?? '')) ? null : project;
   },
 };

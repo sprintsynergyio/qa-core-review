@@ -1,0 +1,171 @@
+{
+	"info": {
+		"_postman_id": "eea742f0-2a7f-4a75-ad2b-1b700aa5ad57",
+		"name": "Legacy Mixed",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get item",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = JSON.parse(responseBody);",
+							"tests[\"Status code is 200\"] = pm.response.code === 200;",
+							"tests[\"Has an id\"] = !!data.id;"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/items/sku-1001",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"items",
+						"sku-1001"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Item schema",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var schema = { \"type\": \"object\", \"required\": [\"id\", \"price\"] };",
+							"var data = JSON.parse(responseBody);",
+							"tests[\"Item matches the schema\"] = tv4.validate(data, schema);",
+							"tests[\"Response time is fine\"] = responseTime < 2000;"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/items/sku-1001",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"items",
+						"sku-1001"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Item list",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = JSON.parse(responseBody);",
+							"tests[\"Items are listed\"] = data.items.length >= 0;"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/items",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"items"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Go back to the item",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"postman.setNextRequest(\"Get item\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/items/sku-2002",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"items",
+						"sku-2002"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Missing item",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"tests[\"Status code is 404\"] = responseCode.code === 404;"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/items/sku-0000",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"items",
+						"sku-0000"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

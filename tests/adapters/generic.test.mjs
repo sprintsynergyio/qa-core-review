@@ -58,7 +58,7 @@ test('the generic adapter is registered last, for Tier 3, with what line pattern
 
 test('listed: every fixture matches its golden model and the schema, and is left to the LLM review', async () => {
   const results = await modelsOf(LISTED);
-  assert.equal(results.length, 22);
+  assert.equal(results.length, 21);
   for (const { file, model } of results) {
     assert.deepEqual(schemaErrors('model.schema.json', model), [], file);
     expectGolden(model, path.join(LISTED, `${file}.model.json`));
@@ -76,8 +76,8 @@ test('vocabulary: every extension and every language of the table has a golden f
   assert.deepEqual([...hints].sort(), [...new Set(Object.values(GENERIC_LANGUAGES))].sort());
   assert.deepEqual(Object.keys(GENERIC_SYNTAX).sort(), [...hints].sort());
   assert.deepEqual(genericAdapter.extensions, Object.keys(GENERIC_LANGUAGES));
-  // The longer extension wins, and an unknown one has no hint.
-  assert.deepEqual(['a/shop.postman_collection.json', 'a/CartSpec.SCALA', 'a/cart.json', 'a/cart.zig'].map(languageHintFor), ['postman', 'scala', null, null]);
+  // An extension is matched in any case, and an unknown one has no hint.
+  assert.deepEqual(['a/cart_test.exs', 'a/CartSpec.SCALA', 'a/cart.json', 'a/cart.zig'].map(languageHintFor), ['elixir', 'scala', null, null]);
   assert.deepEqual(['cpp', 'objective-c', 'powershell', 'csharp', 'scala'].map(languageName), ['C++', 'Objective-C', 'PowerShell', 'C#', 'Scala']);
 });
 

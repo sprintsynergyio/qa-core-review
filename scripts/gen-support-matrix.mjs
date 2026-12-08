@@ -19,7 +19,7 @@ const file = path.resolve(args.includes('--file') ? args[args.indexOf('--file') 
 
 const START = '<!-- support-matrix:start -->';
 const END = '<!-- support-matrix:end -->';
-const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#', php: 'PHP', kotlin: 'Kotlin', gherkin: 'Gherkin' };
+const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#', php: 'PHP', kotlin: 'Kotlin', gherkin: 'Gherkin', postman: 'Postman' };
 /** A column named for its adapter, where the language names would repeat another column: k6 scripts are JavaScript and TypeScript. */
 const TITLES = { perf: 'k6, JMeter' };
 

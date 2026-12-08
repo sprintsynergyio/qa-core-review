@@ -55,6 +55,8 @@ export const LANGUAGES = {
     ...HASH_COMMENTS, strings: [['"""', '"""', true], ['"', '"', false]], keywords: words(''),
     linePrefix: ['Feature:', 'Rule:', 'Background:', 'Scenario Outline:', 'Scenario Template:', 'Scenario:', 'Example:', 'Examples:', 'Scenarios:', 'Given', 'When', 'Then', 'And', 'But', '*'],
   },
+  // A Postman collection is JSON: its scripts are strings in it.
+  postman: { line: [], block: [], strings: [['"', '"', false]], keywords: words('true false null') },
   plain: { line: [], block: [], strings: [], keywords: words('') },
 };
 LANGUAGES.typescript = {

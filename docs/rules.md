@@ -36,27 +36,27 @@ The last column names the check in qa-core-verify that looks for the same proble
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | PHP | Kotlin | Gherkin | k6, JMeter |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes | yes | no | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes | yes | no | no |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | yes | yes | no | no |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | no |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
-| [QCR-G001](#qcr-g001) | linked-steps | no | no | no | no | no | no | no | no | no | yes | no |
-| [QCR-K001](#qcr-k001) | assertions | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | PHP | Kotlin | Gherkin | Postman | k6, JMeter |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes | yes | no | no | yes |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes | yes | no | yes | no |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | yes | yes | no | no | no |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | no | no |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes | yes |
+| [QCR-G001](#qcr-g001) | linked-steps | no | no | no | no | no | no | no | no | no | yes | no | no |
+| [QCR-K001](#qcr-k001) | assertions | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -118,6 +118,8 @@ In a Java file the comment goes above the `package` line.
 ```
 
 `file` is a glob. `test` is optional and is the full title of one test: the titles of its suites and its own title, joined by " > ".
+
+A Postman collection is JSON, which has no comments, so the config is the only way there. The test title is the request name with the folders above it, for example `"test": "Orders > Create order"`. A comment inside a script of the collection is part of the script, not a suppression, and is not read as one.
 
 A reason is required: the text after ` -- ` in a comment, or `reason` in the config. A comment with no reason does nothing, and [QCR-X002](#qcr-x002) reports it. A config entry with no reason is a config error.
 
@@ -4524,6 +4526,175 @@ Then the order is paid
 ```gherkin
 # qa-core-review-disable-next-line QCR-G001 -- the payment steps are in the payments repository
 Then the order is paid
+```
+
+## Postman examples
+
+The same rules, in Postman and Newman collections. A request is a test and a folder is a suite. A check is a `pm.expect(...)` chain, a `pm.response.to...` check such as `pm.response.to.have.status(200)`, `pm.expect.fail(...)`, a throw, or an old `tests["name"] = ...` line, in the Tests or the Pre-request script of the request. A check in the test script of the collection or of a folder counts for every request below it. A `pm.test` with no check in it always passes, so it is reported as an assertion that is never finished. `pm.execution.skipRequest()` outside a condition and a request whose only checks are `pm.test.skip` are skipped tests. JSON has no comments, so a finding is switched off in the config only (see [Suppressing a finding](#suppressing-a-finding)).
+
+A test with no assertion (`QCR-A001`). Add a Tests script to the request with a pm.test that checks the response: its status, and a value in the body. A collection or folder test script counts for every request below it.
+
+```js
+// Tests tab: empty, or
+pm.environment.set("orderId", pm.response.json().id);
+```
+
+```js
+pm.test("Order is created", function () {
+    pm.response.to.have.status(201);
+    pm.expect(pm.response.json().status).to.eql("PENDING");
+});
+pm.environment.set("orderId", pm.response.json().id);
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```js
+pm.test("Price is updated", function () {
+    pm.expect(true).to.be.true;
+    pm.expect(json.price).to.eql(json.price);
+});
+tests["Updated"] = true;
+```
+
+```js
+pm.test("Price is updated", function () {
+    pm.expect(pm.response.json().price).to.eql(24.99);
+});
+```
+
+An assertion that is started and never finished (`QCR-A003/incomplete`). End the chain with a check, such as .eql(...), .to.have.status(...) or .to.be.true, and put at least one check in every pm.test. A pm.test that only logs always passes.
+
+```js
+pm.test("Name is updated", function () {
+    pm.expect(pm.response.json().name).to.be;
+});
+pm.test("User has an email", function () {
+    console.log(pm.response.json());
+});
+```
+
+```js
+pm.test("Name is updated", function () {
+    pm.expect(pm.response.json().name).to.eql("Ada Lovelace");
+});
+pm.test("User has an email", function () {
+    pm.expect(pm.response.json().email).to.match(/@/);
+});
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the check before the return or pm.expect.fail, or remove the early exit.
+
+```js
+return;
+pm.response.to.have.status(200);
+```
+
+```js
+pm.response.to.have.status(200);
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```js
+pm.expect(users.length).to.be.at.least(0);
+```
+
+```js
+pm.expect(users).to.have.lengthOf(3);
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Check the length of the list before the loop, and check outside the if. A check in a pm.sendRequest or setTimeout callback may run after the request is reported, or not at all.
+
+```js
+pm.response.json().items.forEach((item) => {
+    pm.expect(item.price).to.be.above(0);
+});
+```
+
+```js
+const items = pm.response.json().items;
+pm.expect(items).to.have.lengthOf(3);
+items.forEach((item) => pm.expect(item.price).to.be.above(0));
+```
+
+A fixed sleep (`QCR-W001`). Do not wait a fixed time in a script. Poll with postman.setNextRequest and a retry count until the state is ready, or let Newman space requests with --delay-request.
+
+```js
+setTimeout(function () {}, 3000);
+```
+
+```js
+if (pm.response.json().state !== "DONE" && Number(pm.environment.get("tries")) < 10) {
+    pm.environment.set("tries", Number(pm.environment.get("tries")) + 1);
+    postman.setNextRequest(pm.info.requestName);
+}
+```
+
+A catch block that hides a failed assertion (`QCR-E001`). Take the check out of the try block, or fail in the catch with pm.expect.fail(e.message). A catch that only logs lets the request pass.
+
+```js
+try {
+    pm.response.to.have.status(404);
+} catch (e) {
+    console.log(e.message);
+}
+```
+
+```js
+pm.test("User is deleted", function () {
+    pm.response.to.have.status(404);
+});
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Remove pm.execution.skipRequest() or pm.test.skip, or skip only when a condition holds and write the reason in the condition.
+
+```js
+pm.execution.skipRequest();
+```
+
+```js
+if (pm.environment.get("env") === "production") {
+    pm.execution.skipRequest();
+}
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or make it test another case. To run one request with many inputs, use a data file with newman run -d.
+
+```text
+"name": "Search by name"
+"name": "Search by name (copy)"   // same request, same Tests script
+```
+
+```text
+"name": "Search by name"
+"name": "Search with no hits"   // q=zzz, checks that hits is empty
+```
+
+Two tests with the same title in one file (`QCR-D001/title`). Give each test a title that says what it checks, so that a failure report points to one test.
+
+```text
+"name": "Get product"
+"name": "Get product"
+```
+
+```text
+"name": "Get product"
+"name": "Get unknown product"
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```text
+Products
+  List products       pm.response.to.have.status(200);
+  Get product by id   pm.response.to.have.status(200);
+```
+
+```text
+Products
+  List products         pm.response.to.have.status(200);
+  Get unknown product   pm.response.to.have.status(404);
 ```
 
 ## k6 examples

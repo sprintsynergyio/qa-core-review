@@ -1,0 +1,353 @@
+{
+	"info": {
+		"_postman_id": "b2b5e04c-1b5d-4977-aeca-9c61db67b03d",
+		"name": "Cart v2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "Lines",
+					"item": [
+						{
+							"name": "Add backpack",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Line is added\", function () {",
+											"    pm.expect(pm.response).to.have.status(201);",
+											"    pm.response.to.have.jsonBody(\"cart.lines\");",
+											"});",
+											"pm.collectionVariables.set(\"lineId\", pm.response.json().line.id);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"sku\": \"sku-1001\",\n    \"qty\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/v2/cart/lines",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"cart",
+										"lines"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add bike light",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Total includes both lines\", function () {",
+											"    pm.expect(pm.response.json()).to.have.nested.property(\"cart.total\", 49.97);",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"sku\": \"sku-2002\",\n    \"qty\": 2\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/v2/cart/lines",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"cart",
+										"lines"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Quantities are positive",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const json = pm.response.json();",
+											"_.each(json.lines, (line) => {",
+											"    pm.expect(line.qty).to.be.above(0);",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/v2/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"cart"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add an unknown sku",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Unknown sku is refused\", () => {",
+											"    pm.response.to.have.status(404);",
+											"    pm.expect(pm.response.json().error).to.eql(\"unknown_sku\");",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"sku\": \"sku-0000\",\n    \"qty\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/v2/cart/lines",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"cart",
+										"lines"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Summary",
+					"item": [
+						{
+							"name": "Cart total",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Cart total\", () => {",
+											"    const { total, currency } = pm.response.json();",
+											"    pm.expect(total).to.equal(49.97);",
+											"    pm.expect(currency).to.equal(\"USD\");",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/v2/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"cart"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cart badge text",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Badge shows the count\", function () {",
+											"    pm.expect(pm.response.text()).to.include(\"3 items\");",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/v2/cart/badge",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"cart",
+										"badge"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cart as a table",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const template = `<table>{{#each lines}}<tr><td>{{sku}}</td><td>{{qty}}</td></tr>{{/each}}</table>`;",
+											"pm.visualizer.set(template, { lines: pm.response.json().lines });"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/v2/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"cart"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cart is saved",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Cart is persisted\", async () => {",
+											"    const res = await pm.sendRequest({ url: pm.collectionVariables.get(\"baseUrl\") + \"/v2/cart/saved\", method: \"GET\" });",
+											"    pm.expect(res.json().lines).to.have.lengthOf(2);",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/v2/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"cart"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{authToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

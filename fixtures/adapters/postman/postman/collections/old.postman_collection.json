@@ -1,0 +1,16 @@
+{
+	"id": "f00d",
+	"name": "Old",
+	"order": [
+		"r1"
+	],
+	"requests": [
+		{
+			"id": "r1",
+			"name": "Old request",
+			"url": "https://api.example.test/old",
+			"method": "GET",
+			"tests": "tests[\"ok\"] = responseCode.code === 200;"
+		}
+	]
+}

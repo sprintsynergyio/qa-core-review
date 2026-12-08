@@ -1,0 +1,450 @@
+{
+	"info": {
+		"_postman_id": "b6d892a2-5380-405c-a062-c35a3a2a91f1",
+		"name": "Warehouse API",
+		"description": "Generated from openapi.yaml.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "warehouses",
+			"description": "Warehouse endpoints",
+			"item": [
+				{
+					"name": "List warehouses",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/warehouses?limit=<integer>",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"warehouses"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "<integer>"
+								}
+							]
+						},
+						"description": "Returns every warehouse the caller can see."
+					},
+					"response": [
+						{
+							"name": "OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/warehouses?limit=<integer>",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"warehouses"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "<integer>"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"id\": \"<string>\",\n    \"name\": \"<string>\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Get a warehouse",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/warehouses/:warehouseId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"warehouses",
+								":warehouseId"
+							],
+							"variable": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouseId}}"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/warehouses/:warehouseId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"warehouses",
+										":warehouseId"
+									],
+									"variable": [
+										{
+											"key": "warehouseId",
+											"value": "{{warehouseId}}"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"<string>\",\n  \"name\": \"<string>\"\n}"
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/warehouses/:warehouseId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"warehouses",
+										":warehouseId"
+									],
+									"variable": [
+										{
+											"key": "warehouseId",
+											"value": "{{warehouseId}}"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"<string>\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Create a warehouse",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"<string>\",\n  \"city\": \"<string>\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/warehouses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"warehouses"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Created",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/warehouses",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"warehouses"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"<string>\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "stock",
+			"description": "Stock endpoints",
+			"item": [
+				{
+					"name": "List stock of a warehouse",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/warehouses/:warehouseId/stock?sku=<string>",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"warehouses",
+								":warehouseId",
+								"stock"
+							],
+							"query": [
+								{
+									"key": "sku",
+									"value": "<string>"
+								}
+							],
+							"variable": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouseId}}"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/warehouses/:warehouseId/stock?sku=<string>",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"warehouses",
+										":warehouseId",
+										"stock"
+									],
+									"query": [
+										{
+											"key": "sku",
+											"value": "<string>"
+										}
+									],
+									"variable": [
+										{
+											"key": "warehouseId",
+											"value": "{{warehouseId}}"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"sku\": \"<string>\",\n    \"quantity\": \"<integer>\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Adjust stock",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sku\": \"<string>\",\n  \"delta\": \"<integer>\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/warehouses/:warehouseId/stock/adjustments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"warehouses",
+								":warehouseId",
+								"stock",
+								"adjustments"
+							],
+							"variable": [
+								{
+									"key": "warehouseId",
+									"value": "{{warehouseId}}"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Accepted",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/warehouses/:warehouseId/stock/adjustments",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"warehouses",
+										":warehouseId",
+										"stock",
+										"adjustments"
+									],
+									"variable": [
+										{
+											"key": "warehouseId",
+											"value": "{{warehouseId}}"
+										}
+									]
+								}
+							},
+							"status": "Accepted",
+							"code": 202,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"<string>\"\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test/v1",
+			"type": "string"
+		}
+	]
+}

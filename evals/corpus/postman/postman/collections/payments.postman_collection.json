@@ -1,0 +1,538 @@
+{
+	"info": {
+		"_postman_id": "b2b9fb44-79b4-4cd5-a6cb-f5bc35010878",
+		"name": "Payments",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Cards",
+			"item": [
+				{
+					"name": "Tokenize card",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", () => pm.response.to.have.status(201));",
+									"",
+									"const token = pm.response.json();",
+									"pm.test(\"Token hides the card number\", () => {",
+									"    pm.expect(token.id).to.match(/^tok_/);",
+									"    pm.expect(token.last4).to.eql(\"4242\");",
+									"    pm.expect(token).to.not.have.property(\"number\");",
+									"});",
+									"pm.collectionVariables.set(\"cardToken\", token.id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\": \"4242424242424242\",\n    \"expMonth\": 12,\n    \"expYear\": 2030,\n    \"cvc\": \"123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/cards/tokens",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"cards",
+								"tokens"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tokenize expired card",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 422\", () => pm.response.to.have.status(422));",
+									"pm.test(\"Reason is expired_card\", () => {",
+									"    pm.expect(pm.response.json().error.code).to.eql(\"expired_card\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\": \"4242424242424242\",\n    \"expMonth\": 1,\n    \"expYear\": 2020,\n    \"cvc\": \"123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/cards/tokens",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"cards",
+								"tokens"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tokenize card with a bad number",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"Reason is invalid_number\", () => {",
+									"    pm.expect(pm.response.json().error.code).to.eql(\"invalid_number\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\": \"1234\",\n    \"expMonth\": 12,\n    \"expYear\": 2030,\n    \"cvc\": \"123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/cards/tokens",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"cards",
+								"tokens"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Charges",
+			"item": [
+				{
+					"name": "Create charge",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", () => pm.response.to.have.status(201));",
+									"",
+									"const charge = pm.response.json();",
+									"pm.test(\"Charge succeeded for the full amount\", () => {",
+									"    pm.expect(charge.status).to.eql(\"succeeded\");",
+									"    pm.expect(charge.amount).to.eql(2999);",
+									"    pm.expect(charge.currency).to.eql(\"usd\");",
+									"});",
+									"pm.collectionVariables.set(\"chargeId\", charge.id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 2999,\n    \"currency\": \"usd\",\n    \"source\": \"{{cardToken}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/charges",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"charges"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Charge a declined card",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 402\", () => pm.response.to.have.status(402));",
+									"pm.test(\"Decline code is returned\", () => {",
+									"    const error = pm.response.json().error;",
+									"    pm.expect(error.code).to.eql(\"card_declined\");",
+									"    pm.expect(error.declineCode).to.be.oneOf([\"generic_decline\", \"insufficient_funds\"]);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 2999,\n    \"currency\": \"usd\",\n    \"source\": \"tok_chargeDeclined\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/charges",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"charges"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get charge",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Charge matches the response schema\", () => {",
+									"    pm.response.to.have.jsonSchema({",
+									"        type: \"object\",",
+									"        required: [\"id\", \"amount\", \"status\"],",
+									"        properties: { amount: { type: \"integer\" }, status: { type: \"string\" } }",
+									"    });",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/v1/charges/{{chargeId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"charges",
+								"{{chargeId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refund charge",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", () => pm.response.to.have.status(201));",
+									"pm.test(\"Refund is partial\", () => {",
+									"    const refund = pm.response.json();",
+									"    pm.expect(refund.amount).to.eql(1000);",
+									"    pm.expect(refund.chargeId).to.eql(pm.collectionVariables.get(\"chargeId\"));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 1000\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/charges/{{chargeId}}/refunds",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"charges",
+								"{{chargeId}}",
+								"refunds"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refund more than was charged",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"Error names the amount\", () => {",
+									"    pm.expect(pm.response.json().error.param).to.eql(\"amount\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 999999\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/charges/{{chargeId}}/refunds",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"charges",
+								"{{chargeId}}",
+								"refunds"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Webhooks",
+			"item": [
+				{
+					"name": "List webhook events",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const events = pm.response.json().data;",
+									"pm.test(\"Charge events are listed\", () => {",
+									"    pm.expect(events).to.have.lengthOf.above(0);",
+									"    events.forEach((event) => pm.expect(event.type).to.match(/^charge\\./));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/v1/events?type=charge.*",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"events"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "charge.*"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{secretKey}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "test",
+			"script": {
+				"exec": [
+					"pm.test(\"Every response has a request id\", function () {",
+					"    pm.response.to.have.header(\"Request-Id\");",
+					"});"
+				],
+				"type": "text/javascript",
+				"packages": {}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		},
+		{
+			"key": "cardToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "chargeId",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

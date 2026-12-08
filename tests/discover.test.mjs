@@ -104,7 +104,7 @@ test('a generic config entry adds files of any unclaimed extension, with its own
 });
 
 test('language hints come from the extension, compound extensions included', () => {
-  assert.deepEqual(['a/InvoiceSpec.scala', 'x_spec.rb', 'login.feature', 'api.postman_collection.json', 'Plan.JMX', 'notes.md', 'a.ts'].map(languageHintFor), ['scala', 'ruby', null, 'postman', null, null, null]);
+  assert.deepEqual(['a/InvoiceSpec.scala', 'x_spec.rb', 'login.feature', 'cart_test.EXS', 'Plan.JMX', 'notes.md', 'a.ts'].map(languageHintFor), ['scala', 'ruby', null, 'elixir', null, null, null]);
 });
 
 test('a projects entry without a language applies to the adapter that knows its runner', (t) => {
