@@ -191,7 +191,7 @@ test('QCR-C001: every case has a bad fixture, and every bad fixture has a fixed 
   const seen = new Set();
   // The Python, Java and C# folders have the same check in tests/adapters/python-rules.test.mjs and java-rules.test.mjs.
   const folders = ruleFixtureFolders().filter((entry) => entry.ruleId === 'QCR-C001' && !/^(python|java|csharp)-/.test(entry.name));
-  assert.deepEqual(folders.map((entry) => entry.name), ['go-testing', 'javascript-mocha', 'robot-robot', 'ruby-capybara', 'ruby-rspec', 'typescript-jest', 'typescript-playwright', 'typescript-vitest']);
+  assert.deepEqual(folders.map((entry) => entry.name), ['go-testing', 'javascript-mocha', 'kotlin-junit5', 'kotlin-kotest', 'php-laravel', 'php-phpunit', 'robot-robot', 'ruby-capybara', 'ruby-rspec', 'typescript-jest', 'typescript-playwright', 'typescript-vitest']);
   for (const { name, dir } of folders) {
     const { bad, good, report } = await runRuleFixtures(dir);
     assert.deepEqual(good.map((entry) => entry.file.replace('good/', '')), bad.map((entry) => entry.file.replace('bad/', '')), `${name}: one good twin per bad file`);

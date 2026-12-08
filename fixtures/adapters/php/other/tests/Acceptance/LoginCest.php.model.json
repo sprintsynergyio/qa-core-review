@@ -1,0 +1,35 @@
+{
+  "path": "tests/Acceptance/LoginCest.php",
+  "language": "php",
+  "languageHint": null,
+  "adapter": "php",
+  "tier": 2,
+  "runner": "unknown",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "llm-only",
+  "capabilities": [],
+  "suites": [],
+  "tests": [],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 5,
+        "endLine": 5,
+        "endColumn": 35
+      },
+      "source": "Tests\\Support\\AcceptanceTester",
+      "names": [
+        "AcceptanceTester"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

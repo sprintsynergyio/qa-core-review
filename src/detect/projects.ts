@@ -1,6 +1,7 @@
 // Project detection and config overrides (SPEC.md Section 7.4).
 import type { AdapterProfile, DetectedProject } from '../adapters/types.js';
 import type { ProjectOverride } from '../config/types.js';
+import type { LanguageId } from '../model/types.js';
 import { toPosixPath } from '../util/glob.js';
 import { createProbe } from './probe.js';
 
@@ -21,9 +22,14 @@ function byNearest<T extends { dir: string }>(items: T[]): T[] {
   return [...items].sort((a, b) => depth(b.dir) - depth(a.dir));
 }
 
-/** The nearest project of an adapter at or above a file (or a folder, written with a trailing '/'), or null. */
-export function nearestProject(projects: readonly DetectedProject[], adapterId: string, filePath: string): DetectedProject | null {
-  return byNearest(projects.filter((project) => project.adapterId === adapterId)).find((project) => isUnder(filePath, project.dir)) ?? null;
+/**
+ * The nearest project of an adapter at or above a file (or a folder, written with a trailing '/'), or null. With a
+ * language, a project of another adapter that lists that language counts too: a Gradle project with Kotlin and Java
+ * files is one project, reported by the Kotlin adapter, and its Java files belong to it.
+ */
+export function nearestProject(projects: readonly DetectedProject[], adapterId: string, filePath: string, language?: LanguageId): DetectedProject | null {
+  const mine = (project: DetectedProject): boolean => project.adapterId === adapterId || (language !== undefined && project.languages.includes(language));
+  return byNearest(projects.filter(mine)).find((project) => isUnder(filePath, project.dir)) ?? null;
 }
 
 /**
@@ -93,6 +99,9 @@ export function applyOverrides(projects: readonly DetectedProject[], overrides: 
     let targets = override.language ? profiles.filter((profile) => profile.languages.includes(override.language!)) : [];
     if (targets.length === 0) targets = profiles.filter((profile) => owns(profile, override.runner));
     if (targets.length === 0) targets = profiles.filter((profile) => (override.libraries ?? []).some((id) => owns(profile, id)));
+    // Two adapters can know the same runner (JUnit 5 is Java's and Kotlin's): the one with a project at or above the folder wins.
+    const near = override.language ? [] : targets.filter((profile) => nearestProject(result, profile.id, `${dir}/`) !== null);
+    if (near.length > 0 && near.length < targets.length) targets = near;
     if (targets.length === 0) targets = profiles.filter((profile) => nearestProject(result, profile.id, `${dir}/`) !== null);
 
     for (const profile of targets) {

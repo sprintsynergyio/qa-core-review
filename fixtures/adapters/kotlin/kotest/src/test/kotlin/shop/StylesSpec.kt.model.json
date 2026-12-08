@@ -1,0 +1,3767 @@
+{
+  "path": "src/test/kotlin/shop/StylesSpec.kt",
+  "language": "kotlin",
+  "languageHint": null,
+  "adapter": "kotlin",
+  "tier": 2,
+  "runner": "kotest",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "CartFunSpec",
+      "span": {
+        "startLine": 16,
+        "startColumn": 1,
+        "endLine": 31,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "db7cd0f1aba2",
+        "0934105f98e5",
+        "1b4d088eb727"
+      ],
+      "suites": [
+        {
+          "title": "adding",
+          "span": {
+            "startLine": 17,
+            "startColumn": 5,
+            "endLine": 21,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "576c8a39f656",
+            "e0671fa7d1ec",
+            "6f573291f4fe"
+          ],
+          "suites": []
+        },
+        {
+          "title": "removing",
+          "span": {
+            "startLine": 22,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 6
+          },
+          "modifiers": [
+            "skip"
+          ],
+          "hooks": [],
+          "testIds": [
+            "03575f5a88bf"
+          ],
+          "suites": []
+        },
+        {
+          "title": "clearing",
+          "span": {
+            "startLine": 25,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 6
+          },
+          "modifiers": [
+            "only"
+          ],
+          "hooks": [],
+          "testIds": [
+            "052d79dea7a7"
+          ],
+          "suites": []
+        }
+      ]
+    },
+    {
+      "title": "CartStringSpec",
+      "span": {
+        "startLine": 33,
+        "startColumn": 1,
+        "endLine": 38,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "f64f422ea446",
+        "fee248d04a56",
+        "0fab11fadcef",
+        "bb09c9a7f7b1"
+      ],
+      "suites": []
+    },
+    {
+      "title": "CartDescribeSpec",
+      "span": {
+        "startLine": 40,
+        "startColumn": 1,
+        "endLine": 48,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [],
+      "suites": [
+        {
+          "title": "a cart",
+          "span": {
+            "startLine": 41,
+            "startColumn": 5,
+            "endLine": 47,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "b1a51b9843b3",
+            "36152f78f867",
+            "cd5dd858f98d"
+          ],
+          "suites": [
+            {
+              "title": "skipped group",
+              "span": {
+                "startLine": 45,
+                "startColumn": 9,
+                "endLine": 45,
+                "endColumn": 83
+              },
+              "modifiers": [
+                "skip"
+              ],
+              "hooks": [],
+              "testIds": [
+                "44708f1d4387"
+              ],
+              "suites": []
+            },
+            {
+              "title": "focused group",
+              "span": {
+                "startLine": 46,
+                "startColumn": 9,
+                "endLine": 46,
+                "endColumn": 83
+              },
+              "modifiers": [
+                "only"
+              ],
+              "hooks": [],
+              "testIds": [
+                "18cf5627c66d"
+              ],
+              "suites": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CartBehaviorSpec",
+      "span": {
+        "startLine": 50,
+        "startColumn": 1,
+        "endLine": 70,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [],
+      "suites": [
+        {
+          "title": "a cart",
+          "span": {
+            "startLine": 51,
+            "startColumn": 5,
+            "endLine": 62,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [],
+          "suites": [
+            {
+              "title": "an item is added",
+              "span": {
+                "startLine": 52,
+                "startColumn": 9,
+                "endLine": 55,
+                "endColumn": 10
+              },
+              "modifiers": [],
+              "hooks": [],
+              "testIds": [
+                "2eda3232c439",
+                "bb008ef4a45f"
+              ],
+              "suites": []
+            },
+            {
+              "title": "it is cleared",
+              "span": {
+                "startLine": 56,
+                "startColumn": 9,
+                "endLine": 58,
+                "endColumn": 10
+              },
+              "modifiers": [],
+              "hooks": [],
+              "testIds": [
+                "fee4d4721164"
+              ],
+              "suites": []
+            },
+            {
+              "title": "a coupon",
+              "span": {
+                "startLine": 59,
+                "startColumn": 9,
+                "endLine": 61,
+                "endColumn": 10
+              },
+              "modifiers": [],
+              "hooks": [],
+              "testIds": [
+                "1c72ca0131c9"
+              ],
+              "suites": []
+            }
+          ]
+        },
+        {
+          "title": "an empty cart",
+          "span": {
+            "startLine": 63,
+            "startColumn": 5,
+            "endLine": 67,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [],
+          "suites": [
+            {
+              "title": "no items",
+              "span": {
+                "startLine": 64,
+                "startColumn": 9,
+                "endLine": 66,
+                "endColumn": 10
+              },
+              "modifiers": [],
+              "hooks": [],
+              "testIds": [
+                "3c1c442f3980"
+              ],
+              "suites": []
+            }
+          ]
+        },
+        {
+          "title": "a skipped cart",
+          "span": {
+            "startLine": 68,
+            "startColumn": 5,
+            "endLine": 68,
+            "endColumn": 79
+          },
+          "modifiers": [
+            "skip"
+          ],
+          "hooks": [],
+          "testIds": [
+            "dd1675769d20"
+          ],
+          "suites": []
+        },
+        {
+          "title": "a context",
+          "span": {
+            "startLine": 69,
+            "startColumn": 5,
+            "endLine": 69,
+            "endColumn": 69
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "501761917c41"
+          ],
+          "suites": []
+        }
+      ]
+    },
+    {
+      "title": "CartShouldSpec",
+      "span": {
+        "startLine": 72,
+        "startColumn": 1,
+        "endLine": 76,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "2759894099cb",
+        "14f87e163a1f",
+        "19818f464b7d"
+      ],
+      "suites": []
+    },
+    {
+      "title": "CartWordSpec",
+      "span": {
+        "startLine": 78,
+        "startColumn": 1,
+        "endLine": 88,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [],
+      "suites": [
+        {
+          "title": "A cart",
+          "span": {
+            "startLine": 79,
+            "startColumn": 5,
+            "endLine": 81,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "43ec0cfb039d"
+          ],
+          "suites": []
+        },
+        {
+          "title": "A full cart",
+          "span": {
+            "startLine": 82,
+            "startColumn": 5,
+            "endLine": 84,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "f9abbda1529d"
+          ],
+          "suites": []
+        },
+        {
+          "title": "An old cart",
+          "span": {
+            "startLine": 85,
+            "startColumn": 5,
+            "endLine": 87,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "05de1d1820e5"
+          ],
+          "suites": []
+        }
+      ]
+    },
+    {
+      "title": "CartFreeSpec",
+      "span": {
+        "startLine": 90,
+        "startColumn": 1,
+        "endLine": 94,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [],
+      "suites": [
+        {
+          "title": "a cart",
+          "span": {
+            "startLine": 91,
+            "startColumn": 5,
+            "endLine": 93,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "aeb9902640e0"
+          ],
+          "suites": []
+        }
+      ]
+    },
+    {
+      "title": "CartFeatureSpec",
+      "span": {
+        "startLine": 96,
+        "startColumn": 1,
+        "endLine": 101,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [],
+      "suites": [
+        {
+          "title": "checkout",
+          "span": {
+            "startLine": 97,
+            "startColumn": 5,
+            "endLine": 100,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "538bc9f1ffca",
+            "4076e18ad2ec"
+          ],
+          "suites": []
+        }
+      ]
+    },
+    {
+      "title": "CartExpectSpec",
+      "span": {
+        "startLine": 103,
+        "startColumn": 1,
+        "endLine": 108,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [],
+      "suites": [
+        {
+          "title": "a cart",
+          "span": {
+            "startLine": 104,
+            "startColumn": 5,
+            "endLine": 107,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "2c305f4736d4",
+            "181e74f3afc9"
+          ],
+          "suites": []
+        }
+      ]
+    },
+    {
+      "title": "CartAnnotationSpec",
+      "span": {
+        "startLine": 110,
+        "startColumn": 1,
+        "endLine": 115,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "40e4dfd16437"
+      ],
+      "suites": []
+    },
+    {
+      "title": "CartInitSpec",
+      "span": {
+        "startLine": 117,
+        "startColumn": 1,
+        "endLine": 127,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 120,
+            "startColumn": 5,
+            "endLine": 122,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "0991593c70a0"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "576c8a39f656",
+      "title": "adds one",
+      "fullTitle": "CartFunSpec > adding > adds one",
+      "suitePath": [
+        "CartFunSpec",
+        "adding"
+      ],
+      "span": {
+        "startLine": 18,
+        "startColumn": 9,
+        "endLine": 18,
+        "endColumn": 61
+      },
+      "bodySpan": {
+        "startLine": 18,
+        "startColumn": 26,
+        "endLine": 18,
+        "endColumn": 61
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 28,
+            "endLine": 18,
+            "endColumn": 59
+          },
+          "text": "Cart().add(\"a\").size shouldBe 1",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().add(\"a\").size",
+            "normalized": "Cart().add(\"a\").size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "b82301fa585f8da2052698bb27270ae722d65562"
+    },
+    {
+      "id": "e0671fa7d1ec",
+      "title": "adds two",
+      "fullTitle": "CartFunSpec > adding > adds two",
+      "suitePath": [
+        "CartFunSpec",
+        "adding"
+      ],
+      "span": {
+        "startLine": 19,
+        "startColumn": 9,
+        "endLine": 19,
+        "endColumn": 71
+      },
+      "bodySpan": {
+        "startLine": 19,
+        "startColumn": 27,
+        "endLine": 19,
+        "endColumn": 71
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 29,
+            "endLine": 19,
+            "endColumn": 69
+          },
+          "text": "Cart().add(\"a\").add(\"b\").size shouldBe 2",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().add(\"a\").add(\"b\").size",
+            "normalized": "Cart().add(\"a\").add(\"b\").size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "2"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "2e60ad06e6b1144f2aea2765bf2e7d30111d2e6a"
+    },
+    {
+      "id": "6f573291f4fe",
+      "title": "adds three",
+      "fullTitle": "CartFunSpec > adding > adds three",
+      "suitePath": [
+        "CartFunSpec",
+        "adding"
+      ],
+      "span": {
+        "startLine": 20,
+        "startColumn": 9,
+        "endLine": 20,
+        "endColumn": 82
+      },
+      "bodySpan": {
+        "startLine": 20,
+        "startColumn": 29,
+        "endLine": 20,
+        "endColumn": 82
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 31,
+            "endLine": 20,
+            "endColumn": 80
+          },
+          "text": "Cart().add(\"a\").add(\"b\").add(\"c\").size shouldBe 3",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().add(\"a\").add(\"b\").add(\"c\").size",
+            "normalized": "Cart().add(\"a\").add(\"b\").add(\"c\").size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "3",
+            "normalized": "3",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "3"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "53a20dc9b2da14e67d46a9ffa09084679ff03f37"
+    },
+    {
+      "id": "03575f5a88bf",
+      "title": "removes one",
+      "fullTitle": "CartFunSpec > removing > removes one",
+      "suitePath": [
+        "CartFunSpec",
+        "removing"
+      ],
+      "span": {
+        "startLine": 23,
+        "startColumn": 9,
+        "endLine": 23,
+        "endColumn": 67
+      },
+      "bodySpan": {
+        "startLine": 23,
+        "startColumn": 29,
+        "endLine": 23,
+        "endColumn": 67
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 31,
+            "endLine": 23,
+            "endColumn": 65
+          },
+          "text": "Cart().remove(\"a\").size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().remove(\"a\").size",
+            "normalized": "Cart().remove(\"a\").size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "0c1ffb6210b029fd565bb8d74d961ceaf10b6c1d"
+    },
+    {
+      "id": "052d79dea7a7",
+      "title": "clears",
+      "fullTitle": "CartFunSpec > clearing > clears",
+      "suitePath": [
+        "CartFunSpec",
+        "clearing"
+      ],
+      "span": {
+        "startLine": 26,
+        "startColumn": 9,
+        "endLine": 26,
+        "endColumn": 58
+      },
+      "bodySpan": {
+        "startLine": 26,
+        "startColumn": 24,
+        "endLine": 26,
+        "endColumn": 58
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 26,
+            "endLine": 26,
+            "endColumn": 56
+          },
+          "text": "Cart().clear().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().clear().size",
+            "normalized": "Cart().clear().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 26,
+            "endLine": 26,
+            "endColumn": 40
+          },
+          "text": "Cart().clear()",
+          "kind": "action"
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": "db5d5666c77b42c5792b018a588a7d3b03ac98ad"
+    },
+    {
+      "id": "db7cd0f1aba2",
+      "title": "is enabled on CI",
+      "fullTitle": "CartFunSpec > is enabled on CI",
+      "suitePath": [
+        "CartFunSpec"
+      ],
+      "span": {
+        "startLine": 28,
+        "startColumn": 5,
+        "endLine": 28,
+        "endColumn": 102
+      },
+      "bodySpan": {
+        "startLine": 28,
+        "startColumn": 76,
+        "endLine": 28,
+        "endColumn": 102
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 78,
+            "endLine": 28,
+            "endColumn": 100
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "0934105f98e5",
+      "title": "has a condition",
+      "fullTitle": "CartFunSpec > has a condition",
+      "suitePath": [
+        "CartFunSpec"
+      ],
+      "span": {
+        "startLine": 29,
+        "startColumn": 5,
+        "endLine": 29,
+        "endColumn": 84
+      },
+      "bodySpan": {
+        "startLine": 29,
+        "startColumn": 58,
+        "endLine": 29,
+        "endColumn": 84
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 60,
+            "endLine": 29,
+            "endColumn": 82
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "1b4d088eb727",
+      "title": "has a reason",
+      "fullTitle": "CartFunSpec > has a reason",
+      "suitePath": [
+        "CartFunSpec"
+      ],
+      "span": {
+        "startLine": 30,
+        "startColumn": 5,
+        "endLine": 30,
+        "endColumn": 100
+      },
+      "bodySpan": {
+        "startLine": 30,
+        "startColumn": 74,
+        "endLine": 30,
+        "endColumn": 100
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 76,
+            "endLine": 30,
+            "endColumn": 98
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "f64f422ea446",
+      "title": "starts empty",
+      "fullTitle": "CartStringSpec > starts empty",
+      "suitePath": [
+        "CartStringSpec"
+      ],
+      "span": {
+        "startLine": 34,
+        "startColumn": 5,
+        "endLine": 34,
+        "endColumn": 46
+      },
+      "bodySpan": {
+        "startLine": 34,
+        "startColumn": 20,
+        "endLine": 34,
+        "endColumn": 46
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 22,
+            "endLine": 34,
+            "endColumn": 44
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "fee248d04a56",
+      "title": "!is skipped by its name",
+      "fullTitle": "CartStringSpec > !is skipped by its name",
+      "suitePath": [
+        "CartStringSpec"
+      ],
+      "span": {
+        "startLine": 35,
+        "startColumn": 5,
+        "endLine": 35,
+        "endColumn": 57
+      },
+      "bodySpan": {
+        "startLine": 35,
+        "startColumn": 31,
+        "endLine": 35,
+        "endColumn": 57
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 33,
+            "endLine": 35,
+            "endColumn": 55
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "0fab11fadcef",
+      "title": "f:is focused by its name",
+      "fullTitle": "CartStringSpec > f:is focused by its name",
+      "suitePath": [
+        "CartStringSpec"
+      ],
+      "span": {
+        "startLine": 36,
+        "startColumn": 5,
+        "endLine": 36,
+        "endColumn": 58
+      },
+      "bodySpan": {
+        "startLine": 36,
+        "startColumn": 32,
+        "endLine": 36,
+        "endColumn": 58
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 34,
+            "endLine": 36,
+            "endColumn": 56
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "bb09c9a7f7b1",
+      "title": "is switched off",
+      "fullTitle": "CartStringSpec > is switched off",
+      "suitePath": [
+        "CartStringSpec"
+      ],
+      "span": {
+        "startLine": 37,
+        "startColumn": 5,
+        "endLine": 37,
+        "endColumn": 73
+      },
+      "bodySpan": {
+        "startLine": 37,
+        "startColumn": 47,
+        "endLine": 37,
+        "endColumn": 73
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 49,
+            "endLine": 37,
+            "endColumn": 71
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "b1a51b9843b3",
+      "title": "starts empty",
+      "fullTitle": "CartDescribeSpec > a cart > starts empty",
+      "suitePath": [
+        "CartDescribeSpec",
+        "a cart"
+      ],
+      "span": {
+        "startLine": 42,
+        "startColumn": 9,
+        "endLine": 42,
+        "endColumn": 54
+      },
+      "bodySpan": {
+        "startLine": 42,
+        "startColumn": 28,
+        "endLine": 42,
+        "endColumn": 54
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 30,
+            "endLine": 42,
+            "endColumn": 52
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "36152f78f867",
+      "title": "is skipped",
+      "fullTitle": "CartDescribeSpec > a cart > is skipped",
+      "suitePath": [
+        "CartDescribeSpec",
+        "a cart"
+      ],
+      "span": {
+        "startLine": 43,
+        "startColumn": 9,
+        "endLine": 43,
+        "endColumn": 53
+      },
+      "bodySpan": {
+        "startLine": 43,
+        "startColumn": 27,
+        "endLine": 43,
+        "endColumn": 53
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 29,
+            "endLine": 43,
+            "endColumn": 51
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "cd5dd858f98d",
+      "title": "is focused",
+      "fullTitle": "CartDescribeSpec > a cart > is focused",
+      "suitePath": [
+        "CartDescribeSpec",
+        "a cart"
+      ],
+      "span": {
+        "startLine": 44,
+        "startColumn": 9,
+        "endLine": 44,
+        "endColumn": 53
+      },
+      "bodySpan": {
+        "startLine": 44,
+        "startColumn": 27,
+        "endLine": 44,
+        "endColumn": 53
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 29,
+            "endLine": 44,
+            "endColumn": 51
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "44708f1d4387",
+      "title": "never runs",
+      "fullTitle": "CartDescribeSpec > a cart > skipped group > never runs",
+      "suitePath": [
+        "CartDescribeSpec",
+        "a cart",
+        "skipped group"
+      ],
+      "span": {
+        "startLine": 45,
+        "startColumn": 38,
+        "endLine": 45,
+        "endColumn": 81
+      },
+      "bodySpan": {
+        "startLine": 45,
+        "startColumn": 55,
+        "endLine": 45,
+        "endColumn": 81
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 57,
+            "endLine": 45,
+            "endColumn": 79
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "18cf5627c66d",
+      "title": "runs alone",
+      "fullTitle": "CartDescribeSpec > a cart > focused group > runs alone",
+      "suitePath": [
+        "CartDescribeSpec",
+        "a cart",
+        "focused group"
+      ],
+      "span": {
+        "startLine": 46,
+        "startColumn": 38,
+        "endLine": 46,
+        "endColumn": 81
+      },
+      "bodySpan": {
+        "startLine": 46,
+        "startColumn": 55,
+        "endLine": 46,
+        "endColumn": 81
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 57,
+            "endLine": 46,
+            "endColumn": 79
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "2eda3232c439",
+      "title": "it holds one",
+      "fullTitle": "CartBehaviorSpec > a cart > an item is added > it holds one",
+      "suitePath": [
+        "CartBehaviorSpec",
+        "a cart",
+        "an item is added"
+      ],
+      "span": {
+        "startLine": 53,
+        "startColumn": 13,
+        "endLine": 53,
+        "endColumn": 69
+      },
+      "bodySpan": {
+        "startLine": 53,
+        "startColumn": 34,
+        "endLine": 53,
+        "endColumn": 69
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 36,
+            "endLine": 53,
+            "endColumn": 67
+          },
+          "text": "Cart().add(\"a\").size shouldBe 1",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().add(\"a\").size",
+            "normalized": "Cart().add(\"a\").size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "b82301fa585f8da2052698bb27270ae722d65562"
+    },
+    {
+      "id": "bb008ef4a45f",
+      "title": "it holds none",
+      "fullTitle": "CartBehaviorSpec > a cart > an item is added > it holds none",
+      "suitePath": [
+        "CartBehaviorSpec",
+        "a cart",
+        "an item is added"
+      ],
+      "span": {
+        "startLine": 54,
+        "startColumn": 13,
+        "endLine": 54,
+        "endColumn": 62
+      },
+      "bodySpan": {
+        "startLine": 54,
+        "startColumn": 36,
+        "endLine": 54,
+        "endColumn": 62
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 38,
+            "endLine": 54,
+            "endColumn": 60
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "fee4d4721164",
+      "title": "it is empty",
+      "fullTitle": "CartBehaviorSpec > a cart > it is cleared > it is empty",
+      "suitePath": [
+        "CartBehaviorSpec",
+        "a cart",
+        "it is cleared"
+      ],
+      "span": {
+        "startLine": 57,
+        "startColumn": 13,
+        "endLine": 57,
+        "endColumn": 67
+      },
+      "bodySpan": {
+        "startLine": 57,
+        "startColumn": 33,
+        "endLine": 57,
+        "endColumn": 67
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 35,
+            "endLine": 57,
+            "endColumn": 65
+          },
+          "text": "Cart().clear().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().clear().size",
+            "normalized": "Cart().clear().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 35,
+            "endLine": 57,
+            "endColumn": 49
+          },
+          "text": "Cart().clear()",
+          "kind": "action"
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": "db5d5666c77b42c5792b018a588a7d3b03ac98ad"
+    },
+    {
+      "id": "1c72ca0131c9",
+      "title": "it is applied",
+      "fullTitle": "CartBehaviorSpec > a cart > a coupon > it is applied",
+      "suitePath": [
+        "CartBehaviorSpec",
+        "a cart",
+        "a coupon"
+      ],
+      "span": {
+        "startLine": 60,
+        "startColumn": 13,
+        "endLine": 60,
+        "endColumn": 75
+      },
+      "bodySpan": {
+        "startLine": 60,
+        "startColumn": 35,
+        "endLine": 60,
+        "endColumn": 75
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 37,
+            "endLine": 60,
+            "endColumn": 73
+          },
+          "text": "Cart().apply(\"SAVE10\") shouldBe true",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().apply(\"SAVE10\")",
+            "normalized": "Cart().apply(\"SAVE10\")",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "b24b630c724aa62b3154e9a3755592dd5a100fdf"
+    },
+    {
+      "id": "3c1c442f3980",
+      "title": "the total is zero",
+      "fullTitle": "CartBehaviorSpec > an empty cart > no items > the total is zero",
+      "suitePath": [
+        "CartBehaviorSpec",
+        "an empty cart",
+        "no items"
+      ],
+      "span": {
+        "startLine": 65,
+        "startColumn": 13,
+        "endLine": 65,
+        "endColumn": 68
+      },
+      "bodySpan": {
+        "startLine": 65,
+        "startColumn": 39,
+        "endLine": 65,
+        "endColumn": 68
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 65,
+            "startColumn": 41,
+            "endLine": 65,
+            "endColumn": 66
+          },
+          "text": "Cart().total shouldBe 0.0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().total",
+            "normalized": "Cart().total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.0",
+            "normalized": "0.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "dd9b4abfb0d97bdc85365b3a5b5bb5da2f1a26c8"
+    },
+    {
+      "id": "dd1675769d20",
+      "title": "never runs",
+      "fullTitle": "CartBehaviorSpec > a skipped cart > never runs",
+      "suitePath": [
+        "CartBehaviorSpec",
+        "a skipped cart"
+      ],
+      "span": {
+        "startLine": 68,
+        "startColumn": 32,
+        "endLine": 68,
+        "endColumn": 77
+      },
+      "bodySpan": {
+        "startLine": 68,
+        "startColumn": 51,
+        "endLine": 68,
+        "endColumn": 77
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 53,
+            "endLine": 68,
+            "endColumn": 75
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "501761917c41",
+      "title": "runs",
+      "fullTitle": "CartBehaviorSpec > a context > runs",
+      "suitePath": [
+        "CartBehaviorSpec",
+        "a context"
+      ],
+      "span": {
+        "startLine": 69,
+        "startColumn": 28,
+        "endLine": 69,
+        "endColumn": 67
+      },
+      "bodySpan": {
+        "startLine": 69,
+        "startColumn": 41,
+        "endLine": 69,
+        "endColumn": 67
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 43,
+            "endLine": 69,
+            "endColumn": 65
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "2759894099cb",
+      "title": "start empty",
+      "fullTitle": "CartShouldSpec > start empty",
+      "suitePath": [
+        "CartShouldSpec"
+      ],
+      "span": {
+        "startLine": 73,
+        "startColumn": 5,
+        "endLine": 73,
+        "endColumn": 53
+      },
+      "bodySpan": {
+        "startLine": 73,
+        "startColumn": 27,
+        "endLine": 73,
+        "endColumn": 53
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 29,
+            "endLine": 73,
+            "endColumn": 51
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "14f87e163a1f",
+      "title": "be skipped",
+      "fullTitle": "CartShouldSpec > be skipped",
+      "suitePath": [
+        "CartShouldSpec"
+      ],
+      "span": {
+        "startLine": 74,
+        "startColumn": 5,
+        "endLine": 74,
+        "endColumn": 53
+      },
+      "bodySpan": {
+        "startLine": 74,
+        "startColumn": 27,
+        "endLine": 74,
+        "endColumn": 53
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 29,
+            "endLine": 74,
+            "endColumn": 51
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "19818f464b7d",
+      "title": "be focused",
+      "fullTitle": "CartShouldSpec > be focused",
+      "suitePath": [
+        "CartShouldSpec"
+      ],
+      "span": {
+        "startLine": 75,
+        "startColumn": 5,
+        "endLine": 75,
+        "endColumn": 53
+      },
+      "bodySpan": {
+        "startLine": 75,
+        "startColumn": 27,
+        "endLine": 75,
+        "endColumn": 53
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 29,
+            "endLine": 75,
+            "endColumn": 51
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "43ec0cfb039d",
+      "title": "start empty",
+      "fullTitle": "CartWordSpec > A cart > start empty",
+      "suitePath": [
+        "CartWordSpec",
+        "A cart"
+      ],
+      "span": {
+        "startLine": 80,
+        "startColumn": 9,
+        "endLine": 80,
+        "endColumn": 49
+      },
+      "bodySpan": {
+        "startLine": 80,
+        "startColumn": 23,
+        "endLine": 80,
+        "endColumn": 49
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 80,
+            "startColumn": 25,
+            "endLine": 80,
+            "endColumn": 47
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "f9abbda1529d",
+      "title": "it is cleared",
+      "fullTitle": "CartWordSpec > A full cart > it is cleared",
+      "suitePath": [
+        "CartWordSpec",
+        "A full cart"
+      ],
+      "span": {
+        "startLine": 83,
+        "startColumn": 9,
+        "endLine": 83,
+        "endColumn": 59
+      },
+      "bodySpan": {
+        "startLine": 83,
+        "startColumn": 25,
+        "endLine": 83,
+        "endColumn": 59
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 27,
+            "endLine": 83,
+            "endColumn": 57
+          },
+          "text": "Cart().clear().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().clear().size",
+            "normalized": "Cart().clear().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 27,
+            "endLine": 83,
+            "endColumn": 41
+          },
+          "text": "Cart().clear()",
+          "kind": "action"
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": "db5d5666c77b42c5792b018a588a7d3b03ac98ad"
+    },
+    {
+      "id": "05de1d1820e5",
+      "title": "it expires",
+      "fullTitle": "CartWordSpec > An old cart > it expires",
+      "suitePath": [
+        "CartWordSpec",
+        "An old cart"
+      ],
+      "span": {
+        "startLine": 86,
+        "startColumn": 9,
+        "endLine": 86,
+        "endColumn": 54
+      },
+      "bodySpan": {
+        "startLine": 86,
+        "startColumn": 22,
+        "endLine": 86,
+        "endColumn": 54
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 86,
+            "startColumn": 24,
+            "endLine": 86,
+            "endColumn": 52
+          },
+          "text": "Cart().expired shouldBe true",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().expired",
+            "normalized": "Cart().expired",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "38b46bb5def67b04d83c3d04d48853789423f8d9"
+    },
+    {
+      "id": "aeb9902640e0",
+      "title": "starts empty",
+      "fullTitle": "CartFreeSpec > a cart > starts empty",
+      "suitePath": [
+        "CartFreeSpec",
+        "a cart"
+      ],
+      "span": {
+        "startLine": 92,
+        "startColumn": 9,
+        "endLine": 92,
+        "endColumn": 50
+      },
+      "bodySpan": {
+        "startLine": 92,
+        "startColumn": 24,
+        "endLine": 92,
+        "endColumn": 50
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 92,
+            "startColumn": 26,
+            "endLine": 92,
+            "endColumn": 48
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "538bc9f1ffca",
+      "title": "pays",
+      "fullTitle": "CartFeatureSpec > checkout > pays",
+      "suitePath": [
+        "CartFeatureSpec",
+        "checkout"
+      ],
+      "span": {
+        "startLine": 98,
+        "startColumn": 9,
+        "endLine": 98,
+        "endColumn": 60
+      },
+      "bodySpan": {
+        "startLine": 98,
+        "startColumn": 26,
+        "endLine": 98,
+        "endColumn": 60
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 98,
+            "startColumn": 28,
+            "endLine": 98,
+            "endColumn": 58
+          },
+          "text": "Checkout().pay() shouldBe true",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Checkout().pay()",
+            "normalized": "Checkout().pay()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "a72bec6b892efd06d7e55c60ee4737070cf4a6a5"
+    },
+    {
+      "id": "4076e18ad2ec",
+      "title": "refunds",
+      "fullTitle": "CartFeatureSpec > checkout > refunds",
+      "suitePath": [
+        "CartFeatureSpec",
+        "checkout"
+      ],
+      "span": {
+        "startLine": 99,
+        "startColumn": 9,
+        "endLine": 99,
+        "endColumn": 67
+      },
+      "bodySpan": {
+        "startLine": 99,
+        "startColumn": 30,
+        "endLine": 99,
+        "endColumn": 67
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 32,
+            "endLine": 99,
+            "endColumn": 65
+          },
+          "text": "Checkout().refund() shouldBe true",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Checkout().refund()",
+            "normalized": "Checkout().refund()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "865712ffd6ce203deefde1d3f91a98cd7cb84b79"
+    },
+    {
+      "id": "2c305f4736d4",
+      "title": "starts empty",
+      "fullTitle": "CartExpectSpec > a cart > starts empty",
+      "suitePath": [
+        "CartExpectSpec",
+        "a cart"
+      ],
+      "span": {
+        "startLine": 105,
+        "startColumn": 9,
+        "endLine": 105,
+        "endColumn": 58
+      },
+      "bodySpan": {
+        "startLine": 105,
+        "startColumn": 32,
+        "endLine": 105,
+        "endColumn": 58
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 105,
+            "startColumn": 34,
+            "endLine": 105,
+            "endColumn": 56
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "181e74f3afc9",
+      "title": "is skipped",
+      "fullTitle": "CartExpectSpec > a cart > is skipped",
+      "suitePath": [
+        "CartExpectSpec",
+        "a cart"
+      ],
+      "span": {
+        "startLine": 106,
+        "startColumn": 9,
+        "endLine": 106,
+        "endColumn": 57
+      },
+      "bodySpan": {
+        "startLine": 106,
+        "startColumn": 31,
+        "endLine": 106,
+        "endColumn": 57
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 106,
+            "startColumn": 33,
+            "endLine": 106,
+            "endColumn": 55
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "40e4dfd16437",
+      "title": "startsEmpty",
+      "fullTitle": "CartAnnotationSpec > startsEmpty",
+      "suitePath": [
+        "CartAnnotationSpec"
+      ],
+      "span": {
+        "startLine": 111,
+        "startColumn": 5,
+        "endLine": 114,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 112,
+        "startColumn": 23,
+        "endLine": 114,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 113,
+            "startColumn": 9,
+            "endLine": 113,
+            "endColumn": 31
+          },
+          "text": "Cart().size shouldBe 0",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "Cart().size",
+            "normalized": "Cart().size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c11695689946c7ec90ccd692a1fff7af3f8781fa"
+    },
+    {
+      "id": "0991593c70a0",
+      "title": "adds one",
+      "fullTitle": "CartInitSpec > adds one",
+      "suitePath": [
+        "CartInitSpec"
+      ],
+      "span": {
+        "startLine": 125,
+        "startColumn": 9,
+        "endLine": 125,
+        "endColumn": 59
+      },
+      "bodySpan": {
+        "startLine": 125,
+        "startColumn": 26,
+        "endLine": 125,
+        "endColumn": 59
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 28,
+            "endLine": 125,
+            "endColumn": 57
+          },
+          "text": "cart.add(\"a\").size shouldBe 1",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.add(\"a\").size",
+            "normalized": "cart.add(\"a\").size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "4b341ebcb8a755c67c342e2c65f7391d31350ef9"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 48
+      },
+      "source": "io.kotest.core.spec.style.AnnotationSpec",
+      "names": [
+        "AnnotationSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 46
+      },
+      "source": "io.kotest.core.spec.style.BehaviorSpec",
+      "names": [
+        "BehaviorSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 46
+      },
+      "source": "io.kotest.core.spec.style.DescribeSpec",
+      "names": [
+        "DescribeSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 6,
+        "endColumn": 44
+      },
+      "source": "io.kotest.core.spec.style.ExpectSpec",
+      "names": [
+        "ExpectSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 7,
+        "endColumn": 45
+      },
+      "source": "io.kotest.core.spec.style.FeatureSpec",
+      "names": [
+        "FeatureSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 1,
+        "endLine": 8,
+        "endColumn": 42
+      },
+      "source": "io.kotest.core.spec.style.FreeSpec",
+      "names": [
+        "FreeSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 1,
+        "endLine": 9,
+        "endColumn": 41
+      },
+      "source": "io.kotest.core.spec.style.FunSpec",
+      "names": [
+        "FunSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 1,
+        "endLine": 10,
+        "endColumn": 44
+      },
+      "source": "io.kotest.core.spec.style.ShouldSpec",
+      "names": [
+        "ShouldSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 1,
+        "endLine": 11,
+        "endColumn": 44
+      },
+      "source": "io.kotest.core.spec.style.StringSpec",
+      "names": [
+        "StringSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 1,
+        "endLine": 12,
+        "endColumn": 42
+      },
+      "source": "io.kotest.core.spec.style.WordSpec",
+      "names": [
+        "WordSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 13,
+        "endColumn": 36
+      },
+      "source": "io.kotest.core.test.TestCase",
+      "names": [
+        "TestCase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 14,
+        "startColumn": 1,
+        "endLine": 14,
+        "endColumn": 35
+      },
+      "source": "io.kotest.matchers.shouldBe",
+      "names": [
+        "shouldBe"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": {
+    "module": "CartFun",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

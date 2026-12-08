@@ -1,0 +1,2696 @@
+{
+  "path": "src/test/kotlin/shop/MatchersSpec.kt",
+  "language": "kotlin",
+  "languageHint": null,
+  "adapter": "kotlin",
+  "tier": 2,
+  "runner": "kotest",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "MatchersSpec",
+      "span": {
+        "startLine": 29,
+        "startColumn": 1,
+        "endLine": 119,
+        "endColumn": 3
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 5,
+            "endLine": 32,
+            "endColumn": 33
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 5,
+            "endLine": 33,
+            "endColumn": 37
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 5,
+            "endLine": 34,
+            "endColumn": 32
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 5,
+            "endLine": 35,
+            "endColumn": 31
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 37
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 31
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 31
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 5,
+            "endLine": 39,
+            "endColumn": 30
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 40,
+            "endColumn": 36
+          },
+          "kind": "afterAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 5,
+            "endLine": 41,
+            "endColumn": 34
+          },
+          "kind": "afterAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "7914615140f7",
+        "27c3bd4fae1f",
+        "cfab82f0f0a1",
+        "aa092be8f247",
+        "98baf0da70d7",
+        "27635cc932e7"
+      ],
+      "suites": [
+        {
+          "title": "data",
+          "span": {
+            "startLine": 115,
+            "startColumn": 5,
+            "endLine": 118,
+            "endColumn": 6
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "e9bad2f60b7c",
+            "713a060f3403"
+          ],
+          "suites": []
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "7914615140f7",
+      "title": "compares values",
+      "fullTitle": "MatchersSpec > compares values",
+      "suitePath": [
+        "MatchersSpec"
+      ],
+      "span": {
+        "startLine": 43,
+        "startColumn": 5,
+        "endLine": 53,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 43,
+        "startColumn": 29,
+        "endLine": 53,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 9,
+            "endLine": 44,
+            "endColumn": 29
+          },
+          "text": "cart.size shouldBe 1",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.size",
+            "normalized": "cart.size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 9,
+            "endLine": 45,
+            "endColumn": 32
+          },
+          "text": "cart.size shouldNotBe 2",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.size",
+            "normalized": "cart.size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "2"
+            }
+          },
+          "matcher": "shouldNotBe",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 9,
+            "endLine": 46,
+            "endColumn": 42
+          },
+          "text": "cart.owner.shouldBeEqual(\"guest\")",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"guest\"",
+            "normalized": "\"guest\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "guest"
+            }
+          },
+          "matcher": "shouldBeEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 9,
+            "endLine": 47,
+            "endColumn": 37
+          },
+          "text": "cart.discount.shouldBeZero()",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.discount",
+            "normalized": "cart.discount",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeZero",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 48,
+            "startColumn": 9,
+            "endLine": 48,
+            "endColumn": 70
+          },
+          "text": "cart.items.first().shouldBeSameInstanceAs(cart.items.first())",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.items.first()",
+            "normalized": "cart.items.first()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "cart.items.first()",
+            "normalized": "cart.items.first()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "shouldBeSameInstanceAs",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 9,
+            "endLine": 49,
+            "endColumn": 35
+          },
+          "text": "cart.coupon.shouldBeNull()",
+          "kind": "nullness",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.coupon",
+            "normalized": "cart.coupon",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeNull",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 9,
+            "endLine": 50,
+            "endColumn": 37
+          },
+          "text": "cart.owner.shouldNotBeNull()",
+          "kind": "nullness",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldNotBeNull",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 9,
+            "endLine": 51,
+            "endColumn": 33
+          },
+          "text": "cart.paid.shouldBeTrue()",
+          "kind": "truthiness",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.paid",
+            "normalized": "cart.paid",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 9,
+            "endLine": 52,
+            "endColumn": 34
+          },
+          "text": "cart.open.shouldBeFalse()",
+          "kind": "truthiness",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.open",
+            "normalized": "cart.open",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeFalse",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 9,
+      "bodyHash": "1e51be3fe5ba221b8a089b25b7acb279afb46917"
+    },
+    {
+      "id": "27c3bd4fae1f",
+      "title": "counts and contains",
+      "fullTitle": "MatchersSpec > counts and contains",
+      "suitePath": [
+        "MatchersSpec"
+      ],
+      "span": {
+        "startLine": 55,
+        "startColumn": 5,
+        "endLine": 70,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 55,
+        "startColumn": 33,
+        "endLine": 70,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 56,
+            "startColumn": 9,
+            "endLine": 56,
+            "endColumn": 36
+          },
+          "text": "cart.items shouldHaveSize 1",
+          "kind": "count",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldHaveSize",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 9,
+            "endLine": 57,
+            "endColumn": 38
+          },
+          "text": "cart.owner shouldHaveLength 5",
+          "kind": "count",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "shouldHaveLength",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 9,
+            "endLine": 58,
+            "endColumn": 37
+          },
+          "text": "cart.removed.shouldBeEmpty()",
+          "kind": "count",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.removed",
+            "normalized": "cart.removed",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeEmpty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 9,
+            "endLine": 59,
+            "endColumn": 34
+          },
+          "text": "cart.note.shouldBeBlank()",
+          "kind": "count",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.note",
+            "normalized": "cart.note",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeBlank",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 9,
+            "endLine": 60,
+            "endColumn": 41
+          },
+          "text": "cart.items shouldContain \"apple\"",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"apple\"",
+            "normalized": "\"apple\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "apple"
+            }
+          },
+          "matcher": "shouldContain",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 9,
+            "endLine": 61,
+            "endColumn": 43
+          },
+          "text": "cart.items shouldNotContain \"pear\"",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"pear\"",
+            "normalized": "\"pear\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "pear"
+            }
+          },
+          "matcher": "shouldNotContain",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 9,
+            "endLine": 62,
+            "endColumn": 52
+          },
+          "text": "cart.items shouldContainAll listOf(\"apple\")",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "listOf(\"apple\")",
+            "normalized": "listOf(\"apple\")",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "shouldContainAll",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 63,
+            "startColumn": 9,
+            "endLine": 63,
+            "endColumn": 56
+          },
+          "text": "cart.items shouldContainExactly listOf(\"apple\")",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "listOf(\"apple\")",
+            "normalized": "listOf(\"apple\")",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "shouldContainExactly",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 64,
+            "startColumn": 9,
+            "endLine": 64,
+            "endColumn": 66
+          },
+          "text": "cart.items shouldContainExactlyInAnyOrder listOf(\"apple\")",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "listOf(\"apple\")",
+            "normalized": "listOf(\"apple\")",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "shouldContainExactlyInAnyOrder",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 65,
+            "startColumn": 9,
+            "endLine": 65,
+            "endColumn": 45
+          },
+          "text": "cart.prices shouldContainKey \"apple\"",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.prices",
+            "normalized": "cart.prices",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"apple\"",
+            "normalized": "\"apple\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "apple"
+            }
+          },
+          "matcher": "shouldContainKey",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 9,
+            "endLine": 66,
+            "endColumn": 40
+          },
+          "text": "cart.owner shouldStartWith \"gu\"",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"gu\"",
+            "normalized": "\"gu\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "gu"
+            }
+          },
+          "matcher": "shouldStartWith",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 67,
+            "startColumn": 9,
+            "endLine": 67,
+            "endColumn": 38
+          },
+          "text": "cart.owner shouldEndWith \"st\"",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"st\"",
+            "normalized": "\"st\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "st"
+            }
+          },
+          "matcher": "shouldEndWith",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 9,
+            "endLine": 68,
+            "endColumn": 55
+          },
+          "text": "cart.owner shouldBeIn listOf(\"guest\", \"admin\")",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "listOf(\"guest\", \"admin\")",
+            "normalized": "listOf(\"guest\",\"admin\")",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "shouldBeIn",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 9,
+            "endLine": 69,
+            "endColumn": 58
+          },
+          "text": "cart.owner shouldBeOneOf listOf(\"guest\", \"admin\")",
+          "kind": "contains",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "listOf(\"guest\", \"admin\")",
+            "normalized": "listOf(\"guest\",\"admin\")",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "shouldBeOneOf",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 14,
+      "bodyHash": "49f05e0f9c08a44bfefc1061349329fb7e5b5997"
+    },
+    {
+      "id": "cfab82f0f0a1",
+      "title": "compares numbers and types",
+      "fullTitle": "MatchersSpec > compares numbers and types",
+      "suitePath": [
+        "MatchersSpec"
+      ],
+      "span": {
+        "startLine": 72,
+        "startColumn": 5,
+        "endLine": 85,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 72,
+        "startColumn": 40,
+        "endLine": 85,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 9,
+            "endLine": 73,
+            "endColumn": 43
+          },
+          "text": "cart.total shouldBeGreaterThan 0.0",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.0",
+            "normalized": "0.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.0"
+            }
+          },
+          "matcher": "shouldBeGreaterThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 9,
+            "endLine": 74,
+            "endColumn": 50
+          },
+          "text": "cart.total shouldBeGreaterThanOrEqual 0.5",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.5",
+            "normalized": "0.5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.5"
+            }
+          },
+          "matcher": "shouldBeGreaterThanOrEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 9,
+            "endLine": 75,
+            "endColumn": 52
+          },
+          "text": "cart.total shouldBeGreaterThanOrEqualTo 0.5",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.5",
+            "normalized": "0.5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.5"
+            }
+          },
+          "matcher": "shouldBeGreaterThanOrEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 9,
+            "endLine": 76,
+            "endColumn": 42
+          },
+          "text": "cart.total shouldBeLessThan 100.0",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "100.0",
+            "normalized": "100.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "100.0"
+            }
+          },
+          "matcher": "shouldBeLessThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 9,
+            "endLine": 77,
+            "endColumn": 48
+          },
+          "text": "cart.total shouldBeLessThanOrEqual 99.0",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "99.0",
+            "normalized": "99.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "99.0"
+            }
+          },
+          "matcher": "shouldBeLessThanOrEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<="
+        },
+        {
+          "span": {
+            "startLine": 78,
+            "startColumn": 9,
+            "endLine": 78,
+            "endColumn": 50
+          },
+          "text": "cart.total shouldBeLessThanOrEqualTo 99.0",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "99.0",
+            "normalized": "99.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "99.0"
+            }
+          },
+          "matcher": "shouldBeLessThanOrEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<="
+        },
+        {
+          "span": {
+            "startLine": 79,
+            "startColumn": 9,
+            "endLine": 79,
+            "endColumn": 47
+          },
+          "text": "cart.total.shouldBeBetween(0.0, 100.0)",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.0",
+            "normalized": "0.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.0"
+            }
+          },
+          "matcher": "shouldBeBetween",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 80,
+            "startColumn": 9,
+            "endLine": 80,
+            "endColumn": 38
+          },
+          "text": "cart.total.shouldBePositive()",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBePositive",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 9,
+            "endLine": 81,
+            "endColumn": 39
+          },
+          "text": "cart.refund.shouldBeNegative()",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.refund",
+            "normalized": "cart.refund",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeNegative",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 82,
+            "startColumn": 9,
+            "endLine": 82,
+            "endColumn": 40
+          },
+          "text": "cart.shouldBeInstanceOf<Cart>()",
+          "kind": "type",
+          "library": "kotest",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeInstanceOf",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 9,
+            "endLine": 83,
+            "endColumn": 36
+          },
+          "text": "cart.shouldBeTypeOf<Cart>()",
+          "kind": "type",
+          "library": "kotest",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldBeTypeOf",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 84,
+            "startColumn": 9,
+            "endLine": 84,
+            "endColumn": 44
+          },
+          "text": "cart.owner shouldMatch Regex(\"g.*\")",
+          "kind": "other",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "shouldMatch",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 12,
+      "bodyHash": "a0f38ac3f663189ac8f0ec214341a20f22143dea"
+    },
+    {
+      "id": "aa092be8f247",
+      "title": "checks what is thrown",
+      "fullTitle": "MatchersSpec > checks what is thrown",
+      "suitePath": [
+        "MatchersSpec"
+      ],
+      "span": {
+        "startLine": 87,
+        "startColumn": 5,
+        "endLine": 95,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 87,
+        "startColumn": 35,
+        "endLine": 95,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 9,
+            "endLine": 88,
+            "endColumn": 63
+          },
+          "text": "shouldThrow<IllegalArgumentException> { cart.add(\"\") }",
+          "kind": "throws",
+          "library": "kotest",
+          "actual": null,
+          "expected": null,
+          "matcher": "shouldThrow",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 89,
+            "startColumn": 9,
+            "endLine": 89,
+            "endColumn": 70
+          },
+          "text": "shouldThrowExactly<IllegalArgumentException> { cart.add(\"\") }",
+          "kind": "throws",
+          "library": "kotest",
+          "actual": null,
+          "expected": null,
+          "matcher": "shouldThrowExactly",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 90,
+            "startColumn": 9,
+            "endLine": 90,
+            "endColumn": 40
+          },
+          "text": "shouldThrowAny { cart.add(\"\") }",
+          "kind": "throws",
+          "library": "kotest",
+          "actual": null,
+          "expected": null,
+          "matcher": "shouldThrowAny",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 91,
+            "startColumn": 9,
+            "endLine": 91,
+            "endColumn": 88
+          },
+          "text": "shouldThrowWithMessage<IllegalArgumentException>(\"empty name\") { cart.add(\"\") }",
+          "kind": "throws",
+          "library": "kotest",
+          "actual": null,
+          "expected": null,
+          "matcher": "shouldThrowWithMessage",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 92,
+            "startColumn": 9,
+            "endLine": 92,
+            "endColumn": 67
+          },
+          "text": "shouldNotThrow<IllegalStateException> { cart.add(\"pear\") }",
+          "kind": "throws",
+          "library": "kotest",
+          "actual": null,
+          "expected": null,
+          "matcher": "shouldNotThrow",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 93,
+            "startColumn": 9,
+            "endLine": 93,
+            "endColumn": 47
+          },
+          "text": "shouldNotThrowAny { cart.add(\"plum\") }",
+          "kind": "throws",
+          "library": "kotest",
+          "actual": null,
+          "expected": null,
+          "matcher": "shouldNotThrowAny",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 94,
+            "startColumn": 9,
+            "endLine": 94,
+            "endColumn": 73
+          },
+          "text": "shouldNotThrowExactly<IllegalStateException> { cart.add(\"fig\") }",
+          "kind": "throws",
+          "library": "kotest",
+          "actual": null,
+          "expected": null,
+          "matcher": "shouldNotThrowExactly",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": true,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 7,
+      "bodyHash": "637ea0854137724900e2d163f3c4989a30d61caf"
+    },
+    {
+      "id": "98baf0da70d7",
+      "title": "groups and repeats checks",
+      "fullTitle": "MatchersSpec > groups and repeats checks",
+      "suitePath": [
+        "MatchersSpec"
+      ],
+      "span": {
+        "startLine": 97,
+        "startColumn": 5,
+        "endLine": 107,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 97,
+        "startColumn": 39,
+        "endLine": 107,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 13,
+            "endLine": 99,
+            "endColumn": 28
+          },
+          "text": "size shouldBe 1",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "size",
+            "normalized": "size",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 33,
+            "endLine": 101,
+            "endColumn": 60
+          },
+          "text": "cart.owner shouldBe \"guest\"",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.owner",
+            "normalized": "cart.owner",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"guest\"",
+            "normalized": "\"guest\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "guest"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 66,
+            "endLine": 102,
+            "endColumn": 97
+          },
+          "text": "cart.count(name) shouldBe count",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.count(name)",
+            "normalized": "cart.count(name)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "count",
+            "normalized": "count",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 103,
+            "startColumn": 40,
+            "endLine": 103,
+            "endColumn": 67
+          },
+          "text": "cart.count(name) shouldBe 1",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.count(name)",
+            "normalized": "cart.count(name)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 104,
+            "startColumn": 45,
+            "endLine": 104,
+            "endColumn": 97
+          },
+          "text": "cart.add(\"apple\", amount).size shouldBeGreaterThan 0",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.add(\"apple\", amount).size",
+            "normalized": "cart.add(\"apple\",amount).size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBeGreaterThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 105,
+            "startColumn": 33,
+            "endLine": 105,
+            "endColumn": 58
+          },
+          "text": "cart.synced shouldBe true",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.synced",
+            "normalized": "cart.synced",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 106,
+            "startColumn": 34,
+            "endLine": 106,
+            "endColumn": 54
+          },
+          "text": "cart.size shouldBe 1",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.size",
+            "normalized": "cart.size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 105,
+            "startColumn": 9,
+            "endLine": 105,
+            "endColumn": 60
+          },
+          "text": "eventually(5.seconds) { cart.synced shouldBe true }",
+          "kind": "condition",
+          "ms": null
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 7,
+      "bodyHash": "02da4f31883d671532e5e5cebc095008b04401f2"
+    },
+    {
+      "id": "27635cc932e7",
+      "title": "waits",
+      "fullTitle": "MatchersSpec > waits",
+      "suitePath": [
+        "MatchersSpec"
+      ],
+      "span": {
+        "startLine": 109,
+        "startColumn": 5,
+        "endLine": 113,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 109,
+        "startColumn": 19,
+        "endLine": 113,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 112,
+            "startColumn": 9,
+            "endLine": 112,
+            "endColumn": 29
+          },
+          "text": "cart.size shouldBe 1",
+          "kind": "equality",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.size",
+            "normalized": "cart.size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "shouldBe",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 9,
+            "endLine": 110,
+            "endColumn": 25
+          },
+          "text": "delay(2.seconds)",
+          "kind": "fixed-sleep",
+          "ms": 2000
+        },
+        {
+          "span": {
+            "startLine": 111,
+            "startColumn": 19,
+            "endLine": 111,
+            "endColumn": 31
+          },
+          "text": "delay(1_000)",
+          "kind": "fake-timer",
+          "ms": 1000
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "3bf9ba0e8f4310fae89d8178c58f33c2a586bed2"
+    },
+    {
+      "id": "e9bad2f60b7c",
+      "title": "withData(\"apple\", \"pear\")",
+      "fullTitle": "MatchersSpec > data > withData(\"apple\", \"pear\")",
+      "suitePath": [
+        "MatchersSpec",
+        "data"
+      ],
+      "span": {
+        "startLine": 116,
+        "startColumn": 9,
+        "endLine": 116,
+        "endColumn": 88
+      },
+      "bodySpan": {
+        "startLine": 116,
+        "startColumn": 35,
+        "endLine": 116,
+        "endColumn": 88
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "each",
+        "cases": 2
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 116,
+            "startColumn": 45,
+            "endLine": 116,
+            "endColumn": 86
+          },
+          "text": "cart.add(name).size shouldBeGreaterThan 0",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.add(name).size",
+            "normalized": "cart.add(name).size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBeGreaterThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "cfef4604fcca41fe22a1f70a2ffc42727aba9f76"
+    },
+    {
+      "id": "713a060f3403",
+      "title": "withData(listOf(1, 2, 3))",
+      "fullTitle": "MatchersSpec > data > withData(listOf(1, 2, 3))",
+      "suitePath": [
+        "MatchersSpec",
+        "data"
+      ],
+      "span": {
+        "startLine": 117,
+        "startColumn": 9,
+        "endLine": 117,
+        "endColumn": 101
+      },
+      "bodySpan": {
+        "startLine": 117,
+        "startColumn": 35,
+        "endLine": 117,
+        "endColumn": 101
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "each",
+        "cases": 3
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 117,
+            "startColumn": 47,
+            "endLine": 117,
+            "endColumn": 99
+          },
+          "text": "cart.add(\"apple\", amount).size shouldBeGreaterThan 0",
+          "kind": "comparison",
+          "library": "kotest",
+          "actual": {
+            "text": "cart.add(\"apple\", amount).size",
+            "normalized": "cart.add(\"apple\",amount).size",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "shouldBeGreaterThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "4a14755e049314960131bfb6695cd3b7d5513952"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 41
+      },
+      "source": "io.kotest.assertions.assertSoftly",
+      "names": [
+        "assertSoftly"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 54
+      },
+      "source": "io.kotest.assertions.throwables.shouldNotThrow",
+      "names": [
+        "shouldNotThrow"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 57
+      },
+      "source": "io.kotest.assertions.throwables.shouldNotThrowAny",
+      "names": [
+        "shouldNotThrowAny"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 6,
+        "endColumn": 61
+      },
+      "source": "io.kotest.assertions.throwables.shouldNotThrowExactly",
+      "names": [
+        "shouldNotThrowExactly"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 7,
+        "endColumn": 51
+      },
+      "source": "io.kotest.assertions.throwables.shouldThrow",
+      "names": [
+        "shouldThrow"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 1,
+        "endLine": 8,
+        "endColumn": 54
+      },
+      "source": "io.kotest.assertions.throwables.shouldThrowAny",
+      "names": [
+        "shouldThrowAny"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 1,
+        "endLine": 9,
+        "endColumn": 58
+      },
+      "source": "io.kotest.assertions.throwables.shouldThrowExactly",
+      "names": [
+        "shouldThrowExactly"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 1,
+        "endLine": 10,
+        "endColumn": 62
+      },
+      "source": "io.kotest.assertions.throwables.shouldThrowWithMessage",
+      "names": [
+        "shouldThrowWithMessage"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 1,
+        "endLine": 11,
+        "endColumn": 47
+      },
+      "source": "io.kotest.assertions.timing.continually",
+      "names": [
+        "continually"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 1,
+        "endLine": 12,
+        "endColumn": 46
+      },
+      "source": "io.kotest.assertions.timing.eventually",
+      "names": [
+        "eventually"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 13,
+        "endColumn": 37
+      },
+      "source": "io.kotest.assertions.withClue",
+      "names": [
+        "withClue"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 14,
+        "startColumn": 1,
+        "endLine": 14,
+        "endColumn": 41
+      },
+      "source": "io.kotest.core.spec.style.FunSpec",
+      "names": [
+        "FunSpec"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 15,
+        "startColumn": 1,
+        "endLine": 15,
+        "endColumn": 29
+      },
+      "source": "io.kotest.data.forAll",
+      "names": [
+        "forAll"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 16,
+        "startColumn": 1,
+        "endLine": 16,
+        "endColumn": 30
+      },
+      "source": "io.kotest.data.forNone",
+      "names": [
+        "forNone"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 17,
+        "startColumn": 1,
+        "endLine": 17,
+        "endColumn": 26
+      },
+      "source": "io.kotest.data.row",
+      "names": [
+        "row"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 18,
+        "startColumn": 1,
+        "endLine": 18,
+        "endColumn": 35
+      },
+      "source": "io.kotest.datatest.withData",
+      "names": [
+        "withData"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 19,
+        "startColumn": 1,
+        "endLine": 19,
+        "endColumn": 52
+      },
+      "source": "io.kotest.matchers.collections.shouldBeEmpty",
+      "names": [
+        "shouldBeEmpty"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 20,
+        "startColumn": 1,
+        "endLine": 20,
+        "endColumn": 35
+      },
+      "source": "io.kotest.matchers.shouldBe",
+      "names": [
+        "shouldBe"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 21,
+        "startColumn": 1,
+        "endLine": 21,
+        "endColumn": 38
+      },
+      "source": "io.kotest.matchers.shouldNotBe",
+      "names": [
+        "shouldNotBe"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 22,
+        "startColumn": 1,
+        "endLine": 22,
+        "endColumn": 30
+      },
+      "source": "io.kotest.property.Arb",
+      "names": [
+        "Arb"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 23,
+        "startColumn": 1,
+        "endLine": 23,
+        "endColumn": 40
+      },
+      "source": "io.kotest.property.arbitrary.int",
+      "names": [
+        "int"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 24,
+        "startColumn": 1,
+        "endLine": 24,
+        "endColumn": 35
+      },
+      "source": "io.kotest.property.checkAll",
+      "names": [
+        "checkAll"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 25,
+        "startColumn": 1,
+        "endLine": 25,
+        "endColumn": 32
+      },
+      "source": "kotlinx.coroutines.delay",
+      "names": [
+        "delay"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 26,
+        "startColumn": 1,
+        "endLine": 26,
+        "endColumn": 39
+      },
+      "source": "kotlinx.coroutines.test.runTest",
+      "names": [
+        "runTest"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 27,
+        "startColumn": 1,
+        "endLine": 27,
+        "endColumn": 46
+      },
+      "source": "kotlin.time.Duration.Companion.seconds",
+      "names": [
+        "seconds"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "Matchers",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

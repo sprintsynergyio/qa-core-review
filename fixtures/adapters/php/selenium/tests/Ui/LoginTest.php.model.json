@@ -1,0 +1,1200 @@
+{
+  "path": "tests/Ui/LoginTest.php",
+  "language": "php",
+  "languageHint": null,
+  "adapter": "php",
+  "tier": 2,
+  "runner": "phpunit",
+  "libraries": [
+    "selenium"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "LoginTest",
+      "span": {
+        "startLine": 14,
+        "startColumn": 1,
+        "endLine": 60,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 22,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [
+            {
+              "span": {
+                "startLine": 21,
+                "startColumn": 9,
+                "endLine": 21,
+                "endColumn": 64
+              },
+              "text": "$this->driver->manage()->timeouts()->implicitlyWait(10)",
+              "kind": "implicit-wait-config",
+              "ms": 10000
+            }
+          ],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 6
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [
+            "var:this.driver"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "43543a296091",
+        "1e12feea6b1e"
+      ],
+      "suites": []
+    },
+    {
+      "title": "SearchTest",
+      "span": {
+        "startLine": 62,
+        "startColumn": 1,
+        "endLine": 83,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "26025383e222"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "43543a296091",
+      "title": "testSelectors",
+      "fullTitle": "LoginTest > testSelectors",
+      "suitePath": [
+        "LoginTest"
+      ],
+      "span": {
+        "startLine": 29,
+        "startColumn": 5,
+        "endLine": 49,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 30,
+        "startColumn": 5,
+        "endLine": 49,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 9,
+            "endLine": 45,
+            "endColumn": 86
+          },
+          "text": "$this->assertNotNull($this->driver->findElement(WebDriverBy::id('checkout')))",
+          "kind": "nullness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->driver->findElement(WebDriverBy::id('checkout'))",
+            "normalized": "this.driver.findElement(WebDriverBy.id('checkout'))",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNotNull",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 9,
+            "endLine": 46,
+            "endColumn": 52
+          },
+          "text": "$this->assertTrue($items[0]->isDisplayed())",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$items[0]->isDisplayed()",
+            "normalized": "items[0].isDisplayed()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.driver.findElements(WebDriverBy.cssSelector('.inventory_item'))"
+          },
+          "expected": null,
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 9,
+            "endLine": 47,
+            "endColumn": 38
+          },
+          "text": "$this->assertCount(6, $items)",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$items",
+            "normalized": "items",
+            "kind": "identifier",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.driver.findElements(WebDriverBy.cssSelector('.inventory_item'))"
+          },
+          "expected": {
+            "text": "6",
+            "normalized": "6",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "6"
+            }
+          },
+          "matcher": "assertCount",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 9,
+            "endLine": 36,
+            "endColumn": 93
+          },
+          "text": "$this->driver->wait(10)->until(WebDriverExpectedCondition::urlContains('inventory'))",
+          "kind": "condition",
+          "ms": null
+        }
+      ],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 36,
+            "endLine": 33,
+            "endColumn": 64
+          },
+          "text": "WebDriverBy::id('user-name')",
+          "api": "WebDriverBy::id",
+          "strategy": "id",
+          "value": "user-name"
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 36,
+            "endLine": 34,
+            "endColumn": 65
+          },
+          "text": "WebDriverBy::name('password')",
+          "api": "WebDriverBy::name",
+          "strategy": "name",
+          "value": "password"
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 36,
+            "endLine": 35,
+            "endColumn": 90
+          },
+          "text": "WebDriverBy::cssSelector('[data-test=\"login-button\"]')",
+          "api": "WebDriverBy::cssSelector",
+          "strategy": "test-id",
+          "value": "[data-test=\"login-button\"]"
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 36,
+            "endLine": 37,
+            "endColumn": 96
+          },
+          "text": "WebDriverBy::xpath('/html/body/div[1]/div/div[2]/button[3]')",
+          "api": "WebDriverBy::xpath",
+          "strategy": "xpath",
+          "value": "/html/body/div[1]/div/div[2]/button[3]"
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 36,
+            "endLine": 38,
+            "endColumn": 73
+          },
+          "text": "WebDriverBy::className('css-1q2w3e4')",
+          "api": "WebDriverBy::className",
+          "strategy": "class",
+          "value": "css-1q2w3e4"
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 36,
+            "endLine": 39,
+            "endColumn": 66
+          },
+          "text": "WebDriverBy::linkText('About')",
+          "api": "WebDriverBy::linkText",
+          "strategy": "link-text",
+          "value": "About"
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 36,
+            "endLine": 40,
+            "endColumn": 71
+          },
+          "text": "WebDriverBy::partialLinkText('Abo')",
+          "api": "WebDriverBy::partialLinkText",
+          "strategy": "link-text",
+          "value": "Abo"
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 36,
+            "endLine": 41,
+            "endColumn": 66
+          },
+          "text": "WebDriverBy::tagName('footer')",
+          "api": "WebDriverBy::tagName",
+          "strategy": "css",
+          "value": "footer"
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 46,
+            "endLine": 42,
+            "endColumn": 89
+          },
+          "text": "WebDriverBy::cssSelector('.inventory_item')",
+          "api": "WebDriverBy::cssSelector",
+          "strategy": "class",
+          "value": ".inventory_item"
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 9,
+            "endLine": 43,
+            "endColumn": 18
+          },
+          "text": "$items[2]",
+          "api": "WebDriverBy::cssSelector",
+          "strategy": "class",
+          "value": ".inventory_item",
+          "positional": {
+            "kind": "nth",
+            "index": 2,
+            "baseStrategy": "class"
+          }
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 37,
+            "endLine": 44,
+            "endColumn": 82
+          },
+          "text": "WebDriverBy::className('inventory_item_name')",
+          "api": "WebDriverBy::className",
+          "strategy": "class",
+          "value": "inventory_item_name",
+          "positional": {
+            "kind": "nth",
+            "index": 1,
+            "baseStrategy": "class"
+          }
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 57,
+            "endLine": 45,
+            "endColumn": 84
+          },
+          "text": "WebDriverBy::id('checkout')",
+          "api": "WebDriverBy::id",
+          "strategy": "id",
+          "value": "checkout"
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 27,
+            "endLine": 46,
+            "endColumn": 36
+          },
+          "text": "$items[0]",
+          "api": "WebDriverBy::cssSelector",
+          "strategy": "class",
+          "value": ".inventory_item",
+          "positional": {
+            "kind": "nth",
+            "index": 0,
+            "baseStrategy": "class"
+          }
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 31,
+            "startColumn": 9,
+            "endLine": 31,
+            "endColumn": 56
+          },
+          "text": "$this->driver->get('https://www.saucedemo.com')",
+          "kind": "navigate"
+        },
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 9,
+            "endLine": 32,
+            "endColumn": 34
+          },
+          "text": "$this->driver->navigate()",
+          "kind": "navigate"
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 9,
+            "endLine": 33,
+            "endColumn": 92
+          },
+          "text": "$this->driver->findElement(WebDriverBy::id('user-name'))->sendKeys('standard_user')",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 9,
+            "endLine": 34,
+            "endColumn": 92
+          },
+          "text": "$this->driver->findElement(WebDriverBy::name('password'))->sendKeys('secret_sauce')",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 9,
+            "endLine": 35,
+            "endColumn": 100
+          },
+          "text": "$this->driver->findElement(WebDriverBy::cssSelector('[data-test=\"login-button\"]'))->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 9,
+            "endLine": 37,
+            "endColumn": 106
+          },
+          "text": "$this->driver->findElement(WebDriverBy::xpath('/html/body/div[1]/div/div[2]/button[3]'))->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 9,
+            "endLine": 38,
+            "endColumn": 83
+          },
+          "text": "$this->driver->findElement(WebDriverBy::className('css-1q2w3e4'))->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 9,
+            "endLine": 39,
+            "endColumn": 76
+          },
+          "text": "$this->driver->findElement(WebDriverBy::linkText('About'))->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 9,
+            "endLine": 40,
+            "endColumn": 81
+          },
+          "text": "$this->driver->findElement(WebDriverBy::partialLinkText('Abo'))->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 9,
+            "endLine": 41,
+            "endColumn": 76
+          },
+          "text": "$this->driver->findElement(WebDriverBy::tagName('footer'))->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 9,
+            "endLine": 43,
+            "endColumn": 27
+          },
+          "text": "$items[2]->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 9,
+            "endLine": 44,
+            "endColumn": 95
+          },
+          "text": "$this->driver->findElements(WebDriverBy::className('inventory_item_name'))[1]->click()",
+          "kind": "action"
+        }
+      ],
+      "statementCount": 18,
+      "bodyHash": "46fe075f2c13b67c1a21cd26c707ca426b577fe7"
+    },
+    {
+      "id": "1e12feea6b1e",
+      "title": "testOwnDrivers",
+      "fullTitle": "LoginTest > testOwnDrivers",
+      "suitePath": [
+        "LoginTest"
+      ],
+      "span": {
+        "startLine": 51,
+        "startColumn": 5,
+        "endLine": 59,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 52,
+        "startColumn": 5,
+        "endLine": 59,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 9,
+            "endLine": 58,
+            "endColumn": 72
+          },
+          "text": "$this->assertStringContainsString('Swag', $firefox->getTitle())",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$firefox->getTitle()",
+            "normalized": "firefox.getTitle()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "Client.createFirefoxClient()"
+          },
+          "expected": {
+            "text": "'Swag'",
+            "normalized": "'Swag'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Swag"
+            }
+          },
+          "matcher": "assertStringContainsString",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 19,
+            "endLine": 53,
+            "endColumn": 40
+          },
+          "text": "ChromeDriver::start()",
+          "kind": "driver",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 20,
+            "endLine": 54,
+            "endColumn": 49
+          },
+          "text": "Client::createFirefoxClient()",
+          "kind": "driver",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 55,
+            "startColumn": 20,
+            "endLine": 55,
+            "endColumn": 48
+          },
+          "text": "Client::createChromeClient()",
+          "kind": "driver",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "78416dddea31984630a6ad5c82a25e7889c7fcde"
+    },
+    {
+      "id": "26025383e222",
+      "title": "testCrawler",
+      "fullTitle": "SearchTest > testCrawler",
+      "suitePath": [
+        "SearchTest"
+      ],
+      "span": {
+        "startLine": 64,
+        "startColumn": 5,
+        "endLine": 82,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 65,
+        "startColumn": 5,
+        "endLine": 82,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 9,
+            "endLine": 77,
+            "endColumn": 67
+          },
+          "text": "$this->assertCount(6, $crawler->filter('.inventory_item'))",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$crawler->filter('.inventory_item')",
+            "normalized": "crawler.filter('.inventory_item')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "client.request('GET','https://www.saucedemo.com')"
+          },
+          "expected": {
+            "text": "6",
+            "normalized": "6",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "6"
+            }
+          },
+          "matcher": "assertCount",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 78,
+            "startColumn": 9,
+            "endLine": 78,
+            "endColumn": 64
+          },
+          "text": "$this->assertSelectorTextContains('.title', 'Products')",
+          "kind": "other",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertSelectorTextContains",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 80,
+            "startColumn": 9,
+            "endLine": 80,
+            "endColumn": 44
+          },
+          "text": "$this->assertResponseIsSuccessful()",
+          "kind": "status",
+          "library": "symfony",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertResponseIsSuccessful",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": []
+        },
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 9,
+            "endLine": 81,
+            "endColumn": 49
+          },
+          "text": "$this->assertResponseStatusCodeSame(200)",
+          "kind": "status",
+          "library": "symfony",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertResponseStatusCodeSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 9,
+            "endLine": 71,
+            "endColumn": 44
+          },
+          "text": "$client->waitFor('.inventory_list')",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 72,
+            "startColumn": 9,
+            "endLine": 72,
+            "endColumn": 45
+          },
+          "text": "$client->waitForVisibility('#about')",
+          "kind": "condition",
+          "ms": null
+        }
+      ],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 9,
+            "endLine": 71,
+            "endColumn": 44
+          },
+          "text": "$client->waitFor('.inventory_list')",
+          "api": "waitFor",
+          "strategy": "class",
+          "value": ".inventory_list"
+        },
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 9,
+            "endLine": 73,
+            "endColumn": 44
+          },
+          "text": "$crawler->filter('.inventory_item')",
+          "api": "filter",
+          "strategy": "class",
+          "value": ".inventory_item",
+          "positional": {
+            "kind": "nth",
+            "index": 2,
+            "baseStrategy": "class"
+          }
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 9,
+            "endLine": 74,
+            "endColumn": 44
+          },
+          "text": "$crawler->filter('.inventory_item')",
+          "api": "filter",
+          "strategy": "class",
+          "value": ".inventory_item",
+          "positional": {
+            "kind": "first",
+            "index": null,
+            "baseStrategy": "class"
+          }
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 9,
+            "endLine": 75,
+            "endColumn": 44
+          },
+          "text": "$crawler->filter('.inventory_item')",
+          "api": "filter",
+          "strategy": "class",
+          "value": ".inventory_item",
+          "positional": {
+            "kind": "last",
+            "index": null,
+            "baseStrategy": "class"
+          }
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 9,
+            "endLine": 76,
+            "endColumn": 77
+          },
+          "text": "$crawler->filterXPath('//div[@id=\"inventory_container\"]/div/div[3]')",
+          "api": "filterXPath",
+          "strategy": "xpath",
+          "value": "//div[@id=\"inventory_container\"]/div/div[3]"
+        },
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 31,
+            "endLine": 77,
+            "endColumn": 66
+          },
+          "text": "$crawler->filter('.inventory_item')",
+          "api": "filter",
+          "strategy": "class",
+          "value": ".inventory_item"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 19,
+            "endLine": 66,
+            "endColumn": 48
+          },
+          "text": "static::createPantherClient()",
+          "kind": "browser",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": true
+        },
+        {
+          "span": {
+            "startLine": 67,
+            "startColumn": 20,
+            "endLine": 67,
+            "endColumn": 51
+          },
+          "text": "self::createHttpBrowserClient()",
+          "kind": "browser",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": true
+        }
+      ],
+      "data": [
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 20,
+            "endLine": 68,
+            "endColumn": 72
+          },
+          "text": "$client->request('GET', 'https://www.saucedemo.com')",
+          "op": "read",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 79,
+            "startColumn": 9,
+            "endLine": 79,
+            "endColumn": 38
+          },
+          "text": "$browser->request('GET', '/')",
+          "op": "read",
+          "via": "http"
+        }
+      ],
+      "steps": [
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 20,
+            "endLine": 68,
+            "endColumn": 72
+          },
+          "text": "$client->request('GET', 'https://www.saucedemo.com')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 9,
+            "endLine": 69,
+            "endColumn": 71
+          },
+          "text": "$client->submitForm('Login', ['user-name' => 'standard_user'])",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 9,
+            "endLine": 70,
+            "endColumn": 36
+          },
+          "text": "$client->clickLink('About')",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 9,
+            "endLine": 73,
+            "endColumn": 60
+          },
+          "text": "$crawler->filter('.inventory_item')->eq(2)->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 9,
+            "endLine": 74,
+            "endColumn": 62
+          },
+          "text": "$crawler->filter('.inventory_item')->first()->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 9,
+            "endLine": 75,
+            "endColumn": 61
+          },
+          "text": "$crawler->filter('.inventory_item')->last()->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 9,
+            "endLine": 76,
+            "endColumn": 86
+          },
+          "text": "$crawler->filterXPath('//div[@id=\"inventory_container\"]/div/div[3]')->click()",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 79,
+            "startColumn": 9,
+            "endLine": 79,
+            "endColumn": 38
+          },
+          "text": "$browser->request('GET', '/')",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 16,
+      "bodyHash": "17bcb555951d6b0fa5393d776a121a5f429ddf1e"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [
+    {
+      "span": {
+        "startLine": 20,
+        "startColumn": 25,
+        "endLine": 20,
+        "endColumn": 111
+      },
+      "text": "RemoteWebDriver::create('http://localhost:4444/wd/hub', DesiredCapabilities::chrome())",
+      "kind": "driver",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    }
+  ],
+  "imports": [
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 5,
+        "endLine": 5,
+        "endColumn": 43
+      },
+      "source": "Facebook\\WebDriver\\Chrome\\ChromeDriver",
+      "names": [
+        "ChromeDriver"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 5,
+        "endLine": 6,
+        "endColumn": 50
+      },
+      "source": "Facebook\\WebDriver\\Remote\\DesiredCapabilities",
+      "names": [
+        "DesiredCapabilities"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 5,
+        "endLine": 7,
+        "endColumn": 46
+      },
+      "source": "Facebook\\WebDriver\\Remote\\RemoteWebDriver",
+      "names": [
+        "RemoteWebDriver"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 5,
+        "endLine": 8,
+        "endColumn": 35
+      },
+      "source": "Facebook\\WebDriver\\WebDriverBy",
+      "names": [
+        "WebDriverBy"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 5,
+        "endLine": 9,
+        "endColumn": 50
+      },
+      "source": "Facebook\\WebDriver\\WebDriverExpectedCondition",
+      "names": [
+        "WebDriverExpectedCondition"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 5,
+        "endLine": 10,
+        "endColumn": 31
+      },
+      "source": "PHPUnit\\Framework\\TestCase",
+      "names": [
+        "TestCase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 5,
+        "endLine": 11,
+        "endColumn": 37
+      },
+      "source": "Symfony\\Component\\Panther\\Client",
+      "names": [
+        "Client"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 5,
+        "endLine": 12,
+        "endColumn": 46
+      },
+      "source": "Symfony\\Component\\Panther\\PantherTestCase",
+      "names": [
+        "PantherTestCase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": {
+    "module": "Login",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}
