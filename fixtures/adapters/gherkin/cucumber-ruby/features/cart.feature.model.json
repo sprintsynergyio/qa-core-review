@@ -1,0 +1,771 @@
+{
+  "path": "features/cart.feature",
+  "language": "gherkin",
+  "languageHint": null,
+  "adapter": "gherkin",
+  "tier": 2,
+  "runner": "cucumber",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "body-hash",
+    "linked-steps"
+  ],
+  "suites": [
+    {
+      "title": "Cart with Cucumber-Ruby",
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 29,
+        "endColumn": 27
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "8f54ff38ebf2",
+        "27ea4e876afe",
+        "882d802fed8e",
+        "8c526681cc1b",
+        "46684c8975f5",
+        "0bd3e98579a0"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "8f54ff38ebf2",
+      "title": "Adding items",
+      "fullTitle": "Cart with Cucumber-Ruby > Adding items",
+      "suitePath": [
+        "Cart with Cucumber-Ruby"
+      ],
+      "span": {
+        "startLine": 6,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 30
+      },
+      "bodySpan": {
+        "startLine": 7,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 30
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 30
+          },
+          "text": "expect_cart_size(count)",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "expect_cart_size",
+          "kind": "other",
+          "library": "helper"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 5,
+            "endLine": 7,
+            "endColumn": 23
+          },
+          "text": "When I add 2 items",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 30
+          },
+          "text": "Then the cart has 2 items",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "45e3ce33013d752c2435aa842d7d726e84933dd1",
+      "linkedSteps": [
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 1,
+            "startColumn": 1,
+            "endLine": 3,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 13,
+            "startColumn": 1,
+            "endLine": 15,
+            "endColumn": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "27ea4e876afe",
+      "title": "Adding by name",
+      "fullTitle": "Cart with Cucumber-Ruby > Adding by name",
+      "suitePath": [
+        "Cart with Cucumber-Ruby"
+      ],
+      "span": {
+        "startLine": 10,
+        "startColumn": 3,
+        "endLine": 13,
+        "endColumn": 30
+      },
+      "bodySpan": {
+        "startLine": 11,
+        "startColumn": 3,
+        "endLine": 13,
+        "endColumn": 30
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 5,
+            "endLine": 12,
+            "endColumn": 35
+          },
+          "text": "assert_includes @cart, name",
+          "kind": "other",
+          "library": "minitest",
+          "actual": null,
+          "expected": null,
+          "matcher": "assert_includes",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 30
+          },
+          "text": "refute_empty @cart",
+          "kind": "other",
+          "library": "minitest",
+          "actual": null,
+          "expected": null,
+          "matcher": "refute_empty",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 11,
+            "startColumn": 5,
+            "endLine": 11,
+            "endColumn": 28
+          },
+          "text": "When I add the BACKPACK",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 5,
+            "endLine": 12,
+            "endColumn": 35
+          },
+          "text": "Then the cart holds \"BACKPACK\"",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 30
+          },
+          "text": "But the cart is not empty",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "9ebd004ea7fb6fbdd65c073c3fe7a1b76adcdf75",
+      "linkedSteps": [
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 1,
+            "startColumn": 1,
+            "endLine": 3,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 9,
+            "startColumn": 1,
+            "endLine": 11,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 17,
+            "startColumn": 1,
+            "endLine": 19,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 21,
+            "startColumn": 1,
+            "endLine": 23,
+            "endColumn": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "882d802fed8e",
+      "title": "Any keyword matches",
+      "fullTitle": "Cart with Cucumber-Ruby > Any keyword matches",
+      "suitePath": [
+        "Cart with Cucumber-Ruby"
+      ],
+      "span": {
+        "startLine": 15,
+        "startColumn": 3,
+        "endLine": 17,
+        "endColumn": 22
+      },
+      "bodySpan": {
+        "startLine": 16,
+        "startColumn": 3,
+        "endLine": 17,
+        "endColumn": 22
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 5,
+            "endLine": 16,
+            "endColumn": 29
+          },
+          "text": "raise 'the cart is empty'",
+          "actual": {
+            "text": "@cart.empty?",
+            "normalized": "@cart.empty?()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "fail-call",
+          "library": "ruby"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 5,
+            "endLine": 16,
+            "endColumn": 29
+          },
+          "text": "When the cart is checked",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 5,
+            "endLine": 17,
+            "endColumn": 22
+          },
+          "text": "Then I add 1 item",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "aae42763e761054f9f105cd58fd97dad99ee72fd",
+      "linkedSteps": [
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 1,
+            "startColumn": 1,
+            "endLine": 3,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 25,
+            "startColumn": 1,
+            "endLine": 27,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "8c526681cc1b",
+      "title": "Printing is not a check",
+      "fullTitle": "Cart with Cucumber-Ruby > Printing is not a check",
+      "suitePath": [
+        "Cart with Cucumber-Ruby"
+      ],
+      "span": {
+        "startLine": 19,
+        "startColumn": 3,
+        "endLine": 21,
+        "endColumn": 28
+      },
+      "bodySpan": {
+        "startLine": 20,
+        "startColumn": 3,
+        "endLine": 21,
+        "endColumn": 28
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 5,
+            "endLine": 20,
+            "endColumn": 22
+          },
+          "text": "When I add 1 item",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 5,
+            "endLine": 21,
+            "endColumn": 28
+          },
+          "text": "Then the total is shown",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "6b7c0c744be47757137bbea6143104107101bae1",
+      "linkedSteps": [
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 1,
+            "startColumn": 1,
+            "endLine": 3,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 29,
+            "startColumn": 1,
+            "endLine": 31,
+            "endColumn": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "46684c8975f5",
+      "title": "A pending step",
+      "fullTitle": "Cart with Cucumber-Ruby > A pending step",
+      "suitePath": [
+        "Cart with Cucumber-Ruby"
+      ],
+      "span": {
+        "startLine": 23,
+        "startColumn": 3,
+        "endLine": 25,
+        "endColumn": 29
+      },
+      "bodySpan": {
+        "startLine": 24,
+        "startColumn": 3,
+        "endLine": 25,
+        "endColumn": 29
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "the step \"the receipt is sent\" is pending"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 22
+          },
+          "text": "When I add 1 item",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 5,
+            "endLine": 25,
+            "endColumn": 29
+          },
+          "text": "Then the receipt is sent",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "75ee78313432aab2fa7c776f61b64e56d4cc3e4b",
+      "linkedSteps": [
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 1,
+            "startColumn": 1,
+            "endLine": 3,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 33,
+            "startColumn": 1,
+            "endLine": 35,
+            "endColumn": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "0bd3e98579a0",
+      "title": "A step with no definition",
+      "fullTitle": "Cart with Cucumber-Ruby > A step with no definition",
+      "suitePath": [
+        "Cart with Cucumber-Ruby"
+      ],
+      "span": {
+        "startLine": 27,
+        "startColumn": 3,
+        "endLine": 29,
+        "endColumn": 27
+      },
+      "bodySpan": {
+        "startLine": 28,
+        "startColumn": 3,
+        "endLine": 29,
+        "endColumn": 27
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 22
+          },
+          "text": "When I add 1 item",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 27
+          },
+          "text": "Then the cart is saved",
+          "kind": "call",
+          "matches": 0
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "6d148c693c70459144e7e026960fbdd7d4ba1fd2",
+      "linkedSteps": [
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 1,
+            "startColumn": 1,
+            "endLine": 3,
+            "endColumn": 4
+          }
+        },
+        {
+          "file": "features/step_definitions/cart_steps.rb",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 4
+          }
+        }
+      ]
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

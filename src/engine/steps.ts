@@ -55,10 +55,10 @@ async function stepSource(root: string, file: string, known: ReadonlyMap<string,
   const adapter = registry.forPath(file).find((candidate) => candidate.stepDefinitions && candidate.mayHoldSteps);
   if (!adapter) return null;
   const reviewed = known.get(file);
-  if (reviewed) return reviewed.found.adapterId === adapter.id && adapter.mayHoldSteps!(reviewed.parsed.file.text) ? reviewed : null;
+  if (reviewed) return reviewed.found.adapterId === adapter.id && adapter.mayHoldSteps!(reviewed.parsed.file.text, file) ? reviewed : null;
   const found: DiscoveredFile = { path: file, adapterId: adapter.id, language: adapter.languageOf(file), languageHint: null, project: nearestProject(projects, adapter.id, file) };
   const source = readSourceFile(root, found);
-  if (!source || !adapter.mayHoldSteps!(source.text)) return null;
+  if (!source || !adapter.mayHoldSteps!(source.text, file)) return null;
   try {
     const entry = { found, parsed: await adapter.parse(source, ctx) };
     extra.push(entry);

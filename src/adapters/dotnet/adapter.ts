@@ -4,7 +4,8 @@ import { JAVA_LEXICAL, scanLines } from '../../parse/lexical.js';
 import type { LanguageAdapter } from '../types.js';
 import { dotnetProfile } from './detect.js';
 import { DOTNET_CAPABILITIES, collectHelpers, detectDotnetFrameworks, normalizeDotnet, normalizeDotnetLexical, supportFilesOf } from './normalize.js';
-import { TEST_ATTRIBUTES } from './vocab.js';
+import { dotnetStepDefinitions } from './steps.js';
+import { STEP_CODE_HINT, TEST_ATTRIBUTES } from './vocab.js';
 
 /** A test attribute as it is written, in code and not in a string or a comment: `[Test]`, `[Fact(Skip = "x")]`, `[Test, Explicit]`. */
 const DECLARES = new RegExp(`[[,]\\s*(?:[\\w.]+\\.)?(?:${Object.keys(TEST_ATTRIBUTES).join('|')})(?:Attribute)?\\s*[\\](,]`);
@@ -30,4 +31,7 @@ export const dotnetAdapter: LanguageAdapter = {
   },
   collectHelpers: (parsed) => (parsed.tree ? collectHelpers(parsed.tree.rootNode, parsed.file.path, detectDotnetFrameworks(parsed.file).runner) : []),
   supportFiles: (parsed) => (parsed.tree ? supportFilesOf(parsed.file, parsed.tree.rootNode) : []),
+
+  mayHoldSteps: (text) => STEP_CODE_HINT.test(text),
+  stepDefinitions: dotnetStepDefinitions,
 };

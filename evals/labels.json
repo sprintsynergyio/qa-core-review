@@ -232,7 +232,7 @@
     "gherkin/reqnroll/Shop.Specs/Features/Cart.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 16 }, { "rule": "QCR-F002", "line": 20 }, { "rule": "QCR-G001", "line": 26 }],
     "gherkin/reqnroll/Shop.Specs/Features/Checkout.feature": [{ "rule": "QCR-F002", "line": 17 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-A001", "line": 27 }],
     "gherkin/specflow/Orders.Api.Specs/Features/Orders.feature": [{ "rule": "QCR-A001", "line": 17 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-G001", "line": 28 }],
-    "gherkin/specflow/Orders.Api.Specs/Features/Prices.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 7 }, { "rule": "QCR-G001", "line": 16 }],
+    "gherkin/specflow/Orders.Api.Specs/Features/Prices.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 7 }, { "rule": "QCR-G001", "line": 17 }],
     "gherkin/mixed/features/shop.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 14 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-G001", "line": 28 }]
   }
 }

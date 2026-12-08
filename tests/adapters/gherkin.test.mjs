@@ -14,12 +14,14 @@ import * as G from '../../dist/adapters/gherkin/vocab.js';
 import * as JS from '../../dist/adapters/js/vocab.js';
 import * as PY from '../../dist/adapters/python/vocab.js';
 import * as JAVA from '../../dist/adapters/java/vocab.js';
+import * as RUBY from '../../dist/adapters/ruby/vocab.js';
+import * as CS from '../../dist/adapters/dotnet/vocab.js';
 import { FIX_TEXT, builtinAdapters, createRegistry, discover, resolveConfig, runReview } from '../../dist/index.js';
 import { capabilityFilled, fixtureRoot, normalizeText } from '../helpers/adapter-suite.mjs';
 import { expectGolden } from '../helpers/golden.mjs';
 import { repoRoot, schemaErrors } from '../helpers/schema.mjs';
 
-const FRAMEWORKS = ['behave', 'cucumber-js', 'cucumber-jvm', 'pytest-bdd'];
+const FRAMEWORKS = ['behave', 'cucumber-js', 'cucumber-jvm', 'cucumber-ruby', 'pytest-bdd', 'reqnroll'];
 const config = resolveConfig({}).config;
 const reviewDir = async (root) => runReview({ root, config, git: false });
 
@@ -45,7 +47,7 @@ test('the gherkin adapter is registered before the generic adapter and alone cla
   assert.deepEqual(createRegistry().forPath('features/Login.FEATURE').map((adapter) => adapter.id), ['gherkin']);
   assert.deepEqual([gherkinAdapter.tier, gherkinAdapter.grammars, gherkinAdapter.linksSteps, gherkinAdapter.classifyFile({ path: 'a.feature', text: '' })], [2, [], true, 'test']);
   // Only the adapters that read step definitions have the two hooks.
-  assert.deepEqual(builtinAdapters.filter((adapter) => adapter.stepDefinitions && adapter.mayHoldSteps).map((adapter) => adapter.id), ['js', 'python', 'java']);
+  assert.deepEqual(builtinAdapters.filter((adapter) => adapter.stepDefinitions && adapter.mayHoldSteps).map((adapter) => adapter.id), ['js', 'python', 'java', 'ruby', 'dotnet']);
 });
 
 test('the golden fixtures match their models and the schema, and together fill every capability', async () => {
@@ -83,6 +85,10 @@ test('every vocabulary entry appears in a golden fixture', () => {
   for (const name of [...PY.STEP_MATCHER_CALLS.slice(0, 1), ...Object.values(PY.STEP_MODULES), PY.STEP_PENDING_ERROR]) has(name);
   for (const name of JAVA.STEP_ANNOTATIONS) has(`import ${name};`);
   for (const name of [JAVA.STEP_LAMBDA_PACKAGE, JAVA.STEP_PENDING_EXCEPTION, ...JAVA.STEP_LAMBDAS.slice(0, 2).map((lambda) => `${lambda}("`)]) has(name);
+  for (const name of RUBY.STEP_DEFINERS) has(`\n${name}(`, all.includes(`\n${name}(`) || all.includes(`\n${name} '`));
+  for (const name of ['assert_includes', 'refute_empty', `  ${RUBY.STEP_PENDING}\n`, `${RUBY.STEP_FOLDER}/support/`, 'World(', 'Before do']) has(name, all.includes(name) || name.endsWith('support/'));
+  for (const name of Object.keys(CS.STEP_ATTRIBUTES)) has(`[${name}(`);
+  for (const name of [...CS.STEP_NAMESPACES.map((home) => `using ${home};`), `.${CS.STEP_PENDING_METHOD}()`, `new ${CS.STEP_PENDING_EXCEPTION}()`, '[Then]', '_P0(', '[Binding]']) has(name);
 });
 
 test('detection: one Gherkin project per real project, with its runner and libraries, and a root project for feature files with no manifest', async (t) => {
@@ -129,6 +135,68 @@ test('detection: no root project when every feature file has a Cucumber project 
   assert.deepEqual(projects().filter((line) => line.startsWith('api ')), ['api gherkin cucumber', 'api python pytest']);
   fs.rmSync(path.join(dir, 'api', 'tests'), { recursive: true });
   assert.deepEqual(projects().filter((line) => line.startsWith('api ')), ['api gherkin cucumber']);
+});
+
+test('detection: a Cucumber-Ruby, Reqnroll or SpecFlow project with no test file of its language is a Gherkin project only', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qcr-gherkin-rbcs-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const write = (files) => {
+    for (const [name, text] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+      fs.writeFileSync(path.join(dir, name), text);
+    }
+  };
+  write({
+    'web/Gemfile': "gem 'cucumber'\ngem 'capybara'\n", 'web/features/a.feature': 'Feature: A\n  Scenario: S\n    Given x\n', 'web/features/step_definitions/a_steps.rb': "Given('x') do\nend\n",
+    'Shop.Specs/Shop.Specs.csproj': '<Project><ItemGroup><PackageReference Include="Reqnroll.NUnit" Version="2.2.1" /><PackageReference Include="NUnit" Version="4.2.2" /></ItemGroup></Project>',
+    'Shop.Specs/Features/Login.feature': 'Feature: L\n  Scenario: S\n    Given y\n',
+    // The code-behind SpecFlow writes is generated, and never a test file.
+    'Shop.Specs/Features/Login.feature.cs': 'namespace Shop.Specs.Features { public class LoginFeature { [NUnit.Framework.TestAttribute()] public void S() { } } }\n',
+    'Shop.Specs/Steps/LoginSteps.cs': 'using Reqnroll;\n[Binding]\npublic class LoginSteps\n{\n    [Given("y")]\n    public void Y() { }\n}\n',
+  });
+  const found = () => discover(dir, config, { git: false });
+  assert.deepEqual(found().projects.map((project) => `${project.dir} ${project.adapterId}`), ['Shop.Specs gherkin', 'web gherkin']);
+  assert.deepEqual(found().files.map((file) => file.path), ['Shop.Specs/Features/Login.feature', 'web/features/a.feature']);
+  // With RSpec specs or C# test files, the projects of those languages are there too.
+  write({ 'web/spec/cart_spec.rb': "RSpec.describe 'cart' do\n  it('adds') { expect(1).to eq(1) }\nend\n", 'Shop.Specs/CartTests.cs': 'public class CartTests { }\n' });
+  assert.deepEqual(found().projects.map((project) => `${project.dir} ${project.adapterId}`), ['Shop.Specs dotnet', 'Shop.Specs gherkin', 'web gherkin', 'web ruby']);
+});
+
+test('C# step patterns: ^ or $ make a regular expression, a {type} parameter a Cucumber expression, the rest a regular expression; [When] with no text takes the method name', async (t) => {
+  const steps = [
+    '    [Given(@"^I have (\\d+) items$")] public void A(int n) { Assert.Equal(1, n); }',
+    '    [Given("I have {int} apples")] public void B(int n) { Assert.Equal(1, n); }',
+    '    [Given(@"I have (.*) pears")] public void C(string n) { Assert.Equal("1", n); }',
+    '    [When] public void When_I_buy_P0_of_P1(int n, string what) { Assert.Equal(1, n); }',
+  ];
+  const { findings, models } = await review(t, {
+    'Specs/Specs.csproj': '<Project><ItemGroup><PackageReference Include="Reqnroll.xUnit" Version="2.2.1" /></ItemGroup></Project>',
+    'Specs/Steps.cs': `using Reqnroll;\nusing Xunit;\n[Binding]\npublic class Steps\n{\n${steps.join('\n')}\n}\n`,
+    'Specs/a.feature': 'Feature: F\n  Scenario: S\n    Given I have 3 items\n    And I have 2 apples\n    And I have many pears\n    When I BUY 2 OF plums\n    And I have 2 plums\n',
+  });
+  assert.deepEqual([findings, models[0].tests[0].steps.map((step) => step.matches)], [['QCR-G001 Specs/a.feature:7'], [1, 1, 1, 1, 0]]);
+  // A pattern held in a constant might match any step, in any language: nothing is said about the steps of that project.
+  for (const [file, code] of [
+    ['Specs/More.cs', 'using Reqnroll;\n[Binding]\npublic class More\n{\n    [Given(Patterns.Plums)] public void D() { }\n}\n'],
+    ['features/more.js', "const { Given } = require('@cucumber/cucumber');\nGiven(PATTERNS.plums, function () {});\n"],
+    ['features/more_steps.py', 'from behave import given\n\n\n@given(PLUMS)\ndef step_plums(context):\n    pass\n'],
+    ['features/step_definitions/more_steps.rb', 'Given(PLUMS) do\nend\n'],
+    ['src/test/java/More.java', 'import io.cucumber.java.en.Given;\nclass More {\n    @Given(Patterns.PLUMS)\n    public void plums() { }\n}\n'],
+  ]) {
+    const again = await review(t, { 'Specs/a.feature': 'Feature: F\n  Scenario: S\n    Given I have 2 plums\n', [file]: code });
+    assert.deepEqual([again.findings, again.models[0].capabilities.includes('linked-steps')], [[], false], file);
+  }
+});
+
+test('a Cucumber project with step definitions in JavaScript and in Ruby links steps to both', async (t) => {
+  const { findings, models } = await review(t, {
+    'package.json': PKG, 'Gemfile': "gem 'cucumber'\n",
+    'features/step_definitions/a.steps.js': "const { Given } = require('@cucumber/cucumber');\nGiven('a shop', async function () { await this.page.goto('/'); });\n",
+    'features/step_definitions/b_steps.rb': "Then('the badge shows {int}') do |n|\n  expect(page).to have_css('.badge', text: n.to_s)\nend\n",
+    'features/a.feature': 'Feature: F\n  Scenario: S\n    Given a shop\n    Then the badge shows 1\n  Scenario: T\n    Given a shop\n',
+  });
+  assert.deepEqual(findings, ['QCR-A001 features/a.feature:5']);
+  assert.deepEqual(models[0].tests[0].linkedSteps.map((link) => link.file), ['features/step_definitions/a.steps.js', 'features/step_definitions/b_steps.rb']);
 });
 
 test('discovery: feature files are reviewed in every common layout; step definition files are read for their steps and not reviewed', async (t) => {

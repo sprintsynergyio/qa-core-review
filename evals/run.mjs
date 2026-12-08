@@ -47,7 +47,7 @@ const MINIMUM_FILES = {
   go: { 'go-testing': 8, testify: 8 },
   csharp: { nunit: 8, xunit: 8, mstest: 8, 'playwright-dotnet': 8 },
   // Gherkin counts feature files, 12 in all: Section 17.5 asks for 8 per Tier 2 adapter, and the brief for 12 over the step definition languages.
-  gherkin: { 'cucumber-js': 5, 'playwright-bdd': 2, behave: 3, 'pytest-bdd': 2, 'cucumber-jvm': 3 },
+  gherkin: { 'cucumber-js': 5, 'playwright-bdd': 2, behave: 3, 'pytest-bdd': 2, 'cucumber-jvm': 3, 'cucumber-ruby': 4, reqnroll: 3, specflow: 2, mixed: 1 },
   generic: { scala: 1, rust: 1, swift: 1 },
 };
 const THRESHOLDS = { error: { precision: 0.95, recall: 0.85 }, warn: { precision: 0.85, recall: null }, info: { precision: null, recall: null } };

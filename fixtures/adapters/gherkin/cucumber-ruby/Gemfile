@@ -1,0 +1,5 @@
+source 'https://rubygems.org'
+
+gem 'cucumber', '~> 9.2'
+gem 'minitest', '~> 5.25'
+gem 'rspec-expectations', '~> 3.13'
