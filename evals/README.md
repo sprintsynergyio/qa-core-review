@@ -15,6 +15,7 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | Robot Framework | 49 | SeleniumLibrary, Browser library and RequestsLibrary suites, with shared `.resource` files |
 | Go | 17 | `testing` 9 (table-driven tests, subtests, `httptest`, `TestMain`, examples and benchmarks), testify 8 (`assert`, `require`, `suite`, testify `mock` and gomock) |
 | C# | 36 | NUnit 9, xUnit 9, MSTest 9, Playwright for .NET 9, each a .NET project with page objects or a base test class in separate files |
+| Postman | 19 | Collections run with Newman: an e-commerce API with a login that stores a token, Postman exports with item ids, saved examples and `protocolProfileBehavior`, collection-level tests, the old `tests[]` syntax, v2.0 with disabled events, an OpenAPI-generated collection, `pm.sendRequest` callbacks, lodash loops and a `done` callback. An environment and a data file sit next to them and are not tests |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 
 The files are written for the eval. None is a copy of a rule fixture, and a test checks that. They mix tests that check nothing with tests that are fine, so about half of the tests in each language carry no label. Many of those look like a problem and are not one: a wait for a condition, a `fail(...)` after a call that must throw, a mock of something the code under test depends on, a check of one exact call on a mock.

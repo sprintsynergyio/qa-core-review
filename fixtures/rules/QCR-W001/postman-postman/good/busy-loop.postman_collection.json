@@ -1,0 +1,55 @@
+{
+	"info": {
+		"_postman_id": "bc3f0caa-6746-4af7-a1b6-3c1ca43d0943",
+		"name": "busy loop",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Job status",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const job = pm.response.json();",
+							"const tries = Number(pm.environment.get(\"tries\") || 0);",
+							"if (job.state !== \"DONE\" && tries < 10) {",
+							"    pm.environment.set(\"tries\", tries + 1);",
+							"    postman.setNextRequest(\"Job status\");",
+							"}",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/jobs/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jobs",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}
