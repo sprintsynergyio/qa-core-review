@@ -1,12 +1,12 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
 // rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
-// each for Python, Java, Robot Framework, Go, Ruby and C#. A file in any other language gets the
+// each for Python, Java, Robot Framework, Go, Ruby, C# and Kotlin. A file in any other language gets the
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp' };
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'kotlin';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', kotlin: 'kotlin' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -1034,11 +1034,145 @@ const CSHARP: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+/** Kotlin wording: JUnit 5 and kotlin.test, Kotest matchers and specs, MockK and coroutines. */
+const KOTLIN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    bad: '@Test\nfun `user can log in`() {\n    driver.get("https://www.saucedemo.com")\n    driver.findElement(By.id("login-button")).click()\n}',
+    good: '@Test\nfun `user can log in`() {\n    driver.get("https://www.saucedemo.com")\n    driver.findElement(By.id("login-button")).click()\n    assertEquals("Products", driver.findElement(By.className("title")).text)\n}',
+  },
+  'QCR-A002': {
+    bad: 'assertTrue(true)\ncart.total shouldBe cart.total',
+    good: 'cart.items shouldContain item\ncart.total shouldBe 29.99',
+  },
+  'QCR-A003/incomplete': {
+    fix: 'Finish the assertion: call a check on assertThat(...), such as isEqualTo(...), or use a Kotest matcher such as shouldBe.',
+    bad: 'assertThat(cart.total)',
+    good: 'assertThat(cart.total).isEqualTo(29.99)',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Take out the return, throw or fail(...) before the assertion, such as a fail(...) left over from a test that was not written yet.',
+    bad: 'cart.add("apple")\nfail("not written yet")\ncart.items shouldHaveSize 1',
+    good: 'cart.add("apple")\ncart.items shouldHaveSize 1',
+  },
+  'QCR-A003/locator': {
+    fix: 'Check what the element shows or does, for example isDisplayed or its text. findElement never gives null: it throws when the element is missing.',
+    bad: 'assertNotNull(driver.findElement(By.id("checkout")))',
+    good: 'driver.findElement(By.id("checkout")).isDisplayed shouldBe true',
+  },
+  'QCR-A003/count': {
+    bad: 'rows.size shouldBeGreaterThanOrEqual 0\nassertTrue(rows.size >= 0)',
+    good: 'rows shouldHaveSize 3',
+  },
+  'QCR-A003/mock': {
+    fix: 'Name the call you expect inside verify { }, or after verify(mock) with Mockito: verify { mailer.send(any()) }.',
+    bad: 'verify(mailer)',
+    good: 'verify { mailer.send("ana", "receipt") }',
+  },
+  'QCR-A004': {
+    bad: 'api.items().forEach { item ->\n    item.price shouldBeGreaterThan 0.0\n}',
+    good: 'val items = api.items()\nitems.shouldNotBeEmpty()\nitems.forEach { item -> item.price shouldBeGreaterThan 0.0 }',
+  },
+  'QCR-W001': {
+    fix: 'Wait for a condition instead: WebDriverWait(driver, timeout).until(...) in Selenium, eventually { } in Kotest, or a suspend call that returns when the work is done. In runTest { }, delay(...) uses virtual time and does not wait. For timing failures that come and go, see qa-core-flaky.',
+    bad: 'driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click()\nThread.sleep(3000)\ndriver.findElement(By.className("shopping_cart_badge")).text shouldBe "1"',
+    good: 'driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click()\nWebDriverWait(driver, Duration.ofSeconds(10))\n    .until(ExpectedConditions.textToBe(By.className("shopping_cart_badge"), "1"))',
+  },
+  'QCR-W001/implicit': {
+    bad: 'driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30))',
+    good: 'WebDriverWait(driver, Duration.ofSeconds(10))\n    .until(ExpectedConditions.visibilityOfElementLocated(By.className("shopping_cart_badge")))',
+  },
+  'QCR-S001/xpath': {
+    bad: 'driver.findElement(By.xpath("//div[2]/div[1]/div/form/input[3]")).click()',
+    good: 'driver.findElement(By.id("login-button")).click()',
+  },
+  'QCR-S001/position': {
+    bad: 'driver.findElement(By.cssSelector("ul.inventory_list > li:nth-child(3) button")).click()',
+    good: 'driver.findElement(By.cssSelector("[data-test=\'add-to-cart-sauce-labs-bolt-t-shirt\']")).click()',
+  },
+  'QCR-S001/generated': {
+    bad: 'driver.findElement(By.cssSelector(".css-1x2y3z4")).click()',
+    good: 'driver.findElement(By.cssSelector("[data-test=\'checkout\']")).click()',
+  },
+  'QCR-S001/deep': {
+    bad: 'driver.findElement(By.cssSelector("#root > div > div > main > section > button")).click()',
+    good: 'driver.findElement(By.id("checkout")).click()',
+  },
+  'QCR-S001/pick': {
+    bad: 'driver.findElements(By.className("inventory_item"))[2].click()',
+    good: 'driver.findElement(By.cssSelector("[data-test=\'add-to-cart-sauce-labs-bolt-t-shirt\']")).click()',
+  },
+  'QCR-E001': {
+    fix: 'Take the assertion out of the try block or runCatching { }, or throw the error again. catch (e: Exception) does not catch a failed assertion (it is an Error), but Throwable, Error and runCatching do. To go on after a failed check, use assertSoftly { } or assertAll(...).',
+    bad: 'runCatching {\n    cart.total shouldBe 32.39\n}',
+    good: 'cart.total shouldBe 32.39',
+  },
+  'QCR-F001': {
+    fix: 'Take the focus off before you commit: fit, ftest and fdescribe are it, test and describe again, and a name loses its f: prefix.',
+    bad: 'fit("adds an item") {\n    cart.add("apple")\n    cart.items shouldHaveSize 1\n}',
+    good: 'it("adds an item") {\n    cart.add("apple")\n    cart.items shouldHaveSize 1\n}',
+  },
+  'QCR-F002': {
+    fix: 'Turn the test back on, or delete it. If it has to wait, say why, with the ticket that tracks it: @Disabled("SHOP-123: the coupon service is down"), or .config(enabledIf = { ... }) for a condition.',
+    bad: '@Disabled\n@Test\nfun `applies a coupon`() {\n    assertEquals(9.0, cart.apply("SAVE10"), 0.001)\n}',
+    good: '@Test\nfun `applies a coupon`() {\n    assertEquals(9.0, cart.apply("SAVE10"), 0.001)\n}',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or change it so that it checks another case. For the same steps with other data, write one @ParameterizedTest, or use withData in Kotest.',
+    bad: 'test("adds an apple") {\n    cart.add("apple")\n    cart.items shouldHaveSize 1\n}\n\ntest("adds a pear") {\n    cart.add("apple")\n    cart.items shouldHaveSize 1\n}',
+    good: 'context("adds an item") {\n    withData("apple", "pear") { name ->\n        cart.add(name)\n        cart.items shouldHaveSize 1\n    }\n}',
+  },
+  'QCR-D001/title': {
+    bad: 'test("adds an item") { ... }\ntest("adds an item") { ... }',
+    good: 'test("adds an apple") { ... }\ntest("adds a pear") { ... }',
+  },
+  'QCR-N001': {
+    bad: 'test("adds an item") { ... }\ntest("totals the cart") { ... }',
+    good: 'test("adds an item") { ... }\ntest("rejects a negative quantity") {\n    shouldThrow<IllegalArgumentException> { cart.add("apple", -1) }\n}',
+  },
+  'QCR-M001/subject': {
+    fix: 'Mock what the class under test depends on, not the class itself. Make the real object with its constructor, or with @InjectMockKs.',
+    bad: 'val prices = mockk<Prices>()\nevery { prices.of("apple") } returns 99\nprices.of("apple") shouldBe 99',
+    good: 'val table = mockk<PriceTable>()\nevery { table.lookup("apple") } returns 99\nPrices(table).of("apple") shouldBe 99',
+  },
+  'QCR-M001/stubbed': {
+    fix: 'Call the real code and check what it returns. Give fixed replies only to the things it depends on.',
+    bad: 'every { gateway.fee("4111") } returns 30\ngateway.fee("4111") shouldBe 30',
+    good: 'every { gateway.fee("4111") } returns 30\ncheckout.total(cart, "4111") shouldBe 1030',
+  },
+  'QCR-M001/calls-only': {
+    bad: 'checkout.pay(cart, "4111")\nverify { mailer.send("ana", "receipt") }',
+    good: 'val receipt = checkout.pay(cart, "4111")\nreceipt.status shouldBe "paid"\nverify { mailer.send("ana", "receipt") }',
+  },
+  'QCR-C001/spy': {
+    fix: 'Undo the static or object mock after the test: unmockkStatic(...) or unmockkAll() in an @AfterEach method or an afterTest { } hook.',
+    bad: 'mockkStatic(Clock::class)\nevery { Clock.now() } returns NOON',
+    good: '@AfterEach\nfun undoMocks() {\n    unmockkAll()\n}',
+  },
+  'QCR-C001/env': {
+    fix: 'Clear the property, or set it back to its old value, in an @AfterEach method or an afterTest { } hook. Those also run when the test fails.',
+    bad: 'test("uses euros") {\n    System.setProperty("shop.currency", "EUR")\n    Prices.currency() shouldBe "EUR"\n}',
+    good: 'afterTest {\n    System.clearProperty("shop.currency")\n}\n\ntest("uses euros") {\n    System.setProperty("shop.currency", "EUR")\n    Prices.currency() shouldBe "EUR"\n}',
+  },
+  'QCR-C001/handle': {
+    fix: 'Quit or close it in an @AfterEach method or an afterTest { } or afterSpec { } hook, or use it inside .use { }, so that it is closed when the test fails too.',
+    bad: '@Test\nfun `shows the login page`() {\n    val driver = ChromeDriver()\n    driver.get("https://www.saucedemo.com")\n    assertEquals("Swag Labs", driver.title)\n}',
+    good: 'private lateinit var driver: WebDriver\n\n@BeforeEach\nfun start() {\n    driver = ChromeDriver()\n}\n\n@AfterEach\nfun stop() {\n    driver.quit()\n}',
+  },
+  'QCR-C001/data': {
+    bad: 'given().body(order).post("/orders").then().statusCode(201)',
+    good: 'val id: String = given().body(order).post("/orders").then().statusCode(201).extract().path("id")\ngiven().delete("/orders/$id").then().statusCode(204)',
+  },
+  'QCR-X002': {
+    bad: '// qa-core-review-disable-next-line QCR-W001\nThread.sleep(500)',
+    good: '// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\nThread.sleep(500)',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['kotlin', KOTLIN]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
@@ -1052,9 +1186,9 @@ const TERMS: Readonly<Record<string, Partial<Record<Family, string>>>> = {
   // A Robot check is a keyword with arguments: one that is not finished lacks its expected value.
   'no matcher is called': { robot: 'the keyword has no expected value' },
   // `System.setProperty` changes a system property, which is what a Java test uses where others use the environment.
-  'environment variable': { java: 'system property' },
+  'environment variable': { java: 'system property', kotlin: 'system property' },
   // `mockStatic(Clock.class)` is what stays in place in Java, where Python has a patch.
-  patch: { java: 'static mock' },
+  patch: { java: 'static mock', kotlin: 'static mock' },
 };
 
 /** The word a message uses in a file of this language: `catch block` is `except block` in Python. */
