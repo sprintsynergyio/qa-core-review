@@ -1,0 +1,13 @@
+package shop
+
+import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class ErrorTest {
+    @Test
+    fun `shows the locked out error`() {
+        val error = Login().submit("locked_out_user", "secret_sauce").error
+        assertEquals("Sorry, this user has been locked out.", error)
+    }
+}

@@ -39,7 +39,7 @@ export const missingCleanup: Rule = {
         if (resource.released || resource.autoManaged || (spiesRestored && resource.kind === 'spy')) continue;
         const { key, message } = KINDS[resource.kind];
         // The same thing has another name in some languages: a system property in Java, where others change the environment.
-        const worded = LANGUAGE_TERMS.reduce((text, term) => text.replace(term, termFor(term, file.language)), message);
+        const worded = LANGUAGE_TERMS.reduce((text, term) => text.replace(term, termFor(term, file)), message);
         drafts.push({ message: worded, evidence: resource.text, span: resource.span, testId, ...fixFor(`QCR-C001/${key}`, file) });
       }
     };

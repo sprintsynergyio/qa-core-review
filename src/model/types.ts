@@ -33,7 +33,7 @@ export const CAPABILITIES = [
   'tests', 'suites', 'hooks', 'modifiers', 'parameterized',
   'assertions', 'assertion-operands', 'waits', 'selectors',
   'try-blocks', 'mocks', 'subject', 'network', 'data', 'resources',
-  'body-hash', 'helpers', 'reachability',
+  'body-hash', 'helpers', 'reachability', 'linked-steps',
 ] as const;
 export type Capability = (typeof CAPABILITIES)[number];
 
@@ -205,6 +205,8 @@ export interface NStep {
   span: Span;
   text: string;
   kind: 'navigate' | 'action' | 'request' | 'call' | 'other';
+  /** Gherkin: how many step definitions of the project match this step. 0 is a step with no definition (QCR-G001). */
+  matches?: number;
 }
 
 export interface NHook {

@@ -1,0 +1,363 @@
+{
+  "path": "features/orders.feature",
+  "language": "gherkin",
+  "languageHint": null,
+  "adapter": "gherkin",
+  "tier": 2,
+  "runner": "cucumber",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "body-hash",
+    "linked-steps"
+  ],
+  "suites": [
+    {
+      "title": "Orders with pytest-bdd",
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 19,
+        "endColumn": 19
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "43154d224650",
+        "441e37d021c4",
+        "b12ff5a2882a"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "43154d224650",
+      "title": "An order is created",
+      "fullTitle": "Orders with pytest-bdd > An order is created",
+      "suitePath": [
+        "Orders with pytest-bdd"
+      ],
+      "span": {
+        "startLine": 6,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 27
+      },
+      "bodySpan": {
+        "startLine": 7,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 27
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 27
+          },
+          "text": "assert state[\"response\"].status_code == int(status)",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "state[\"response\"].status_code",
+            "normalized": "state[\"response\"].status_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "int(status)",
+            "normalized": "int(status)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given the API is up",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 5,
+            "endLine": 7,
+            "endColumn": 28
+          },
+          "text": "When I order 2 of SKU-1",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 27
+          },
+          "text": "Then the status is 201",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "219c5fd15210998d0ab15722fc16119915833c05",
+      "linkedSteps": [
+        {
+          "file": "tests/conftest.py",
+          "span": {
+            "startLine": 10,
+            "startColumn": 1,
+            "endLine": 10,
+            "endColumn": 40
+          }
+        },
+        {
+          "file": "tests/test_orders.py",
+          "span": {
+            "startLine": 7,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 54
+          }
+        },
+        {
+          "file": "tests/test_orders.py",
+          "span": {
+            "startLine": 12,
+            "startColumn": 1,
+            "endLine": 12,
+            "endColumn": 52
+          }
+        }
+      ]
+    },
+    {
+      "id": "441e37d021c4",
+      "title": "Only the plain text matches",
+      "fullTitle": "Orders with pytest-bdd > Only the plain text matches",
+      "suitePath": [
+        "Orders with pytest-bdd"
+      ],
+      "span": {
+        "startLine": 10,
+        "startColumn": 3,
+        "endLine": 11,
+        "endColumn": 31
+      },
+      "bodySpan": {
+        "startLine": 11,
+        "startColumn": 3,
+        "endLine": 11,
+        "endColumn": 31
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given the API is up",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 11,
+            "startColumn": 5,
+            "endLine": 11,
+            "endColumn": 31
+          },
+          "text": "When I list the orders now",
+          "kind": "call",
+          "matches": 0
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "31c4b7aa43fbc72ae68f2eef35ee34c1e148183d",
+      "linkedSteps": [
+        {
+          "file": "tests/conftest.py",
+          "span": {
+            "startLine": 10,
+            "startColumn": 1,
+            "endLine": 10,
+            "endColumn": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "b12ff5a2882a",
+      "title": "Quantities",
+      "fullTitle": "Orders with pytest-bdd > Quantities",
+      "suitePath": [
+        "Orders with pytest-bdd"
+      ],
+      "span": {
+        "startLine": 13,
+        "startColumn": 3,
+        "endLine": 19,
+        "endColumn": 19
+      },
+      "bodySpan": {
+        "startLine": 14,
+        "startColumn": 3,
+        "endLine": 19,
+        "endColumn": 19
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "examples",
+        "cases": 1
+      },
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given the API is up",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 37
+          },
+          "text": "When I order <quantity> of SKU-2",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 5,
+            "endLine": 15,
+            "endColumn": 39
+          },
+          "text": "Then the order has <quantity> item",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "f4a15e445249cd26923fd54e86d67b9b2a1da66c",
+      "linkedSteps": [
+        {
+          "file": "tests/conftest.py",
+          "span": {
+            "startLine": 10,
+            "startColumn": 1,
+            "endLine": 10,
+            "endColumn": 40
+          }
+        },
+        {
+          "file": "tests/test_orders.py",
+          "span": {
+            "startLine": 7,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 54
+          }
+        },
+        {
+          "file": "tests/test_orders.py",
+          "span": {
+            "startLine": 17,
+            "startColumn": 1,
+            "endLine": 17,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

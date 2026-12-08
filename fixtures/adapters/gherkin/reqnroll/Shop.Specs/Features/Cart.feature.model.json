@@ -1,0 +1,759 @@
+{
+  "path": "Shop.Specs/Features/Cart.feature",
+  "language": "gherkin",
+  "languageHint": null,
+  "adapter": "gherkin",
+  "tier": 2,
+  "runner": "cucumber",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "body-hash",
+    "linked-steps"
+  ],
+  "suites": [
+    {
+      "title": "Cart with Reqnroll",
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 28,
+        "endColumn": 32
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "17fe77de327d",
+        "ee6881d0b46f",
+        "b11a729d4afd",
+        "59421de6edcd",
+        "4043c0672357",
+        "fd601f74d7d7"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "17fe77de327d",
+      "title": "Adding items",
+      "fullTitle": "Cart with Reqnroll > Adding items",
+      "suitePath": [
+        "Cart with Reqnroll"
+      ],
+      "span": {
+        "startLine": 6,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 30
+      },
+      "bodySpan": {
+        "startLine": 7,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 30
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 30
+          },
+          "text": "_cart.Should().HaveCount(count)",
+          "kind": "count",
+          "library": "fluentassertions",
+          "actual": {
+            "text": "_cart",
+            "normalized": "_cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "count",
+            "normalized": "count",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "HaveCount",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 5,
+            "endLine": 7,
+            "endColumn": 23
+          },
+          "text": "When I add 2 items",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 30
+          },
+          "text": "Then the cart has 2 items",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "45e3ce33013d752c2435aa842d7d726e84933dd1",
+      "linkedSteps": [
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 53
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 21,
+            "startColumn": 5,
+            "endLine": 26,
+            "endColumn": 6
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 31,
+            "startColumn": 5,
+            "endLine": 35,
+            "endColumn": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee6881d0b46f",
+      "title": "Adding by name",
+      "fullTitle": "Cart with Reqnroll > Adding by name",
+      "suitePath": [
+        "Cart with Reqnroll"
+      ],
+      "span": {
+        "startLine": 10,
+        "startColumn": 3,
+        "endLine": 13,
+        "endColumn": 23
+      },
+      "bodySpan": {
+        "startLine": 11,
+        "startColumn": 3,
+        "endLine": 13,
+        "endColumn": 23
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 5,
+            "endLine": 12,
+            "endColumn": 35
+          },
+          "text": "Assert.Contains(name, _cart)",
+          "kind": "contains",
+          "library": "xunit",
+          "actual": {
+            "text": "_cart",
+            "normalized": "_cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "name",
+            "normalized": "name",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Contains",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 23
+          },
+          "text": "_cart.Count.Should().Be(total)",
+          "kind": "equality",
+          "library": "fluentassertions",
+          "actual": {
+            "text": "_cart.Count",
+            "normalized": "_cart.Count",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 11,
+            "startColumn": 5,
+            "endLine": 11,
+            "endColumn": 28
+          },
+          "text": "When I add the backpack",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 5,
+            "endLine": 12,
+            "endColumn": 35
+          },
+          "text": "Then the cart holds \"backpack\"",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 23
+          },
+          "text": "And THE TOTAL IS 1",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "65013d7b1e481a92567bf25a75fc4a9905d454c5",
+      "linkedSteps": [
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 53
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 61
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 41,
+            "endColumn": 6
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 49,
+            "startColumn": 5,
+            "endLine": 53,
+            "endColumn": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "b11a729d4afd",
+      "title": "The keyword of a step matters",
+      "fullTitle": "Cart with Reqnroll > The keyword of a step matters",
+      "suitePath": [
+        "Cart with Reqnroll"
+      ],
+      "span": {
+        "startLine": 15,
+        "startColumn": 3,
+        "endLine": 16,
+        "endColumn": 22
+      },
+      "bodySpan": {
+        "startLine": 16,
+        "startColumn": 3,
+        "endLine": 16,
+        "endColumn": 22
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 5,
+            "endLine": 16,
+            "endColumn": 22
+          },
+          "text": "Then I add 1 item",
+          "kind": "call",
+          "matches": 0
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "b5ebbbaa7f5da7edd2604add3b7d13537d50b73d",
+      "linkedSteps": [
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 53
+          }
+        }
+      ]
+    },
+    {
+      "id": "59421de6edcd",
+      "title": "Any keyword for StepDefinition",
+      "fullTitle": "Cart with Reqnroll > Any keyword for StepDefinition",
+      "suitePath": [
+        "Cart with Reqnroll"
+      ],
+      "span": {
+        "startLine": 18,
+        "startColumn": 3,
+        "endLine": 20,
+        "endColumn": 29
+      },
+      "bodySpan": {
+        "startLine": 19,
+        "startColumn": 3,
+        "endLine": 20,
+        "endColumn": 29
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 30
+          },
+          "text": "Given the cart is checked",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 5,
+            "endLine": 20,
+            "endColumn": 29
+          },
+          "text": "When the cart is checked",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "4cd3e9ebba8019486df882ad2c786a9e3d2ab226",
+      "linkedSteps": [
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 53
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 43,
+            "startColumn": 5,
+            "endLine": 47,
+            "endColumn": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "4043c0672357",
+      "title": "Pending steps",
+      "fullTitle": "Cart with Reqnroll > Pending steps",
+      "suitePath": [
+        "Cart with Reqnroll"
+      ],
+      "span": {
+        "startLine": 22,
+        "startColumn": 3,
+        "endLine": 24,
+        "endColumn": 29
+      },
+      "bodySpan": {
+        "startLine": 23,
+        "startColumn": 3,
+        "endLine": 24,
+        "endColumn": 29
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "the step \"the receipt is sent\" is pending"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 5,
+            "endLine": 23,
+            "endColumn": 27
+          },
+          "text": "Given the shop is open",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 29
+          },
+          "text": "Then the receipt is sent",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "1d1f797bd4b090ae54fdbc3a5a75560e905fea0a",
+      "linkedSteps": [
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 53
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/LegacySteps.cs",
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 11,
+            "endColumn": 6
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 55,
+            "startColumn": 5,
+            "endLine": 59,
+            "endColumn": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "fd601f74d7d7",
+      "title": "Thrown pending step",
+      "fullTitle": "Cart with Reqnroll > Thrown pending step",
+      "suitePath": [
+        "Cart with Reqnroll"
+      ],
+      "span": {
+        "startLine": 26,
+        "startColumn": 3,
+        "endLine": 28,
+        "endColumn": 32
+      },
+      "bodySpan": {
+        "startLine": 27,
+        "startColumn": 3,
+        "endLine": 28,
+        "endColumn": 32
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "the step \"the invoice is printed\" is pending"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 24
+          },
+          "text": "Given an empty cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 27
+          },
+          "text": "Given the shop is open",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 32
+          },
+          "text": "Then the invoice is printed",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "22a676e376b2d55c78c9fc7286a6e00166b34e6b",
+      "linkedSteps": [
+        {
+          "file": "Shop.Specs/Steps/CartSteps.cs",
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 53
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/LegacySteps.cs",
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 11,
+            "endColumn": 6
+          }
+        },
+        {
+          "file": "Shop.Specs/Steps/LegacySteps.cs",
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 17,
+            "endColumn": 6
+          }
+        }
+      ]
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

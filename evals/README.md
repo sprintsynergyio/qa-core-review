@@ -14,7 +14,10 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | Ruby | 23 | RSpec 13 (models, services with rspec-mocks, a Rack API, shared examples), Capybara 10 (feature specs with page objects, one plain Selenium spec) |
 | Robot Framework | 49 | SeleniumLibrary, Browser library and RequestsLibrary suites, with shared `.resource` files |
 | Go | 17 | `testing` 9 (table-driven tests, subtests, `httptest`, `TestMain`, examples and benchmarks), testify 8 (`assert`, `require`, `suite`, testify `mock` and gomock) |
+| Kotlin | 18 | JUnit 5 8 (kotlin.test and JUnit asserts, AssertJ, MockK, coroutines, Selenium with page objects and a base class, REST Assured), Kotest 10 (FunSpec, StringSpec, DescribeSpec, BehaviorSpec, ShouldSpec, FreeSpec, data tests, MockK, Selenium) |
 | C# | 36 | NUnit 9, xUnit 9, MSTest 9, Playwright for .NET 9, each a .NET project with page objects or a base test class in separate files |
+| PHP | 23 | PHPUnit 11 (attributes and docblock annotations, PHPUnit 9 leftovers, data providers, PHPUnit mocks, Mockery and Prophecy, snapshots), Laravel 7 (feature tests with fakes, a Dusk browser test, one Pest file that must stay unreviewed), Selenium 5 (php-webdriver with page objects and a base test class, Symfony Panther) |
+| Gherkin | 25 | Feature files, each folder a Cucumber project with real step definitions: Cucumber.js 5, playwright-bdd 2, behave 3, pytest-bdd 2, Cucumber-JVM 3, Cucumber-Ruby 4, Reqnroll 3, SpecFlow 2, and 1 project with JavaScript and Ruby steps side by side |
 | Performance (k6, JMeter) | 35 | JMeter 14: test plans with thread groups of every kind, disabled elements, every common assertion, controllers, timers, CSV data and an AutoStop listener. k6 21: k6 scripts with scenarios, executors, thresholds, setup and teardown, groups, batches, shared helper modules, WebSocket and three `k6/browser` scripts (one in TypeScript) |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 

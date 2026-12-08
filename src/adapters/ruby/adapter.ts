@@ -2,6 +2,8 @@
 import type { LanguageAdapter } from '../types.js';
 import { declaresExamples, detectRubyFrameworks, rubyProfile } from './detect.js';
 import { collectRubyHelpers, normalizeRuby, RUBY_CAPABILITIES, unparsedRuby } from './normalize.js';
+import { rubyStepDefinitions } from './steps.js';
+import { STEP_CODE_HINT, STEP_FOLDER } from './vocab.js';
 
 export const rubyAdapter: LanguageAdapter = {
   ...rubyProfile,
@@ -26,4 +28,7 @@ export const rubyAdapter: LanguageAdapter = {
   },
 
   collectHelpers: (parsed) => (parsed.tree ? collectRubyHelpers(parsed.tree.rootNode, parsed.file.path) : []),
+
+  mayHoldSteps: (text, filePath) => filePath.split('/').includes(STEP_FOLDER) || STEP_CODE_HINT.test(text),
+  stepDefinitions: rubyStepDefinitions,
 };

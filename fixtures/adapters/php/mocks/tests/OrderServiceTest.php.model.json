@@ -1,0 +1,1853 @@
+{
+  "path": "tests/OrderServiceTest.php",
+  "language": "php",
+  "languageHint": null,
+  "adapter": "php",
+  "tier": 2,
+  "runner": "phpunit",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "OrderServiceTest",
+      "span": {
+        "startLine": 21,
+        "startColumn": 1,
+        "endLine": 123,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 31,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 43,
+            "endColumn": 6
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "44eb093d748b",
+        "d4ee85b9e2c8",
+        "afee0c5acb05",
+        "adc94c0bdf35",
+        "63536cef68e2",
+        "f3e546403f74"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "44eb093d748b",
+      "title": "testPhpunitMocks",
+      "fullTitle": "OrderServiceTest > testPhpunitMocks",
+      "suitePath": [
+        "OrderServiceTest"
+      ],
+      "span": {
+        "startLine": 45,
+        "startColumn": 5,
+        "endLine": 57,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 46,
+        "startColumn": 5,
+        "endLine": 57,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 9,
+            "endLine": 47,
+            "endColumn": 62
+          },
+          "text": "$this->orders->expects($this->once())->method('save')",
+          "kind": "mock-call",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->orders",
+            "normalized": "this.orders",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 48,
+            "startColumn": 9,
+            "endLine": 48,
+            "endColumn": 84
+          },
+          "text": "$this->orders->expects($this->exactly(2))->method('find')->willReturn(null)",
+          "kind": "mock-call",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->orders",
+            "normalized": "this.orders",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 9,
+            "endLine": 49,
+            "endColumn": 95
+          },
+          "text": "$this->orders->expects($this->atLeastOnce())->method('count')->willReturnMap([[1, 2]])",
+          "kind": "mock-call",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->orders",
+            "normalized": "this.orders",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 9,
+            "endLine": 50,
+            "endColumn": 98
+          },
+          "text": "$this->orders->expects($this->atLeast(1))->method('all')->willReturnCallback(fn () => [])",
+          "kind": "mock-call",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->orders",
+            "normalized": "this.orders",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 9,
+            "endLine": 51,
+            "endColumn": 84
+          },
+          "text": "$this->orders->expects($this->atMost(3))->method('first')->willReturnSelf()",
+          "kind": "mock-call",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->orders",
+            "normalized": "this.orders",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 9,
+            "endLine": 52,
+            "endColumn": 65
+          },
+          "text": "$this->orders->expects($this->never())->method('delete')",
+          "kind": "mock-call",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->orders",
+            "normalized": "this.orders",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 56,
+            "startColumn": 9,
+            "endLine": 56,
+            "endColumn": 70
+          },
+          "text": "$this->assertSame('placed', $service->place('o-1')->status())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$service->place('o-1')->status()",
+            "normalized": "service.place('o-1').status()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'placed'",
+            "normalized": "'placed'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "placed"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 48,
+            "startColumn": 9,
+            "endLine": 48,
+            "endColumn": 84
+          },
+          "text": "$this->orders->expects($this->exactly(2))->method('find')->willReturn(null)",
+          "kind": "function",
+          "target": "this.orders.find",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 9,
+            "endLine": 49,
+            "endColumn": 95
+          },
+          "text": "$this->orders->expects($this->atLeastOnce())->method('count')->willReturnMap([[1, 2]])",
+          "kind": "function",
+          "target": "this.orders.count",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 9,
+            "endLine": 50,
+            "endColumn": 98
+          },
+          "text": "$this->orders->expects($this->atLeast(1))->method('all')->willReturnCallback(fn () => [])",
+          "kind": "function",
+          "target": "this.orders.all",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 9,
+            "endLine": 51,
+            "endColumn": 84
+          },
+          "text": "$this->orders->expects($this->atMost(3))->method('first')->willReturnSelf()",
+          "kind": "function",
+          "target": "this.orders.first",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 9,
+            "endLine": 53,
+            "endColumn": 84
+          },
+          "text": "$this->orders->expects($this->any())->method('last')->willReturnArgument(0)",
+          "kind": "function",
+          "target": "this.orders.last",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 9,
+            "endLine": 54,
+            "endColumn": 84
+          },
+          "text": "$this->clock->method('now')->willReturnOnConsecutiveCalls('10:00', '10:01')",
+          "kind": "function",
+          "target": "this.clock.now",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 10,
+      "bodyHash": "09bbd4472919a726ec8e2ca44cbc67550c0b2377"
+    },
+    {
+      "id": "d4ee85b9e2c8",
+      "title": "testSubjectIsMocked",
+      "fullTitle": "OrderServiceTest > testSubjectIsMocked",
+      "suitePath": [
+        "OrderServiceTest"
+      ],
+      "span": {
+        "startLine": 59,
+        "startColumn": 5,
+        "endLine": 64,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 60,
+        "startColumn": 5,
+        "endLine": 64,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 63,
+            "startColumn": 9,
+            "endLine": 63,
+            "endColumn": 54
+          },
+          "text": "$this->assertSame(42, $service->total('o-1'))",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$service->total('o-1')",
+            "normalized": "service.total('o-1')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true,
+            "assignedFrom": "this.createMock(OrderService.class)"
+          },
+          "expected": {
+            "text": "42",
+            "normalized": "42",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "42"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 20,
+            "endLine": 61,
+            "endColumn": 58
+          },
+          "text": "$this->createMock(OrderService::class)",
+          "kind": "class",
+          "target": "OrderService",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 9,
+            "endLine": 62,
+            "endColumn": 50
+          },
+          "text": "$service->method('total')->willReturn(42)",
+          "kind": "function",
+          "target": "service.total",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "419d69953f0f5118ef82280edc7b559f32577621"
+    },
+    {
+      "id": "afee0c5acb05",
+      "title": "testOtherFactories",
+      "fullTitle": "OrderServiceTest > testOtherFactories",
+      "suitePath": [
+        "OrderServiceTest"
+      ],
+      "span": {
+        "startLine": 66,
+        "startColumn": 5,
+        "endLine": 81,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 67,
+        "startColumn": 5,
+        "endLine": 81,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 80,
+            "startColumn": 9,
+            "endLine": 80,
+            "endColumn": 147
+          },
+          "text": "$this->assertNotNull([$partial, $abstract, $proxy, $configured, $built, $plain, $laravel, $partialLaravel, $spy, $named, $real, $through])",
+          "kind": "nullness",
+          "library": "phpunit",
+          "actual": {
+            "text": "[$partial, $abstract, $proxy, $configured, $built, $plain, $laravel, $partialLaravel, $spy, $named, $real, $through]",
+            "normalized": "[partial,abstract,proxy,configured,built,plain,laravel,partialLaravel,spy,named,real,through]",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNotNull",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 20,
+            "endLine": 68,
+            "endColumn": 76
+          },
+          "text": "$this->createPartialMock(OrderService::class, ['total'])",
+          "kind": "class",
+          "target": "OrderService",
+          "targetsSubject": true,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 21,
+            "endLine": 69,
+            "endColumn": 80
+          },
+          "text": "$this->getMockForAbstractClass(OrderServiceContract::class)",
+          "kind": "class",
+          "target": "OrderServiceContract",
+          "targetsSubject": true,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 18,
+            "endLine": 70,
+            "endColumn": 78
+          },
+          "text": "$this->createTestProxy(OrderService::class, [$this->orders])",
+          "kind": "class",
+          "target": "OrderService",
+          "targetsSubject": true,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 23,
+            "endLine": 71,
+            "endColumn": 96
+          },
+          "text": "$this->createConfiguredMock(OrderServiceInterface::class, ['total' => 1])",
+          "kind": "class",
+          "target": "OrderServiceInterface",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 72,
+            "startColumn": 18,
+            "endLine": 72,
+            "endColumn": 60
+          },
+          "text": "$this->getMockBuilder(OrderService::class)",
+          "kind": "class",
+          "target": "OrderService",
+          "targetsSubject": true,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 18,
+            "endLine": 73,
+            "endColumn": 53
+          },
+          "text": "$this->getMockBuilder(Clock::class)",
+          "kind": "class",
+          "target": "Clock",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 20,
+            "endLine": 74,
+            "endColumn": 46
+          },
+          "text": "$this->mock(Mailer::class)",
+          "kind": "class",
+          "target": "Mailer",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 27,
+            "endLine": 75,
+            "endColumn": 60
+          },
+          "text": "$this->partialMock(Mailer::class)",
+          "kind": "class",
+          "target": "Mailer",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 16,
+            "endLine": 76,
+            "endColumn": 41
+          },
+          "text": "$this->spy(Mailer::class)",
+          "kind": "class",
+          "target": "Mailer",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 18,
+            "endLine": 77,
+            "endColumn": 63
+          },
+          "text": "Mockery::namedMock('FakeClock', Clock::class)",
+          "kind": "class",
+          "target": "FakeClock",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 78,
+            "startColumn": 17,
+            "endLine": 78,
+            "endColumn": 51
+          },
+          "text": "Mockery::mock(OrderService::class)",
+          "kind": "class",
+          "target": "OrderService",
+          "targetsSubject": true,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 79,
+            "startColumn": 20,
+            "endLine": 79,
+            "endColumn": 48
+          },
+          "text": "Mockery::mock(Mailer::class)",
+          "kind": "class",
+          "target": "Mailer",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 13,
+      "bodyHash": "035690f82819c1e8d13159affa821099d45d54a1"
+    },
+    {
+      "id": "adc94c0bdf35",
+      "title": "testMockery",
+      "fullTitle": "OrderServiceTest > testMockery",
+      "suitePath": [
+        "OrderServiceTest"
+      ],
+      "span": {
+        "startLine": 83,
+        "startColumn": 5,
+        "endLine": 103,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 84,
+        "startColumn": 5,
+        "endLine": 103,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 85,
+            "startColumn": 9,
+            "endLine": 85,
+            "endColumn": 79
+          },
+          "text": "$this->mailer->shouldReceive('send')->once()->with('ada@example.test')",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "once",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 86,
+            "startColumn": 9,
+            "endLine": 86,
+            "endColumn": 55
+          },
+          "text": "$this->mailer->shouldReceive('queue')->twice()",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "twice",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 9,
+            "endLine": 87,
+            "endColumn": 56
+          },
+          "text": "$this->mailer->shouldReceive('retry')->times(3)",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "times",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 9,
+            "endLine": 88,
+            "endColumn": 63
+          },
+          "text": "$this->mailer->shouldReceive('log')->atLeast()->once()",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "atLeast",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 89,
+            "startColumn": 9,
+            "endLine": 89,
+            "endColumn": 66
+          },
+          "text": "$this->mailer->shouldReceive('trace')->atMost()->times(2)",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "atMost",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 90,
+            "startColumn": 9,
+            "endLine": 90,
+            "endColumn": 61
+          },
+          "text": "$this->mailer->shouldReceive('flush')->between(1, 2)",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "between",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 91,
+            "startColumn": 9,
+            "endLine": 91,
+            "endColumn": 56
+          },
+          "text": "$this->mailer->shouldReceive('bounce')->never()",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "never",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 92,
+            "startColumn": 9,
+            "endLine": 92,
+            "endColumn": 48
+          },
+          "text": "$this->mailer->shouldNotReceive('spam')",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldNotReceive",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 97,
+            "startColumn": 9,
+            "endLine": 97,
+            "endColumn": 42
+          },
+          "text": "$this->mailer->expects('connect')",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 98,
+            "startColumn": 9,
+            "endLine": 98,
+            "endColumn": 47
+          },
+          "text": "$this->mailer->expects()->disconnect()",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->mailer",
+            "normalized": "this.mailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 9,
+            "endLine": 99,
+            "endColumn": 56
+          },
+          "text": "$this->legacyMailer->shouldHaveReceived('send')",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->legacyMailer",
+            "normalized": "this.legacyMailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldHaveReceived",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 100,
+            "startColumn": 9,
+            "endLine": 100,
+            "endColumn": 60
+          },
+          "text": "$this->legacyMailer->shouldNotHaveReceived('queue')",
+          "kind": "mock-call",
+          "library": "mockery",
+          "actual": {
+            "text": "$this->legacyMailer",
+            "normalized": "this.legacyMailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldNotHaveReceived",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 9,
+            "endLine": 101,
+            "endColumn": 52
+          },
+          "text": "$this->legacyMailer->shouldHaveBeenCalled()",
+          "kind": "mock-call",
+          "library": "prophecy",
+          "actual": {
+            "text": "$this->legacyMailer",
+            "normalized": "this.legacyMailer",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldHaveBeenCalled",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 93,
+            "startColumn": 9,
+            "endLine": 93,
+            "endColumn": 71
+          },
+          "text": "$this->mailer->shouldReceive('render')->andReturn('<p>Hi</p>')",
+          "kind": "function",
+          "target": "this.mailer.render",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 94,
+            "startColumn": 9,
+            "endLine": 94,
+            "endColumn": 66
+          },
+          "text": "$this->mailer->shouldReceive('subject')->andReturns('Hi')",
+          "kind": "function",
+          "target": "this.mailer.subject",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 95,
+            "startColumn": 9,
+            "endLine": 95,
+            "endColumn": 72
+          },
+          "text": "$this->mailer->allows('footer')->andReturnUsing(fn () => 'Bye')",
+          "kind": "function",
+          "target": "this.mailer.footer",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 96,
+            "startColumn": 9,
+            "endLine": 96,
+            "endColumn": 75
+          },
+          "text": "$this->mailer->shouldReceive('lines')->andReturnValues(['a', 'b'])",
+          "kind": "function",
+          "target": "this.mailer.lines",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 18,
+      "bodyHash": "e1d98b9ac5d09a1261f5171c72b9e92adc3d9fd0"
+    },
+    {
+      "id": "63536cef68e2",
+      "title": "testProphecy",
+      "fullTitle": "OrderServiceTest > testProphecy",
+      "suitePath": [
+        "OrderServiceTest"
+      ],
+      "span": {
+        "startLine": 105,
+        "startColumn": 5,
+        "endLine": 115,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 106,
+        "startColumn": 5,
+        "endLine": 115,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 108,
+            "startColumn": 9,
+            "endLine": 108,
+            "endColumn": 55
+          },
+          "text": "$this->prophecy->save('o-1')->shouldBeCalled()",
+          "kind": "mock-call",
+          "library": "prophecy",
+          "actual": {
+            "text": "$this->prophecy->save('o-1')",
+            "normalized": "this.prophecy.save('o-1')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldBeCalled",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 109,
+            "startColumn": 9,
+            "endLine": 109,
+            "endColumn": 59
+          },
+          "text": "$this->prophecy->save('o-2')->shouldBeCalledOnce()",
+          "kind": "mock-call",
+          "library": "prophecy",
+          "actual": {
+            "text": "$this->prophecy->save('o-2')",
+            "normalized": "this.prophecy.save('o-2')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldBeCalledOnce",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 9,
+            "endLine": 110,
+            "endColumn": 61
+          },
+          "text": "$this->prophecy->save('o-3')->shouldBeCalledTimes(2)",
+          "kind": "mock-call",
+          "library": "prophecy",
+          "actual": {
+            "text": "$this->prophecy->save('o-3')",
+            "normalized": "this.prophecy.save('o-3')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldBeCalledTimes",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 111,
+            "startColumn": 9,
+            "endLine": 111,
+            "endColumn": 60
+          },
+          "text": "$this->prophecy->delete('o-1')->shouldNotBeCalled()",
+          "kind": "mock-call",
+          "library": "prophecy",
+          "actual": {
+            "text": "$this->prophecy->delete('o-1')",
+            "normalized": "this.prophecy.delete('o-1')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldNotBeCalled",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 112,
+            "startColumn": 9,
+            "endLine": 112,
+            "endColumn": 57
+          },
+          "text": "$this->prophecy->count()->shouldHaveBeenCalled()",
+          "kind": "mock-call",
+          "library": "prophecy",
+          "actual": {
+            "text": "$this->prophecy->count()",
+            "normalized": "this.prophecy.count()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldHaveBeenCalled",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 113,
+            "startColumn": 9,
+            "endLine": 113,
+            "endColumn": 60
+          },
+          "text": "$this->prophecy->clear()->shouldNotHaveBeenCalled()",
+          "kind": "mock-call",
+          "library": "prophecy",
+          "actual": {
+            "text": "$this->prophecy->clear()",
+            "normalized": "this.prophecy.clear()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "shouldNotHaveBeenCalled",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 107,
+            "startColumn": 9,
+            "endLine": 107,
+            "endColumn": 55
+          },
+          "text": "$this->prophecy->find('o-1')->willReturn(null)",
+          "kind": "function",
+          "target": "this.prophecy.find",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 8,
+      "bodyHash": "5feaa5e120dae5eb7c325d091776d09d487f6418"
+    },
+    {
+      "id": "f3e546403f74",
+      "title": "testOnlyMockChecks",
+      "fullTitle": "OrderServiceTest > testOnlyMockChecks",
+      "suitePath": [
+        "OrderServiceTest"
+      ],
+      "span": {
+        "startLine": 117,
+        "startColumn": 5,
+        "endLine": 122,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 118,
+        "startColumn": 5,
+        "endLine": 122,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 120,
+            "startColumn": 9,
+            "endLine": 120,
+            "endColumn": 62
+          },
+          "text": "$this->orders->expects($this->once())->method('save')",
+          "kind": "mock-call",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->orders",
+            "normalized": "this.orders",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "expects",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 119,
+            "startColumn": 9,
+            "endLine": 119,
+            "endColumn": 56
+          },
+          "text": "$this->orders->method('find')->willReturn(null)",
+          "kind": "function",
+          "target": "this.orders.find",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "6b120aa2256e192a8fbf5c19037e24204276e59b"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [
+    {
+      "span": {
+        "startLine": 33,
+        "startColumn": 25,
+        "endLine": 33,
+        "endColumn": 66
+      },
+      "text": "$this->createMock(OrderRepository::class)",
+      "kind": "class",
+      "target": "OrderRepository",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 34,
+        "startColumn": 24,
+        "endLine": 34,
+        "endColumn": 55
+      },
+      "text": "$this->createStub(Clock::class)",
+      "kind": "class",
+      "target": "Clock",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 35,
+        "startColumn": 25,
+        "endLine": 35,
+        "endColumn": 53
+      },
+      "text": "Mockery::mock(Mailer::class)",
+      "kind": "class",
+      "target": "Mailer",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 36,
+        "startColumn": 31,
+        "endLine": 36,
+        "endColumn": 52
+      },
+      "text": "m::spy(Mailer::class)",
+      "kind": "class",
+      "target": "Mailer",
+      "targetsSubject": false,
+      "passthrough": true,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 37,
+        "startColumn": 27,
+        "endLine": 37,
+        "endColumn": 68
+      },
+      "text": "$this->prophesize(OrderRepository::class)",
+      "kind": "class",
+      "target": "OrderRepository",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    }
+  ],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 5,
+        "endLine": 5,
+        "endColumn": 12
+      },
+      "source": "Mockery",
+      "names": [
+        "Mockery"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 5,
+        "endLine": 6,
+        "endColumn": 17
+      },
+      "source": "Mockery",
+      "names": [
+        "m"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 5,
+        "endLine": 7,
+        "endColumn": 32
+      },
+      "source": "Mockery\\LegacyMockInterface",
+      "names": [
+        "LegacyMockInterface"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 5,
+        "endLine": 8,
+        "endColumn": 26
+      },
+      "source": "Mockery\\MockInterface",
+      "names": [
+        "MockInterface"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 5,
+        "endLine": 9,
+        "endColumn": 44
+      },
+      "source": "PHPUnit\\Framework\\MockObject\\MockObject",
+      "names": [
+        "MockObject"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 5,
+        "endLine": 10,
+        "endColumn": 38
+      },
+      "source": "PHPUnit\\Framework\\MockObject\\Stub",
+      "names": [
+        "Stub"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 5,
+        "endLine": 11,
+        "endColumn": 31
+      },
+      "source": "PHPUnit\\Framework\\TestCase",
+      "names": [
+        "TestCase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 5,
+        "endLine": 12,
+        "endColumn": 37
+      },
+      "source": "Prophecy\\Prophecy\\ObjectProphecy",
+      "names": [
+        "ObjectProphecy"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 13,
+        "startColumn": 5,
+        "endLine": 13,
+        "endColumn": 35
+      },
+      "source": "Prophecy\\PhpUnit\\ProphecyTrait",
+      "names": [
+        "ProphecyTrait"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 14,
+        "startColumn": 5,
+        "endLine": 14,
+        "endColumn": 15
+      },
+      "source": "Shop\\Clock",
+      "names": [
+        "Clock"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 15,
+        "startColumn": 5,
+        "endLine": 15,
+        "endColumn": 16
+      },
+      "source": "Shop\\Mailer",
+      "names": [
+        "Mailer"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 16,
+        "startColumn": 5,
+        "endLine": 16,
+        "endColumn": 25
+      },
+      "source": "Shop\\OrderRepository",
+      "names": [
+        "OrderRepository"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 17,
+        "startColumn": 5,
+        "endLine": 17,
+        "endColumn": 22
+      },
+      "source": "Shop\\OrderService",
+      "names": [
+        "OrderService"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 18,
+        "startColumn": 5,
+        "endLine": 18,
+        "endColumn": 30
+      },
+      "source": "Shop\\OrderServiceContract",
+      "names": [
+        "OrderServiceContract"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 19,
+        "startColumn": 5,
+        "endLine": 19,
+        "endColumn": 31
+      },
+      "source": "Shop\\OrderServiceInterface",
+      "names": [
+        "OrderServiceInterface"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "OrderService",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

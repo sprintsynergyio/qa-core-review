@@ -1,0 +1,5645 @@
+{
+  "path": "tests/Unit/CartTest.php",
+  "language": "php",
+  "languageHint": null,
+  "adapter": "php",
+  "tier": 2,
+  "runner": "phpunit",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "CartTest",
+      "span": {
+        "startLine": 30,
+        "startColumn": 1,
+        "endLine": 392,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 41,
+            "endColumn": 6
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 5,
+            "endLine": 46,
+            "endColumn": 6
+          },
+          "kind": "afterAll",
+          "scope": "suite",
+          "releases": [
+            "env:CART_CURRENCY"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 48,
+            "startColumn": 5,
+            "endLine": 52,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 5,
+            "endLine": 58,
+            "endColumn": 6
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [
+            "global:set_error_handler",
+            "env:CART_DEBUG"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 5,
+            "endLine": 64,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 5,
+            "endLine": 70,
+            "endColumn": 6
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 72,
+            "startColumn": 5,
+            "endLine": 75,
+            "endColumn": 6
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 5,
+            "endLine": 80,
+            "endColumn": 6
+          },
+          "kind": "afterAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "d02ff0de5490",
+        "6971773efcb3",
+        "f98b23e25a24",
+        "da2c5e27d833",
+        "b5d70c93a640",
+        "5cb93e5c7129",
+        "f8131a1a69c3",
+        "5a0e200368a0",
+        "82e689712463",
+        "dc5d5bc0d7bb",
+        "89b59731f5f6",
+        "e47926cf297b",
+        "8fc6f8c19d58",
+        "a27d9bb491cd",
+        "ec0e64f64055",
+        "b411b729b0d7",
+        "7eda657e4bc9",
+        "dcfdcdf9c032",
+        "5eb25bc5d4a4",
+        "af84734c529f",
+        "65c7df2f4c38",
+        "7f3551e92cc5",
+        "529171e3b889",
+        "b8fa01a14307"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "d02ff0de5490",
+      "title": "An empty cart has no lines",
+      "fullTitle": "CartTest > An empty cart has no lines",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 82,
+        "startColumn": 5,
+        "endLine": 96,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 85,
+        "startColumn": 5,
+        "endLine": 96,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 86,
+            "startColumn": 9,
+            "endLine": 86,
+            "endColumn": 50
+          },
+          "text": "$this->assertTrue($this->cart->isEmpty())",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->isEmpty()",
+            "normalized": "this.cart.isEmpty()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 9,
+            "endLine": 87,
+            "endColumn": 52
+          },
+          "text": "$this->assertFalse(!$this->cart->isEmpty())",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->isEmpty()",
+            "normalized": "this.cart.isEmpty()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertFalse",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 9,
+            "endLine": 88,
+            "endColumn": 49
+          },
+          "text": "$this->assertNull($this->cart->coupon())",
+          "kind": "nullness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->coupon()",
+            "normalized": "this.cart.coupon()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNull",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 89,
+            "startColumn": 9,
+            "endLine": 89,
+            "endColumn": 48
+          },
+          "text": "$this->assertNotNull($this->cart->id())",
+          "kind": "nullness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->id()",
+            "normalized": "this.cart.id()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNotNull",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 90,
+            "startColumn": 9,
+            "endLine": 90,
+            "endColumn": 49
+          },
+          "text": "$this->assertEmpty($this->cart->lines())",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()",
+            "normalized": "this.cart.lines()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertEmpty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 91,
+            "startColumn": 9,
+            "endLine": 91,
+            "endColumn": 52
+          },
+          "text": "$this->assertCount(0, $this->cart->lines())",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()",
+            "normalized": "this.cart.lines()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertCount",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 92,
+            "startColumn": 9,
+            "endLine": 92,
+            "endColumn": 60
+          },
+          "text": "$this->assertTrue(count($this->cart->lines()) >= 0)",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "count($this->cart->lines())",
+            "normalized": "count(this.cart.lines())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 93,
+            "startColumn": 9,
+            "endLine": 93,
+            "endColumn": 62
+          },
+          "text": "$this->assertTrue(sizeof($this->cart->lines()) === 0)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "sizeof($this->cart->lines())",
+            "normalized": "sizeof(this.cart.lines())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 94,
+            "startColumn": 9,
+            "endLine": 94,
+            "endColumn": 72
+          },
+          "text": "self::assertSame(0, iterator_count($this->cart->getIterator()))",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "iterator_count($this->cart->getIterator())",
+            "normalized": "iterator_count(this.cart.getIterator())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 95,
+            "startColumn": 9,
+            "endLine": 95,
+            "endColumn": 63
+          },
+          "text": "static::assertEquals(0, $this->cart->lines()->count())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()->count()",
+            "normalized": "this.cart.lines().count()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 10,
+      "bodyHash": "b8df6a27ff3f4bc8c51fd53bf896ef9db62843bd"
+    },
+    {
+      "id": "6971773efcb3",
+      "title": "testAddsLines",
+      "fullTitle": "CartTest > testAddsLines",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 98,
+        "startColumn": 5,
+        "endLine": 114,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 99,
+        "startColumn": 5,
+        "endLine": 114,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 9,
+            "endLine": 101,
+            "endColumn": 52
+          },
+          "text": "$this->assertNotEmpty($this->cart->lines())",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()",
+            "normalized": "this.cart.lines()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNotEmpty",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 9,
+            "endLine": 102,
+            "endColumn": 55
+          },
+          "text": "$this->assertNotCount(0, $this->cart->lines())",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()",
+            "normalized": "this.cart.lines()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertNotCount",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 103,
+            "startColumn": 9,
+            "endLine": 103,
+            "endColumn": 59
+          },
+          "text": "$this->assertSameSize(['a'], $this->cart->lines())",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()",
+            "normalized": "this.cart.lines()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "['a']",
+            "normalized": "['a']",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertSameSize",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 104,
+            "startColumn": 9,
+            "endLine": 104,
+            "endColumn": 74
+          },
+          "text": "$this->assertContains('sauce-labs-backpack', $this->cart->skus())",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->skus()",
+            "normalized": "this.cart.skus()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'sauce-labs-backpack'",
+            "normalized": "'sauce-labs-backpack'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "sauce-labs-backpack"
+            }
+          },
+          "matcher": "assertContains",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 105,
+            "startColumn": 9,
+            "endLine": 105,
+            "endColumn": 80
+          },
+          "text": "$this->assertContainsEquals('sauce-labs-backpack', $this->cart->skus())",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->skus()",
+            "normalized": "this.cart.skus()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'sauce-labs-backpack'",
+            "normalized": "'sauce-labs-backpack'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "sauce-labs-backpack"
+            }
+          },
+          "matcher": "assertContainsEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 106,
+            "startColumn": 9,
+            "endLine": 106,
+            "endColumn": 75
+          },
+          "text": "$this->assertNotContains('sauce-labs-onesie', $this->cart->skus())",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->skus()",
+            "normalized": "this.cart.skus()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'sauce-labs-onesie'",
+            "normalized": "'sauce-labs-onesie'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "sauce-labs-onesie"
+            }
+          },
+          "matcher": "assertNotContains",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 107,
+            "startColumn": 9,
+            "endLine": 107,
+            "endColumn": 83
+          },
+          "text": "$this->assertArrayHasKey('sauce-labs-backpack', $this->cart->quantities())",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->quantities()",
+            "normalized": "this.cart.quantities()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'sauce-labs-backpack'",
+            "normalized": "'sauce-labs-backpack'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "sauce-labs-backpack"
+            }
+          },
+          "matcher": "assertArrayHasKey",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 108,
+            "startColumn": 9,
+            "endLine": 108,
+            "endColumn": 84
+          },
+          "text": "$this->assertArrayNotHasKey('sauce-labs-onesie', $this->cart->quantities())",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->quantities()",
+            "normalized": "this.cart.quantities()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'sauce-labs-onesie'",
+            "normalized": "'sauce-labs-onesie'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "sauce-labs-onesie"
+            }
+          },
+          "matcher": "assertArrayNotHasKey",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 109,
+            "startColumn": 9,
+            "endLine": 109,
+            "endColumn": 58
+          },
+          "text": "$this->assertGreaterThan(0, $this->cart->total())",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertGreaterThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 9,
+            "endLine": 110,
+            "endColumn": 68
+          },
+          "text": "$this->assertGreaterThanOrEqual(5998, $this->cart->total())",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5998",
+            "normalized": "5998",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5998"
+            }
+          },
+          "matcher": "assertGreaterThanOrEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 111,
+            "startColumn": 9,
+            "endLine": 111,
+            "endColumn": 59
+          },
+          "text": "$this->assertLessThan(10000, $this->cart->total())",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "10000",
+            "normalized": "10000",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "10000"
+            }
+          },
+          "matcher": "assertLessThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 112,
+            "startColumn": 9,
+            "endLine": 112,
+            "endColumn": 65
+          },
+          "text": "$this->assertLessThanOrEqual(5998, $this->cart->total())",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5998",
+            "normalized": "5998",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5998"
+            }
+          },
+          "matcher": "assertLessThanOrEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<="
+        },
+        {
+          "span": {
+            "startLine": 113,
+            "startColumn": 9,
+            "endLine": 113,
+            "endColumn": 45
+          },
+          "text": "$this->checkTotal($this->cart, 5998)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "checkTotal"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 14,
+      "bodyHash": "32145e62f4b77a8ea0304150995e8884a5c5b1cb"
+    },
+    {
+      "id": "f98b23e25a24",
+      "title": "testDescribesTheCart",
+      "fullTitle": "CartTest > testDescribesTheCart",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 116,
+        "startColumn": 5,
+        "endLine": 134,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 117,
+        "startColumn": 5,
+        "endLine": 134,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 119,
+            "startColumn": 9,
+            "endLine": 119,
+            "endColumn": 57
+          },
+          "text": "$this->assertStringContainsString('Cart', $text)",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'Cart'",
+            "normalized": "'Cart'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Cart"
+            }
+          },
+          "matcher": "assertStringContainsString",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 120,
+            "startColumn": 9,
+            "endLine": 120,
+            "endColumn": 69
+          },
+          "text": "$this->assertStringContainsStringIgnoringCase('cart', $text)",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'cart'",
+            "normalized": "'cart'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "cart"
+            }
+          },
+          "matcher": "assertStringContainsStringIgnoringCase",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 121,
+            "startColumn": 9,
+            "endLine": 121,
+            "endColumn": 61
+          },
+          "text": "$this->assertStringNotContainsString('error', $text)",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'error'",
+            "normalized": "'error'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "error"
+            }
+          },
+          "matcher": "assertStringNotContainsString",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 122,
+            "startColumn": 9,
+            "endLine": 122,
+            "endColumn": 53
+          },
+          "text": "$this->assertStringStartsWith('Cart', $text)",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'Cart'",
+            "normalized": "'Cart'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Cart"
+            }
+          },
+          "matcher": "assertStringStartsWith",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 123,
+            "startColumn": 9,
+            "endLine": 123,
+            "endColumn": 48
+          },
+          "text": "$this->assertStringEndsWith('.', $text)",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'.'",
+            "normalized": "'.'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "."
+            }
+          },
+          "matcher": "assertStringEndsWith",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 124,
+            "startColumn": 9,
+            "endLine": 124,
+            "endColumn": 68
+          },
+          "text": "$this->assertMatchesRegularExpression('/\\d+ items/', $text)",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'/\\d+ items/'",
+            "normalized": "'/\\d+ items/'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "/\\d+ items/"
+            }
+          },
+          "matcher": "assertMatchesRegularExpression",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 9,
+            "endLine": 125,
+            "endColumn": 67
+          },
+          "text": "$this->assertDoesNotMatchRegularExpression('/NaN/', $text)",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'/NaN/'",
+            "normalized": "'/NaN/'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "/NaN/"
+            }
+          },
+          "matcher": "assertDoesNotMatchRegularExpression",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 126,
+            "startColumn": 9,
+            "endLine": 126,
+            "endColumn": 42
+          },
+          "text": "$this->assertNotEquals('', $text)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "''",
+            "normalized": "''",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": ""
+            }
+          },
+          "matcher": "assertNotEquals",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 127,
+            "startColumn": 9,
+            "endLine": 127,
+            "endColumn": 44
+          },
+          "text": "$this->assertNotSame('Cart', $text)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'Cart'",
+            "normalized": "'Cart'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Cart"
+            }
+          },
+          "matcher": "assertNotSame",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 128,
+            "startColumn": 9,
+            "endLine": 128,
+            "endColumn": 65
+          },
+          "text": "$this->assertEqualsIgnoringCase('cart: 0 items.', $text)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "'cart: 0 items.'",
+            "normalized": "'cart: 0 items.'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "cart: 0 items."
+            }
+          },
+          "matcher": "assertEqualsIgnoringCase",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 129,
+            "startColumn": 9,
+            "endLine": 129,
+            "endColumn": 75
+          },
+          "text": "$this->assertEqualsCanonicalizing(['a', 'b'], $this->cart->tags())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->tags()",
+            "normalized": "this.cart.tags()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "['a', 'b']",
+            "normalized": "['a','b']",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertEqualsCanonicalizing",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 130,
+            "startColumn": 9,
+            "endLine": 130,
+            "endColumn": 71
+          },
+          "text": "$this->assertEqualsWithDelta(0.0, $this->cart->weight(), 0.01)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->weight()",
+            "normalized": "this.cart.weight()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.0",
+            "normalized": "0.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.0"
+            }
+          },
+          "matcher": "assertEqualsWithDelta",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 131,
+            "startColumn": 9,
+            "endLine": 131,
+            "endColumn": 87
+          },
+          "text": "$this->assertJsonStringEqualsJsonString('{\"lines\":[]}', $this->cart->toJson())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->toJson()",
+            "normalized": "this.cart.toJson()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'{\"lines\":[]}'",
+            "normalized": "'{\"lines\":[]}'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "{\"lines\":[]}"
+            }
+          },
+          "matcher": "assertJsonStringEqualsJsonString",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 132,
+            "startColumn": 9,
+            "endLine": 132,
+            "endColumn": 68
+          },
+          "text": "$this->assertStringEqualsFile(__DIR__ . '/cart.txt', $text)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.describe()"
+          },
+          "expected": {
+            "text": "__DIR__ . '/cart.txt'",
+            "normalized": "__DIR__.'/cart.txt'",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertStringEqualsFile",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 133,
+            "startColumn": 9,
+            "endLine": 133,
+            "endColumn": 61
+          },
+          "text": "$this->assertObjectHasProperty('lines', $this->cart)",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart",
+            "normalized": "this.cart",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'lines'",
+            "normalized": "'lines'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "lines"
+            }
+          },
+          "matcher": "assertObjectHasProperty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 16,
+      "bodyHash": "cb377daeb0cedc35e6c5462dc980a1565eda8efd"
+    },
+    {
+      "id": "da2c5e27d833",
+      "title": "testTypes",
+      "fullTitle": "CartTest > testTypes",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 136,
+        "startColumn": 5,
+        "endLine": 147,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 137,
+        "startColumn": 5,
+        "endLine": 147,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 138,
+            "startColumn": 9,
+            "endLine": 138,
+            "endColumn": 58
+          },
+          "text": "$this->assertInstanceOf(Cart::class, $this->cart)",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart",
+            "normalized": "this.cart",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Cart::class",
+            "normalized": "Cart.class",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertInstanceOf",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 139,
+            "startColumn": 9,
+            "endLine": 139,
+            "endColumn": 66
+          },
+          "text": "$this->assertNotInstanceOf(\\stdClass::class, $this->cart)",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart",
+            "normalized": "this.cart",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\\stdClass::class",
+            "normalized": "\\stdClass.class",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertNotInstanceOf",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 140,
+            "startColumn": 9,
+            "endLine": 140,
+            "endColumn": 51
+          },
+          "text": "$this->assertIsArray($this->cart->lines())",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()",
+            "normalized": "this.cart.lines()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertIsArray",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 141,
+            "startColumn": 9,
+            "endLine": 141,
+            "endColumn": 49
+          },
+          "text": "$this->assertIsString($this->cart->id())",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->id()",
+            "normalized": "this.cart.id()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertIsString",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 142,
+            "startColumn": 9,
+            "endLine": 142,
+            "endColumn": 49
+          },
+          "text": "$this->assertIsInt($this->cart->total())",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertIsInt",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 143,
+            "startColumn": 9,
+            "endLine": 143,
+            "endColumn": 52
+          },
+          "text": "$this->assertIsBool($this->cart->isEmpty())",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->isEmpty()",
+            "normalized": "this.cart.isEmpty()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertIsBool",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 144,
+            "startColumn": 9,
+            "endLine": 144,
+            "endColumn": 52
+          },
+          "text": "$this->assertIsFloat($this->cart->weight())",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->weight()",
+            "normalized": "this.cart.weight()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertIsFloat",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 145,
+            "startColumn": 9,
+            "endLine": 145,
+            "endColumn": 54
+          },
+          "text": "$this->assertIsCallable([$this->cart, 'add'])",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "[$this->cart, 'add']",
+            "normalized": "[this.cart,'add']",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertIsCallable",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 146,
+            "startColumn": 9,
+            "endLine": 146,
+            "endColumn": 55
+          },
+          "text": "$this->assertFileExists(__DIR__ . '/cart.txt')",
+          "kind": "other",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertFileExists",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 9,
+      "bodyHash": "ea8d33e6a2d27f5ca33332e7d23bd683b2c82ecf"
+    },
+    {
+      "id": "b5d70c93a640",
+      "title": "testConstraints",
+      "fullTitle": "CartTest > testConstraints",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 149,
+        "startColumn": 5,
+        "endLine": 170,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 150,
+        "startColumn": 5,
+        "endLine": 170,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 152,
+            "startColumn": 9,
+            "endLine": 152,
+            "endColumn": 53
+          },
+          "text": "$this->assertThat($total, $this->equalTo(0))",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.total()"
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "equalTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 153,
+            "startColumn": 9,
+            "endLine": 153,
+            "endColumn": 57
+          },
+          "text": "$this->assertThat($total, $this->identicalTo(0))",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.total()"
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "identicalTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 154,
+            "startColumn": 9,
+            "endLine": 154,
+            "endColumn": 67
+          },
+          "text": "$this->assertThat($this->cart->isEmpty(), $this->isTrue())",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->isEmpty()",
+            "normalized": "this.cart.isEmpty()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "isTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 155,
+            "startColumn": 9,
+            "endLine": 155,
+            "endColumn": 87
+          },
+          "text": "$this->assertThat($this->cart->isEmpty(), $this->logicalNot($this->isFalse()))",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->isEmpty()",
+            "normalized": "this.cart.isEmpty()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "isFalse",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 156,
+            "startColumn": 9,
+            "endLine": 156,
+            "endColumn": 66
+          },
+          "text": "$this->assertThat($this->cart->coupon(), $this->isNull())",
+          "kind": "nullness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->coupon()",
+            "normalized": "this.cart.coupon()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "isNull",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 157,
+            "startColumn": 9,
+            "endLine": 157,
+            "endColumn": 66
+          },
+          "text": "$this->assertThat($this->cart->lines(), $this->isEmpty())",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()",
+            "normalized": "this.cart.lines()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "isEmpty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 158,
+            "startColumn": 9,
+            "endLine": 158,
+            "endColumn": 67
+          },
+          "text": "$this->assertThat($this->cart->lines(), $this->countOf(0))",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->lines()",
+            "normalized": "this.cart.lines()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "countOf",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 159,
+            "startColumn": 9,
+            "endLine": 159,
+            "endColumn": 58
+          },
+          "text": "$this->assertThat($total, $this->greaterThan(-1))",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.total()"
+          },
+          "expected": {
+            "text": "-1",
+            "normalized": "-1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "-1"
+            }
+          },
+          "matcher": "greaterThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 160,
+            "startColumn": 9,
+            "endLine": 160,
+            "endColumn": 85
+          },
+          "text": "$this->assertThat(count($this->cart->lines()), $this->greaterThanOrEqual(0))",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "count($this->cart->lines())",
+            "normalized": "count(this.cart.lines())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "greaterThanOrEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 161,
+            "startColumn": 9,
+            "endLine": 161,
+            "endColumn": 54
+          },
+          "text": "$this->assertThat($total, $this->lessThan(1))",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.total()"
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "lessThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 162,
+            "startColumn": 9,
+            "endLine": 162,
+            "endColumn": 61
+          },
+          "text": "$this->assertThat($total, $this->lessThanOrEqual(0))",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.total()"
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "lessThanOrEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<="
+        },
+        {
+          "span": {
+            "startLine": 163,
+            "startColumn": 9,
+            "endLine": 163,
+            "endColumn": 82
+          },
+          "text": "$this->assertThat($this->cart->describe(), $this->stringContains('Cart'))",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->describe()",
+            "normalized": "this.cart.describe()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Cart'",
+            "normalized": "'Cart'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Cart"
+            }
+          },
+          "matcher": "stringContains",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 164,
+            "startColumn": 9,
+            "endLine": 164,
+            "endColumn": 78
+          },
+          "text": "$this->assertThat($this->cart->quantities(), $this->arrayHasKey('x'))",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->quantities()",
+            "normalized": "this.cart.quantities()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'x'",
+            "normalized": "'x'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "x"
+            }
+          },
+          "matcher": "arrayHasKey",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 165,
+            "startColumn": 9,
+            "endLine": 165,
+            "endColumn": 74
+          },
+          "text": "$this->assertThat($this->cart->skus(), $this->containsEqual('x'))",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->skus()",
+            "normalized": "this.cart.skus()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'x'",
+            "normalized": "'x'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "x"
+            }
+          },
+          "matcher": "containsEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 166,
+            "startColumn": 9,
+            "endLine": 166,
+            "endColumn": 94
+          },
+          "text": "$this->assertThat($this->cart->describe(), $this->matchesRegularExpression('/Cart/'))",
+          "kind": "contains",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->describe()",
+            "normalized": "this.cart.describe()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'/Cart/'",
+            "normalized": "'/Cart/'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "/Cart/"
+            }
+          },
+          "matcher": "matchesRegularExpression",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 167,
+            "startColumn": 9,
+            "endLine": 167,
+            "endColumn": 73
+          },
+          "text": "$this->assertThat($this->cart, $this->isInstanceOf(Cart::class))",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart",
+            "normalized": "this.cart",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Cart::class",
+            "normalized": "Cart.class",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "isInstanceOf",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 168,
+            "startColumn": 9,
+            "endLine": 168,
+            "endColumn": 56
+          },
+          "text": "$this->assertThat($total, $this->isType('int'))",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.total()"
+          },
+          "expected": {
+            "text": "'int'",
+            "normalized": "'int'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "int"
+            }
+          },
+          "matcher": "isType",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 169,
+            "startColumn": 9,
+            "endLine": 169,
+            "endColumn": 53
+          },
+          "text": "$this->assertThat($total, $this->anything())",
+          "kind": "other",
+          "library": "phpunit",
+          "actual": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "this.cart.total()"
+          },
+          "expected": null,
+          "matcher": "assertThat",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 19,
+      "bodyHash": "b424f3322fb92987b8e6b2ef72e40fee56966af0"
+    },
+    {
+      "id": "5cb93e5c7129",
+      "title": "testRejectsBadQuantities",
+      "fullTitle": "CartTest > testRejectsBadQuantities",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 172,
+        "startColumn": 5,
+        "endLine": 181,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 174,
+        "startColumn": 5,
+        "endLine": 181,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "DataProvider",
+        "cases": 3
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 175,
+            "startColumn": 9,
+            "endLine": 175,
+            "endColumn": 65
+          },
+          "text": "$this->expectException(\\InvalidArgumentException::class)",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectException",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 176,
+            "startColumn": 9,
+            "endLine": 176,
+            "endColumn": 50
+          },
+          "text": "$this->expectExceptionMessage('Quantity')",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectExceptionMessage",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 177,
+            "startColumn": 9,
+            "endLine": 177,
+            "endColumn": 40
+          },
+          "text": "$this->expectExceptionCode(422)",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectExceptionCode",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 178,
+            "startColumn": 9,
+            "endLine": 178,
+            "endColumn": 61
+          },
+          "text": "$this->expectExceptionMessageMatches('/at least 1/')",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectExceptionMessageMatches",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 179,
+            "startColumn": 9,
+            "endLine": 179,
+            "endColumn": 104
+          },
+          "text": "$this->expectExceptionObject(new \\InvalidArgumentException('Quantity must be at least 1', 422))",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectExceptionObject",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": true,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "f251d6063f0c6adb64246d76fa2f215525290490"
+    },
+    {
+      "id": "f8131a1a69c3",
+      "title": "testKnowsSkus",
+      "fullTitle": "CartTest > testKnowsSkus",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 188,
+        "startColumn": 5,
+        "endLine": 197,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 190,
+        "startColumn": 5,
+        "endLine": 197,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "DataProvider",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 191,
+            "startColumn": 9,
+            "endLine": 191,
+            "endColumn": 29
+          },
+          "text": "$this->expectError()",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectError",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 192,
+            "startColumn": 9,
+            "endLine": 192,
+            "endColumn": 31
+          },
+          "text": "$this->expectWarning()",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectWarning",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 193,
+            "startColumn": 9,
+            "endLine": 193,
+            "endColumn": 30
+          },
+          "text": "$this->expectNotice()",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectNotice",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 194,
+            "startColumn": 9,
+            "endLine": 194,
+            "endColumn": 35
+          },
+          "text": "$this->expectDeprecation()",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectDeprecation",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 195,
+            "startColumn": 9,
+            "endLine": 195,
+            "endColumn": 55
+          },
+          "text": "$this->expectUserDeprecationMessage('old sku')",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectUserDeprecationMessage",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": true,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "359a7ebac671cce47bd76caca40bc8eac1e051b0"
+    },
+    {
+      "id": "5a0e200368a0",
+      "title": "testTotals",
+      "fullTitle": "CartTest > testTotals",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 199,
+        "startColumn": 5,
+        "endLine": 206,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 202,
+        "startColumn": 5,
+        "endLine": 206,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": 2
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 204,
+            "startColumn": 9,
+            "endLine": 204,
+            "endColumn": 57
+          },
+          "text": "Assert::assertSame($total, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 205,
+            "startColumn": 9,
+            "endLine": 205,
+            "endColumn": 59
+          },
+          "text": "TestCase::assertSame($total, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "$total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "71792ac89f8dab548e939174bba14ddf691f9a42"
+    },
+    {
+      "id": "82e689712463",
+      "title": "testPrintsTheReceipt",
+      "fullTitle": "CartTest > testPrintsTheReceipt",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 208,
+        "startColumn": 5,
+        "endLine": 213,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 209,
+        "startColumn": 5,
+        "endLine": 213,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 210,
+            "startColumn": 9,
+            "endLine": 210,
+            "endColumn": 50
+          },
+          "text": "$this->expectOutputString('Total: $0.00')",
+          "kind": "other",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectOutputString",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 211,
+            "startColumn": 9,
+            "endLine": 211,
+            "endColumn": 44
+          },
+          "text": "$this->expectOutputRegex('/Total/')",
+          "kind": "other",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectOutputRegex",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "61c52ed06751aff4972250370dca79c59cbca37a"
+    },
+    {
+      "id": "dc5d5bc0d7bb",
+      "title": "testDoesNotThrowOnClear",
+      "fullTitle": "CartTest > testDoesNotThrowOnClear",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 215,
+        "startColumn": 5,
+        "endLine": 219,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 216,
+        "startColumn": 5,
+        "endLine": 219,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 217,
+            "startColumn": 9,
+            "endLine": 217,
+            "endColumn": 46
+          },
+          "text": "$this->expectNotToPerformAssertions()",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectNotToPerformAssertions",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "81528cde122ba955e757e8ec18551a6dd17a56ac"
+    },
+    {
+      "id": "89b59731f5f6",
+      "title": "testCountsItselfAsChecked",
+      "fullTitle": "CartTest > testCountsItselfAsChecked",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 221,
+        "startColumn": 5,
+        "endLine": 225,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 222,
+        "startColumn": 5,
+        "endLine": 225,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 224,
+            "startColumn": 9,
+            "endLine": 224,
+            "endColumn": 38
+          },
+          "text": "$this->addToAssertionCount(1)",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "addToAssertionCount",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "57ad338c104b6d2419e05013d25db3669a2f83b5"
+    },
+    {
+      "id": "e47926cf297b",
+      "title": "testClearTwice",
+      "fullTitle": "CartTest > testClearTwice",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 227,
+        "startColumn": 5,
+        "endLine": 232,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 229,
+        "startColumn": 5,
+        "endLine": 232,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 227,
+            "startColumn": 5,
+            "endLine": 227,
+            "endColumn": 6
+          },
+          "text": "DoesNotPerformAssertions",
+          "kind": "throws",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "DoesNotPerformAssertions",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "a1a827bb07e5a5f35dcc6a6076d62d0101d7cab5"
+    },
+    {
+      "id": "8fc6f8c19d58",
+      "title": "testFlowControl",
+      "fullTitle": "CartTest > testFlowControl",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 234,
+        "startColumn": 5,
+        "endLine": 264,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 235,
+        "startColumn": 5,
+        "endLine": 264,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 237,
+            "startColumn": 13,
+            "endLine": 237,
+            "endColumn": 51
+          },
+          "text": "$this->assertGreaterThan(0, $quantity)",
+          "kind": "comparison",
+          "library": "phpunit",
+          "actual": {
+            "text": "$quantity",
+            "normalized": "quantity",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertGreaterThan",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 246,
+            "startColumn": 13,
+            "endLine": 246,
+            "endColumn": 50
+          },
+          "text": "$this->assertIsInt($line->quantity())",
+          "kind": "type",
+          "library": "phpunit",
+          "actual": {
+            "text": "$line->quantity()",
+            "normalized": "line.quantity()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertIsInt",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 249,
+            "startColumn": 16,
+            "endLine": 249,
+            "endColumn": 45
+          },
+          "text": "$this->fail('cart not empty')",
+          "kind": "fail-call",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 257,
+            "startColumn": 23,
+            "endLine": 257,
+            "endColumn": 63
+          },
+          "text": "$this->assertTrue($this->cart->isOpen())",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->isOpen()",
+            "normalized": "this.cart.isOpen()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 258,
+            "startColumn": 24,
+            "endLine": 258,
+            "endColumn": 52
+          },
+          "text": "$this->fail('unknown state')",
+          "kind": "fail-call",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 260,
+            "startColumn": 33,
+            "endLine": 260,
+            "endColumn": 60
+          },
+          "text": "$this->assertNotNull($line)",
+          "kind": "nullness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$line",
+            "normalized": "line",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNotNull",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 262,
+            "startColumn": 13,
+            "endLine": 262,
+            "endColumn": 45
+          },
+          "text": "$this->fail('Total should be 0')",
+          "kind": "fail-call",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 251,
+            "startColumn": 13,
+            "endLine": 251,
+            "endColumn": 27
+          },
+          "text": "usleep(100000)",
+          "kind": "fixed-sleep",
+          "ms": 100
+        },
+        {
+          "span": {
+            "startLine": 253,
+            "startColumn": 9,
+            "endLine": 253,
+            "endColumn": 17
+          },
+          "text": "sleep(2)",
+          "kind": "fixed-sleep",
+          "ms": 2000
+        },
+        {
+          "span": {
+            "startLine": 254,
+            "startColumn": 9,
+            "endLine": 254,
+            "endColumn": 37
+          },
+          "text": "time_nanosleep(0, 500000000)",
+          "kind": "fixed-sleep",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 255,
+            "startColumn": 9,
+            "endLine": 255,
+            "endColumn": 48
+          },
+          "text": "time_sleep_until(microtime(true) + 0.2)",
+          "kind": "fixed-sleep",
+          "ms": null
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 11,
+      "bodyHash": "1dceaec9d78f1685ccca6a512da1e8d86f34370f"
+    },
+    {
+      "id": "a27d9bb491cd",
+      "title": "testEndsEarly",
+      "fullTitle": "CartTest > testEndsEarly",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 266,
+        "startColumn": 5,
+        "endLine": 271,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 267,
+        "startColumn": 5,
+        "endLine": 271,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 268,
+            "startColumn": 9,
+            "endLine": 268,
+            "endColumn": 50
+          },
+          "text": "$this->assertTrue($this->cart->isEmpty())",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->isEmpty()",
+            "normalized": "this.cart.isEmpty()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 270,
+            "startColumn": 9,
+            "endLine": 270,
+            "endColumn": 51
+          },
+          "text": "$this->assertSame(1, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": false,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "229593f4ffba32cd9e5c0f838c8f2209db311e42"
+    },
+    {
+      "id": "ec0e64f64055",
+      "title": "testStopsTheProcess",
+      "fullTitle": "CartTest > testStopsTheProcess",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 273,
+        "startColumn": 5,
+        "endLine": 278,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 274,
+        "startColumn": 5,
+        "endLine": 278,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 275,
+            "startColumn": 9,
+            "endLine": 275,
+            "endColumn": 50
+          },
+          "text": "$this->assertTrue($this->cart->isEmpty())",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->isEmpty()",
+            "normalized": "this.cart.isEmpty()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 277,
+            "startColumn": 9,
+            "endLine": 277,
+            "endColumn": 51
+          },
+          "text": "$this->assertSame(1, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": false,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "ab83871556d5c70305c024d261d033ae424a21a2"
+    },
+    {
+      "id": "b411b729b0d7",
+      "title": "testThrowsToFail",
+      "fullTitle": "CartTest > testThrowsToFail",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 280,
+        "startColumn": 5,
+        "endLine": 287,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 281,
+        "startColumn": 5,
+        "endLine": 287,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 283,
+            "startColumn": 13,
+            "endLine": 283,
+            "endColumn": 52
+          },
+          "text": "throw new RuntimeException('not empty')",
+          "kind": "fail-call",
+          "library": "throw",
+          "actual": null,
+          "expected": null,
+          "matcher": "throw",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 285,
+            "startColumn": 9,
+            "endLine": 285,
+            "endColumn": 39
+          },
+          "text": "$this->fail('reached the end')",
+          "kind": "fail-call",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 286,
+            "startColumn": 9,
+            "endLine": 286,
+            "endColumn": 32
+          },
+          "text": "$this->assertTrue(true)",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "expected": null,
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": false,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "9296ffbc8550f30e5702b59dbace2b8185f8e410"
+    },
+    {
+      "id": "7eda657e4bc9",
+      "title": "testCatches",
+      "fullTitle": "CartTest > testCatches",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 289,
+        "startColumn": 5,
+        "endLine": 325,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 290,
+        "startColumn": 5,
+        "endLine": 325,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 292,
+            "startColumn": 13,
+            "endLine": 292,
+            "endColumn": 55
+          },
+          "text": "$this->assertSame(0, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 296,
+            "startColumn": 13,
+            "endLine": 296,
+            "endColumn": 55
+          },
+          "text": "$this->assertSame(0, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 301,
+            "startColumn": 13,
+            "endLine": 301,
+            "endColumn": 55
+          },
+          "text": "$this->assertSame(0, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 303,
+            "startColumn": 13,
+            "endLine": 303,
+            "endColumn": 42
+          },
+          "text": "$this->fail($e->getMessage())",
+          "kind": "fail-call",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 306,
+            "startColumn": 13,
+            "endLine": 306,
+            "endColumn": 55
+          },
+          "text": "$this->assertSame(0, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 308,
+            "startColumn": 13,
+            "endLine": 308,
+            "endColumn": 52
+          },
+          "text": "$this->assertNotEmpty($e->getMessage())",
+          "kind": "count",
+          "library": "phpunit",
+          "actual": {
+            "text": "$e->getMessage()",
+            "normalized": "e.getMessage()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNotEmpty",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 311,
+            "startColumn": 13,
+            "endLine": 311,
+            "endColumn": 55
+          },
+          "text": "$this->assertSame(0, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 317,
+            "startColumn": 13,
+            "endLine": 317,
+            "endColumn": 55
+          },
+          "text": "$this->assertSame(0, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 321,
+            "startColumn": 13,
+            "endLine": 321,
+            "endColumn": 55
+          },
+          "text": "$this->assertSame(0, $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 291,
+            "startColumn": 9,
+            "endLine": 294,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "Exception"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 295,
+            "startColumn": 9,
+            "endLine": 299,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "Throwable"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": true,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 300,
+            "startColumn": 9,
+            "endLine": 304,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "RuntimeException",
+            "LogicException"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": true,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 305,
+            "startColumn": 9,
+            "endLine": 309,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "PHPUnit\\Framework\\Exception"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": true
+        },
+        {
+          "span": {
+            "startLine": 310,
+            "startColumn": 9,
+            "endLine": 315,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "AssertionFailedError"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 316,
+            "startColumn": 9,
+            "endLine": 319,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "ExpectationFailedException"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 320,
+            "startColumn": 9,
+            "endLine": 324,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "DomainException",
+            "Throwable"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 7,
+      "bodyHash": "9a995e4bd381595559785a15eea95d4b0f9243d7"
+    },
+    {
+      "id": "dcfdcdf9c032",
+      "title": "testSnapshots",
+      "fullTitle": "CartTest > testSnapshots",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 327,
+        "startColumn": 5,
+        "endLine": 335,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 328,
+        "startColumn": 5,
+        "endLine": 335,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 329,
+            "startColumn": 9,
+            "endLine": 329,
+            "endColumn": 62
+          },
+          "text": "$this->assertMatchesSnapshot($this->cart->describe())",
+          "kind": "snapshot",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->describe()",
+            "normalized": "this.cart.describe()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertMatchesSnapshot",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 330,
+            "startColumn": 9,
+            "endLine": 330,
+            "endColumn": 64
+          },
+          "text": "$this->assertMatchesJsonSnapshot($this->cart->toJson())",
+          "kind": "snapshot",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->toJson()",
+            "normalized": "this.cart.toJson()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertMatchesJsonSnapshot",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 331,
+            "startColumn": 9,
+            "endLine": 331,
+            "endColumn": 83
+          },
+          "text": "$this->assertMatchesHtmlSnapshot('<p>' . $this->cart->describe() . '</p>')",
+          "kind": "snapshot",
+          "library": "phpunit",
+          "actual": {
+            "text": "'<p>' . $this->cart->describe() . '</p>'",
+            "normalized": "'<p>'.this.cart.describe().'</p>'",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertMatchesHtmlSnapshot",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 332,
+            "startColumn": 9,
+            "endLine": 332,
+            "endColumn": 66
+          },
+          "text": "$this->assertMatchesTextSnapshot($this->cart->describe())",
+          "kind": "snapshot",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->describe()",
+            "normalized": "this.cart.describe()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertMatchesTextSnapshot",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 333,
+            "startColumn": 9,
+            "endLine": 333,
+            "endColumn": 51
+          },
+          "text": "$this->assertMatchesXmlSnapshot('<cart/>')",
+          "kind": "snapshot",
+          "library": "phpunit",
+          "actual": {
+            "text": "'<cart/>'",
+            "normalized": "'<cart/>'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "<cart/>"
+            }
+          },
+          "expected": null,
+          "matcher": "assertMatchesXmlSnapshot",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 334,
+            "startColumn": 9,
+            "endLine": 334,
+            "endColumn": 65
+          },
+          "text": "$this->assertMatchesImageSnapshot(__DIR__ . '/cart.png')",
+          "kind": "visual",
+          "library": "phpunit",
+          "actual": {
+            "text": "__DIR__ . '/cart.png'",
+            "normalized": "__DIR__.'/cart.png'",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertMatchesImageSnapshot",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "5cb53b0c6c5387bfdcae895462e2a77a89b7ec54"
+    },
+    {
+      "id": "5eb25bc5d4a4",
+      "title": "testChangesTheProcess",
+      "fullTitle": "CartTest > testChangesTheProcess",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 337,
+        "startColumn": 5,
+        "endLine": 349,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 338,
+        "startColumn": 5,
+        "endLine": 349,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 347,
+            "startColumn": 9,
+            "endLine": 347,
+            "endColumn": 55
+          },
+          "text": "$this->assertSame('eu', getenv('CART_REGION'))",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "getenv('CART_REGION')",
+            "normalized": "getenv('CART_REGION')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'eu'",
+            "normalized": "'eu'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "eu"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 348,
+            "startColumn": 9,
+            "endLine": 348,
+            "endColumn": 38
+          },
+          "text": "$this->assertIsResource($log)",
+          "kind": "other",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertIsResource",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [
+        {
+          "span": {
+            "startLine": 339,
+            "startColumn": 9,
+            "endLine": 339,
+            "endColumn": 33
+          },
+          "text": "putenv('CART_REGION=eu')",
+          "kind": "env",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 340,
+            "startColumn": 9,
+            "endLine": 340,
+            "endColumn": 34
+          },
+          "text": "$_ENV['CART_DEBUG'] = '1'",
+          "kind": "env",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 341,
+            "startColumn": 9,
+            "endLine": 341,
+            "endColumn": 37
+          },
+          "text": "$_SERVER['CART_TRACE'] = '1'",
+          "kind": "env",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 342,
+            "startColumn": 9,
+            "endLine": 342,
+            "endColumn": 52
+          },
+          "text": "set_exception_handler(static fn () => null)",
+          "kind": "global",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 343,
+            "startColumn": 16,
+            "endLine": 343,
+            "endColumn": 42
+          },
+          "text": "fopen('php://memory', 'w')",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 344,
+            "startColumn": 17,
+            "endLine": 344,
+            "endColumn": 43
+          },
+          "text": "fopen('php://memory', 'w')",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 10,
+      "bodyHash": "1818d077020991b59902e00f95c268def2050b20"
+    },
+    {
+      "id": "af84734c529f",
+      "title": "testSkipped",
+      "fullTitle": "CartTest > testSkipped",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 351,
+        "startColumn": 5,
+        "endLine": 354,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 352,
+        "startColumn": 5,
+        "endLine": 354,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "waiting for the tax service"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "78594f4920370b1bc449526045ecb5351c9819c7"
+    },
+    {
+      "id": "65c7df2f4c38",
+      "title": "testIncomplete",
+      "fullTitle": "CartTest > testIncomplete",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 356,
+        "startColumn": 5,
+        "endLine": 360,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 357,
+        "startColumn": 5,
+        "endLine": 360,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [
+        "todo"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "bd31a34bf52b899fa6d4047d0877b504e34e1c92"
+    },
+    {
+      "id": "7f3551e92cc5",
+      "title": "testSkippedSometimes",
+      "fullTitle": "CartTest > testSkippedSometimes",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 362,
+        "startColumn": 5,
+        "endLine": 368,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 363,
+        "startColumn": 5,
+        "endLine": 368,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "No locale on Windows"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 367,
+            "startColumn": 9,
+            "endLine": 367,
+            "endColumn": 66
+          },
+          "text": "$this->assertSame('$0.00', $this->cart->formattedTotal())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->formattedTotal()",
+            "normalized": "this.cart.formattedTotal()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'$0.00'",
+            "normalized": "'$0.00'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "$0.00"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "a467fa3069613c584d9d92a502c41bf338d64845"
+    },
+    {
+      "id": "529171e3b889",
+      "title": "testNoCheck",
+      "fullTitle": "CartTest > testNoCheck",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 370,
+        "startColumn": 5,
+        "endLine": 373,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 371,
+        "startColumn": 5,
+        "endLine": 373,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "f27cceca3634e7c3836a9aa710630dfc6401f89e"
+    },
+    {
+      "id": "b8fa01a14307",
+      "title": "testFixedValues",
+      "fullTitle": "CartTest > testFixedValues",
+      "suitePath": [
+        "CartTest"
+      ],
+      "span": {
+        "startLine": 375,
+        "startColumn": 5,
+        "endLine": 382,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 376,
+        "startColumn": 5,
+        "endLine": 382,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 377,
+            "startColumn": 9,
+            "endLine": 377,
+            "endColumn": 32
+          },
+          "text": "$this->assertTrue(true)",
+          "kind": "truthiness",
+          "library": "phpunit",
+          "actual": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "expected": null,
+          "matcher": "assertTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 378,
+            "startColumn": 9,
+            "endLine": 378,
+            "endColumn": 70
+          },
+          "text": "$this->assertSame($this->cart->total(), $this->cart->total())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "$this->cart->total()",
+            "normalized": "this.cart.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 379,
+            "startColumn": 9,
+            "endLine": 379,
+            "endColumn": 32
+          },
+          "text": "$this->assertNull(null)",
+          "kind": "nullness",
+          "library": "phpunit",
+          "actual": {
+            "text": "null",
+            "normalized": "null",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "null",
+              "value": "null"
+            }
+          },
+          "expected": null,
+          "matcher": "assertNull",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 380,
+            "startColumn": 9,
+            "endLine": 380,
+            "endColumn": 36
+          },
+          "text": "$this->assertEquals([], [])",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "[]",
+            "normalized": "[]",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "empty-collection",
+              "value": "[]"
+            }
+          },
+          "expected": {
+            "text": "[]",
+            "normalized": "[]",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "empty-collection",
+              "value": "[]"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 381,
+            "startColumn": 9,
+            "endLine": 381,
+            "endColumn": 34
+          },
+          "text": "$this->assertSame(-1, -1)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "-1",
+            "normalized": "-1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "-1"
+            }
+          },
+          "expected": {
+            "text": "-1",
+            "normalized": "-1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "-1"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 5,
+      "bodyHash": "571ba02a1d8f9d2e4339ae8acc22d2ca30f2e037"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [
+    {
+      "span": {
+        "startLine": 40,
+        "startColumn": 9,
+        "endLine": 40,
+        "endColumn": 36
+      },
+      "text": "putenv('CART_CURRENCY=USD')",
+      "kind": "env",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    },
+    {
+      "span": {
+        "startLine": 51,
+        "startColumn": 9,
+        "endLine": 51,
+        "endColumn": 48
+      },
+      "text": "set_error_handler(static fn () => true)",
+      "kind": "global",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    }
+  ],
+  "imports": [
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 5,
+        "endLine": 7,
+        "endColumn": 14
+      },
+      "source": "Exception",
+      "names": [
+        "Exception"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 5,
+        "endLine": 8,
+        "endColumn": 29
+      },
+      "source": "PHPUnit\\Framework\\Assert",
+      "names": [
+        "Assert"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 5,
+        "endLine": 9,
+        "endColumn": 43
+      },
+      "source": "PHPUnit\\Framework\\AssertionFailedError",
+      "names": [
+        "AssertionFailedError"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 5,
+        "endLine": 10,
+        "endColumn": 39
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\After",
+      "names": [
+        "After"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 5,
+        "endLine": 11,
+        "endColumn": 44
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\AfterClass",
+      "names": [
+        "AfterClass"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 5,
+        "endLine": 12,
+        "endColumn": 40
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\Before",
+      "names": [
+        "Before"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 13,
+        "startColumn": 5,
+        "endLine": 13,
+        "endColumn": 45
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\BeforeClass",
+      "names": [
+        "BeforeClass"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 14,
+        "startColumn": 5,
+        "endLine": 14,
+        "endColumn": 45
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\CoversClass",
+      "names": [
+        "CoversClass"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 15,
+        "startColumn": 5,
+        "endLine": 15,
+        "endColumn": 46
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\DataProvider",
+      "names": [
+        "DataProvider"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 16,
+        "startColumn": 5,
+        "endLine": 16,
+        "endColumn": 54
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\DataProviderExternal",
+      "names": [
+        "DataProviderExternal"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 17,
+        "startColumn": 5,
+        "endLine": 17,
+        "endColumn": 58
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\DoesNotPerformAssertions",
+      "names": [
+        "DoesNotPerformAssertions"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 18,
+        "startColumn": 5,
+        "endLine": 18,
+        "endColumn": 38
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\Test",
+      "names": [
+        "Test"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 19,
+        "startColumn": 5,
+        "endLine": 19,
+        "endColumn": 41
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\TestDox",
+      "names": [
+        "TestDox"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 20,
+        "startColumn": 5,
+        "endLine": 20,
+        "endColumn": 42
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\TestWith",
+      "names": [
+        "TestWith"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 21,
+        "startColumn": 5,
+        "endLine": 21,
+        "endColumn": 46
+      },
+      "source": "PHPUnit\\Framework\\Attributes\\TestWithJson",
+      "names": [
+        "TestWithJson"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 22,
+        "startColumn": 5,
+        "endLine": 22,
+        "endColumn": 49
+      },
+      "source": "PHPUnit\\Framework\\ExpectationFailedException",
+      "names": [
+        "ExpectationFailedException"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 23,
+        "startColumn": 5,
+        "endLine": 23,
+        "endColumn": 31
+      },
+      "source": "PHPUnit\\Framework\\TestCase",
+      "names": [
+        "TestCase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 24,
+        "startColumn": 5,
+        "endLine": 24,
+        "endColumn": 21
+      },
+      "source": "RuntimeException",
+      "names": [
+        "RuntimeException"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 25,
+        "startColumn": 5,
+        "endLine": 25,
+        "endColumn": 14
+      },
+      "source": "Shop\\Cart",
+      "names": [
+        "Cart"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 26,
+        "startColumn": 5,
+        "endLine": 26,
+        "endColumn": 38
+      },
+      "source": "Shop\\Tests\\Support\\CartAssertions",
+      "names": [
+        "CartAssertions"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 27,
+        "startColumn": 5,
+        "endLine": 27,
+        "endColumn": 38
+      },
+      "source": "Spatie\\Snapshots\\MatchesSnapshots",
+      "names": [
+        "MatchesSnapshots"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 28,
+        "startColumn": 5,
+        "endLine": 28,
+        "endColumn": 14
+      },
+      "source": "Throwable",
+      "names": [
+        "Throwable"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "Cart",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

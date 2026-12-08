@@ -1,0 +1,8 @@
+{
+  "name": "gherkin-shop",
+  "private": true,
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.1.0",
+    "@playwright/test": "^1.49.1"
+  }
+}

@@ -7,7 +7,8 @@ import { detectPythonFrameworks } from './frameworks.js';
 import { collectPythonHelpers, fileContext, supportFilesOf } from './helpers.js';
 import { normalizePythonLexical } from './lexical.js';
 import { PYTHON_CAPABILITIES, normalizePython, readImports } from './normalize.js';
-import { SUPPORT_FILE_NAMES, TESTCASE_SUFFIX, TEST_CLASS_PREFIX, TEST_FUNCTION_PREFIX } from './vocab.js';
+import { pythonStepDefinitions } from './steps.js';
+import { STEP_CODE_HINT, SUPPORT_FILE_NAMES, TESTCASE_SUFFIX, TEST_CLASS_PREFIX, TEST_FUNCTION_PREFIX } from './vocab.js';
 
 const DECLARES = new RegExp(`^\\s*(?:(?:async\\s+)?def\\s+${TEST_FUNCTION_PREFIX}\\w*\\s*\\(|class\\s+(?:${TEST_CLASS_PREFIX}\\w*\\b|\\w+\\s*\\([^)]*${TESTCASE_SUFFIX}\\b))`);
 
@@ -49,4 +50,7 @@ export const pythonAdapter: LanguageAdapter = {
   supportFiles(parsed) {
     return parsed.tree ? supportFilesOf(parsed.file, readImports(parsed.tree.rootNode).imports) : [];
   },
+
+  mayHoldSteps: (text) => STEP_CODE_HINT.test(text),
+  stepDefinitions: pythonStepDefinitions,
 };

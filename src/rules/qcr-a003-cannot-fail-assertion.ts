@@ -61,7 +61,7 @@ export const cannotFailAssertion: Rule = {
     const scan = (assertions: readonly NAssertion[], testId: string | null): void => {
       for (const assertion of assertions) {
         const found = assertion.viaHelper === null ? SUB_CASES.find((subCase) => subCase.matches(assertion)) : undefined;
-        if (found) drafts.push({ message: found.message.replace('no matcher is called', termFor('no matcher is called', file.language)), evidence: assertion.text, span: assertion.span, testId, ...fixFor(`QCR-A003/${found.key}`, file) });
+        if (found) drafts.push({ message: found.message.replace('no matcher is called', termFor('no matcher is called', file)), evidence: assertion.text, span: assertion.span, testId, ...fixFor(`QCR-A003/${found.key}`, file) });
       }
     };
     for (const test of file.tests) scan(test.assertions, test.id);

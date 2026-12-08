@@ -1,0 +1,2364 @@
+{
+  "path": "src/test/kotlin/shop/CheckoutServiceTest.kt",
+  "language": "kotlin",
+  "languageHint": null,
+  "adapter": "kotlin",
+  "tier": 2,
+  "runner": "junit5",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "CheckoutServiceTest",
+      "span": {
+        "startLine": 46,
+        "startColumn": 1,
+        "endLine": 151,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 5,
+            "endLine": 62,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 64,
+            "startColumn": 5,
+            "endLine": 69,
+            "endColumn": 6
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [
+            "unmockk"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "e7e9f6ad5a3f",
+        "0da323e2b698",
+        "859cd0b2d194",
+        "2cbce9be06d5",
+        "f97c0d8b4510",
+        "a54b9bd49c9f",
+        "c97ea5872a03"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "e7e9f6ad5a3f",
+      "title": "pays the total",
+      "fullTitle": "CheckoutServiceTest > pays the total",
+      "suitePath": [
+        "CheckoutServiceTest"
+      ],
+      "span": {
+        "startLine": 71,
+        "startColumn": 5,
+        "endLine": 91,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 72,
+        "startColumn": 38,
+        "endLine": 91,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 80,
+            "startColumn": 9,
+            "endLine": 80,
+            "endColumn": 45
+          },
+          "text": "assertEquals(\"paid\", receipt.status)",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "receipt.status",
+            "normalized": "receipt.status",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "checkout.pay(59.98,\"4111\")"
+          },
+          "expected": {
+            "text": "\"paid\"",
+            "normalized": "\"paid\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "paid"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 9,
+            "endLine": 81,
+            "endColumn": 38
+          },
+          "text": "verify { mailer.send(any()) }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "mailer.send(any())",
+            "normalized": "mailer.send(any())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "verify",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 82,
+            "startColumn": 9,
+            "endLine": 82,
+            "endColumn": 60
+          },
+          "text": "coVerify(exactly = 0) { gateway.authorize(\"0000\") }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "gateway.authorize(\"0000\")",
+            "normalized": "gateway.authorize(\"0000\")",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "coVerify",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 9,
+            "endLine": 83,
+            "endColumn": 57
+          },
+          "text": "verify(inverse = true) { gateway.refund(any()) }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "gateway.refund(any())",
+            "normalized": "gateway.refund(any())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "verify",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 84,
+            "startColumn": 9,
+            "endLine": 84,
+            "endColumn": 41
+          },
+          "text": "verifyAll { mailer.send(any()) }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "mailer.send(any())",
+            "normalized": "mailer.send(any())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "verifyAll",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 85,
+            "startColumn": 9,
+            "endLine": 85,
+            "endColumn": 53
+          },
+          "text": "verifyOrder { gateway.charge(any(), any()) }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "gateway.charge(any(), any())",
+            "normalized": "gateway.charge(any(),any())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "verifyOrder",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 86,
+            "startColumn": 9,
+            "endLine": 86,
+            "endColumn": 56
+          },
+          "text": "verifySequence { gateway.charge(any(), any()) }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "gateway.charge(any(), any())",
+            "normalized": "gateway.charge(any(),any())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "verifySequence",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 9,
+            "endLine": 87,
+            "endColumn": 49
+          },
+          "text": "coVerifyAll { gateway.authorize(any()) }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "gateway.authorize(any())",
+            "normalized": "gateway.authorize(any())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "coVerifyAll",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 9,
+            "endLine": 88,
+            "endColumn": 51
+          },
+          "text": "coVerifyOrder { gateway.authorize(any()) }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "gateway.authorize(any())",
+            "normalized": "gateway.authorize(any())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "coVerifyOrder",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 89,
+            "startColumn": 9,
+            "endLine": 89,
+            "endColumn": 54
+          },
+          "text": "coVerifySequence { gateway.authorize(any()) }",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "gateway.authorize(any())",
+            "normalized": "gateway.authorize(any())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "coVerifySequence",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 90,
+            "startColumn": 9,
+            "endLine": 90,
+            "endColumn": 32
+          },
+          "text": "confirmVerified(mailer)",
+          "kind": "mock-call",
+          "library": "mockk",
+          "actual": {
+            "text": "mailer",
+            "normalized": "mailer",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "confirmVerified",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 78,
+            "startColumn": 9,
+            "endLine": 78,
+            "endColumn": 21
+          },
+          "text": "delay(5_000)",
+          "kind": "fake-timer",
+          "ms": 5000
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 9,
+            "endLine": 73,
+            "endColumn": 77
+          },
+          "text": "every { gateway.charge(\"4111\", 5998) } returns Charge(true, \"ref-1\")",
+          "kind": "function",
+          "target": "gateway.charge",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 9,
+            "endLine": 74,
+            "endColumn": 64
+          },
+          "text": "coEvery { gateway.authorize(any()) } coAnswers { true }",
+          "kind": "function",
+          "target": "gateway.authorize",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 9,
+            "endLine": 75,
+            "endColumn": 58
+          },
+          "text": "every { gateway.refund(any()) } answers { false }",
+          "kind": "function",
+          "target": "gateway.refund",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 9,
+            "endLine": 76,
+            "endColumn": 70
+          },
+          "text": "every { gateway.status() } returnsMany listOf(\"open\", \"paid\")",
+          "kind": "function",
+          "target": "gateway.status",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 9,
+            "endLine": 77,
+            "endColumn": 47
+          },
+          "text": "every { clock.now() } callOriginal { }",
+          "kind": "function",
+          "target": "clock.now",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 18,
+      "bodyHash": "e2fc64d9c6c5217e80507bb011e94b8cebfd0ee7"
+    },
+    {
+      "id": "0da323e2b698",
+      "title": "charges the gateway itself",
+      "fullTitle": "CheckoutServiceTest > charges the gateway itself",
+      "suitePath": [
+        "CheckoutServiceTest"
+      ],
+      "span": {
+        "startLine": 93,
+        "startColumn": 5,
+        "endLine": 102,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 94,
+        "startColumn": 40,
+        "endLine": 102,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 9,
+            "endLine": 99,
+            "endColumn": 44
+          },
+          "text": "assertEquals(42.0, service.total())",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "service.total()",
+            "normalized": "service.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true,
+            "assignedFrom": "mockk<CheckoutService>(relaxed=true)"
+          },
+          "expected": {
+            "text": "42.0",
+            "normalized": "42.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "42.0"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 100,
+            "startColumn": 9,
+            "endLine": 100,
+            "endColumn": 38
+          },
+          "text": "assertEquals(0.2, tax.rate())",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "tax.rate()",
+            "normalized": "tax.rate()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "spyk(TaxTable())"
+          },
+          "expected": {
+            "text": "0.2",
+            "normalized": "0.2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.2"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 9,
+            "endLine": 101,
+            "endColumn": 46
+          },
+          "text": "assertEquals(1.0, prices.of(\"apple\"))",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "prices.of(\"apple\")",
+            "normalized": "prices.of(\"apple\")",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "mockkClass(Prices::class)"
+          },
+          "expected": {
+            "text": "1.0",
+            "normalized": "1.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1.0"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 95,
+            "startColumn": 23,
+            "endLine": 95,
+            "endColumn": 61
+          },
+          "text": "mockk<CheckoutService>(relaxed = true)",
+          "kind": "class",
+          "target": "CheckoutService",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 96,
+            "startColumn": 22,
+            "endLine": 96,
+            "endColumn": 47
+          },
+          "text": "mockkClass(Prices::class)",
+          "kind": "class",
+          "target": "prices",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 97,
+            "startColumn": 19,
+            "endLine": 97,
+            "endColumn": 35
+          },
+          "text": "spyk(TaxTable())",
+          "kind": "class",
+          "target": "tax",
+          "targetsSubject": null,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 98,
+            "startColumn": 9,
+            "endLine": 98,
+            "endColumn": 47
+          },
+          "text": "every { service.total() } returns 42.0",
+          "kind": "function",
+          "target": "service.total",
+          "targetsSubject": true,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 7,
+      "bodyHash": "d8d8b7cb5d0f67e0ed28f8dc25f5d4ed0789a460"
+    },
+    {
+      "id": "859cd0b2d194",
+      "title": "uses Mockito too",
+      "fullTitle": "CheckoutServiceTest > uses Mockito too",
+      "suitePath": [
+        "CheckoutServiceTest"
+      ],
+      "span": {
+        "startLine": 104,
+        "startColumn": 5,
+        "endLine": 113,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 105,
+        "startColumn": 30,
+        "endLine": 113,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 9,
+            "endLine": 110,
+            "endColumn": 59
+          },
+          "text": "assertEquals(3, Orders(repository, spied).count())",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "Orders(repository, spied).count()",
+            "normalized": "Orders(repository,spied).count()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "3",
+            "normalized": "3",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "3"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 111,
+            "startColumn": 9,
+            "endLine": 111,
+            "endColumn": 36
+          },
+          "text": "verifyNoInteractions(spied)",
+          "kind": "mock-call",
+          "library": "mockito",
+          "actual": {
+            "text": "spied",
+            "normalized": "spied",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true,
+            "assignedFrom": "spy(OrderBook())"
+          },
+          "expected": null,
+          "matcher": "verifyNoInteractions",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 112,
+            "startColumn": 9,
+            "endLine": 112,
+            "endColumn": 45
+          },
+          "text": "verifyNoMoreInteractions(repository)",
+          "kind": "mock-call",
+          "library": "mockito",
+          "actual": {
+            "text": "repository",
+            "normalized": "repository",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true,
+            "assignedFrom": "mock<OrderRepository>()"
+          },
+          "expected": null,
+          "matcher": "verifyNoMoreInteractions",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 106,
+            "startColumn": 26,
+            "endLine": 106,
+            "endColumn": 49
+          },
+          "text": "mock<OrderRepository>()",
+          "kind": "class",
+          "target": "OrderRepository",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 107,
+            "startColumn": 21,
+            "endLine": 107,
+            "endColumn": 37
+          },
+          "text": "spy(OrderBook())",
+          "kind": "class",
+          "target": "spied",
+          "targetsSubject": null,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 108,
+            "startColumn": 9,
+            "endLine": 108,
+            "endColumn": 51
+          },
+          "text": "whenever(repository.count()).thenReturn(3)",
+          "kind": "function",
+          "target": "repository.count",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 109,
+            "startColumn": 9,
+            "endLine": 109,
+            "endColumn": 58
+          },
+          "text": "whenever(repository.first()).thenCallRealMethod()",
+          "kind": "function",
+          "target": "repository.first",
+          "targetsSubject": false,
+          "passthrough": true,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 7,
+      "bodyHash": "0ffba8c80230f8c87d2d193d4ce37378051d3bd9"
+    },
+    {
+      "id": "2cbce9be06d5",
+      "title": "replaces statics until the test ends",
+      "fullTitle": "CheckoutServiceTest > replaces statics until the test ends",
+      "suitePath": [
+        "CheckoutServiceTest"
+      ],
+      "span": {
+        "startLine": 115,
+        "startColumn": 5,
+        "endLine": 121,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 116,
+        "startColumn": 50,
+        "endLine": 121,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 120,
+            "startColumn": 9,
+            "endLine": 120,
+            "endColumn": 46
+          },
+          "text": "assertEquals(1.0, Prices.of(\"apple\"))",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "Prices.of(\"apple\")",
+            "normalized": "Prices.of(\"apple\")",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1.0",
+            "normalized": "1.0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1.0"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 117,
+            "startColumn": 9,
+            "endLine": 117,
+            "endColumn": 35
+          },
+          "text": "mockkStatic(Prices::class)",
+          "kind": "class",
+          "target": "Prices",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 118,
+            "startColumn": 9,
+            "endLine": 118,
+            "endColumn": 27
+          },
+          "text": "mockkObject(Rates)",
+          "kind": "class",
+          "target": "Rates",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 119,
+            "startColumn": 9,
+            "endLine": 119,
+            "endColumn": 41
+          },
+          "text": "mockkConstructor(Printer::class)",
+          "kind": "class",
+          "target": "Printer",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [
+        {
+          "span": {
+            "startLine": 117,
+            "startColumn": 9,
+            "endLine": 117,
+            "endColumn": 35
+          },
+          "text": "mockkStatic(Prices::class)",
+          "kind": "patch",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 118,
+            "startColumn": 9,
+            "endLine": 118,
+            "endColumn": 27
+          },
+          "text": "mockkObject(Rates)",
+          "kind": "patch",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 119,
+            "startColumn": 9,
+            "endLine": 119,
+            "endColumn": 41
+          },
+          "text": "mockkConstructor(Printer::class)",
+          "kind": "patch",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 4,
+      "bodyHash": "9f8766074362c523d05c3516db2a7545359f021b"
+    },
+    {
+      "id": "f97c0d8b4510",
+      "title": "undoes a static mock in the test",
+      "fullTitle": "CheckoutServiceTest > undoes a static mock in the test",
+      "suitePath": [
+        "CheckoutServiceTest"
+      ],
+      "span": {
+        "startLine": 123,
+        "startColumn": 5,
+        "endLine": 128,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 124,
+        "startColumn": 46,
+        "endLine": 128,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 127,
+            "startColumn": 9,
+            "endLine": 127,
+            "endColumn": 39
+          },
+          "text": "assertEquals(12, Clock.hour())",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "Clock.hour()",
+            "normalized": "Clock.hour()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "12",
+            "normalized": "12",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "12"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 9,
+            "endLine": 125,
+            "endColumn": 34
+          },
+          "text": "mockkStatic(Clock::class)",
+          "kind": "class",
+          "target": "Clock",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": false,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 9,
+            "endLine": 125,
+            "endColumn": 34
+          },
+          "text": "mockkStatic(Clock::class)",
+          "kind": "patch",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "160d2bf8b79af1fde1eb7c3f1315976ab5c91e3f"
+    },
+    {
+      "id": "a54b9bd49c9f",
+      "title": "waits for real",
+      "fullTitle": "CheckoutServiceTest > waits for real",
+      "suitePath": [
+        "CheckoutServiceTest"
+      ],
+      "span": {
+        "startLine": 130,
+        "startColumn": 5,
+        "endLine": 136,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 131,
+        "startColumn": 42,
+        "endLine": 136,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 133,
+            "startColumn": 9,
+            "endLine": 133,
+            "endColumn": 52
+          },
+          "text": "expectThat(checkout.pending()).isEqualTo(0)",
+          "kind": "equality",
+          "library": "assertj",
+          "actual": {
+            "text": "checkout.pending()",
+            "normalized": "checkout.pending()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "isEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 134,
+            "startColumn": 18,
+            "endLine": 134,
+            "endColumn": 55
+          },
+          "text": "that(checkout.pending()).isEqualTo(0)",
+          "kind": "equality",
+          "library": "assertj",
+          "actual": {
+            "text": "checkout.pending()",
+            "normalized": "checkout.pending()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "isEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 135,
+            "startColumn": 9,
+            "endLine": 135,
+            "endColumn": 52
+          },
+          "text": "assertThat(checkout.pending()).isEqualTo(0)",
+          "kind": "equality",
+          "library": "assertj",
+          "actual": {
+            "text": "checkout.pending()",
+            "normalized": "checkout.pending()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "isEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 132,
+            "startColumn": 9,
+            "endLine": 132,
+            "endColumn": 19
+          },
+          "text": "delay(500)",
+          "kind": "fixed-sleep",
+          "ms": 500
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 4,
+      "bodyHash": "6704f3bd92cafbf12e14e6b3b3db964a2cdbec1e"
+    },
+    {
+      "id": "c97ea5872a03",
+      "title": "hides failures",
+      "fullTitle": "CheckoutServiceTest > hides failures",
+      "suitePath": [
+        "CheckoutServiceTest"
+      ],
+      "span": {
+        "startLine": 138,
+        "startColumn": 5,
+        "endLine": 150,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 139,
+        "startColumn": 28,
+        "endLine": 150,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 141,
+            "startColumn": 13,
+            "endLine": 141,
+            "endColumn": 48
+          },
+          "text": "assertEquals(1, checkout.pending())",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "checkout.pending()",
+            "normalized": "checkout.pending()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 145,
+            "startColumn": 23,
+            "endLine": 145,
+            "endColumn": 58
+          },
+          "text": "assertEquals(2, checkout.pending())",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "checkout.pending()",
+            "normalized": "checkout.pending()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "2"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 147,
+            "startColumn": 9,
+            "endLine": 147,
+            "endColumn": 43
+          },
+          "text": "assertEquals(true, kept.isSuccess)",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "kept.isSuccess",
+            "normalized": "kept.isSuccess",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "runCatching{checkout.pay(1.0,\"4111\")}"
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 148,
+            "startColumn": 23,
+            "endLine": 148,
+            "endColumn": 58
+          },
+          "text": "assertEquals(3, checkout.pending())",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "checkout.pending()",
+            "normalized": "checkout.pending()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "3",
+            "normalized": "3",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "3"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 149,
+            "startColumn": 23,
+            "endLine": 149,
+            "endColumn": 58
+          },
+          "text": "assertEquals(4, checkout.pending())",
+          "kind": "equality",
+          "library": "junit5",
+          "actual": {
+            "text": "checkout.pending()",
+            "normalized": "checkout.pending()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "4",
+            "normalized": "4",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "4"
+            }
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 140,
+            "startColumn": 9,
+            "endLine": 144,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "AssertionError"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 145,
+            "startColumn": 9,
+            "endLine": 145,
+            "endColumn": 60
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "Throwable"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 146,
+            "startColumn": 20,
+            "endLine": 146,
+            "endColumn": 61
+          },
+          "kind": "try-catch",
+          "assertionsInside": 0,
+          "catches": [
+            "Throwable"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": true
+        },
+        {
+          "span": {
+            "startLine": 148,
+            "startColumn": 9,
+            "endLine": 148,
+            "endColumn": 60
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "Throwable"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": true,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 149,
+            "startColumn": 9,
+            "endLine": 149,
+            "endColumn": 60
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "Throwable"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": true,
+          "handlerFails": false,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "4518771595f45f1976b3ee9eee0cc737f8e8112f"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [
+    {
+      "span": {
+        "startLine": 47,
+        "startColumn": 5,
+        "endLine": 48,
+        "endColumn": 41
+      },
+      "text": "@MockK lateinit var gateway: PaymentGateway",
+      "kind": "class",
+      "target": "PaymentGateway",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 50,
+        "startColumn": 5,
+        "endLine": 51,
+        "endColumn": 32
+      },
+      "text": "@RelaxedMockK lateinit var mailer: Mailer",
+      "kind": "class",
+      "target": "Mailer",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 53,
+        "startColumn": 5,
+        "endLine": 54,
+        "endColumn": 30
+      },
+      "text": "@SpyK var clock = SystemClock()",
+      "kind": "class",
+      "target": "SystemClock",
+      "targetsSubject": false,
+      "passthrough": true,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    }
+  ],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 26
+      },
+      "source": "assertk.assertThat",
+      "names": [
+        "assertThat"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 36
+      },
+      "source": "assertk.assertions.isEqualTo",
+      "names": [
+        "isEqualTo"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 33
+      },
+      "source": "io.mockk.MockKAnnotations",
+      "names": [
+        "MockKAnnotations"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 6,
+        "endColumn": 24
+      },
+      "source": "io.mockk.coEvery",
+      "names": [
+        "coEvery"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 7,
+        "endColumn": 25
+      },
+      "source": "io.mockk.coVerify",
+      "names": [
+        "coVerify"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 1,
+        "endLine": 8,
+        "endColumn": 32
+      },
+      "source": "io.mockk.confirmVerified",
+      "names": [
+        "confirmVerified"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 1,
+        "endLine": 9,
+        "endColumn": 22
+      },
+      "source": "io.mockk.every",
+      "names": [
+        "every"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 1,
+        "endLine": 10,
+        "endColumn": 46
+      },
+      "source": "io.mockk.impl.annotations.InjectMockKs",
+      "names": [
+        "InjectMockKs"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 1,
+        "endLine": 11,
+        "endColumn": 39
+      },
+      "source": "io.mockk.impl.annotations.MockK",
+      "names": [
+        "MockK"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 1,
+        "endLine": 12,
+        "endColumn": 46
+      },
+      "source": "io.mockk.impl.annotations.RelaxedMockK",
+      "names": [
+        "RelaxedMockK"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 13,
+        "endColumn": 38
+      },
+      "source": "io.mockk.impl.annotations.SpyK",
+      "names": [
+        "SpyK"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 14,
+        "startColumn": 1,
+        "endLine": 14,
+        "endColumn": 22
+      },
+      "source": "io.mockk.mockk",
+      "names": [
+        "mockk"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 15,
+        "startColumn": 1,
+        "endLine": 15,
+        "endColumn": 27
+      },
+      "source": "io.mockk.mockkClass",
+      "names": [
+        "mockkClass"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 16,
+        "startColumn": 1,
+        "endLine": 16,
+        "endColumn": 33
+      },
+      "source": "io.mockk.mockkConstructor",
+      "names": [
+        "mockkConstructor"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 17,
+        "startColumn": 1,
+        "endLine": 17,
+        "endColumn": 28
+      },
+      "source": "io.mockk.mockkObject",
+      "names": [
+        "mockkObject"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 18,
+        "startColumn": 1,
+        "endLine": 18,
+        "endColumn": 28
+      },
+      "source": "io.mockk.mockkStatic",
+      "names": [
+        "mockkStatic"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 19,
+        "startColumn": 1,
+        "endLine": 19,
+        "endColumn": 21
+      },
+      "source": "io.mockk.spyk",
+      "names": [
+        "spyk"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 20,
+        "startColumn": 1,
+        "endLine": 20,
+        "endColumn": 27
+      },
+      "source": "io.mockk.unmockkAll",
+      "names": [
+        "unmockkAll"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 21,
+        "startColumn": 1,
+        "endLine": 21,
+        "endColumn": 35
+      },
+      "source": "io.mockk.unmockkConstructor",
+      "names": [
+        "unmockkConstructor"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 22,
+        "startColumn": 1,
+        "endLine": 22,
+        "endColumn": 30
+      },
+      "source": "io.mockk.unmockkObject",
+      "names": [
+        "unmockkObject"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 23,
+        "startColumn": 1,
+        "endLine": 23,
+        "endColumn": 30
+      },
+      "source": "io.mockk.unmockkStatic",
+      "names": [
+        "unmockkStatic"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 24,
+        "startColumn": 1,
+        "endLine": 24,
+        "endColumn": 23
+      },
+      "source": "io.mockk.verify",
+      "names": [
+        "verify"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 25,
+        "startColumn": 1,
+        "endLine": 25,
+        "endColumn": 26
+      },
+      "source": "io.mockk.verifyAll",
+      "names": [
+        "verifyAll"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 26,
+        "startColumn": 1,
+        "endLine": 26,
+        "endColumn": 28
+      },
+      "source": "io.mockk.verifyOrder",
+      "names": [
+        "verifyOrder"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 27,
+        "startColumn": 1,
+        "endLine": 27,
+        "endColumn": 31
+      },
+      "source": "io.mockk.verifySequence",
+      "names": [
+        "verifySequence"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 28,
+        "startColumn": 1,
+        "endLine": 28,
+        "endColumn": 28
+      },
+      "source": "io.mockk.coVerifyAll",
+      "names": [
+        "coVerifyAll"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 29,
+        "startColumn": 1,
+        "endLine": 29,
+        "endColumn": 30
+      },
+      "source": "io.mockk.coVerifyOrder",
+      "names": [
+        "coVerifyOrder"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 30,
+        "startColumn": 1,
+        "endLine": 30,
+        "endColumn": 33
+      },
+      "source": "io.mockk.coVerifySequence",
+      "names": [
+        "coVerifySequence"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 31,
+        "startColumn": 1,
+        "endLine": 31,
+        "endColumn": 32
+      },
+      "source": "kotlinx.coroutines.delay",
+      "names": [
+        "delay"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 32,
+        "startColumn": 1,
+        "endLine": 32,
+        "endColumn": 38
+      },
+      "source": "kotlinx.coroutines.runBlocking",
+      "names": [
+        "runBlocking"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 33,
+        "startColumn": 1,
+        "endLine": 33,
+        "endColumn": 39
+      },
+      "source": "kotlinx.coroutines.test.runTest",
+      "names": [
+        "runTest"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 34,
+        "startColumn": 1,
+        "endLine": 34,
+        "endColumn": 39
+      },
+      "source": "org.junit.jupiter.api.AfterEach",
+      "names": [
+        "AfterEach"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 35,
+        "startColumn": 1,
+        "endLine": 35,
+        "endColumn": 40
+      },
+      "source": "org.junit.jupiter.api.BeforeEach",
+      "names": [
+        "BeforeEach"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 36,
+        "startColumn": 1,
+        "endLine": 36,
+        "endColumn": 34
+      },
+      "source": "org.junit.jupiter.api.Test",
+      "names": [
+        "Test"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 37,
+        "startColumn": 1,
+        "endLine": 37,
+        "endColumn": 31
+      },
+      "source": "org.mockito.kotlin.mock",
+      "names": [
+        "mock"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 38,
+        "startColumn": 1,
+        "endLine": 38,
+        "endColumn": 30
+      },
+      "source": "org.mockito.kotlin.spy",
+      "names": [
+        "spy"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 39,
+        "startColumn": 1,
+        "endLine": 39,
+        "endColumn": 47
+      },
+      "source": "org.mockito.kotlin.verifyNoInteractions",
+      "names": [
+        "verifyNoInteractions"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 40,
+        "startColumn": 1,
+        "endLine": 40,
+        "endColumn": 51
+      },
+      "source": "org.mockito.kotlin.verifyNoMoreInteractions",
+      "names": [
+        "verifyNoMoreInteractions"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 41,
+        "startColumn": 1,
+        "endLine": 41,
+        "endColumn": 35
+      },
+      "source": "org.mockito.kotlin.whenever",
+      "names": [
+        "whenever"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 42,
+        "startColumn": 1,
+        "endLine": 42,
+        "endColumn": 25
+      },
+      "source": "strikt.api.expect",
+      "names": [
+        "expect"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 43,
+        "startColumn": 1,
+        "endLine": 43,
+        "endColumn": 29
+      },
+      "source": "strikt.api.expectThat",
+      "names": [
+        "expectThat"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 44,
+        "startColumn": 1,
+        "endLine": 44,
+        "endColumn": 32
+      },
+      "source": "kotlin.test.assertEquals",
+      "names": [
+        "assertEquals"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": {
+    "module": "CheckoutService",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}
