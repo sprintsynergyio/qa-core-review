@@ -36,25 +36,25 @@ Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | Kotlin |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | yes |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | PHP | Kotlin |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes | yes |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes | yes |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | yes | yes |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -3559,6 +3559,384 @@ Thread.Sleep(500);
 ```csharp
 // qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
 Thread.Sleep(500);
+```
+
+## PHP examples
+
+The same rules, in PHP with PHPUnit, Laravel's test helpers, Laravel Dusk, Symfony Panther and php-webdriver. A check is a PHPUnit assertion on `$this`, `self::`, `static::` or `Assert::` (`assertSame`, `assertThat` with a constraint, `fail`, `expectException`), any `assert...` call on a response, a Dusk browser or a page object, a PHPUnit mock expectation with a count (`expects($this->once())`, not `any()`), a Mockery count (`shouldReceive('x')->once()`) or spy check, a Prophecy `shouldBeCalled()`, or a Laravel fake check such as `Mail::assertSent()`. A failed assertion throws `AssertionFailedError`, an `Exception`, so `catch (Exception)`, `catch (RuntimeException)` and `catch (Throwable)` hide it; a class name is read the way PHP reads it, after the `use` statements and the namespace. An unconditional `markTestSkipped()` or `markTestIncomplete()` turns a test off; under an `if`, and with `#[Requires...]` attributes or `@requires`, it is a condition. Pest and Codeception files are listed for LLM review and get no static finding.
+
+A test with no assertion (`QCR-A001`). Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
+
+```php
+public function testUserCanLogIn(): void
+{
+    $this->driver->get('https://www.saucedemo.com');
+    $this->driver->findElement(WebDriverBy::id('login-button'))->click();
+}
+```
+
+```php
+public function testUserCanLogIn(): void
+{
+    $this->driver->get('https://www.saucedemo.com');
+    $this->driver->findElement(WebDriverBy::id('login-button'))->click();
+    $this->assertSame('Products', $this->driver->findElement(WebDriverBy::className('title'))->getText());
+}
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```php
+$this->assertTrue(true);
+$this->assertSame($cart->total(), $cart->total());
+```
+
+```php
+$this->assertContains('sauce-labs-backpack', $cart->skus());
+$this->assertSame(2999, $cart->total());
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the assertion above the return, the throw or the $this->fail() call, or take the early exit out.
+
+```php
+return;
+$this->assertCount(1, $cart->lines());
+```
+
+```php
+$this->assertCount(1, $cart->lines());
+```
+
+A check that a locator object exists (`QCR-A003/locator`). Check what the element shows or does, for example isDisplayed() or getText(). findElement() never returns null: it throws when the element is missing.
+
+```php
+$this->assertNotNull($this->driver->findElement(WebDriverBy::id('checkout')));
+```
+
+```php
+$this->assertTrue($this->driver->findElement(WebDriverBy::id('checkout'))->isDisplayed());
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```php
+$this->assertGreaterThanOrEqual(0, count($rows));
+```
+
+```php
+$this->assertCount(3, $rows);
+```
+
+A list or object literal checked for being truthy (`QCR-A003/collection`). Check the value itself. An array that is written out with items is always truthy.
+
+```php
+$this->assertTrue([$cart->total(), 42]);
+```
+
+```php
+$this->assertSame(42, $cart->total());
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Check outside the if or the loop, or first check that there is something to loop over, for example with assertNotEmpty() or assertCount().
+
+```php
+foreach ($this->getJson('/api/products')->json('data') as $product) {
+    $this->assertGreaterThan(0, $product['price']);
+}
+```
+
+```php
+$products = $this->getJson('/api/products')->json('data');
+$this->assertCount(3, $products);
+$this->assertContainsOnly('int', array_column($products, 'price'));
+```
+
+A fixed sleep (`QCR-W001`). Wait for a condition instead: $driver->wait(10)->until(...) in php-webdriver, waitFor() or waitForText() in Dusk and Panther, or an injected clock for time-based code. For timing failures that come and go, see qa-core-flaky.
+
+```php
+$this->driver->findElement(WebDriverBy::id('add-to-cart-sauce-labs-backpack'))->click();
+sleep(3);
+```
+
+```php
+$this->driver->findElement(WebDriverBy::id('add-to-cart-sauce-labs-backpack'))->click();
+$this->driver->wait(10)->until(WebDriverExpectedCondition::elementTextIs(WebDriverBy::className('shopping_cart_badge'), '1'));
+$browser->waitForText('Products');
+```
+
+A long implicit wait (info) (`QCR-W001/implicit`). Keep the implicit wait at 0 or short, and wait for each condition where the test needs it.
+
+```php
+$this->driver->manage()->timeouts()->implicitlyWait(30);
+```
+
+```php
+$this->driver->wait(10)->until(WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::id('checkout')));
+```
+
+An XPath that depends on layout (`QCR-S001/xpath`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```php
+$this->driver->findElement(WebDriverBy::xpath('//div[3]/div[2]/button[2]'))->click();
+```
+
+```php
+$this->driver->findElement(WebDriverBy::cssSelector('[data-test="add-to-cart-sauce-labs-backpack"]'))->click();
+```
+
+A selector that picks by position (`QCR-S001/position`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```php
+$browser->click('#app > div > div:nth-child(2) > button');
+```
+
+```php
+$browser->click('@add-to-cart');
+```
+
+A generated class or id (`QCR-S001/generated`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```php
+$this->driver->findElement(WebDriverBy::className('css-1q2w3e4'))->click();
+```
+
+```php
+$this->driver->findElement(WebDriverBy::cssSelector('[data-test="checkout"]'))->click();
+```
+
+A selector that follows the page structure through 4 or more levels (`QCR-S001/deep`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```php
+$crawler->filter('main > div > ul > li > span > a')->click();
+```
+
+```php
+$client->clickLink('Sauce Labs Backpack');
+```
+
+A pick by position in a list (info) (`QCR-S001/pick`). Pick the element by something it shows, such as its text, a role with a name or a test id, not by its place in a list.
+
+```php
+$this->driver->findElements(WebDriverBy::className('inventory_item_name'))[2]->click();
+```
+
+```php
+$this->driver->findElement(WebDriverBy::linkText('Sauce Labs Bolt T-Shirt'))->click();
+```
+
+A catch block that hides a failed assertion (`QCR-E001`). Take the assertion out of the try block, or throw the error again in the catch. In PHPUnit a failed assertion throws AssertionFailedError, which is an Exception, so catch (Exception), catch (RuntimeException) and catch (Throwable) hide it.
+
+```php
+try {
+    $this->assertSame('$32.39', $total->getText());
+} catch (\Exception $e) {
+    error_log($e->getMessage());
+}
+```
+
+```php
+$this->assertSame('$32.39', $total->getText());
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Run the test again, or delete it. To skip only where it cannot run, put markTestSkipped() under a condition, or use #[RequiresPhpExtension(...)] or #[RequiresOperatingSystemFamily(...)].
+
+```php
+public function testRejectsAnEmptyPassword(): void
+{
+    $this->markTestSkipped('flaky');
+}
+```
+
+```php
+#[RequiresOperatingSystemFamily('Linux')]
+public function testUploadsAFile(): void
+{
+    // ...
+}
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or turn the copies into one test with a data provider: #[DataProvider('users')], or #[TestWith([...])] for a few cases.
+
+```php
+public function testLoginWorks(): void { $this->logIn('standard_user'); $this->assertOnInventory(); }
+public function testLoginWorksAgain(): void { $this->logIn('standard_user'); $this->assertOnInventory(); }
+```
+
+```php
+#[TestWith(['standard_user'])]
+#[TestWith(['performance_glitch_user'])]
+public function testLoginWorks(string $user): void { $this->logIn($user); $this->assertOnInventory(); }
+```
+
+A test with only snapshot assertions (`QCR-P001`). Add assertions on the values that matter, so that the test says what must be true. Keep the snapshot next to them if it helps.
+
+```php
+$this->assertMatchesSnapshot($renderer->text($order));
+```
+
+```php
+$text = $renderer->text($order);
+$this->assertStringContainsString('Total: $32.39', $text);
+$this->assertMatchesSnapshot($text);
+```
+
+A test with only visual checks (info) (`QCR-P001/visual`). Look at each new baseline image before you commit it. One assertion on what the page must show makes a failure easier to read.
+
+```php
+$this->assertMatchesImageSnapshot($screenshot);
+```
+
+```php
+$this->assertSame('Products', $this->driver->findElement(WebDriverBy::className('title'))->getText());
+$this->assertMatchesImageSnapshot($screenshot);
+```
+
+An environment variable that is never set back (`QCR-C001/env`). Put the variable back in tearDown(): putenv('NAME') takes it out, unset($_ENV['NAME']) removes it from $_ENV.
+
+```php
+putenv('SHOP_BETA_PRICING=1');
+```
+
+```php
+protected function tearDown(): void
+{
+    putenv('SHOP_BETA_PRICING');
+}
+```
+
+A global that is never put back (`QCR-C001/global`). Take the handler back with restore_error_handler() or restore_exception_handler(), in the test or in tearDown().
+
+```php
+set_error_handler(fn () => true);
+```
+
+```php
+set_error_handler(fn () => true);
+try {
+    $this->assertSame('ok', $parser->parse($input));
+} finally {
+    restore_error_handler();
+}
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Quit the driver in the test, in tearDown() or tearDownAfterClass(), or in a finally block. A Panther client made with createPantherClient() is closed for you.
+
+```php
+$driver = RemoteWebDriver::create($host, DesiredCapabilities::firefox());
+$driver->get('https://www.saucedemo.com');
+```
+
+```php
+$driver = RemoteWebDriver::create($host, DesiredCapabilities::firefox());
+try {
+    $driver->get('https://www.saucedemo.com');
+} finally {
+    $driver->quit();
+}
+```
+
+Test data that is never deleted (info) (`QCR-C001/data`). Delete what the test made, or let the database be reset after each test, for example with the RefreshDatabase or DatabaseTransactions trait in Laravel.
+
+```php
+$this->postJson('/api/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated();
+```
+
+```php
+use RefreshDatabase;
+
+public function test_creates_an_order(): void
+{
+    $this->postJson('/api/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated();
+}
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```php
+public function testAppliesTenPercent(): void { $this->assertSame(90, $this->discounts->apply(100, 'SAVE10')); }
+public function testAppliesTwentyPercent(): void { $this->assertSame(80, $this->discounts->apply(100, 'SAVE20')); }
+```
+
+```php
+public function testRejectsAnUnknownCode(): void
+{
+    $this->expectException(InvalidCoupon::class);
+    $this->discounts->apply(100, 'NOPE');
+}
+```
+
+The code under test is mocked (`QCR-M001/subject`). Mock what the code under test depends on, not the code under test itself.
+
+```php
+$service = $this->createMock(DiscountService::class);
+$service->method('apply')->willReturn(90);
+```
+
+```php
+$coupons = $this->createMock(CouponRepository::class);
+$service = new DiscountService($coupons);
+```
+
+A stubbed function is called and checked (`QCR-M001/stubbed`). Call the real function and check what it returns. Give fixed replies only to the things it depends on.
+
+```php
+$this->users->method('find')->willReturn(new User(3, 'kim'));
+$this->assertSame('kim', $this->users->find(3)->name());
+```
+
+```php
+$this->users->method('find')->willReturn(new User(3, 'kim'));
+$this->assertSame('kim', $this->service->displayName(3));
+```
+
+A test that checks only calls on mocks (warn) (`QCR-M001/calls-only`). Also check a result: what the code returns, what it saves, or what the user sees.
+
+```php
+$this->mailer->expects($this->once())->method('send');
+$this->service->register('ada@example.test');
+```
+
+```php
+$this->mailer->expects($this->once())->method('send');
+$user = $this->service->register('ada@example.test');
+$this->assertFalse($user->isActive());
+```
+
+Every import of the file is mocked (warn) (`QCR-M001/everything`). Keep the module under test real. Mock only what is slow, random or outside your control.
+
+```php
+$this->createMock(Cart::class);
+$this->createMock(TaxTable::class);
+$this->createMock(Clock::class);
+```
+
+```php
+$taxes = $this->createMock(TaxTable::class);
+$cart = new Cart($taxes, new FixedClock('2026-01-01'));
+```
+
+Every network request is faked (warn) (`QCR-M001/network`). Fake only the requests this test is about, and let the others go to the real server or to a test server.
+
+```php
+Http::fake();
+$this->get('/products')->assertSee('Sauce Labs Backpack');
+```
+
+```php
+Http::fake(['api.example.test/recommendations' => Http::response(['backpack'])]);
+$this->get('/products')->assertSee('Sauce Labs Backpack');
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```php
+// qa-core-review-disable-next-line QCR-W001
+usleep(500000);
+```
+
+```php
+// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
+usleep(500000);
 ```
 
 ## Kotlin examples

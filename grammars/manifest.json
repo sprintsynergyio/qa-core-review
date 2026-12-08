@@ -112,6 +112,19 @@
       "sha256": "e137386fcdfc2562a058f8048c76ab77b0663a318cb62d8026cd4d2e94944231"
     },
     {
+      "id": "php",
+      "file": "php.wasm",
+      "package": "tree-sitter-php",
+      "version": "0.24.2",
+      "sourceFile": "tree-sitter-php_only.wasm",
+      "integrity": "sha512-zwgAePc/HozNaWOOfwRAA+3p8yhuehRw8Fb7vn5qd2XjiIc93uJPryDTMYTSjBRjVIUg/KY6pM3rRzs8dSwKfw==",
+      "repo": "https://github.com/tree-sitter/tree-sitter-php",
+      "license": "MIT",
+      "abi": 15,
+      "bytes": 1002407,
+      "sha256": "fd1bcff3ac7699be20012089f6af81e6829cd73d640ab13d16adef236cc4b2af"
+    },
+    {
       "id": "kotlin",
       "file": "kotlin.wasm",
       "package": "@tree-sitter-grammars/tree-sitter-kotlin",

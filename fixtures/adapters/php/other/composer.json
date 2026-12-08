@@ -1,0 +1,7 @@
+{
+    "require-dev": {
+        "pestphp/pest": "^3.0",
+        "codeception/codeception": "^5.1",
+        "phpunit/phpunit": "^11.0"
+    }
+}
