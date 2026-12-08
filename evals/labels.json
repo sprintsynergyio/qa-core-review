@@ -208,6 +208,21 @@
     "go/testify/orders/orders_api_test.go": [{ "rule": "QCR-C001", "line": 25 }, { "rule": "QCR-W001", "line": 47 }, { "rule": "QCR-N001", "line": 68 }, { "rule": "QCR-C001", "line": 83 }],
     "go/testify/payments/payment_test.go": [],
     "go/testify/search/search_test.go": [{ "rule": "QCR-D001", "line": 40 }, { "rule": "QCR-A003", "line": 78 }],
-    "go/testify/users/users_mock_test.go": [{ "rule": "QCR-F002", "line": 42 }, { "rule": "QCR-A001", "line": 62 }]
+    "go/testify/users/users_mock_test.go": [{ "rule": "QCR-F002", "line": 42 }, { "rule": "QCR-A001", "line": 62 }],
+    "gherkin/cucumber-js/features/login.feature": [{ "rule": "QCR-A001", "line": 31 }, { "rule": "QCR-F002", "line": 36 }],
+    "gherkin/cucumber-js/features/inventory.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 29 }, { "rule": "QCR-D001", "line": 36 }],
+    "gherkin/cucumber-js/features/cart.feature": [{ "rule": "QCR-A001", "line": 34 }, { "rule": "QCR-G001", "line": 42 }],
+    "gherkin/cucumber-js/features/checkout.feature": [{ "rule": "QCR-F002", "line": 33 }, { "rule": "QCR-F002", "line": 38 }, { "rule": "QCR-A001", "line": 42 }],
+    "gherkin/cucumber-js/features/menu.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-F001", "line": 6 }],
+    "gherkin/playwright-bdd/features/auth.feature": [{ "rule": "QCR-A001", "line": 18 }, { "rule": "QCR-F001", "line": 27 }, { "rule": "QCR-G001", "line": 33 }],
+    "gherkin/playwright-bdd/features/products.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 26 }, { "rule": "QCR-F002", "line": 30 }],
+    "gherkin/behave/features/login.feature": [{ "rule": "QCR-A001", "line": 27 }, { "rule": "QCR-G001", "line": 32 }],
+    "gherkin/behave/features/cart.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 28 }, { "rule": "QCR-F002", "line": 34 }, { "rule": "QCR-F002", "line": 39 }],
+    "gherkin/behave/features/checkout.feature": [{ "rule": "QCR-A001", "line": 23 }, { "rule": "QCR-D001", "line": 31 }],
+    "gherkin/pytest-bdd/features/orders_api.feature": [{ "rule": "QCR-A001", "line": 21 }, { "rule": "QCR-G001", "line": 38 }],
+    "gherkin/pytest-bdd/features/cart_ui.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 15 }],
+    "gherkin/cucumber-jvm/src/test/resources/features/login.feature": [{ "rule": "QCR-A001", "line": 14 }, { "rule": "QCR-F002", "line": 34 }],
+    "gherkin/cucumber-jvm/src/test/resources/features/cart.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-F002", "line": 20 }, { "rule": "QCR-A001", "line": 26 }, { "rule": "QCR-D001", "line": 37 }],
+    "gherkin/cucumber-jvm/src/test/resources/features/orders_api.feature": [{ "rule": "QCR-A001", "line": 19 }, { "rule": "QCR-G001", "line": 27 }]
   }
 }
