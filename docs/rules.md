@@ -23,21 +23,21 @@ This page covers every rule that is built. Each case is shown in TypeScript firs
 | [QCR-X001](#qcr-x001) | parse-error | info | universal | A file that cannot be parsed, or a test file with no test in it. | none |
 | [QCR-X002](#qcr-x002) | suppression-without-reason | info | universal | A suppression comment that does not say why. | none |
 | [QCR-X003](#qcr-x003) | no-static-adapter | info | generic adapter | A test file in a language with no static rules yet. | none |
-| [QCR-K001](#qcr-k001) | perf-no-thresholds | warn | k6 | A load script with no thresholds and no check on response times. | none |
+| [QCR-K001](#qcr-k001) | perf-no-thresholds | warn | k6, JMeter | A load script with no thresholds and no check on response times. | none |
 | [QCR-L000](#qcr-l000) | llm-unavailable | info | LLM mode | The LLM review of a file did not run or gave no usable reply. | none |
 | [QCR-L001](#qcr-l001) | llm-finding | warn | LLM mode | A problem that the LLM review found in a test. | none |
 | [QCR-L002](#qcr-l002) | llm-missing-case | info | LLM mode | A case that the LLM review says is not tested. | none |
 
 The last column names the check in qa-core-verify that looks for the same problem in a Playwright suite. The column was checked against [the rules of qa-core-verify](https://github.com/sprintsynergyio/qa-core-verify/blob/main/docs/rules.md) on 2026-11-30. Two differences in scope: QCV-W010 reports a hard wait only when no assertion follows it, and QCV-L004 reads `locator()` strings only.
 
-Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin), and `QCR-K001` for JMeter (it runs on k6 scripts already).
+Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin).
 
 ## Which rules run on which language
 
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | k6 |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | k6, JMeter |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
 | [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes |
@@ -46,8 +46,8 @@ A rule runs on a file when the adapter of its language fills in everything the r
 | [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes |
 | [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes |
 | [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | no |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | no |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes |
 | [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes |
 | [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
 | [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | no |
@@ -2404,7 +2404,7 @@ Fix: Add thresholds to the options, for the error rate and the response time the
 
 Not reported: a script with any threshold in `options.thresholds` (also one whose value is a variable, such as `thresholds: shared`), or with a check on a response timing such as `(r) => r.timings.duration < 400`. When the options come from another module (`export { options } from './config.js'`, or a spread of an imported object), the tool cannot see the thresholds, so this rule and the assertion rules do not run on the file and the report says why. If your thresholds come from a `--config` file, suppress the rule for those scripts in the config with the reason.
 
-Runs on k6 scripts today. JMeter test plans come later.
+In a JMeter test plan the same holds: a plan with no enabled Duration Assertion, no JSR223 or BeanShell assertion that fails on the elapsed time (`prev.getTime()`, `getLatency()`, `getConnectTime()`), and no AutoStop listener with an error rate or a response time is reported, at its first thread group. A Response Assertion on the status code marks failed samples, and JMeter still ends the run green: add a Duration Assertion or an AutoStop rule. If the limits are set outside the plan (the error rate of the JMeter Maven plugin, a CI step that reads the results), suppress the rule for those plans in the config with the reason.
 
 Turn it off: `"rules": { "QCR-K001": "off" }` in the config, or `--disable QCR-K001` on the command line.
 
@@ -3759,4 +3759,130 @@ export default function () {
 ```js
 // qa-core-review-disable-next-line QCR-K001 -- thresholds come from config/thresholds.json with --config
 export default function () {
+```
+
+## JMeter examples
+
+The same rules, in JMeter test plans (`.jmx`), read with a small XML reader. A test is a thread group: `ThreadGroup`, and the Concurrency, Ultimate and Arrivals thread groups of the plugins. setUp and tearDown thread groups are hooks. A thread group with `enabled="false"` is a skipped test (`QCR-F002`), with its Comments field as the reason. The assertions of a thread group are the enabled ones below it, and the ones at the top of the plan, which apply to every thread group: Response, JSON, JMESPath, Duration, Size, XPath, XPath2, MD5 and the JSON assertion of the old plugins, and a JSR223 or BeanShell assertion that can mark a failure. An element that is disabled, and all that is below it, does not run, so a disabled assertion checks nothing. An assertion under an If, While, ForEach, Switch, Random, Throughput or Interleave controller is conditional (`QCR-A004`), and one after a Flow Control Action that stops the thread or the loop is never reached. Timers and a Flow Control Action that pauses are think time, so `QCR-W001` never reports them. An AutoStop listener with an error rate or a response time is a run-level limit, like a k6 threshold. A CSV Data Set makes the thread groups it feeds data-driven, so `QCR-D001` does not compare them. JMeter drops XML comments when it saves a plan, so there are no suppression comments: suppress in the config.
+
+A test with no assertion (`QCR-A001`). Add a Response Assertion on the status code, and a JSON or Response Assertion on the body, under the sampler or the thread group. A disabled assertion checks nothing.
+
+```xml
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /products">
+  <stringProp name="HTTPSampler.path">/products</stringProp>
+</HTTPSamplerProxy>
+<hashTree/>
+```
+
+```xml
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /products">
+  <stringProp name="HTTPSampler.path">/products</stringProp>
+</HTTPSamplerProxy>
+<hashTree>
+  <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Status is 200">
+    <collectionProp name="Asserion.test_strings">
+      <stringProp name="49586">200</stringProp>
+    </collectionProp>
+    <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+    <intProp name="Assertion.test_type">8</intProp>
+  </ResponseAssertion>
+  <hashTree/>
+</hashTree>
+```
+
+An assertion that is started and never finished (`QCR-A003/incomplete`). Give the Response Assertion a pattern, and make a JSR223 or BeanShell assertion mark the failure: AssertionResult.setFailure(true) in JSR223, Failure = true in BeanShell.
+
+```xml
+<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Log the capture">
+  <stringProp name="script">log.info('capture answered ' + prev.getResponseCode())</stringProp>
+</JSR223Assertion>
+```
+
+```xml
+<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Capture is 201">
+  <stringProp name="script">if (prev.getResponseCode() != '201') {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage('capture answered ' + prev.getResponseCode())
+}</stringProp>
+</JSR223Assertion>
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the check before the Flow Control Action that stops the thread, or put the action under an If Controller.
+
+```xml
+<TestAction guiclass="TestActionGui" testclass="TestAction" testname="Stop this thread">
+  <intProp name="ActionProcessor.action">0</intProp>
+</TestAction>
+<hashTree/>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /orders/{id}">
+```
+
+```xml
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /orders/{id}">
+...
+<TestAction guiclass="TestActionGui" testclass="TestAction" testname="Stop this thread">
+  <intProp name="ActionProcessor.action">0</intProp>
+</TestAction>
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). A size is never below zero. Compare it with a size the body must have, such as greater than 100 bytes.
+
+```xml
+<stringProp name="SizeAssertion.size">0</stringProp>
+<intProp name="SizeAssertion.operator">5</intProp>
+```
+
+```xml
+<stringProp name="SizeAssertion.size">100</stringProp>
+<intProp name="SizeAssertion.operator">3</intProp>
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Put an assertion where it always runs: under the sampler before the If, While or ForEach Controller, or under the thread group.
+
+```xml
+<IfController guiclass="IfControllerPanel" testclass="IfController" testname="Only on the report run">
+  <stringProp name="IfController.condition">${__P(report,false)}</stringProp>
+</IfController>
+```
+
+```xml
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /warehouses/report">
+  <stringProp name="HTTPSampler.path">/warehouses/report</stringProp>
+</HTTPSamplerProxy>
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Enable the thread group again, or delete it. If it must stay off for a while, say why in its Comments field.
+
+```xml
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Monthly report" enabled="false">
+```
+
+```xml
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Monthly report">
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or keep one thread group and change its number of threads. Two groups with the same samplers and settings measure the same thing twice.
+
+```xml
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Browse catalog">
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Browse catalog - copy">
+```
+
+```xml
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Browse catalog">
+  <intProp name="ThreadGroup.num_threads">50</intProp>
+```
+
+A load script with no thresholds and no check on response times (`QCR-K001`). Add a Duration Assertion with the response time the system must meet, or an AutoStop listener with an error rate, so that a slow or failing run fails.
+
+```xml
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Log in">
+  <intProp name="ThreadGroup.num_threads">200</intProp>
+</ThreadGroup>
+```
+
+```xml
+<DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Login under 800 ms">
+  <stringProp name="DurationAssertion.duration">800</stringProp>
+</DurationAssertion>
 ```

@@ -15,7 +15,7 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | Robot Framework | 49 | SeleniumLibrary, Browser library and RequestsLibrary suites, with shared `.resource` files |
 | Go | 17 | `testing` 9 (table-driven tests, subtests, `httptest`, `TestMain`, examples and benchmarks), testify 8 (`assert`, `require`, `suite`, testify `mock` and gomock) |
 | C# | 36 | NUnit 9, xUnit 9, MSTest 9, Playwright for .NET 9, each a .NET project with page objects or a base test class in separate files |
-| Performance (k6) | 21 | k6 scripts with scenarios, executors, thresholds, setup and teardown, groups, batches, shared helper modules, WebSocket and three `k6/browser` scripts (one in TypeScript) |
+| Performance (k6, JMeter) | 35 | JMeter 14: test plans with thread groups of every kind, disabled elements, every common assertion, controllers, timers, CSV data and an AutoStop listener. k6 21: k6 scripts with scenarios, executors, thresholds, setup and teardown, groups, batches, shared helper modules, WebSocket and three `k6/browser` scripts (one in TypeScript) |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 
 The files are written for the eval. None is a copy of a rule fixture, and a test checks that. They mix tests that check nothing with tests that are fine, so about half of the tests in each language carry no label. Many of those look like a problem and are not one: a wait for a condition, a `fail(...)` after a call that must throw, a mock of something the code under test depends on, a check of one exact call on a mock.
@@ -38,7 +38,8 @@ Where a finding belongs on a line:
 | A copy of another test | The line where the second test starts |
 | A group of happy paths (QCR-N001) | The line of the suite, or of the first test when the file has no suite |
 | A Tier 3 file (QCR-X003) | Line 1 |
-| A load script with no thresholds (QCR-K001) | The line where its first scenario function starts |
+| A load script with no thresholds (QCR-K001) | The line where its first scenario function starts, or the first thread group of a JMeter plan |
+| A thread group with no assertion, skipped or copied (JMeter) | The line of the thread group element |
 
 ## The thresholds
 
