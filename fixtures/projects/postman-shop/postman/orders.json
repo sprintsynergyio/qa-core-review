@@ -1,0 +1,17 @@
+{
+	"info": {
+		"name": "Orders",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get order",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "https://api.example.test/orders/ord-1"
+			},
+			"response": []
+		}
+	]
+}

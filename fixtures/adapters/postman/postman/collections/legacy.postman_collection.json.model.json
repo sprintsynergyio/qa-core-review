@@ -1,0 +1,558 @@
+{
+  "path": "collections/legacy.postman_collection.json",
+  "language": "postman",
+  "languageHint": null,
+  "adapter": "postman",
+  "tier": 2,
+  "runner": "postman",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "try-blocks",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "6c1201476a25",
+      "title": "Legacy checks",
+      "fullTitle": "Legacy checks",
+      "suitePath": [],
+      "span": {
+        "startLine": 9,
+        "startColumn": 4,
+        "endLine": 46,
+        "endColumn": 4
+      },
+      "bodySpan": {
+        "startLine": 14,
+        "startColumn": 15,
+        "endLine": 26,
+        "endColumn": 8
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 9,
+            "endLine": 16,
+            "endColumn": 66
+          },
+          "text": "tests[\"Status code is 200\"] = responseCode.code === 200",
+          "kind": "status",
+          "library": "postman-tests",
+          "actual": {
+            "text": "responseCode.code",
+            "normalized": "responseCode.code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "===",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 9,
+            "endLine": 17,
+            "endColumn": 49
+          },
+          "text": "tests[\"Loose equal\"] = data.count == 2",
+          "kind": "equality",
+          "library": "postman-tests",
+          "actual": {
+            "text": "data.count",
+            "normalized": "data.count",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "JSON.parse(responseBody)"
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "2"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 9,
+            "endLine": 18,
+            "endColumn": 60
+          },
+          "text": "tests[\"Not deleted\"] = data.state !== \"deleted\"",
+          "kind": "equality",
+          "library": "postman-tests",
+          "actual": {
+            "text": "data.state",
+            "normalized": "data.state",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "JSON.parse(responseBody)"
+          },
+          "expected": {
+            "text": "\"deleted\"",
+            "normalized": "\"deleted\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "deleted"
+            }
+          },
+          "matcher": "!==",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 9,
+            "endLine": 19,
+            "endColumn": 49
+          },
+          "text": "tests[\"Not empty\"] = data.name != \"\"",
+          "kind": "equality",
+          "library": "postman-tests",
+          "actual": {
+            "text": "data.name",
+            "normalized": "data.name",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "JSON.parse(responseBody)"
+          },
+          "expected": {
+            "text": "\"\"",
+            "normalized": "\"\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": ""
+            }
+          },
+          "matcher": "!=",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 9,
+            "endLine": 20,
+            "endColumn": 45
+          },
+          "text": "tests[\"Fast\"] = responseTime < 500",
+          "kind": "comparison",
+          "library": "postman-tests",
+          "actual": {
+            "text": "responseTime",
+            "normalized": "responseTime",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "500",
+            "normalized": "500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "500"
+            }
+          },
+          "matcher": "<",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 9,
+            "endLine": 21,
+            "endColumn": 45
+          },
+          "text": "tests[\"Positive\"] = data.count > 0",
+          "kind": "comparison",
+          "library": "postman-tests",
+          "actual": {
+            "text": "data.count",
+            "normalized": "data.count",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "JSON.parse(responseBody)"
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": ">",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 22,
+            "startColumn": 9,
+            "endLine": 22,
+            "endColumn": 50
+          },
+          "text": "tests[\"At most ten\"] = data.count <= 10",
+          "kind": "comparison",
+          "library": "postman-tests",
+          "actual": {
+            "text": "data.count",
+            "normalized": "data.count",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "JSON.parse(responseBody)"
+          },
+          "expected": {
+            "text": "10",
+            "normalized": "10",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "10"
+            }
+          },
+          "matcher": "<=",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<="
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 9,
+            "endLine": 23,
+            "endColumn": 50
+          },
+          "text": "tests[\"At least one\"] = data.count >= 1",
+          "kind": "comparison",
+          "library": "postman-tests",
+          "actual": {
+            "text": "data.count",
+            "normalized": "data.count",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "JSON.parse(responseBody)"
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": ">=",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 9,
+            "endLine": 24,
+            "endColumn": 61
+          },
+          "text": "tests[\"Has a token\"] = responseBody.has(\"token\")",
+          "kind": "truthiness",
+          "library": "postman-tests",
+          "actual": {
+            "text": "responseBody.has(\"token\")",
+            "normalized": "responseBody.has(\"token\")",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "tests",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 9,
+            "endLine": 25,
+            "endColumn": 24
+          },
+          "text": "tests.ok = true",
+          "kind": "truthiness",
+          "library": "postman-tests",
+          "actual": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "expected": null,
+          "matcher": "tests",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 15,
+            "endLine": 44,
+            "endColumn": 5
+          },
+          "text": "GET {{url}}/legacy",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 12,
+      "bodyHash": "0b29b4df2fa49ae468057a5aaef9d0c8600ee7f2"
+    },
+    {
+      "id": "c5a744e9d5f7",
+      "title": "Legacy status loose",
+      "fullTitle": "Legacy status loose",
+      "suitePath": [],
+      "span": {
+        "startLine": 48,
+        "startColumn": 4,
+        "endLine": 76,
+        "endColumn": 4
+      },
+      "bodySpan": {
+        "startLine": 53,
+        "startColumn": 15,
+        "endLine": 55,
+        "endColumn": 8
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 9,
+            "endLine": 54,
+            "endColumn": 65
+          },
+          "text": "tests[\"Status code is 404\"] = responseCode.code == 404",
+          "kind": "status",
+          "library": "postman-tests",
+          "actual": {
+            "text": "responseCode.code",
+            "normalized": "responseCode.code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "404",
+            "normalized": "404",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "404"
+            }
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            404
+          ]
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 15,
+            "endLine": 74,
+            "endColumn": 5
+          },
+          "text": "GET {{url}}/legacy/2",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "1b18f3bd78d9e30595e217b8f18598bbca92cf5f"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

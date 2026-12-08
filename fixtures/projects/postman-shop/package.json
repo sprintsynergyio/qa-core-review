@@ -1,0 +1,14 @@
+{
+  "name": "shop-api-checks",
+  "private": true,
+  "description": "API tests for the shop, run with Newman in CI.",
+  "scripts": {
+    "test": "newman run collections/shop-api.postman_collection.json -e postman/staging.postman_environment.json --reporters cli,htmlextra",
+    "test:orders": "newman run postman/orders-api.json -e postman/staging.postman_environment.json",
+    "test:search": "newman run collections/search.postman_collection.json -d postman/data/search-terms.json"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

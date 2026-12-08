@@ -1,6 +1,7 @@
 // JS/TS: which files are tests and how a project shows its frameworks (SPEC.md Sections 7.4, 9.1).
 // The parser half of the adapter (queries, vocabulary, normalizer) is added in Milestone 4.
 import { detectFromMarkers } from '../../detect/markers.js';
+import { declaresNewman } from '../postman/detect.js';
 import type { AdapterProfile, FrameworkDescriptor } from '../types.js';
 
 const PKG = 'package.json';
@@ -56,5 +57,9 @@ export const jsProfile: AdapterProfile = {
   // Type declarations and runner config files are never tests, even inside a tests folder.
   defaultExclude: ['**/*.d.ts', `**/*.config.{${SOURCE}}`, `**/wdio.conf.{${SOURCE}}`],
   languageOf: (filePath) => (/\.(ts|tsx|mts|cts)$/i.test(filePath) ? 'typescript' : 'javascript'),
-  detectProject: (probe) => detectFromMarkers(probe, jsProfile, { manifests: [PKG], weakManifests: ['tsconfig.json', 'jsconfig.json'], dependencyNames, scriptCommands }),
+  detectProject(probe) {
+    const project = detectFromMarkers(probe, jsProfile, { manifests: [PKG], weakManifests: ['tsconfig.json', 'jsconfig.json'], dependencyNames, scriptCommands });
+    // A package.json with no JS test runner that installs or runs Newman is there for Postman collections: the postman adapter owns it.
+    return project && project.frameworks.length === 0 && declaresNewman(probe.readText(PKG) ?? '') ? null : project;
+  },
 };

@@ -1,0 +1,733 @@
+{
+	"info": {
+		"_postman_id": "e4482de6-f168-4b7f-a639-955d9d1f469f",
+		"name": "Checks",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Response checks",
+			"item": [
+				{
+					"name": "Status checks",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.response.to.have.status(200);",
+									"pm.response.to.be.ok;",
+									"pm.response.to.be.success;",
+									"pm.response.to.not.be.error;",
+									"pm.response.to.not.be.clientError;",
+									"pm.response.to.not.be.serverError;",
+									"pm.response.to.not.be.info;",
+									"pm.response.to.not.be.redirection;",
+									"pm.response.not.to.be.accepted;"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error statuses",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Rejected\", () => {",
+									"    pm.response.to.be.badRequest;",
+									"    pm.response.to.be.unauthorized;",
+									"    pm.response.to.be.forbidden;",
+									"    pm.response.to.be.notFound;",
+									"    pm.response.to.be.rateLimited;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Body checks",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const schema = { type: \"object\", required: [\"id\"] };",
+									"pm.test(\"Headers and body\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.response.to.have.header(\"Content-Type\", \"application/json\");",
+									"    pm.response.to.have.body(\"{\\\"id\\\":1}\");",
+									"    pm.response.to.have.jsonBody(\"id\");",
+									"    pm.response.to.have.jsonSchema(schema);",
+									"    pm.response.to.be.withBody;",
+									"    pm.response.to.have.status;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Is JSON\", () => pm.response.to.be.json);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			]
+		},
+		{
+			"name": "Chai",
+			"item": [
+				{
+					"name": "Chai checks",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const json = pm.response.json();",
+									"pm.test(\"Values\", function () {",
+									"    pm.expect(pm.response.code).to.eql(200);",
+									"    pm.expect(responseCode.code).to.be.oneOf([200, 201]);",
+									"    pm.expect(json.items).to.have.lengthOf(2);",
+									"    pm.expect(json.items.length).to.be.at.least(0);",
+									"    pm.expect(true).to.be.true;",
+									"    pm.expect(json.total).to.be;",
+									"    pm.expect(json.name, \"name is set\").to.not.be.empty;",
+									"});",
+									"if (!json.id) {",
+									"    pm.expect.fail(\"no id in the body\");",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/items",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"items"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Helpers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function checkPrice(price) {",
+									"    pm.expect(price).to.be.above(0);",
+									"}",
+									"utils = {",
+									"    sameId: function (a, b) {",
+									"        pm.expect(a).to.eql(b);",
+									"    }",
+									"};",
+									"const item = pm.response.json();",
+									"pm.test(\"Price\", () => checkPrice(item.price));",
+									"utils.sameId(item.id, pm.environment.get(\"itemId\"));",
+									"pm.test(\"Shared check\", () => {",
+									"    checkFromGlobals(item);",
+									"});",
+									"pm.test(\"Named function\", checkPrice);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/items/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"items",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Créer une commande",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": "pm.test(\"Commande créée\", function () {\n\tpm.expect(pm.response.json().statut).to.eql(\"créée\");\n});",
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"article\": \"sac à dos\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/commandes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"commandes"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Problems",
+			"item": [
+				{
+					"name": "Empty check",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Nothing\", function () {",
+									"    console.info(pm.response.text());",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/a",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Skipped checks",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test.skip(\"Later\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/b",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Skipped request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.response.to.have.status(200);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.execution.skipRequest();"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/c",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sometimes skipped",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.response.to.have.status(200);",
+									"postman.setNextRequest(null);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.environment.get(\"env\") === \"prod\") {",
+									"    pm.execution.skipRequest();",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/d",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"d"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Swallowed",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"try {",
+									"    pm.response.to.have.status(200);",
+									"} catch (e) {",
+									"    console.log(e);",
+									"}",
+									"try {",
+									"    pm.expect(pm.response.json().ok).to.be.true;",
+									"} catch (e) {",
+									"    throw e;",
+									"} finally {",
+									"    console.log(\"done\");",
+									"}",
+									"try {",
+									"    JSON.parse(pm.response.text());",
+									"} catch (e) {",
+									"    pm.expect.fail(\"body is not JSON\");",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/e",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Waits",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.response.to.have.status(200);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"setTimeout(() => {}, 1500);",
+									"var start = new Date().getTime();",
+									"while (new Date().getTime() < start + 2000) {}",
+									"const until = Date.now() + 500;",
+									"while (Date.now() < until);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/f",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unreachable",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.expect.fail(\"not ready\");",
+									"pm.response.to.have.status(200);",
+									"return;"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/g",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"g"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Throws",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code !== 200) {",
+									"    throw new Error(\"unexpected status \" + pm.response.code);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/h",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"h"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sandbox calls only",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Reads the body\", function () {",
+									"    const lodash = require(\"lodash\");",
+									"    eval(pm.globals.get(\"noop\") || \"\");",
+									"    const timer = setTimeout(() => {}, 0);",
+									"    clearTimeout(timer);",
+									"    clearInterval(setInterval(() => {}, 1000));",
+									"    const n = parseInt(\"2\", 10) + parseFloat(\"1.5\") + Number(\"3\");",
+									"    const s = String(n) + Boolean(n) + Array(2).length + Object(n) + Date();",
+									"    const url = encodeURIComponent(decodeURIComponent(\"a%20b\"));",
+									"    console.log(lodash, s, url, atob(btoa(\"x\")), isNaN(n));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/k",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"k"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "No tests",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/items/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"items",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Disabled test",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.response.to.have.status(200);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							},
+							"disabled": true
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/i",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"i"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Switched off",
+			"item": [
+				{
+					"name": "Inside a skipped folder",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.response.to.have.status(200);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/j",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"j"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.execution.skipRequest();"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			]
+		},
+		{
+			"name": "String URL",
+			"request": "https://api.example.test/ping",
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"exec": [
+					"if (pm.info.requestName.startsWith(\"WIP\")) {",
+					"    pm.execution.skipRequest();",
+					"}"
+				],
+				"type": "text/javascript",
+				"packages": {}
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"exec": [
+					"pm.test(\"No server error\", () => {",
+					"    pm.response.to.not.be.serverError;",
+					"});"
+				],
+				"type": "text/javascript",
+				"packages": {}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

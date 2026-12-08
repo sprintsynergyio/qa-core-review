@@ -13,7 +13,7 @@ export const GENERIC_LANGUAGES: Readonly<Record<string, string>> = {
   // Tier 2 languages, until their own adapters arrive in v0.2.0.
   // `.rb` stays for Ruby tests the Ruby adapter does not read, such as Minitest `test/*_test.rb`.
   '.rb': 'ruby', '.kt': 'kotlin', '.kts': 'kotlin', '.php': 'php',
-  '.feature': 'gherkin', '.jmx': 'jmeter', '.postman_collection.json': 'postman',
+  '.feature': 'gherkin', '.jmx': 'jmeter',
 };
 
 /** The language hint for a file, from its extension, or null when the extension is not known. */
@@ -54,7 +54,6 @@ export const GENERIC_SYNTAX: Readonly<Record<string, LexicalSyntax>> = {
   php: { ...SLASH, strings: [DOUBLE, SINGLE] },
   gherkin: { line: ['#'], strings: [DOUBLE] },
   jmeter: { line: [], block: [['<!--', '-->']], strings: [DOUBLE] },
-  postman: { line: [], strings: [DOUBLE] },
 };
 
 /** For a language hint that is not in the table (a config entry can name any language): nothing is known, so every line is read as code. */

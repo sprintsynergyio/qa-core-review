@@ -1,0 +1,3307 @@
+{
+  "path": "collections/checks.postman_collection.json",
+  "language": "postman",
+  "languageHint": null,
+  "adapter": "postman",
+  "tier": 2,
+  "runner": "postman",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "try-blocks",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "Response checks",
+      "span": {
+        "startLine": 10,
+        "startColumn": 4,
+        "endLine": 136,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 5,
+            "endLine": 134,
+            "endColumn": 6
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [
+            {
+              "span": {
+                "startLine": 129,
+                "startColumn": 36,
+                "endLine": 129,
+                "endColumn": 58
+              },
+              "text": "pm.response.to.be.json",
+              "kind": "type",
+              "library": "postman",
+              "actual": {
+                "text": "pm.response",
+                "normalized": "pm.response",
+                "kind": "member",
+                "isLocator": false,
+                "isCount": false,
+                "isMock": false
+              },
+              "expected": null,
+              "matcher": "json",
+              "negated": false,
+              "soft": false,
+              "complete": true,
+              "awaited": "not-needed",
+              "guarded": false,
+              "reachable": true,
+              "viaHelper": null
+            }
+          ],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "160c3b1f97c5",
+        "8ff41afde09a",
+        "732884fa5296"
+      ],
+      "suites": []
+    },
+    {
+      "title": "Chai",
+      "span": {
+        "startLine": 138,
+        "startColumn": 4,
+        "endLine": 262,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "2ef85f693b6c",
+        "2bc857940e68",
+        "3aaafaaf31a2"
+      ],
+      "suites": []
+    },
+    {
+      "title": "Problems",
+      "span": {
+        "startLine": 264,
+        "startColumn": 4,
+        "endLine": 647,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "2fae0dc81d01",
+        "bcbedd2e707b",
+        "faba61d89a39",
+        "105fae6fec8c",
+        "ad17bb9d61a3",
+        "d5c742377610",
+        "0095995a4361",
+        "29286753817e",
+        "b412ebe0a33c",
+        "bf5b49b7cdc4",
+        "c75296194157"
+      ],
+      "suites": []
+    },
+    {
+      "title": "Switched off",
+      "span": {
+        "startLine": 649,
+        "startColumn": 4,
+        "endLine": 693,
+        "endColumn": 4
+      },
+      "modifiers": [
+        "skip"
+      ],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 682,
+            "startColumn": 5,
+            "endLine": 691,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "9599c95a8492"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "160c3b1f97c5",
+      "title": "Status checks",
+      "fullTitle": "Response checks > Status checks",
+      "suitePath": [
+        "Response checks"
+      ],
+      "span": {
+        "startLine": 13,
+        "startColumn": 6,
+        "endLine": 48,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 18,
+        "startColumn": 17,
+        "endLine": 28,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 11,
+            "endLine": 19,
+            "endColumn": 42
+          },
+          "text": "pm.response.to.have.status(200)",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 11,
+            "endLine": 20,
+            "endColumn": 31
+          },
+          "text": "pm.response.to.be.ok",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "ok",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 36
+          },
+          "text": "pm.response.to.be.success",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "success",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 22,
+            "startColumn": 11,
+            "endLine": 22,
+            "endColumn": 38
+          },
+          "text": "pm.response.to.not.be.error",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "error",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 11,
+            "endLine": 23,
+            "endColumn": 44
+          },
+          "text": "pm.response.to.not.be.clientError",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "clientError",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 11,
+            "endLine": 24,
+            "endColumn": 44
+          },
+          "text": "pm.response.to.not.be.serverError",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "serverError",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 11,
+            "endLine": 25,
+            "endColumn": 37
+          },
+          "text": "pm.response.to.not.be.info",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "info",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            100
+          ]
+        },
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 11,
+            "endLine": 26,
+            "endColumn": 44
+          },
+          "text": "pm.response.to.not.be.redirection",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "redirection",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            300
+          ]
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 11,
+            "endLine": 27,
+            "endColumn": 41
+          },
+          "text": "pm.response.not.to.be.accepted",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "accepted",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            202
+          ]
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        },
+        {
+          "span": {
+            "startLine": 129,
+            "startColumn": 36,
+            "endLine": 129,
+            "endColumn": 58
+          },
+          "text": "test script of folder \"Response checks\": pm.response.to.be.json",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "test script of folder \"Response checks\""
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 17,
+            "endLine": 46,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/status",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 10,
+      "bodyHash": "fef25e126efe2b971d3f181002142873cd5ace93"
+    },
+    {
+      "id": "8ff41afde09a",
+      "title": "Error statuses",
+      "fullTitle": "Response checks > Error statuses",
+      "suitePath": [
+        "Response checks"
+      ],
+      "span": {
+        "startLine": 50,
+        "startColumn": 6,
+        "endLine": 83,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 55,
+        "startColumn": 17,
+        "endLine": 63,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 15,
+            "endLine": 57,
+            "endColumn": 43
+          },
+          "text": "pm.response.to.be.badRequest",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "badRequest",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 15,
+            "endLine": 58,
+            "endColumn": 45
+          },
+          "text": "pm.response.to.be.unauthorized",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "unauthorized",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            401
+          ]
+        },
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 15,
+            "endLine": 59,
+            "endColumn": 42
+          },
+          "text": "pm.response.to.be.forbidden",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "forbidden",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 15,
+            "endLine": 60,
+            "endColumn": 41
+          },
+          "text": "pm.response.to.be.notFound",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "notFound",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            404
+          ]
+        },
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 15,
+            "endLine": 61,
+            "endColumn": 44
+          },
+          "text": "pm.response.to.be.rateLimited",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "rateLimited",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            429
+          ]
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        },
+        {
+          "span": {
+            "startLine": 129,
+            "startColumn": 36,
+            "endLine": 129,
+            "endColumn": 58
+          },
+          "text": "test script of folder \"Response checks\": pm.response.to.be.json",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "test script of folder \"Response checks\""
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 17,
+            "endLine": 81,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/admin",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "d2f25e4a813a625df1ea887c3eb89ab7fb807abf"
+    },
+    {
+      "id": "732884fa5296",
+      "title": "Body checks",
+      "fullTitle": "Response checks > Body checks",
+      "suitePath": [
+        "Response checks"
+      ],
+      "span": {
+        "startLine": 85,
+        "startColumn": 6,
+        "endLine": 122,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 90,
+        "startColumn": 17,
+        "endLine": 101,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 93,
+            "startColumn": 15,
+            "endLine": 93,
+            "endColumn": 59
+          },
+          "text": "pm.response.to.have.header(\"Content-Type\")",
+          "kind": "contains",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"Content-Type\"",
+            "normalized": "\"Content-Type\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Content-Type"
+            }
+          },
+          "matcher": "header",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 94,
+            "startColumn": 15,
+            "endLine": 94,
+            "endColumn": 81
+          },
+          "text": "pm.response.to.have.header(\"Content-Type\", \"application/json\")",
+          "kind": "equality",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"application/json\"",
+            "normalized": "\"application/json\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "application/json"
+            }
+          },
+          "matcher": "header",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 95,
+            "startColumn": 15,
+            "endLine": 95,
+            "endColumn": 59
+          },
+          "text": "pm.response.to.have.body(\"{\\\"id\\\":1}\")",
+          "kind": "contains",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"{\\\"id\\\":1}\"",
+            "normalized": "\"{\\\"id\\\":1}\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "{\"id\":1}"
+            }
+          },
+          "matcher": "body",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 96,
+            "startColumn": 15,
+            "endLine": 96,
+            "endColumn": 51
+          },
+          "text": "pm.response.to.have.jsonBody(\"id\")",
+          "kind": "contains",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"id\"",
+            "normalized": "\"id\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "id"
+            }
+          },
+          "matcher": "jsonBody",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 97,
+            "startColumn": 15,
+            "endLine": 97,
+            "endColumn": 53
+          },
+          "text": "pm.response.to.have.jsonSchema(schema)",
+          "kind": "type",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "jsonSchema",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 98,
+            "startColumn": 15,
+            "endLine": 98,
+            "endColumn": 41
+          },
+          "text": "pm.response.to.be.withBody",
+          "kind": "other",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "withBody",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 15,
+            "endLine": 99,
+            "endColumn": 41
+          },
+          "text": "pm.response.to.have.status",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "status",
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        },
+        {
+          "span": {
+            "startLine": 129,
+            "startColumn": 36,
+            "endLine": 129,
+            "endColumn": 58
+          },
+          "text": "test script of folder \"Response checks\": pm.response.to.be.json",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "test script of folder \"Response checks\""
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 107,
+            "startColumn": 17,
+            "endLine": 120,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/products/1",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "ee00ab6c07dbeadeddbb9bdeeca6ff20dfce7ac0"
+    },
+    {
+      "id": "2ef85f693b6c",
+      "title": "Chai checks",
+      "fullTitle": "Chai > Chai checks",
+      "suitePath": [
+        "Chai"
+      ],
+      "span": {
+        "startLine": 141,
+        "startColumn": 6,
+        "endLine": 180,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 146,
+        "startColumn": 17,
+        "endLine": 160,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 149,
+            "startColumn": 15,
+            "endLine": 149,
+            "endColumn": 54
+          },
+          "text": "pm.expect(pm.response.code).to.eql(200)",
+          "kind": "status",
+          "library": "chai",
+          "actual": {
+            "text": "pm.response.code",
+            "normalized": "pm.response.code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "eql",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 150,
+            "startColumn": 15,
+            "endLine": 150,
+            "endColumn": 67
+          },
+          "text": "pm.expect(responseCode.code).to.be.oneOf([200, 201])",
+          "kind": "status",
+          "library": "chai",
+          "actual": {
+            "text": "responseCode.code",
+            "normalized": "responseCode.code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "[200, 201]",
+            "normalized": "[200,201]",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "oneOf",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200,
+            201
+          ]
+        },
+        {
+          "span": {
+            "startLine": 151,
+            "startColumn": 15,
+            "endLine": 151,
+            "endColumn": 56
+          },
+          "text": "pm.expect(json.items).to.have.lengthOf(2)",
+          "kind": "count",
+          "library": "chai",
+          "actual": {
+            "text": "json.items",
+            "normalized": "json.items",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "pm.response.json()"
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "2"
+            }
+          },
+          "matcher": "lengthOf",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 152,
+            "startColumn": 15,
+            "endLine": 152,
+            "endColumn": 61
+          },
+          "text": "pm.expect(json.items.length).to.be.at.least(0)",
+          "kind": "comparison",
+          "library": "chai",
+          "actual": {
+            "text": "json.items.length",
+            "normalized": "json.items.length",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false,
+            "assignedFrom": "pm.response.json()"
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "least",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 153,
+            "startColumn": 15,
+            "endLine": 153,
+            "endColumn": 41
+          },
+          "text": "pm.expect(true).to.be.true",
+          "kind": "truthiness",
+          "library": "chai",
+          "actual": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "expected": null,
+          "matcher": "true",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 154,
+            "startColumn": 15,
+            "endLine": 154,
+            "endColumn": 42
+          },
+          "text": "pm.expect(json.total).to.be",
+          "kind": "other",
+          "library": "chai",
+          "actual": {
+            "text": "json.total",
+            "normalized": "json.total",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "pm.response.json()"
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 155,
+            "startColumn": 15,
+            "endLine": 155,
+            "endColumn": 68
+          },
+          "text": "pm.expect(json.name, \"name is set\").to.not.be.empty",
+          "kind": "other",
+          "library": "chai",
+          "actual": {
+            "text": "json.name",
+            "normalized": "json.name",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "pm.response.json()"
+          },
+          "expected": null,
+          "matcher": "empty",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 158,
+            "startColumn": 15,
+            "endLine": 158,
+            "endColumn": 52
+          },
+          "text": "pm.expect.fail(\"no id in the body\")",
+          "kind": "fail-call",
+          "library": "chai",
+          "actual": null,
+          "expected": null,
+          "matcher": "pm.expect.fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 166,
+            "startColumn": 17,
+            "endLine": 178,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/items",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "042ddb0db4e7de0cd0284e40516b19ca7dba08ec"
+    },
+    {
+      "id": "2bc857940e68",
+      "title": "Helpers",
+      "fullTitle": "Chai > Helpers",
+      "suitePath": [
+        "Chai"
+      ],
+      "span": {
+        "startLine": 182,
+        "startColumn": 6,
+        "endLine": 224,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 187,
+        "startColumn": 17,
+        "endLine": 203,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 197,
+            "startColumn": 36,
+            "endLine": 197,
+            "endColumn": 58
+          },
+          "text": "checkPrice(item.price)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "checkPrice"
+        },
+        {
+          "span": {
+            "startLine": 198,
+            "startColumn": 11,
+            "endLine": 198,
+            "endColumn": 64
+          },
+          "text": "utils.sameId(item.id, pm.environment.get(\"itemId\"))",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "sameId"
+        },
+        {
+          "span": {
+            "startLine": 199,
+            "startColumn": 11,
+            "endLine": 201,
+            "endColumn": 13
+          },
+          "text": "pm.test(\"Shared check\", () => { checkFromGlobals(item); })",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "checkFromGlobals"
+        },
+        {
+          "span": {
+            "startLine": 202,
+            "startColumn": 11,
+            "endLine": 202,
+            "endColumn": 50
+          },
+          "text": "pm.test(\"Named function\", checkPrice)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "checkPrice"
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 209,
+            "startColumn": 17,
+            "endLine": 222,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/items/1",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 8,
+      "bodyHash": "7be2f457aca9aed836f6f63be2159cfe32b6b548"
+    },
+    {
+      "id": "3aaafaaf31a2",
+      "title": "Créer une commande",
+      "fullTitle": "Chai > Créer une commande",
+      "suitePath": [
+        "Chai"
+      ],
+      "span": {
+        "startLine": 226,
+        "startColumn": 6,
+        "endLine": 260,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 231,
+        "startColumn": 17,
+        "endLine": 231,
+        "endColumn": 124
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 231,
+            "startColumn": 63,
+            "endLine": 231,
+            "endColumn": 117
+          },
+          "text": "pm.expect(pm.response.json().statut).to.eql(\"créée\")",
+          "kind": "equality",
+          "library": "chai",
+          "actual": {
+            "text": "pm.response.json().statut",
+            "normalized": "pm.response.json().statut",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"créée\"",
+            "normalized": "\"créée\"",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "créée"
+            }
+          },
+          "matcher": "eql",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 237,
+            "startColumn": 17,
+            "endLine": 258,
+            "endColumn": 7
+          },
+          "text": "POST {{baseUrl}}/commandes",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "80360a008b92951ea0588fe9a9f4263cf5bb7104"
+    },
+    {
+      "id": "2fae0dc81d01",
+      "title": "Empty check",
+      "fullTitle": "Problems > Empty check",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 267,
+        "startColumn": 6,
+        "endLine": 296,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 272,
+        "startColumn": 17,
+        "endLine": 276,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 273,
+            "startColumn": 11,
+            "endLine": 275,
+            "endColumn": 13
+          },
+          "text": "pm.test(\"Nothing\", function () { console.info(pm.response.text()); })",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": "pm.test",
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 282,
+            "startColumn": 17,
+            "endLine": 294,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/a",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "fbf44b5091d459b962e39c773c6ff5ddb4aa78d8"
+    },
+    {
+      "id": "bcbedd2e707b",
+      "title": "Skipped checks",
+      "fullTitle": "Problems > Skipped checks",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 298,
+        "startColumn": 6,
+        "endLine": 327,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 303,
+        "startColumn": 17,
+        "endLine": 307,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 313,
+            "startColumn": 17,
+            "endLine": 325,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/b",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "acb4a3cc9c0165d1886448bcf6eb9eb67cdba505"
+    },
+    {
+      "id": "faba61d89a39",
+      "title": "Skipped request",
+      "fullTitle": "Problems > Skipped request",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 329,
+        "startColumn": 6,
+        "endLine": 366,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 334,
+        "startColumn": 17,
+        "endLine": 336,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 335,
+            "startColumn": 11,
+            "endLine": 335,
+            "endColumn": 42
+          },
+          "text": "pm.response.to.have.status(200)",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 352,
+            "startColumn": 17,
+            "endLine": 364,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/c",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "b8d5ff6e5faa697c51951fcd5647b83140f346a2"
+    },
+    {
+      "id": "105fae6fec8c",
+      "title": "Sometimes skipped",
+      "fullTitle": "Problems > Sometimes skipped",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 368,
+        "startColumn": 6,
+        "endLine": 408,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 373,
+        "startColumn": 17,
+        "endLine": 376,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 374,
+            "startColumn": 11,
+            "endLine": 374,
+            "endColumn": 42
+          },
+          "text": "pm.response.to.have.status(200)",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 394,
+            "startColumn": 17,
+            "endLine": 406,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/d",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "1b73b084a1e821762f7ca6411355cfc619500ead"
+    },
+    {
+      "id": "ad17bb9d61a3",
+      "title": "Swallowed",
+      "fullTitle": "Problems > Swallowed",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 410,
+        "startColumn": 6,
+        "endLine": 453,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 415,
+        "startColumn": 17,
+        "endLine": 433,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 417,
+            "startColumn": 15,
+            "endLine": 417,
+            "endColumn": 46
+          },
+          "text": "pm.response.to.have.status(200)",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 422,
+            "startColumn": 15,
+            "endLine": 422,
+            "endColumn": 58
+          },
+          "text": "pm.expect(pm.response.json().ok).to.be.true",
+          "kind": "truthiness",
+          "library": "chai",
+          "actual": {
+            "text": "pm.response.json().ok",
+            "normalized": "pm.response.json().ok",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "true",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 431,
+            "startColumn": 15,
+            "endLine": 431,
+            "endColumn": 51
+          },
+          "text": "pm.expect.fail(\"body is not JSON\")",
+          "kind": "fail-call",
+          "library": "chai",
+          "actual": null,
+          "expected": null,
+          "matcher": "pm.expect.fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 416,
+            "startColumn": 11,
+            "endLine": 420,
+            "endColumn": 12
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "*"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 421,
+            "startColumn": 11,
+            "endLine": 427,
+            "endColumn": 12
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "*"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": true,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 428,
+            "startColumn": 11,
+            "endLine": 432,
+            "endColumn": 12
+          },
+          "kind": "try-catch",
+          "assertionsInside": 0,
+          "catches": [
+            "*"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": true,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 439,
+            "startColumn": 17,
+            "endLine": 451,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/e",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "ce0a79973768fe4c7705dcb72b67633acaeffdc8"
+    },
+    {
+      "id": "d5c742377610",
+      "title": "Waits",
+      "fullTitle": "Problems > Waits",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 455,
+        "startColumn": 6,
+        "endLine": 496,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 460,
+        "startColumn": 17,
+        "endLine": 462,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 461,
+            "startColumn": 11,
+            "endLine": 461,
+            "endColumn": 42
+          },
+          "text": "pm.response.to.have.status(200)",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 471,
+            "startColumn": 11,
+            "endLine": 471,
+            "endColumn": 37
+          },
+          "text": "setTimeout(() => {}, 1500)",
+          "kind": "fixed-sleep",
+          "ms": 1500
+        },
+        {
+          "span": {
+            "startLine": 473,
+            "startColumn": 11,
+            "endLine": 473,
+            "endColumn": 57
+          },
+          "text": "while (new Date().getTime() < start + 2000) {}",
+          "kind": "fixed-sleep",
+          "ms": 2000
+        },
+        {
+          "span": {
+            "startLine": 475,
+            "startColumn": 11,
+            "endLine": 475,
+            "endColumn": 38
+          },
+          "text": "while (Date.now() < until);",
+          "kind": "fixed-sleep",
+          "ms": null
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 482,
+            "startColumn": 17,
+            "endLine": 494,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/f",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 7,
+      "bodyHash": "195d677fb38420f48055db8bf0dd15361b9e51db"
+    },
+    {
+      "id": "0095995a4361",
+      "title": "Unreachable",
+      "fullTitle": "Problems > Unreachable",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 498,
+        "startColumn": 6,
+        "endLine": 527,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 503,
+        "startColumn": 17,
+        "endLine": 507,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 504,
+            "startColumn": 11,
+            "endLine": 504,
+            "endColumn": 40
+          },
+          "text": "pm.expect.fail(\"not ready\")",
+          "kind": "fail-call",
+          "library": "chai",
+          "actual": null,
+          "expected": null,
+          "matcher": "pm.expect.fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 505,
+            "startColumn": 11,
+            "endLine": 505,
+            "endColumn": 42
+          },
+          "text": "pm.response.to.have.status(200)",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": false,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 513,
+            "startColumn": 17,
+            "endLine": 525,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/g",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "cee304856adca950fc16ec79d664e64d4e1f359d"
+    },
+    {
+      "id": "29286753817e",
+      "title": "Throws",
+      "fullTitle": "Problems > Throws",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 529,
+        "startColumn": 6,
+        "endLine": 558,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 534,
+        "startColumn": 17,
+        "endLine": 538,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 536,
+            "startColumn": 15,
+            "endLine": 536,
+            "endColumn": 74
+          },
+          "text": "throw new Error(\"unexpected status \" + pm.response.code);",
+          "kind": "fail-call",
+          "library": "throw",
+          "actual": null,
+          "expected": null,
+          "matcher": "throw",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 544,
+            "startColumn": 17,
+            "endLine": 556,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/h",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "0789466057b87a21707a427fcd42bda098f6d565"
+    },
+    {
+      "id": "b412ebe0a33c",
+      "title": "Sandbox calls only",
+      "fullTitle": "Problems > Sandbox calls only",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 560,
+        "startColumn": 6,
+        "endLine": 597,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 565,
+        "startColumn": 17,
+        "endLine": 577,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 566,
+            "startColumn": 11,
+            "endLine": 576,
+            "endColumn": 13
+          },
+          "text": "pm.test(\"Reads the body\", function () { const lodash = require(\"lodash\"); eval(pm.globals.get(\"noop\") || \"\"); const timer = setTimeout(() => {}, 0); clearTimeout(timer); clearInterval(setInterval((...",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": "pm.test",
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 569,
+            "startColumn": 29,
+            "endLine": 569,
+            "endColumn": 52
+          },
+          "text": "setTimeout(() => {}, 0)",
+          "kind": "fixed-sleep",
+          "ms": 0
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 583,
+            "startColumn": 17,
+            "endLine": 595,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/k",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "e5742c414abacaeadb775e400bdbfb19717d60fe"
+    },
+    {
+      "id": "bf5b49b7cdc4",
+      "title": "No tests",
+      "fullTitle": "Problems > No tests",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 599,
+        "startColumn": 6,
+        "endLine": 615,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 600,
+        "startColumn": 17,
+        "endLine": 613,
+        "endColumn": 7
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 600,
+            "startColumn": 17,
+            "endLine": 613,
+            "endColumn": 7
+          },
+          "text": "DELETE {{baseUrl}}/items/1",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": null
+    },
+    {
+      "id": "c75296194157",
+      "title": "Disabled test",
+      "fullTitle": "Problems > Disabled test",
+      "suitePath": [
+        "Problems"
+      ],
+      "span": {
+        "startLine": 617,
+        "startColumn": 6,
+        "endLine": 645,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 631,
+        "startColumn": 17,
+        "endLine": 643,
+        "endColumn": 7
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 631,
+            "startColumn": 17,
+            "endLine": 643,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/i",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": null
+    },
+    {
+      "id": "9599c95a8492",
+      "title": "Inside a skipped folder",
+      "fullTitle": "Switched off > Inside a skipped folder",
+      "suitePath": [
+        "Switched off"
+      ],
+      "span": {
+        "startLine": 652,
+        "startColumn": 6,
+        "endLine": 679,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 657,
+        "startColumn": 17,
+        "endLine": 659,
+        "endColumn": 10
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 658,
+            "startColumn": 11,
+            "endLine": 658,
+            "endColumn": 42
+          },
+          "text": "pm.response.to.have.status(200)",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "status",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 665,
+            "startColumn": 17,
+            "endLine": 677,
+            "endColumn": 7
+          },
+          "text": "GET {{baseUrl}}/j",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "f001d46092e36d21831850a9ddfa139ee2313cff"
+    },
+    {
+      "id": "99de8018fbb3",
+      "title": "String URL",
+      "fullTitle": "String URL",
+      "suitePath": [],
+      "span": {
+        "startLine": 695,
+        "startColumn": 4,
+        "endLine": 698,
+        "endColumn": 4
+      },
+      "bodySpan": {
+        "startLine": 696,
+        "startColumn": 15,
+        "endLine": 696,
+        "endColumn": 46
+      },
+      "kind": "request",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "collection test script: pm.response.to.not.be.serverError",
+          "kind": "other",
+          "library": "postman",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "collection test script"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 696,
+            "startColumn": 15,
+            "endLine": 696,
+            "endColumn": 46
+          },
+          "text": "GET https://api.example.test/ping",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": null
+    }
+  ],
+  "fileHooks": [
+    {
+      "span": {
+        "startLine": 701,
+        "startColumn": 3,
+        "endLine": 712,
+        "endColumn": 4
+      },
+      "kind": "beforeEach",
+      "scope": "file",
+      "releases": [],
+      "assertions": [],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    },
+    {
+      "span": {
+        "startLine": 713,
+        "startColumn": 3,
+        "endLine": 724,
+        "endColumn": 4
+      },
+      "kind": "afterEach",
+      "scope": "file",
+      "releases": [],
+      "assertions": [
+        {
+          "span": {
+            "startLine": 718,
+            "startColumn": 11,
+            "endLine": 718,
+            "endColumn": 44
+          },
+          "text": "pm.response.to.not.be.serverError",
+          "kind": "status",
+          "library": "postman",
+          "actual": {
+            "text": "pm.response",
+            "normalized": "pm.response",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "serverError",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    }
+  ],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

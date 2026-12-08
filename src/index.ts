@@ -27,6 +27,7 @@ export { pythonAdapter } from './adapters/python/adapter.js';
 export { robotAdapter } from './adapters/robot/adapter.js';
 export { dotnetAdapter } from './adapters/dotnet/adapter.js';
 export { goAdapter } from './adapters/go/adapter.js';
+export { postmanAdapter } from './adapters/postman/adapter.js';
 export { rubyAdapter } from './adapters/ruby/adapter.js';
 export { PYTHON_VOCAB_SURFACE } from './adapters/python/vocab.js';
 export type {
