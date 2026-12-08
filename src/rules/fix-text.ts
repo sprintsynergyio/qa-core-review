@@ -1,12 +1,12 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
-// rule id, or a rule id and a sub-case. The JS/TS texts are in the first table; the Python,
-// Java, Ruby and Robot Framework texts follow. A file in any other language gets the general fix
-// and no example.
+// rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
+// each for Python, Java, Robot Framework, Go and Ruby. A file in any other language gets the
+// general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'ruby' | 'robot';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', ruby: 'ruby', robot: 'robot' };
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -841,11 +841,75 @@ const ROBOT: Readonly<Record<string, { fix?: string; bad?: string; good?: string
   },
 };
 
+/** Go wording: `if got != want { t.Errorf(...) }` is the check, and testify where a file uses it. */
+const GO: Readonly<Record<string, { fix?: string; bad?: string; good?: string }>> = {
+  'QCR-A001': {
+    fix: 'Compare what the code returns with what you expect, and call t.Errorf or t.Fatalf when they differ, or use a testify assert or require check. t.Log only prints.',
+    bad: 'func TestAddItem(t *testing.T) {\n    c := cart.New()\n    c.Add("sauce-labs-backpack", 1)\n}',
+    good: 'func TestAddItem(t *testing.T) {\n    c := cart.New()\n    c.Add("sauce-labs-backpack", 1)\n    if got := c.Total(); got != 2999 {\n        t.Errorf("Total() = %d, want 2999", got)\n    }\n}',
+  },
+  'QCR-A002': {
+    bad: 'want := got\nif got != want {\n    t.Errorf("got %d, want %d", got, want)\n}\nassert.True(t, true)',
+    good: 'if got := c.Total(); got != 2999 {\n    t.Errorf("Total() = %d, want 2999", got)\n}\nassert.Equal(t, 2999, c.Total())',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the check before the return, t.Fatal or t.FailNow, or remove the early exit.',
+    bad: 't.Fatal("not built yet")\nassert.Equal(t, 1, c.Len())',
+    good: 'assert.Equal(t, 1, c.Len())',
+  },
+  'QCR-A003/count': {
+    bad: 'assert.GreaterOrEqual(t, len(items), 0)\nif len(items) < 0 {\n    t.Error("no items")\n}',
+    good: 'assert.Len(t, items, 6)',
+  },
+  'QCR-A004': {
+    fix: 'Check the length of the list before the loop, or check outside the condition. In a table test, range over rows written in the test.',
+    bad: 'for _, p := range svc.List() {\n    if p.Price <= 0 {\n        t.Errorf("%s has no price", p.SKU)\n    }\n}',
+    good: 'products := svc.List()\nrequire.Len(t, products, 6)\nfor _, p := range products {\n    assert.Positive(t, p.Price, p.SKU)\n}',
+  },
+  'QCR-W001': {
+    fix: 'Wait for the condition instead: require.Eventually, a channel the code closes when it is done, or a fake clock. time.Sleep always waits the full time.',
+    bad: 'go worker.Run()\ntime.Sleep(2 * time.Second)\nassert.Equal(t, "SHIPPED", order.Status())',
+    good: 'go worker.Run()\nrequire.Eventually(t, func() bool { return order.Status() == "SHIPPED" }, 2*time.Second, 20*time.Millisecond)',
+  },
+  'QCR-F002': {
+    fix: 'Remove the t.Skip, or skip only when a condition holds, with the reason: if testing.Short() { t.Skip("...") }.',
+    bad: 't.Skip("flaky")',
+    good: 'if testing.Short() {\n    t.Skip("calls https://api.example.test")\n}',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or make it test another case. For many inputs to the same steps, write a table test with t.Run.',
+    bad: 'func TestStandardRate(t *testing.T) { ... }\nfunc TestStandardRateUS(t *testing.T) { ... } // the same body',
+    good: 'for _, tt := range []struct{ name, country string; want int64 }{\n    {"domestic", "US", 599},\n    {"international", "DE", 1899},\n} {\n    t.Run(tt.name, func(t *testing.T) { ... })\n}',
+  },
+  'QCR-N001': {
+    bad: 'func TestApplyTenPercent(t *testing.T) { ... }\nfunc TestApplyTwentyPercent(t *testing.T) { ... }',
+    good: 'func TestApplyRejectsUnknownCode(t *testing.T) {\n    _, err := pricing.Apply(10000, "NOPE")\n    require.ErrorIs(t, err, pricing.ErrUnknownCode)\n}',
+  },
+  'QCR-C001/env': {
+    fix: 'Use t.Setenv, which sets the variable back when the test ends.',
+    bad: 'os.Setenv("API_URL", srv.URL)',
+    good: 't.Setenv("API_URL", srv.URL)',
+  },
+  'QCR-C001/handle': {
+    fix: 'Close it with defer or t.Cleanup right after it is made, or in TearDownTest of the suite.',
+    bad: 'srv := httptest.NewServer(handler)',
+    good: 'srv := httptest.NewServer(handler)\nt.Cleanup(srv.Close)',
+  },
+  'QCR-M001/calls-only': {
+    bad: 'gw.On("Charge", mock.Anything, int64(3239)).Return("ch_1", nil)\n_, _ = svc.Pay(ctx, card, 3239)\ngw.AssertExpectations(t)',
+    good: 'gw.On("Charge", mock.Anything, int64(3239)).Return("ch_1", nil)\nreceipt, err := svc.Pay(ctx, card, 3239)\nrequire.NoError(t, err)\nassert.Equal(t, "ch_1", receipt.ChargeID)\ngw.AssertExpectations(t)',
+  },
+  'QCR-X002': {
+    bad: '// qa-core-review-disable-next-line QCR-W001\ntime.Sleep(10 * time.Millisecond)',
+    good: '// qa-core-review-disable-next-line QCR-W001 -- the cache has no clock to inject\ntime.Sleep(10 * time.Millisecond)',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['ruby', RUBY], ['robot', ROBOT]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
