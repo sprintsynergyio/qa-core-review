@@ -38,8 +38,14 @@ export function attributesOf(declaration: SyntaxNode): Attribute[] {
 }
 /** The docblock right above a declaration: `/** @test *\/`. */
 export function docblockOf(declaration: SyntaxNode): SyntaxNode | null {
-  const before = declaration.previousNamedSibling;
-  return before && isComment(before) && before.text.startsWith('/**') && before.endPosition.row >= declaration.startPosition.row - 1 ? before : null;
+  let next = declaration;
+  let before = declaration.previousNamedSibling;
+  // A line comment between the docblock and the method, or after the docblock on its last line, does not hide it.
+  while (before && isComment(before) && !before.text.startsWith('/**') && before.endPosition.row >= next.startPosition.row - 1) {
+    next = before;
+    before = before.previousNamedSibling;
+  }
+  return before && isComment(before) && before.text.startsWith('/**') && before.endPosition.row >= next.startPosition.row - 1 ? before : null;
 }
 /** The tags of a docblock, with the text after each: `@dataProvider cases` gives ['dataProvider', 'cases']. */
 export function tagsOf(declaration: SyntaxNode): Array<[string, string]> {
