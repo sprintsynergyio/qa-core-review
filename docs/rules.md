@@ -2394,7 +2394,7 @@ Then the inventory page is shown
 
 Fix: Write a step definition for this step, or change the step text to match one that exists. Look for a typo, a changed word, or a parameter type that does not fit, such as {int} for a value in quotes.
 
-How a step is matched: the text after the keyword is matched against every step definition of the project the feature file belongs to (see [Gherkin and Cucumber](adapters.md#gherkin-and-cucumber)), the way the runner of the step definitions matches it. Cucumber expressions and regular expressions in Cucumber.js, playwright-bdd and Cucumber-JVM match a step of any keyword. behave and pytest-bdd match only the keyword of the definition (`@given` matches `Given` and the `And` and `But` steps after it; `@step` matches any). A step of a Scenario Outline is matched once per row of its Examples, and is reported when any row matches nothing.
+How a step is matched: the text after the keyword is matched against every step definition of the project the feature file belongs to (see [Gherkin and Cucumber](adapters.md#gherkin-and-cucumber)), the way the runner of the step definitions matches it. Cucumber expressions and regular expressions in Cucumber.js, playwright-bdd, Cucumber-JVM and Cucumber-Ruby match a step of any keyword. behave, pytest-bdd, Reqnroll and SpecFlow match only the keyword of the definition (`@given` and `[Given]` match `Given` and the `And` and `But` steps after it; `@step` and `[StepDefinition]` match any). A step of a Scenario Outline is matched once per row of its Examples, and is reported when any row matches nothing.
 
 Reported once per step: a Background step is reported on its own line, once for the file.
 
@@ -2402,7 +2402,7 @@ Not reported:
 
 - Steps of a scenario that is switched off (`@skip`, `@ignore`, `@wip`, `@fixme`, or a skipped feature or rule).
 - Any step in a project where no step definition was found at all, as in a repository of feature files whose steps live elsewhere. The rule is then listed as skipped for the file, and so is `QCR-A001`, since nothing is known about what the steps check.
-- Any step in a project with a pattern the tool cannot read, since that pattern might match it.
+- Any step in a project with a pattern the tool cannot read, or one held in a constant, since that pattern might match it.
 
 A scenario with a step reported here is not also reported by `QCR-A001`: the missing step may be the one that checks.
 
@@ -4369,7 +4369,7 @@ Thread.sleep(500)
 
 ## Gherkin examples
 
-The rules that run on `.feature` files, in Gherkin. A scenario is a test, and what it checks is what the step definitions of its steps check, in JavaScript or TypeScript (Cucumber.js, playwright-bdd), Python (behave, pytest-bdd) or Java (Cucumber-JVM). The checks are those the adapter of that language knows, helpers included. `@only` and `@focus` focus; `@skip`, `@ignore`, `@wip` and `@fixme` switch a scenario, a rule or a feature off; `@fail` is an expected failure. A scenario that uses a pending step (`return 'pending'`, `raise NotImplementedError`, `throw new PendingException()`) is reported as skipped, with the step as the reason, and not as a scenario with no check.
+The rules that run on `.feature` files, in Gherkin. A scenario is a test, and what it checks is what the step definitions of its steps check, in JavaScript or TypeScript (Cucumber.js, playwright-bdd), Python (behave, pytest-bdd), Java (Cucumber-JVM), Ruby (Cucumber-Ruby) or C# (Reqnroll, SpecFlow). The checks are those the adapter of that language knows, helpers included. `@only` and `@focus` focus; `@skip`, `@ignore`, `@wip` and `@fixme` switch a scenario, a rule or a feature off; `@fail` is an expected failure. A scenario that uses a pending step (`return 'pending'`, `raise NotImplementedError`, `throw new PendingException()`, `pending` in Ruby, `ScenarioContext.Pending()` or `throw new PendingStepException()` in C#) is reported as skipped, with the step as the reason, and not as a scenario with no check.
 
 Only these rules run on a feature file: `QCR-A001`, `QCR-F001`, `QCR-F002`, `QCR-D001`, `QCR-N001`, `QCR-G001`, `QCR-X001` and `QCR-X002`. The others are about code, which is in the step definition files.
 

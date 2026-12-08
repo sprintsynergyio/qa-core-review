@@ -104,6 +104,7 @@ export function compileStep(definition: Pick<StepDefinition, 'pattern' | 'kind' 
     case 'cucumber-expression': return new RegExp(cucumberExpressionSource(definition.pattern), flags);
     case 'parse': return new RegExp(parseFormatSource(definition.pattern), flags);
     case 'exact': return new RegExp(`^${escapeRegex(definition.pattern)}$`, flags);
+    case 'unknown': throw new Error('the pattern is not written out');
     default: {
       const source = definition.language === 'python' ? pythonToJs(definition.pattern) : definition.pattern;
       const anchors = REGEX_ANCHORS[definition.language] ?? 'none';

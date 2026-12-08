@@ -250,3 +250,20 @@ export const HTTP_CLIENT_NAMES = /client|http|request|api/i;
 /** Calls that open a page, and calls that act on an element. */
 export const NAVIGATE_METHODS: readonly string[] = ['GoToUrl', 'GotoAsync'];
 export const ACTION_METHODS: readonly string[] = ['Click', 'SendKeys', 'ClickAsync', 'FillAsync'];
+
+// ---- Cucumber step definitions (SPEC.md Section 9.4, gherkin): Reqnroll and SpecFlow ----
+/** Step attributes, with the keyword each one is limited to. Reqnroll and SpecFlow match by keyword; `[StepDefinition]` takes any. */
+export const STEP_ATTRIBUTES: Readonly<Record<string, 'given' | 'when' | 'then' | null>> = { Given: 'given', When: 'when', Then: 'then', StepDefinition: null };
+/** The namespaces of the step attributes. */
+export const STEP_NAMESPACES: readonly string[] = ['Reqnroll', 'TechTalk.SpecFlow'];
+/** A pattern that starts with ^ or ends with $ is a regular expression. Else one with a `{type}` parameter is a Cucumber expression, and the rest are regular expressions, as SpecFlow read them. */
+export const STEP_REGEX_START = '^';
+export const STEP_REGEX_END = '$';
+export const STEP_PARAMETER = /(?<!\\)\{[A-Za-z]*\}/;
+/** `[When]` with no text: the method name gives the step, `When_I_add_P0_items` is "I add (.*) items", matched without case. */
+export const STEP_NAME_PARAMETER = /^P\d+$/;
+/** What a step body calls or throws to say it is not written yet: `ScenarioContext.Current.Pending()`, `throw new PendingStepException()`. */
+export const STEP_PENDING_METHOD = 'Pending';
+export const STEP_PENDING_EXCEPTION = 'PendingStepException';
+/** A file that may define steps or hold their hooks. */
+export const STEP_CODE_HINT = /\[\s*(?:Binding|Given|When|Then|StepDefinition|BeforeScenario|AfterScenario)\b/;

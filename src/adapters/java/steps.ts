@@ -18,12 +18,13 @@ export function javaStepDefinitions(parsed: ParsedFile, ctx: AdapterContext): St
   const names = readImports(root, frameworks.runner);
   if (!names.imports.some((entry) => entry.source.startsWith(`${CUCUMBER_PACKAGE}.`))) return [];
   const isStep = (written: string | null): boolean => STEP_ANNOTATIONS.includes(names.resolve(written, (name) => STEP_ANNOTATIONS.includes(name)) ?? '');
-  const found: Array<{ method: SyntaxNode; at: SyntaxNode; body: SyntaxNode; pattern: string }> = root.descendantsOfType('method_declaration').flatMap((method) => (method ? annotationsOf(method)
+  const found: Array<{ method: SyntaxNode; at: SyntaxNode; body: SyntaxNode; pattern: string; unknown?: boolean }> = root.descendantsOfType('method_declaration').flatMap((method) => (method ? annotationsOf(method)
     .filter((annotation) => isStep(dottedName(annotation.childForFieldName('name'))))
     .flatMap((annotation) => {
-      const pattern = stringValue(elementsOf(annotation).get('value'));
+      const value = elementsOf(annotation).get('value');
       const body = method.childForFieldName('body');
-      return pattern === null || !body ? [] : [{ method, at: annotation, body, pattern }];
+      // A pattern held in a constant is kept as unknown: it might match any step.
+      return !value || !body ? [] : [{ method, at: annotation, body, pattern: stringValue(value) ?? value.text, unknown: stringValue(value) === null }];
     }) : []));
   // Cucumber-JVM lambdas, in the constructor of a class that implements `io.cucumber.java8.En`: `Given("...", (Integer n) -> { ... })`.
   if (names.imports.some((entry) => entry.source.startsWith(STEP_LAMBDA_PACKAGE))) {
@@ -40,14 +41,14 @@ export function javaStepDefinitions(parsed: ParsedFile, ctx: AdapterContext): St
   const shared = fileContext(root, frameworks, names);
   const local = new Set(collectJavaHelpers(root, parsed.file.path, shared).map((helper) => helper.name));
   const isHelper = (name: string): boolean => local.has(name) || ctx.helperIndex.has(name) || ctx.config.assertionHelpers.includes(name);
-  return found.map(({ method, at, body, pattern }) => {
+  return found.map(({ method, at, body, pattern, unknown }) => {
     const pending = body.descendantsOfType('object_creation_expression').some((node) => dottedName(node?.childForFieldName('type'))?.endsWith(STEP_PENDING_EXCEPTION) ?? false);
     // `throw new PendingException()` marks the step as not written. It is not a check.
     const assertions = readBody(body, { ...methodContext(method, shared), isHelper }).assertions
       .filter((assertion) => !(assertion.library === 'throw' && assertion.text.includes(STEP_PENDING_EXCEPTION)));
     const regex = pattern.startsWith(STEP_REGEX_START) || pattern.endsWith(STEP_REGEX_END);
     return {
-      pattern, kind: regex ? 'regex' : 'cucumber-expression', flags: '', keyword: null, language: parsed.file.language, file: parsed.file.path,
+      pattern, kind: unknown ? 'unknown' : regex ? 'regex' : 'cucumber-expression', flags: '', keyword: null, language: parsed.file.language, file: parsed.file.path,
       span: spanOfNode(at), assertions, pending,
     };
   });

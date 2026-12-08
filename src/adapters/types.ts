@@ -97,9 +97,10 @@ export interface StepDefinition {
   pattern: string;
   /**
    * How the runner reads the pattern: a Cucumber expression, a regular expression, the format of
-   * the Python `parse` library (behave and pytest-bdd), or a plain text that must equal the step.
+   * the Python `parse` library (behave and pytest-bdd), or a plain text that must equal the step. 'unknown' is a pattern
+   * the adapter cannot read, such as one held in a constant: it might match any step.
    */
-  kind: 'cucumber-expression' | 'regex' | 'parse' | 'exact';
+  kind: 'cucumber-expression' | 'regex' | 'parse' | 'exact' | 'unknown';
   /** Flags of a regular expression literal, such as 'i'. */
   flags: string;
   /** The step keyword the definition is limited to, or null when it matches a step of any keyword. */
@@ -185,8 +186,11 @@ export interface LanguageAdapter extends AdapterProfile {
   rules?: Rule[];
   /** Set on an adapter whose tests are made of steps defined in other files (Gherkin): the engine gives it `ctx.stepDefinitions`. */
   linksSteps?: boolean;
-  /** A quick look at the text: true when the file may define Cucumber steps, or hold the hooks and world they use. */
-  mayHoldSteps?(text: string): boolean;
+  /**
+   * A quick look at a file, by its root-relative path and text: true when it may define Cucumber steps, or hold the hooks,
+   * world and page objects they use.
+   */
+  mayHoldSteps?(text: string, path: string): boolean;
   /** The Cucumber step definitions of a file, with what each one checks. `ctx.helperIndex` is that of the file's project. */
   stepDefinitions?(parsed: ParsedFile, ctx: AdapterContext): StepDefinition[];
 }

@@ -17,6 +17,7 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | Kotlin | 18 | JUnit 5 8 (kotlin.test and JUnit asserts, AssertJ, MockK, coroutines, Selenium with page objects and a base class, REST Assured), Kotest 10 (FunSpec, StringSpec, DescribeSpec, BehaviorSpec, ShouldSpec, FreeSpec, data tests, MockK, Selenium) |
 | C# | 36 | NUnit 9, xUnit 9, MSTest 9, Playwright for .NET 9, each a .NET project with page objects or a base test class in separate files |
 | PHP | 23 | PHPUnit 11 (attributes and docblock annotations, PHPUnit 9 leftovers, data providers, PHPUnit mocks, Mockery and Prophecy, snapshots), Laravel 7 (feature tests with fakes, a Dusk browser test, one Pest file that must stay unreviewed), Selenium 5 (php-webdriver with page objects and a base test class, Symfony Panther) |
+| Gherkin | 25 | Feature files, each folder a Cucumber project with real step definitions: Cucumber.js 5, playwright-bdd 2, behave 3, pytest-bdd 2, Cucumber-JVM 3, Cucumber-Ruby 4, Reqnroll 3, SpecFlow 2, and 1 project with JavaScript and Ruby steps side by side |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 
 The files are written for the eval. None is a copy of a rule fixture, and a test checks that. They mix tests that check nothing with tests that are fine, so about half of the tests in each language carry no label. Many of those look like a problem and are not one: a wait for a condition, a `fail(...)` after a call that must throw, a mock of something the code under test depends on, a check of one exact call on a mock.
