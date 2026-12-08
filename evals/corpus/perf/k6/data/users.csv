@@ -1,0 +1,5 @@
+username,password,locked
+standard_user,secret_sauce,false
+problem_user,secret_sauce,false
+performance_glitch_user,secret_sauce,false
+locked_out_user,secret_sauce,true

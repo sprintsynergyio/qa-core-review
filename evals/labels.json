@@ -208,6 +208,22 @@
     "go/testify/orders/orders_api_test.go": [{ "rule": "QCR-C001", "line": 25 }, { "rule": "QCR-W001", "line": 47 }, { "rule": "QCR-N001", "line": 68 }, { "rule": "QCR-C001", "line": 83 }],
     "go/testify/payments/payment_test.go": [],
     "go/testify/search/search_test.go": [{ "rule": "QCR-D001", "line": 40 }, { "rule": "QCR-A003", "line": 78 }],
-    "go/testify/users/users_mock_test.go": [{ "rule": "QCR-F002", "line": 42 }, { "rule": "QCR-A001", "line": 62 }]
+    "go/testify/users/users_mock_test.go": [{ "rule": "QCR-F002", "line": 42 }, { "rule": "QCR-A001", "line": 62 }],
+    "perf/k6/load/auth-scenarios.js": [{ "rule": "QCR-A004", "line": 32 }, { "rule": "QCR-A003", "line": 41 }],
+    "perf/k6/load/browse-catalog.js": [{ "rule": "QCR-A002", "line": 59 }, { "rule": "QCR-A002", "line": 68 }],
+    "perf/k6/load/browser/checkout-browser.ts": [{ "rule": "QCR-A003", "line": 65 }],
+    "perf/k6/load/browser/login-browser.js": [{ "rule": "QCR-W001", "line": 26 }, { "rule": "QCR-A003", "line": 29 }, { "rule": "QCR-S001", "line": 31 }],
+    "perf/k6/load/catalog-api.js": [{ "rule": "QCR-A001", "line": 39 }],
+    "perf/k6/load/checkout-flow.js": [],
+    "perf/k6/load/data-driven.js": [],
+    "perf/k6/load/graphql-api.ts": [],
+    "perf/k6/load/inventory-sync.js": [{ "rule": "QCR-K001", "line": 13 }, { "rule": "QCR-A004", "line": 17 }],
+    "perf/k6/load/legacy-checks.js": [{ "rule": "QCR-D001", "line": 21 }, { "rule": "QCR-A002", "line": 31 }],
+    "perf/k6/load/shared-options.js": [],
+    "perf/k6/load/smoke.js": [],
+    "perf/k6/load/soak-no-checks.js": [{ "rule": "QCR-A001", "line": 11 }, { "rule": "QCR-K001", "line": 11 }],
+    "perf/k6/load/spike-api.js": [],
+    "perf/k6/load/storefront-mix.js": [{ "rule": "QCR-A003", "line": 39 }, { "rule": "QCR-A003", "line": 77 }],
+    "perf/k6/load/stress-orders.js": [{ "rule": "QCR-K001", "line": 17 }]
   }
 }

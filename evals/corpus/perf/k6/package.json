@@ -1,0 +1,12 @@
+{
+  "name": "shop-load-tests",
+  "private": true,
+  "scripts": {
+    "smoke": "k6 run load/smoke.js",
+    "load": "k6 run load/browse-catalog.js",
+    "browser": "K6_BROWSER_HEADLESS=true k6 run load/browser/login-browser.js"
+  },
+  "devDependencies": {
+    "@types/k6": "^0.54.0"
+  }
+}
