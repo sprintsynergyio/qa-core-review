@@ -1,0 +1,656 @@
+{
+  "path": "tests/Browser/MenuTest.php",
+  "language": "php",
+  "languageHint": null,
+  "adapter": "php",
+  "tier": 2,
+  "runner": "phpunit",
+  "libraries": [
+    "selenium"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "MenuTest",
+      "span": {
+        "startLine": 8,
+        "startColumn": 1,
+        "endLine": 42,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "a530b8165634"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "a530b8165634",
+      "title": "test_menu",
+      "fullTitle": "MenuTest > test_menu",
+      "suitePath": [
+        "MenuTest"
+      ],
+      "span": {
+        "startLine": 10,
+        "startColumn": 5,
+        "endLine": 41,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 11,
+        "startColumn": 5,
+        "endLine": 41,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 19,
+            "endLine": 21,
+            "endColumn": 41
+          },
+          "text": "->assertVisible('@menu')",
+          "kind": "other",
+          "library": "dusk",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertVisible",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 22,
+            "startColumn": 19,
+            "endLine": 22,
+            "endColumn": 46
+          },
+          "text": "->assertPresent('@cart-link')",
+          "kind": "other",
+          "library": "dusk",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertPresent",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 19,
+            "endLine": 23,
+            "endColumn": 42
+          },
+          "text": "->assertMissing('.error')",
+          "kind": "other",
+          "library": "dusk",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertMissing",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 19,
+            "endLine": 24,
+            "endColumn": 50
+          },
+          "text": "->assertSeeIn('@cart-badge', '1')",
+          "kind": "other",
+          "library": "dusk",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertSeeIn",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 19,
+            "endLine": 25,
+            "endColumn": 54
+          },
+          "text": "->assertDontSeeIn('@cart-badge', '2')",
+          "kind": "other",
+          "library": "dusk",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertDontSeeIn",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 21,
+            "endLine": 27,
+            "endColumn": 60
+          },
+          "text": "$list->assertSee('Sauce Labs Backpack')",
+          "kind": "other",
+          "library": "dusk",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertSee",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 13,
+            "endLine": 37,
+            "endColumn": 49
+          },
+          "text": "$this->assertSame('Products', $text)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$text",
+            "normalized": "text",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "browser.text('.title')"
+          },
+          "expected": {
+            "text": "'Products'",
+            "normalized": "'Products'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Products"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 13,
+            "endLine": 38,
+            "endColumn": 42
+          },
+          "text": "$this->assertNotNull($button)",
+          "kind": "nullness",
+          "library": "phpunit",
+          "actual": {
+            "text": "$button",
+            "normalized": "button",
+            "kind": "identifier",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "browser.element('@login')"
+          },
+          "expected": null,
+          "matcher": "assertNotNull",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 36,
+            "endLine": 39,
+            "endColumn": 64
+          },
+          "text": "$this->assertNotSame('', $v)",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "$v",
+            "normalized": "v",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "''",
+            "normalized": "''",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": ""
+            }
+          },
+          "matcher": "assertNotSame",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 19,
+            "endLine": 17,
+            "endColumn": 29
+          },
+          "text": "->pause(500)",
+          "kind": "fixed-sleep",
+          "ms": 500
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 19,
+            "endLine": 18,
+            "endColumn": 35
+          },
+          "text": "->waitFor('@menu')",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 19,
+            "endLine": 19,
+            "endColumn": 47
+          },
+          "text": "->waitUntilMissing('.spinner')",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 19,
+            "endLine": 20,
+            "endColumn": 44
+          },
+          "text": "->waitUntil('window.ready')",
+          "kind": "condition",
+          "ms": null
+        }
+      ],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 19,
+            "endLine": 16,
+            "endColumn": 72
+          },
+          "text": "->click('#app > div > nav > div:nth-child(2) > button')",
+          "api": "click",
+          "strategy": "css",
+          "value": "#app > div > nav > div:nth-child(2) > button"
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 19,
+            "endLine": 18,
+            "endColumn": 35
+          },
+          "text": "->waitFor('@menu')",
+          "api": "waitFor",
+          "strategy": "test-id",
+          "value": "@menu"
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 19,
+            "endLine": 19,
+            "endColumn": 47
+          },
+          "text": "->waitUntilMissing('.spinner')",
+          "api": "waitUntilMissing",
+          "strategy": "class",
+          "value": ".spinner"
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 19,
+            "endLine": 21,
+            "endColumn": 41
+          },
+          "text": "->assertVisible('@menu')",
+          "api": "assertVisible",
+          "strategy": "test-id",
+          "value": "@menu"
+        },
+        {
+          "span": {
+            "startLine": 22,
+            "startColumn": 19,
+            "endLine": 22,
+            "endColumn": 46
+          },
+          "text": "->assertPresent('@cart-link')",
+          "api": "assertPresent",
+          "strategy": "test-id",
+          "value": "@cart-link"
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 19,
+            "endLine": 23,
+            "endColumn": 42
+          },
+          "text": "->assertMissing('.error')",
+          "api": "assertMissing",
+          "strategy": "class",
+          "value": ".error"
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 19,
+            "endLine": 24,
+            "endColumn": 50
+          },
+          "text": "->assertSeeIn('@cart-badge', '1')",
+          "api": "assertSeeIn",
+          "strategy": "test-id",
+          "value": "@cart-badge"
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 19,
+            "endLine": 25,
+            "endColumn": 54
+          },
+          "text": "->assertDontSeeIn('@cart-badge', '2')",
+          "api": "assertDontSeeIn",
+          "strategy": "test-id",
+          "value": "@cart-badge"
+        },
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 19,
+            "endLine": 28,
+            "endColumn": 19
+          },
+          "text": "->with('.inventory_list', function (Browser $list) { $list->assertSee('Sauce Labs Backpack'); })",
+          "api": "with",
+          "strategy": "class",
+          "value": ".inventory_list"
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 19,
+            "endLine": 31,
+            "endColumn": 19
+          },
+          "text": "->within('@menu', function (Browser $menu) { $menu->clickLink('About'); })",
+          "api": "within",
+          "strategy": "test-id",
+          "value": "@menu"
+        },
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 22,
+            "endLine": 32,
+            "endColumn": 51
+          },
+          "text": "$browser->value('#user-name')",
+          "api": "value",
+          "strategy": "id",
+          "value": "#user-name"
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 21,
+            "endLine": 33,
+            "endColumn": 45
+          },
+          "text": "$browser->text('.title')",
+          "api": "text",
+          "strategy": "class",
+          "value": ".title"
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 23,
+            "endLine": 34,
+            "endColumn": 50
+          },
+          "text": "$browser->element('@login')",
+          "api": "element",
+          "strategy": "test-id",
+          "value": "@login"
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 21,
+            "endLine": 35,
+            "endColumn": 58
+          },
+          "text": "$browser->elements('.inventory_item')",
+          "api": "elements",
+          "strategy": "class",
+          "value": ".inventory_item"
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 13,
+            "endLine": 36,
+            "endColumn": 21
+          },
+          "text": "$rows[3]",
+          "api": "elements",
+          "strategy": "class",
+          "value": ".inventory_item",
+          "positional": {
+            "kind": "nth",
+            "index": 3,
+            "baseStrategy": "class"
+          }
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 13,
+            "endLine": 13,
+            "endColumn": 42
+          },
+          "text": "$browser->visit('/inventory')",
+          "kind": "navigate"
+        },
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 19,
+            "endLine": 14,
+            "endColumn": 45
+          },
+          "text": "->type('search', 'backpack')",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 19,
+            "endLine": 15,
+            "endColumn": 34
+          },
+          "text": "->press('Search')",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 19,
+            "endLine": 16,
+            "endColumn": 72
+          },
+          "text": "->click('#app > div > nav > div:nth-child(2) > button')",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 21,
+            "endLine": 30,
+            "endColumn": 46
+          },
+          "text": "$menu->clickLink('About')",
+          "kind": "action"
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 13,
+            "endLine": 36,
+            "endColumn": 30
+          },
+          "text": "$rows[3]->click()",
+          "kind": "action"
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": "8f39097549971f38458448a6db359f0a7dab558f"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 5,
+        "endLine": 5,
+        "endColumn": 25
+      },
+      "source": "Laravel\\Dusk\\Browser",
+      "names": [
+        "Browser"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 5,
+        "endLine": 6,
+        "endColumn": 23
+      },
+      "source": "Tests\\DuskTestCase",
+      "names": [
+        "DuskTestCase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": {
+    "module": "Menu",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}
