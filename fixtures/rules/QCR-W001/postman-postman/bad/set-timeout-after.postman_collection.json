@@ -1,0 +1,50 @@
+{
+	"info": {
+		"_postman_id": "112a65b1-2c05-4965-ae5a-556f1db8164d",
+		"name": "set timeout after",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Stock level",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"setTimeout(() => {}, 2000);",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/stock/sku-1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"stock",
+						"sku-1"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

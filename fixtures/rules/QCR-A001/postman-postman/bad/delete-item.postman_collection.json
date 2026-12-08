@@ -1,0 +1,36 @@
+{
+	"info": {
+		"_postman_id": "7242bd82-afa7-4b44-a5ad-8304c5fc4b33",
+		"name": "delete item",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Delete cart item",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/cart/items/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"cart",
+						"items",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

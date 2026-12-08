@@ -1,0 +1,5 @@
+[
+  { "term": "backpack", "expected": 3 },
+  { "term": "bike light", "expected": 1 },
+  { "term": "onesie", "expected": 1 }
+]

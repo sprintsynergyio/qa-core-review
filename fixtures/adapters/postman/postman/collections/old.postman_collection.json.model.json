@@ -1,0 +1,32 @@
+{
+  "path": "collections/old.postman_collection.json",
+  "language": "postman",
+  "languageHint": null,
+  "adapter": "postman",
+  "tier": 2,
+  "runner": "postman",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "try-blocks",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

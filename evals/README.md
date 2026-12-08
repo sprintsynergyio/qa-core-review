@@ -18,6 +18,7 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | C# | 36 | NUnit 9, xUnit 9, MSTest 9, Playwright for .NET 9, each a .NET project with page objects or a base test class in separate files |
 | PHP | 23 | PHPUnit 11 (attributes and docblock annotations, PHPUnit 9 leftovers, data providers, PHPUnit mocks, Mockery and Prophecy, snapshots), Laravel 7 (feature tests with fakes, a Dusk browser test, one Pest file that must stay unreviewed), Selenium 5 (php-webdriver with page objects and a base test class, Symfony Panther) |
 | Gherkin | 25 | Feature files, each folder a Cucumber project with real step definitions: Cucumber.js 5, playwright-bdd 2, behave 3, pytest-bdd 2, Cucumber-JVM 3, Cucumber-Ruby 4, Reqnroll 3, SpecFlow 2, and 1 project with JavaScript and Ruby steps side by side |
+| Postman | 19 | Collections run with Newman: an e-commerce API with a login that stores a token, Postman exports with item ids, saved examples and `protocolProfileBehavior`, collection-level tests, the old `tests[]` syntax, v2.0 with disabled events, an OpenAPI-generated collection, `pm.sendRequest` callbacks, lodash loops and a `done` callback. An environment and a data file sit next to them and are not tests |
 | Performance (k6) | 21 | k6 scripts with scenarios, executors, thresholds, setup and teardown, groups, batches, shared helper modules, WebSocket and three `k6/browser` scripts (one in TypeScript) |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 

@@ -1,0 +1,190 @@
+{
+	"info": {
+		"_postman_id": "9c29de11-67f9-40b2-a07e-464c146433a0",
+		"name": "Smoke",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Service is up\", () => {",
+							"    pm.expect(pm.response.json().status).to.eql(\"UP\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Version",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/version",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Home page data",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/home",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"home"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Store config",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/config/store",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"config",
+						"store"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Featured products",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Six featured products\", () => {",
+							"    pm.expect(pm.response.json()).to.have.lengthOf(6);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/products/featured",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"products",
+						"featured"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Unknown route",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", () => {",
+							"    pm.response.to.have.status(404);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/this-route-does-not-exist",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"this-route-does-not-exist"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"exec": [
+					"pm.request.headers.upsert({ key: \"Accept\", value: \"application/json\" });"
+				],
+				"type": "text/javascript",
+				"packages": {}
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"exec": [
+					"pm.test(\"No server error\", () => {",
+					"    pm.response.to.not.be.serverError;",
+					"});",
+					"pm.test(\"Answers in under 800ms\", () => {",
+					"    pm.expect(pm.response.responseTime).to.be.below(800);",
+					"});"
+				],
+				"type": "text/javascript",
+				"packages": {}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

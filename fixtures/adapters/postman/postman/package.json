@@ -1,0 +1,6 @@
+{
+  "name": "postman-golden",
+  "private": true,
+  "scripts": { "test": "newman run collections/checks.postman_collection.json" },
+  "devDependencies": { "newman": "^6.2.1" }
+}

@@ -30,7 +30,7 @@ for (const { ruleId, name, dir } of folders) {
 test('every rule with fixtures has them for JS/TS, every folder is named for a language and a framework, and the registry lists the rules in id order', () => {
   assert.deepEqual([...new Set(folders.map((entry) => entry.ruleId))], ['QCR-A001', 'QCR-A002', 'QCR-A003', 'QCR-A004', 'QCR-C001', 'QCR-D001', 'QCR-E001', 'QCR-F001', 'QCR-F002', 'QCR-G001', 'QCR-K001', 'QCR-M001', 'QCR-N001', 'QCR-P001', 'QCR-S001', 'QCR-W001', 'QCR-X002', 'QCR-X003']);
   // The names after java are languages of the generic adapter, read with the line patterns in the config file of the folder.
-  assert.ok(folders.every((entry) => /^(typescript|javascript|python|java|scala|rust|ruby|swift|generic|robot|go|csharp|php|kotlin|gherkin|k6)-[a-z]+\d?$/.test(entry.name)));
+  assert.ok(folders.every((entry) => /^(typescript|javascript|python|java|scala|rust|ruby|swift|generic|robot|go|csharp|php|kotlin|gherkin|postman|k6)-[a-z]+\d?$/.test(entry.name)));
   assert.deepEqual([...new Set(folders.filter((entry) => /^(typescript|javascript)-/.test(entry.name)).map((entry) => entry.ruleId))].length, 15);
   assert.deepEqual(builtinRules.map((rule) => [rule.id, rule.name, rule.defaultSeverity, rule.scope, rule.requires.join(' ')]), [
     ['QCR-A001', 'no-assertion', 'error', 'universal', 'tests assertions'],
