@@ -102,6 +102,35 @@ test('detection: one Gherkin project per real project, with its runner and libra
   assert.deepEqual(discover(dir, config, { git: false }).projects.map((project) => [project.dir, project.adapterId, project.frameworks, project.evidence]), [['.', 'gherkin', ['cucumber'], ['feature files with no Cucumber manifest: Cucumber assumed']]]);
 });
 
+test('detection: no root project when every feature file has a Cucumber project above it, and no Python project for behave steps alone', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qcr-gherkin-detect-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const write = (files) => {
+    for (const [name, text] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+      fs.writeFileSync(path.join(dir, name), text);
+    }
+  };
+  write({
+    'web/package.json': JSON.stringify({ devDependencies: { '@cucumber/cucumber': '11.1.0', '@playwright/test': '1.49.1' } }),
+    'web/features/checkout.feature': 'Feature: Checkout\n  Scenario: S\n    Given x\n',
+    'web/features/steps/checkout.steps.ts': "import { Given } from '@cucumber/cucumber';\nGiven('x', async function () {});\n",
+    'api/requirements.txt': 'behave==1.2.6\nrequests==2.32.3\n',
+    'api/features/orders.feature': 'Feature: Orders\n  Scenario: S\n    Given y\n',
+    'api/features/steps/orders_steps.py': 'from behave import given\n\n\n@given("y")\ndef step_y(context):\n    pass\n',
+  });
+  const projects = () => discover(dir, config, { git: false }).projects.map((project) => `${project.dir} ${project.adapterId} ${project.frameworks.join(',')}`);
+  assert.deepEqual(projects(), ['api gherkin cucumber', 'web gherkin cucumber,playwright', 'web js playwright']);
+  // A feature file outside both projects brings the root project back.
+  write({ 'docs/example.feature': 'Feature: Example\n' });
+  assert.deepEqual(projects(), ['. gherkin cucumber', 'api gherkin cucumber', 'web gherkin cucumber,playwright', 'web js playwright']);
+  // pytest-bdd step files are Python test files, so a pytest-bdd project with them is a Python project too.
+  write({ 'api/requirements.txt': 'pytest==8.3.4\npytest-bdd==8.1.0\n', 'api/tests/test_orders.py': 'from pytest_bdd import scenarios\nscenarios("../features")\n' });
+  assert.deepEqual(projects().filter((line) => line.startsWith('api ')), ['api gherkin cucumber', 'api python pytest']);
+  fs.rmSync(path.join(dir, 'api', 'tests'), { recursive: true });
+  assert.deepEqual(projects().filter((line) => line.startsWith('api ')), ['api gherkin cucumber']);
+});
+
 test('discovery: feature files are reviewed in every common layout; step definition files are read for their steps and not reviewed', async (t) => {
   const layouts = ['features/login.feature', 'features/cart/add.feature', 'src/test/resources/features/orders.feature', 'Shop.Specs/Features/Checkout.feature', 'tests/acceptance/menu.feature', 'e2e/features/search.feature'];
   const others = ['features/step_definitions/login.steps.ts', 'features/support/world.ts', 'features/steps/login_steps.py', 'features/environment.py', 'docs/features.md'];
