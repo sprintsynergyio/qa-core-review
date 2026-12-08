@@ -12,7 +12,8 @@ export const GENERIC_LANGUAGES: Readonly<Record<string, string>> = {
   '.clj': 'clojure', '.sh': 'shell', '.bats': 'bats', '.ps1': 'powershell',
   // Tier 2 languages, until their own adapters arrive in v0.2.0.
   // `.rb` stays for Ruby tests the Ruby adapter does not read, such as Minitest `test/*_test.rb`.
-  '.rb': 'ruby', '.kt': 'kotlin', '.kts': 'kotlin', '.php': 'php',
+  // `.kts` stays for Kotlin scripts: the Kotlin adapter reads `.kt` files only.
+  '.rb': 'ruby', '.kts': 'kotlin', '.php': 'php',
   '.feature': 'gherkin', '.jmx': 'jmeter', '.postman_collection.json': 'postman',
 };
 

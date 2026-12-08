@@ -135,7 +135,7 @@ export function discover(root: string, config: ResolvedConfig, options: Discover
       if (!profile || adapterExcluded.get(profile.id)!(file)) continue;
       if (included.get(profile.id)!(file) || extra) {
         const language = profile.languageOf(file);
-        if (wanted(language)) files.push({ path: file, adapterId: profile.id, language, languageHint: null, project: nearestProject(projects, profile.id, file) });
+        if (wanted(language)) files.push({ path: file, adapterId: profile.id, language, languageHint: null, project: nearestProject(projects, profile.id, file, language) });
         continue;
       }
       // Not a test file of that adapter (a Minitest `test/*_test.rb` next to RSpec, say): the
