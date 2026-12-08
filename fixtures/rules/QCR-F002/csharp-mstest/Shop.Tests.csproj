@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="MSTest.TestFramework" Version="1.0.0" />
+    <PackageReference Include="Selenium.WebDriver" Version="1.0.0" />
+  </ItemGroup>
+</Project>

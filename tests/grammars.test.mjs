@@ -10,7 +10,7 @@ import { readJson, repoRoot } from './helpers/schema.mjs';
 
 const manifest = readJson('grammars', 'manifest.json');
 const grammarsDir = path.join(repoRoot, 'grammars');
-const GRAMMARS = ['javascript', 'typescript', 'tsx', 'python', 'java', 'go', 'ruby'];
+const GRAMMARS = ['javascript', 'typescript', 'tsx', 'python', 'java', 'go', 'ruby', 'csharp'];
 const ALLOWED_LICENSES = ['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause'];
 
 const SAMPLES = {
@@ -21,6 +21,7 @@ const SAMPLES = {
   java: 'class CartTest {\n    @Test\n    void adds() {\n        assertEquals(1, cart.size());\n    }\n}\n',
   go: 'package cart\n\nfunc TestAdds(t *testing.T) {\n\tif got := Total(); got != 2999 {\n\t\tt.Errorf("Total() = %d", got)\n\t}\n}\n',
   ruby: "RSpec.describe Cart do\n  it 'adds' do\n    expect(cart.size).to eq(1)\n  end\nend\n",
+  csharp: 'public class CartTests\n{\n    [Test]\n    public async Task Adds() => await Expect(page).ToHaveURLAsync("x");\n}\n',
 };
 
 test('the manifest lists the Tier 1 grammars and the Tier 2 grammars with unique ids', () => {

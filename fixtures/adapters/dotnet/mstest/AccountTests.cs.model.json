@@ -1,0 +1,860 @@
+{
+  "path": "AccountTests.cs",
+  "language": "csharp",
+  "languageHint": null,
+  "adapter": "dotnet",
+  "tier": 2,
+  "runner": "mstest",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "AccountTests",
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 94,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 79
+          },
+          "kind": "beforeAll",
+          "scope": "global",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 5,
+            "endLine": 16,
+            "endColumn": 51
+          },
+          "kind": "afterAll",
+          "scope": "global",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 66
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 5,
+            "endLine": 22,
+            "endColumn": 51
+          },
+          "kind": "afterAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 25,
+            "endColumn": 56
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 57
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "20ab356f120e",
+        "2f199b97dddf",
+        "e279e299ca79",
+        "a37bce2ece1f",
+        "cbf6ca712136",
+        "6161b0147524",
+        "737b017fedba",
+        "b6d7ebc74131"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "20ab356f120e",
+      "title": "opens with zero",
+      "fullTitle": "AccountTests > opens with zero",
+      "suitePath": [
+        "AccountTests"
+      ],
+      "span": {
+        "startLine": 30,
+        "startColumn": 5,
+        "endLine": 36,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 32,
+        "startColumn": 5,
+        "endLine": 36,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 9,
+            "endLine": 33,
+            "endColumn": 46
+          },
+          "text": "Assert.AreEqual(0m, _account.Balance)",
+          "kind": "equality",
+          "library": "mstest",
+          "actual": {
+            "text": "_account.Balance",
+            "normalized": "_account.Balance",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0m",
+            "normalized": "0m",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "AreEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 9,
+            "endLine": 34,
+            "endColumn": 59
+          },
+          "text": "Assert.IsInstanceOfType(_account, typeof(Account))",
+          "kind": "type",
+          "library": "mstest",
+          "actual": {
+            "text": "_account",
+            "normalized": "_account",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "IsInstanceOfType",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 9,
+            "endLine": 35,
+            "endColumn": 72
+          },
+          "text": "Assert.ThrowsException<ArgumentException>(() => _bank.Open(\"\"))",
+          "kind": "throws",
+          "library": "mstest",
+          "actual": null,
+          "expected": null,
+          "matcher": "ThrowsException",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": true,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "b9dacb6f44759c1d1973d2661fee8f82b5c69538"
+    },
+    {
+      "id": "2f199b97dddf",
+      "title": "Deposits",
+      "fullTitle": "AccountTests > Deposits",
+      "suitePath": [
+        "AccountTests"
+      ],
+      "span": {
+        "startLine": 38,
+        "startColumn": 5,
+        "endLine": 45,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 42,
+        "startColumn": 5,
+        "endLine": 45,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": 2
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 9,
+            "endLine": 44,
+            "endColumn": 59
+          },
+          "text": "Assert.AreEqual((decimal)amount, _account.Balance)",
+          "kind": "equality",
+          "library": "mstest",
+          "actual": {
+            "text": "_account.Balance",
+            "normalized": "_account.Balance",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "(decimal)amount",
+            "normalized": "(decimal)amount",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "AreEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "5c833050b8781b892a1106369e6641b2766495a3"
+    },
+    {
+      "id": "e279e299ca79",
+      "title": "WithdrawsAsync",
+      "fullTitle": "AccountTests > WithdrawsAsync",
+      "suitePath": [
+        "AccountTests"
+      ],
+      "span": {
+        "startLine": 47,
+        "startColumn": 5,
+        "endLine": 54,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 50,
+        "startColumn": 5,
+        "endLine": 54,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "DataProvider",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 15,
+            "endLine": 51,
+            "endColumn": 115
+          },
+          "text": "Assert.ThrowsExceptionAsync<InsufficientFundsException>(() => _bank.WithdrawAsync(_account, amount))",
+          "kind": "throws",
+          "library": "mstest",
+          "actual": null,
+          "expected": null,
+          "matcher": "ThrowsExceptionAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 15,
+            "endLine": 52,
+            "endColumn": 113
+          },
+          "text": "Assert.ThrowsExactlyAsync<InsufficientFundsException>(() => _bank.WithdrawAsync(_account, amount))",
+          "kind": "throws",
+          "library": "mstest",
+          "actual": null,
+          "expected": null,
+          "matcher": "ThrowsExactlyAsync",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 9,
+            "endLine": 53,
+            "endColumn": 97
+          },
+          "text": "Assert.ThrowsExactly<InsufficientFundsException>(() => _bank.Withdraw(_account, amount))",
+          "kind": "throws",
+          "library": "mstest",
+          "actual": null,
+          "expected": null,
+          "matcher": "ThrowsExactly",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": true,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "cf87a484fce625262b171933b33240c8edc8c1be"
+    },
+    {
+      "id": "a37bce2ece1f",
+      "title": "ClosedAccountRejectsDeposits",
+      "fullTitle": "AccountTests > ClosedAccountRejectsDeposits",
+      "suitePath": [
+        "AccountTests"
+      ],
+      "span": {
+        "startLine": 56,
+        "startColumn": 5,
+        "endLine": 62,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 59,
+        "startColumn": 5,
+        "endLine": 62,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": true,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "5bb6f9c36b2cc839bfefe16e11d8f0a5faa47ae9"
+    },
+    {
+      "id": "cbf6ca712136",
+      "title": "ExportsToExcel",
+      "fullTitle": "AccountTests > ExportsToExcel",
+      "suitePath": [
+        "AccountTests"
+      ],
+      "span": {
+        "startLine": 64,
+        "startColumn": 5,
+        "endLine": 66,
+        "endColumn": 93
+      },
+      "bodySpan": {
+        "startLine": 66,
+        "startColumn": 34,
+        "endLine": 66,
+        "endColumn": 92
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 37,
+            "endLine": 66,
+            "endColumn": 92
+          },
+          "text": "Assert.IsTrue(_bank.Export(_account).EndsWith(\".xlsx\"))",
+          "kind": "truthiness",
+          "library": "mstest",
+          "actual": {
+            "text": "_bank.Export(_account).EndsWith(\".xlsx\")",
+            "normalized": "_bank.Export(_account).EndsWith(\".xlsx\")",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "IsTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "3d68991a4029894b103dc06ed4fb5ebaf12264d2"
+    },
+    {
+      "id": "6161b0147524",
+      "title": "Interest",
+      "fullTitle": "AccountTests > Interest",
+      "suitePath": [
+        "AccountTests"
+      ],
+      "span": {
+        "startLine": 68,
+        "startColumn": 5,
+        "endLine": 70,
+        "endColumn": 80
+      },
+      "bodySpan": {
+        "startLine": 70,
+        "startColumn": 28,
+        "endLine": 70,
+        "endColumn": 79
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 31,
+            "endLine": 70,
+            "endColumn": 79
+          },
+          "text": "Assert.AreEqual(1.01m, _bank.Interest(_account))",
+          "kind": "equality",
+          "library": "mstest",
+          "actual": {
+            "text": "_bank.Interest(_account)",
+            "normalized": "_bank.Interest(_account)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1.01m",
+            "normalized": "1.01m",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1.01"
+            }
+          },
+          "matcher": "AreEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "5af3699cc65414049ba24ed8d3638d4b796e2138"
+    },
+    {
+      "id": "737b017fedba",
+      "title": "Statement",
+      "fullTitle": "AccountTests > Statement",
+      "suitePath": [
+        "AccountTests"
+      ],
+      "span": {
+        "startLine": 72,
+        "startColumn": 5,
+        "endLine": 76,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 74,
+        "startColumn": 5,
+        "endLine": 76,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 9,
+            "endLine": 75,
+            "endColumn": 52
+          },
+          "text": "Approvals.Verify(_bank.Statement(_account))",
+          "kind": "snapshot",
+          "library": "verify",
+          "actual": {
+            "text": "_bank.Statement(_account)",
+            "normalized": "_bank.Statement(_account)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Verify",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "6e9a5d103e7cd429412a6d2730680c84e9ebec86"
+    },
+    {
+      "id": "b6d7ebc74131",
+      "title": "TransferSwallowed",
+      "fullTitle": "AccountTests > TransferSwallowed",
+      "suitePath": [
+        "AccountTests"
+      ],
+      "span": {
+        "startLine": 78,
+        "startColumn": 5,
+        "endLine": 91,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 80,
+        "startColumn": 5,
+        "endLine": 91,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 13,
+            "endLine": 83,
+            "endColumn": 72
+          },
+          "text": "Assert.AreEqual(0m, _bank.Transfer(_account, _account, 1m))",
+          "kind": "equality",
+          "library": "mstest",
+          "actual": {
+            "text": "_bank.Transfer(_account, _account, 1m)",
+            "normalized": "_bank.Transfer(_account,_account,1m)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0m",
+            "normalized": "0m",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "AreEqual",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 9,
+            "endLine": 90,
+            "endColumn": 10
+          },
+          "kind": "try-catch",
+          "assertionsInside": 1,
+          "catches": [
+            "AssertFailedException",
+            "UnitTestAssertException"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "1b2722b0aae0b6d562839bc563d3c9084c4e7108"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 52
+      },
+      "source": "Microsoft.VisualStudio.TestTools.UnitTesting",
+      "names": [
+        "*"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 21
+      },
+      "source": "Shop.Accounts",
+      "names": [
+        "*"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "Account",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

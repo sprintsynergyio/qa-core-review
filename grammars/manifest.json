@@ -97,6 +97,19 @@
       "abi": 14,
       "bytes": 2106352,
       "sha256": "09a96427d7c72f0613ed470cd9812223fc4a91d6a9c025c0235cc6bd59ff96f4"
+    },
+    {
+      "id": "csharp",
+      "file": "csharp.wasm",
+      "package": "tree-sitter-c-sharp",
+      "version": "0.24.0",
+      "sourceFile": "tree-sitter-c_sharp.wasm",
+      "integrity": "sha512-M7VLq8mZEmPz3HNyocw484Pdai/DdSycrSlFrLqzjmhUPqhph3VellWbtx9mWcyTXgHWpNQzymFDrLt8IIna5w==",
+      "repo": "https://github.com/tree-sitter/tree-sitter-c-sharp",
+      "license": "MIT",
+      "abi": 15,
+      "bytes": 7252213,
+      "sha256": "e137386fcdfc2562a058f8048c76ab77b0663a318cb62d8026cd4d2e94944231"
     }
   ]
 }

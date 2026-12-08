@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="NUnit" Version="1.0.0" />
+    <PackageReference Include="Selenium.WebDriver" Version="1.0.0" />
+    <PackageReference Include="Selenium.Support" Version="1.0.0" />
+  </ItemGroup>
+</Project>

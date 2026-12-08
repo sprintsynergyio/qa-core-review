@@ -1,12 +1,12 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
 // rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
-// each for Python, Java, Robot Framework, Go and Ruby. A file in any other language gets the
+// each for Python, Java, Robot Framework, Go, Ruby and C#. A file in any other language gets the
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby' };
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -905,11 +905,140 @@ const GO: Readonly<Record<string, { fix?: string; bad?: string; good?: string }>
   },
 };
 
+// C#: NUnit, xUnit and MSTest, with Playwright for .NET, Selenium, FluentAssertions, Moq and NSubstitute.
+const CSHARP: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    bad: '[Test]\npublic void UserCanLogIn()\n{\n    driver.Navigate().GoToUrl("https://www.saucedemo.com");\n    driver.FindElement(By.Id("login-button")).Click();\n}',
+    good: '[Test]\npublic void UserCanLogIn()\n{\n    driver.Navigate().GoToUrl("https://www.saucedemo.com");\n    driver.FindElement(By.Id("login-button")).Click();\n    Assert.That(driver.FindElement(By.ClassName("title")).Text, Is.EqualTo("Products"));\n}',
+  },
+  'QCR-A002': {
+    bad: 'Assert.IsTrue(true);\nAssert.That(cart.Total, Is.EqualTo(cart.Total));',
+    good: 'Assert.That(cart.Items, Has.Member(item));\nAssert.That(cart.Total, Is.EqualTo(29.99m));',
+  },
+  'QCR-A003/incomplete': {
+    fix: 'Finish the assertion: call a check after Should(), such as Be(...) or BeTrue(); name the call after Received() (sub.Received().Send(...)); give Expect(...) a matcher such as ToBeVisibleAsync().',
+    bad: 'cart.Total.Should();\nmailer.Received();',
+    good: 'cart.Total.Should().Be(29.99m);\nmailer.Received().Send("ada@example.test");',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the assertion before the return, throw or Assert.Pass(), or remove the early exit.',
+    bad: 'Assert.Pass("done");\nAssert.That(cart.Count, Is.EqualTo(1));',
+    good: 'Assert.That(cart.Count, Is.EqualTo(1));',
+  },
+  'QCR-A003/unawaited': {
+    fix: 'Put await before the assertion and make the test async Task. Playwright Expect(...) matchers, and Assert.ThrowsAsync of xUnit and MSTest, return a task that is lost without await.',
+    bad: 'Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Checkout" })).ToBeVisibleAsync();\nAssert.ThrowsAsync<InvalidOperationException>(() => orders.PayAsync("o-9"));',
+    good: 'await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Checkout" })).ToBeVisibleAsync();\nawait Assert.ThrowsAsync<InvalidOperationException>(() => orders.PayAsync("o-9"));',
+  },
+  'QCR-A003/locator': {
+    fix: 'Check what the element shows or does, for example Displayed or its Text. FindElement never gives null (it throws when the element is missing), and a Playwright locator exists before the element does.',
+    bad: 'Assert.IsNotNull(driver.FindElement(By.Id("checkout")));',
+    good: 'Assert.IsTrue(driver.FindElement(By.Id("checkout")).Displayed);\nawait Expect(Page.Locator("#checkout")).ToBeVisibleAsync();',
+  },
+  'QCR-A003/count': {
+    bad: 'Assert.That(rows.Count, Is.GreaterThanOrEqualTo(0));',
+    good: 'Assert.That(rows, Has.Count.EqualTo(3));',
+  },
+  'QCR-A003/mock': {
+    fix: 'Name the call you expect after Received(): mailer.Received(1).Send(...). mailer.Received() by itself checks nothing.',
+    bad: 'mailer.Received();',
+    good: 'mailer.Received(1).Send("ada@example.test", Arg.Any<string>());',
+  },
+  'QCR-A004': {
+    bad: 'foreach (var item in api.Items())\n{\n    Assert.That(item.Price, Is.GreaterThan(0m));\n}',
+    good: 'var items = api.Items();\nAssert.That(items, Is.Not.Empty);\nAssert.That(items.Select(i => i.Price), Is.All.GreaterThan(0m));',
+  },
+  'QCR-W001': {
+    bad: 'driver.FindElement(By.Id("add-to-cart-sauce-labs-backpack")).Click();\nThread.Sleep(3000);',
+    good: 'driver.FindElement(By.Id("add-to-cart-sauce-labs-backpack")).Click();\nnew WebDriverWait(driver, TimeSpan.FromSeconds(10)).Until(d => d.FindElement(By.ClassName("shopping_cart_badge")).Text == "1");\nawait Expect(Page.Locator(".shopping_cart_badge")).ToHaveTextAsync("1");',
+  },
+  'QCR-W001/implicit': {
+    bad: 'driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(30);',
+    good: 'new WebDriverWait(driver, TimeSpan.FromSeconds(10)).Until(d => d.FindElement(By.Id("checkout")).Displayed);',
+  },
+  'QCR-S001/xpath': {
+    bad: 'driver.FindElement(By.XPath("//div[3]/div[2]/button[2]")).Click();',
+    good: 'driver.FindElement(By.CssSelector("[data-test=\'add-to-cart-sauce-labs-backpack\']")).Click();',
+  },
+  'QCR-S001/position': {
+    bad: 'await Page.Locator("#root > div > div:nth-child(2) > button").ClickAsync();',
+    good: 'await Page.GetByRole(AriaRole.Button, new() { Name = "Add to cart" }).ClickAsync();',
+  },
+  'QCR-S001/generated': {
+    bad: 'driver.FindElement(By.ClassName("css-1q2w3e4")).Click();',
+    good: 'driver.FindElement(By.CssSelector("[data-test=\'checkout\']")).Click();',
+  },
+  'QCR-S001/deep': {
+    bad: 'await Page.Locator("main > div > ul > li > span > a").ClickAsync();',
+    good: 'await Page.GetByRole(AriaRole.Link, new() { Name = "Sauce Labs Backpack" }).ClickAsync();',
+  },
+  'QCR-S001/pick': {
+    bad: 'driver.FindElements(By.ClassName("inventory_item_name"))[2].Click();',
+    good: 'driver.FindElement(By.LinkText("Sauce Labs Bolt T-Shirt")).Click();',
+  },
+  'QCR-E001': {
+    fix: 'Take the assertion out of the try block, or rethrow with throw; in the catch. In C# a failed assertion is an exception (AssertionException, XunitException, AssertFailedException), so catch (Exception) and a bare catch hide it.',
+    bad: 'try\n{\n    Assert.That(total.Text, Is.EqualTo("$32.39"));\n}\ncatch (Exception e)\n{\n    Console.WriteLine(e.Message);\n}',
+    good: 'Assert.That(total.Text, Is.EqualTo("$32.39"));',
+  },
+  'QCR-F002': {
+    fix: 'Run the test again, or delete it. To skip only where it cannot run, use a condition: Assume.That(...), [Platform(...)], or Skip.If(...) with a reason.',
+    bad: '[Test, Ignore("flaky")]\npublic void RejectsEmptyPassword() { }',
+    good: '[Fact(Skip = "File picker is not supported on Windows CI", SkipWhen = nameof(OnWindows))]\npublic void UploadsAFile() { }',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or turn the copies into one data-driven test: [TestCase] in NUnit, [Theory] with [InlineData] in xUnit, [DataRow] in MSTest.',
+    bad: '[Test] public void LoginWorks() { LogIn("standard_user"); AssertOnInventory(); }\n[Test] public void LoginWorksAgain() { LogIn("standard_user"); AssertOnInventory(); }',
+    good: '[TestCase("standard_user")]\n[TestCase("performance_glitch_user")]\npublic void LoginWorks(string user) { LogIn(user); AssertOnInventory(); }',
+  },
+  'QCR-N001': {
+    bad: '[Test] public void AppliesTenPercent() => Assert.That(discounts.Apply(100m, "SAVE10"), Is.EqualTo(90m));\n[Test] public void AppliesTwentyPercent() => Assert.That(discounts.Apply(100m, "SAVE20"), Is.EqualTo(80m));',
+    good: '[Test] public void RejectsAnUnknownCode() => Assert.Throws<InvalidCouponException>(() => discounts.Apply(100m, "NOPE"));',
+  },
+  'QCR-M001/subject': {
+    bad: 'var service = new Mock<IDiscountService>();\nservice.Setup(s => s.Apply(100m, "SAVE10")).Returns(90m);',
+    good: 'var coupons = new Mock<ICouponRepository>();\nvar service = new DiscountService(coupons.Object);',
+  },
+  'QCR-M001/stubbed': {
+    bad: 'repository.FindById(3).Returns(new User("kim"));\nrepository.FindById(3).Name.Should().Be("kim");',
+    good: 'repository.FindById(3).Returns(new User("kim"));\nservice.DisplayName(3).Should().Be("kim");',
+  },
+  'QCR-M001/calls-only': {
+    bad: 'service.Register("ada@example.test");\nmailer.Received(1).Send(Arg.Any<Mail>());',
+    good: 'var user = service.Register("ada@example.test");\nuser.IsActive.Should().BeFalse();\nmailer.Received(1).Send(Arg.Any<Mail>());',
+  },
+  'QCR-M001/network': {
+    bad: 'await Page.RouteAsync("**/*", route => route.FulfillAsync(new() { Body = "<h1>Products</h1>" }));',
+    good: 'await Page.RouteAsync("**/api/recommendations", route => route.FulfillAsync(new() { Json = new[] { "backpack" } }));',
+  },
+  'QCR-P001': {
+    bad: 'return Verifier.Verify(invoice.ToText());',
+    good: 'invoice.ToText().Should().Contain("Total: $32.39");\nawait Verifier.Verify(invoice.ToText());',
+  },
+  'QCR-C001/handle': {
+    fix: 'Quit the driver or close the browser in the test, in [TearDown], [TestCleanup] or Dispose(), or declare it with using.',
+    bad: 'var driver = new FirefoxDriver();\ndriver.Navigate().GoToUrl("https://www.saucedemo.com");',
+    good: 'using var driver = new FirefoxDriver();\ndriver.Navigate().GoToUrl("https://www.saucedemo.com");',
+  },
+  'QCR-C001/env': {
+    bad: 'Environment.SetEnvironmentVariable("SHOP_BETA_PRICING", "1");',
+    good: '[TearDown]\npublic void ResetFlags() => Environment.SetEnvironmentVariable("SHOP_BETA_PRICING", null);',
+  },
+  'QCR-C001/data': {
+    bad: 'var response = await client.PostAsJsonAsync("/orders", order);',
+    good: 'var response = await client.PostAsJsonAsync("/orders", order);\nvar created = await response.Content.ReadFromJsonAsync<OrderDto>();\nawait client.DeleteAsync($"/orders/{created!.Id}");',
+  },
+  'QCR-X002': {
+    bad: '// qa-core-review-disable-next-line QCR-W001\nThread.Sleep(500);',
+    good: '// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\nThread.Sleep(500);',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;

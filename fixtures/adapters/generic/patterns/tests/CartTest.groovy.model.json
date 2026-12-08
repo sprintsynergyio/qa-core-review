@@ -1,0 +1,199 @@
+{
+  "path": "tests/CartTest.groovy",
+  "language": "generic",
+  "languageHint": "groovy",
+  "adapter": "generic",
+  "tier": 3,
+  "runner": "unknown",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "partial",
+  "capabilities": [
+    "tests",
+    "modifiers",
+    "assertions",
+    "waits"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "0b526b73f2c0",
+      "title": "void addsAnItem()",
+      "fullTitle": "void addsAnItem()",
+      "suitePath": [],
+      "span": {
+        "startLine": 7,
+        "startColumn": 5,
+        "endLine": 13,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 10,
+        "startColumn": 9,
+        "endLine": 13,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 9,
+            "endLine": 12,
+            "endColumn": 31
+          },
+          "text": "assert cart.count == 1",
+          "kind": "other",
+          "library": "unknown",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": null
+    },
+    {
+      "id": "0404b288d0fc",
+      "title": "void syncsWithTheServer()",
+      "fullTitle": "void syncsWithTheServer()",
+      "suitePath": [],
+      "span": {
+        "startLine": 15,
+        "startColumn": 5,
+        "endLine": 22,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 19,
+        "startColumn": 9,
+        "endLine": 22,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 9,
+            "endLine": 21,
+            "endColumn": 27
+          },
+          "text": "assert cart.sync()",
+          "kind": "other",
+          "library": "unknown",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 9,
+            "endLine": 20,
+            "endColumn": 27
+          },
+          "text": "Thread.sleep(2000)",
+          "kind": "fixed-sleep",
+          "ms": null
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": null
+    },
+    {
+      "id": "74cbd20a2d29",
+      "title": "void totalsTheCart(int quantity)",
+      "fullTitle": "void totalsTheCart(int quantity)",
+      "suitePath": [],
+      "span": {
+        "startLine": 24,
+        "startColumn": 5,
+        "endLine": 30,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 28,
+        "startColumn": 9,
+        "endLine": 30,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": null
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

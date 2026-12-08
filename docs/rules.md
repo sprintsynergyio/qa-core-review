@@ -36,25 +36,25 @@ Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -3210,4 +3210,353 @@ time.Sleep(10 * time.Millisecond)
 ```go
 // qa-core-review-disable-next-line QCR-W001 -- the cache has no clock to inject
 time.Sleep(10 * time.Millisecond)
+```
+
+## C# examples
+
+The same rules, in C# with NUnit, xUnit, MSTest, Playwright for .NET and Selenium. A check is a call on `Assert`, `ClassicAssert`, `StringAssert` or `CollectionAssert`, an NUnit `Assert.That` with a constraint, a FluentAssertions chain after `.Should()`, a Shouldly `Should...` method, a Playwright `Expect(...)` matcher, a Moq `Verify` or an NSubstitute `Received()` call. A failed assertion is an exception, so `catch (Exception)` and a bare `catch` hide it. `[Ignore]`, `[Explicit]` and `[Fact(Skip = ...)]` turn a test off; `Assume.That`, `[Platform]` and `Skip.If` are conditions.
+
+A test with no assertion (`QCR-A001`). Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
+
+```csharp
+[Test]
+public void UserCanLogIn()
+{
+    driver.Navigate().GoToUrl("https://www.saucedemo.com");
+    driver.FindElement(By.Id("login-button")).Click();
+}
+```
+
+```csharp
+[Test]
+public void UserCanLogIn()
+{
+    driver.Navigate().GoToUrl("https://www.saucedemo.com");
+    driver.FindElement(By.Id("login-button")).Click();
+    Assert.That(driver.FindElement(By.ClassName("title")).Text, Is.EqualTo("Products"));
+}
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```csharp
+Assert.IsTrue(true);
+Assert.That(cart.Total, Is.EqualTo(cart.Total));
+```
+
+```csharp
+Assert.That(cart.Items, Has.Member(item));
+Assert.That(cart.Total, Is.EqualTo(29.99m));
+```
+
+An assertion that is started and never finished (`QCR-A003/incomplete`). Finish the assertion: call a check after Should(), such as Be(...) or BeTrue(); name the call after Received() (sub.Received().Send(...)); give Expect(...) a matcher such as ToBeVisibleAsync().
+
+```csharp
+cart.Total.Should();
+mailer.Received();
+```
+
+```csharp
+cart.Total.Should().Be(29.99m);
+mailer.Received().Send("ada@example.test");
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the assertion before the return, throw or Assert.Pass(), or remove the early exit.
+
+```csharp
+Assert.Pass("done");
+Assert.That(cart.Count, Is.EqualTo(1));
+```
+
+```csharp
+Assert.That(cart.Count, Is.EqualTo(1));
+```
+
+An async assertion that is not awaited (`QCR-A003/unawaited`). Put await before the assertion and make the test async Task. Playwright Expect(...) matchers, and Assert.ThrowsAsync of xUnit and MSTest, return a task that is lost without await.
+
+```csharp
+Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Checkout" })).ToBeVisibleAsync();
+Assert.ThrowsAsync<InvalidOperationException>(() => orders.PayAsync("o-9"));
+```
+
+```csharp
+await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Checkout" })).ToBeVisibleAsync();
+await Assert.ThrowsAsync<InvalidOperationException>(() => orders.PayAsync("o-9"));
+```
+
+A check that a locator object exists (`QCR-A003/locator`). Check what the element shows or does, for example Displayed or its Text. FindElement never gives null (it throws when the element is missing), and a Playwright locator exists before the element does.
+
+```csharp
+Assert.IsNotNull(driver.FindElement(By.Id("checkout")));
+```
+
+```csharp
+Assert.IsTrue(driver.FindElement(By.Id("checkout")).Displayed);
+await Expect(Page.Locator("#checkout")).ToBeVisibleAsync();
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```csharp
+Assert.That(rows.Count, Is.GreaterThanOrEqualTo(0));
+```
+
+```csharp
+Assert.That(rows, Has.Count.EqualTo(3));
+```
+
+A check on a mock that does not exist or is never called (`QCR-A003/mock`). Name the call you expect after Received(): mailer.Received(1).Send(...). mailer.Received() by itself checks nothing.
+
+```csharp
+mailer.Received();
+```
+
+```csharp
+mailer.Received(1).Send("ada@example.test", Arg.Any<string>());
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Assert without the condition, or first check that there is something to check: for example the length of the list before the loop.
+
+```csharp
+foreach (var item in api.Items())
+{
+    Assert.That(item.Price, Is.GreaterThan(0m));
+}
+```
+
+```csharp
+var items = api.Items();
+Assert.That(items, Is.Not.Empty);
+Assert.That(items.Select(i => i.Price), Is.All.GreaterThan(0m));
+```
+
+A fixed sleep (`QCR-W001`). Wait for a condition instead: a web-first assertion, an explicit wait (WebDriverWait, waitForResponse) or a polling helper. For timing failures that come and go, see qa-core-flaky.
+
+```csharp
+driver.FindElement(By.Id("add-to-cart-sauce-labs-backpack")).Click();
+Thread.Sleep(3000);
+```
+
+```csharp
+driver.FindElement(By.Id("add-to-cart-sauce-labs-backpack")).Click();
+new WebDriverWait(driver, TimeSpan.FromSeconds(10)).Until(d => d.FindElement(By.ClassName("shopping_cart_badge")).Text == "1");
+await Expect(Page.Locator(".shopping_cart_badge")).ToHaveTextAsync("1");
+```
+
+A long implicit wait (info) (`QCR-W001/implicit`). Keep the implicit wait at 0 or short, and wait for each condition where the test needs it.
+
+```csharp
+driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(30);
+```
+
+```csharp
+new WebDriverWait(driver, TimeSpan.FromSeconds(10)).Until(d => d.FindElement(By.Id("checkout")).Displayed);
+```
+
+An XPath that depends on layout (`QCR-S001/xpath`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```csharp
+driver.FindElement(By.XPath("//div[3]/div[2]/button[2]")).Click();
+```
+
+```csharp
+driver.FindElement(By.CssSelector("[data-test='add-to-cart-sauce-labs-backpack']")).Click();
+```
+
+A selector that picks by position (`QCR-S001/position`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```csharp
+await Page.Locator("#root > div > div:nth-child(2) > button").ClickAsync();
+```
+
+```csharp
+await Page.GetByRole(AriaRole.Button, new() { Name = "Add to cart" }).ClickAsync();
+```
+
+A generated class or id (`QCR-S001/generated`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```csharp
+driver.FindElement(By.ClassName("css-1q2w3e4")).Click();
+```
+
+```csharp
+driver.FindElement(By.CssSelector("[data-test='checkout']")).Click();
+```
+
+A selector that follows the page structure through 4 or more levels (`QCR-S001/deep`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```csharp
+await Page.Locator("main > div > ul > li > span > a").ClickAsync();
+```
+
+```csharp
+await Page.GetByRole(AriaRole.Link, new() { Name = "Sauce Labs Backpack" }).ClickAsync();
+```
+
+A pick by position in a list (info) (`QCR-S001/pick`). Pick the element by something it shows, such as its text, a role with a name or a test id, not by its place in a list.
+
+```csharp
+driver.FindElements(By.ClassName("inventory_item_name"))[2].Click();
+```
+
+```csharp
+driver.FindElement(By.LinkText("Sauce Labs Bolt T-Shirt")).Click();
+```
+
+A catch block that hides a failed assertion (`QCR-E001`). Take the assertion out of the try block, or rethrow with throw; in the catch. In C# a failed assertion is an exception (AssertionException, XunitException, AssertFailedException), so catch (Exception) and a bare catch hide it.
+
+```csharp
+try
+{
+    Assert.That(total.Text, Is.EqualTo("$32.39"));
+}
+catch (Exception e)
+{
+    Console.WriteLine(e.Message);
+}
+```
+
+```csharp
+Assert.That(total.Text, Is.EqualTo("$32.39"));
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Run the test again, or delete it. To skip only where it cannot run, use a condition: Assume.That(...), [Platform(...)], or Skip.If(...) with a reason.
+
+```csharp
+[Test, Ignore("flaky")]
+public void RejectsEmptyPassword() { }
+```
+
+```csharp
+[Fact(Skip = "File picker is not supported on Windows CI", SkipWhen = nameof(OnWindows))]
+public void UploadsAFile() { }
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or turn the copies into one data-driven test: [TestCase] in NUnit, [Theory] with [InlineData] in xUnit, [DataRow] in MSTest.
+
+```csharp
+[Test] public void LoginWorks() { LogIn("standard_user"); AssertOnInventory(); }
+[Test] public void LoginWorksAgain() { LogIn("standard_user"); AssertOnInventory(); }
+```
+
+```csharp
+[TestCase("standard_user")]
+[TestCase("performance_glitch_user")]
+public void LoginWorks(string user) { LogIn(user); AssertOnInventory(); }
+```
+
+A test with only snapshot assertions (`QCR-P001`). Add assertions on the values that matter, so that the test says what must be true. Keep the snapshot next to them if it helps.
+
+```csharp
+return Verifier.Verify(invoice.ToText());
+```
+
+```csharp
+invoice.ToText().Should().Contain("Total: $32.39");
+await Verifier.Verify(invoice.ToText());
+```
+
+An environment variable that is never set back (`QCR-C001/env`). Set the variable back in an afterEach hook, or use the stub helper of the runner and undo it there.
+
+```csharp
+Environment.SetEnvironmentVariable("SHOP_BETA_PRICING", "1");
+```
+
+```csharp
+[TearDown]
+public void ResetFlags() => Environment.SetEnvironmentVariable("SHOP_BETA_PRICING", null);
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Quit the driver or close the browser in the test, in [TearDown], [TestCleanup] or Dispose(), or declare it with using.
+
+```csharp
+var driver = new FirefoxDriver();
+driver.Navigate().GoToUrl("https://www.saucedemo.com");
+```
+
+```csharp
+using var driver = new FirefoxDriver();
+driver.Navigate().GoToUrl("https://www.saucedemo.com");
+```
+
+Test data that is never deleted (info) (`QCR-C001/data`). Delete what the test creates, in the test or in an after hook, so that the next run starts from the same data.
+
+```csharp
+var response = await client.PostAsJsonAsync("/orders", order);
+```
+
+```csharp
+var response = await client.PostAsJsonAsync("/orders", order);
+var created = await response.Content.ReadFromJsonAsync<OrderDto>();
+await client.DeleteAsync($"/orders/{created!.Id}");
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```csharp
+[Test] public void AppliesTenPercent() => Assert.That(discounts.Apply(100m, "SAVE10"), Is.EqualTo(90m));
+[Test] public void AppliesTwentyPercent() => Assert.That(discounts.Apply(100m, "SAVE20"), Is.EqualTo(80m));
+```
+
+```csharp
+[Test] public void RejectsAnUnknownCode() => Assert.Throws<InvalidCouponException>(() => discounts.Apply(100m, "NOPE"));
+```
+
+The code under test is mocked (`QCR-M001/subject`). Mock what the code under test depends on, not the code under test itself.
+
+```csharp
+var service = new Mock<IDiscountService>();
+service.Setup(s => s.Apply(100m, "SAVE10")).Returns(90m);
+```
+
+```csharp
+var coupons = new Mock<ICouponRepository>();
+var service = new DiscountService(coupons.Object);
+```
+
+A stubbed function is called and checked (`QCR-M001/stubbed`). Call the real function and check what it returns. Give fixed replies only to the things it depends on.
+
+```csharp
+repository.FindById(3).Returns(new User("kim"));
+repository.FindById(3).Name.Should().Be("kim");
+```
+
+```csharp
+repository.FindById(3).Returns(new User("kim"));
+service.DisplayName(3).Should().Be("kim");
+```
+
+A test that checks only calls on mocks (warn) (`QCR-M001/calls-only`). Also check a result: what the code returns, what it saves, or what the user sees.
+
+```csharp
+service.Register("ada@example.test");
+mailer.Received(1).Send(Arg.Any<Mail>());
+```
+
+```csharp
+var user = service.Register("ada@example.test");
+user.IsActive.Should().BeFalse();
+mailer.Received(1).Send(Arg.Any<Mail>());
+```
+
+Every network request is faked (warn) (`QCR-M001/network`). Fake only the requests this test is about, and let the others go to the real server or to a test server.
+
+```csharp
+await Page.RouteAsync("**/*", route => route.FulfillAsync(new() { Body = "<h1>Products</h1>" }));
+```
+
+```csharp
+await Page.RouteAsync("**/api/recommendations", route => route.FulfillAsync(new() { Json = new[] { "backpack" } }));
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```csharp
+// qa-core-review-disable-next-line QCR-W001
+Thread.Sleep(500);
+```
+
+```csharp
+// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
+Thread.Sleep(500);
 ```

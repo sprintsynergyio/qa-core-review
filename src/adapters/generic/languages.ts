@@ -12,7 +12,7 @@ export const GENERIC_LANGUAGES: Readonly<Record<string, string>> = {
   '.clj': 'clojure', '.sh': 'shell', '.bats': 'bats', '.ps1': 'powershell',
   // Tier 2 languages, until their own adapters arrive in v0.2.0.
   // `.rb` stays for Ruby tests the Ruby adapter does not read, such as Minitest `test/*_test.rb`.
-  '.cs': 'csharp', '.rb': 'ruby', '.kt': 'kotlin', '.kts': 'kotlin', '.php': 'php',
+  '.rb': 'ruby', '.kt': 'kotlin', '.kts': 'kotlin', '.php': 'php',
   '.feature': 'gherkin', '.jmx': 'jmeter', '.postman_collection.json': 'postman',
 };
 
@@ -49,7 +49,6 @@ export const GENERIC_SYNTAX: Readonly<Record<string, LexicalSyntax>> = {
   shell: { line: ['#'], strings: [DOUBLE, SINGLE] },
   bats: { line: ['#'], strings: [DOUBLE, SINGLE] },
   powershell: { line: ['#'], block: [['<#', '#>']], strings: [DOUBLE, SINGLE] },
-  csharp: { ...SLASH, strings: [DOUBLE, SINGLE] },
   ruby: { line: ['#'], strings: [DOUBLE, SINGLE] },
   kotlin: { ...SLASH, strings: [TRIPLE, DOUBLE, SINGLE] },
   php: { ...SLASH, strings: [DOUBLE, SINGLE] },
