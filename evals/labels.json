@@ -239,6 +239,10 @@
     "perf/jmeter/shop-api-load.jmx": [],
     "perf/jmeter/soak-home.jmx": [{ "rule": "QCR-A001", "line": 28 }, { "rule": "QCR-K001", "line": 28 }],
     "perf/jmeter/spike-plugins.jmx": [{ "rule": "QCR-A003", "line": 119 }],
-    "perf/jmeter/storefront-timers.jmx": []
+    "perf/jmeter/storefront-timers.jmx": [],
+    "perf/jmeter/arrivals-open.jmx": [{ "rule": "QCR-K001", "line": 28 }, { "rule": "QCR-A001", "line": 66 }],
+    "perf/jmeter/graphql-gateway.jmx": [],
+    "perf/jmeter/legacy-plugins.jmx": [{ "rule": "QCR-K001", "line": 28 }],
+    "perf/jmeter/regression-mix.jmx": [{ "rule": "QCR-F002", "line": 176 }, { "rule": "QCR-A004", "line": 279 }]
   }
 }
