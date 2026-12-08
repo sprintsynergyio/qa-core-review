@@ -23,38 +23,40 @@ This page covers every rule that is built. Each case is shown in TypeScript firs
 | [QCR-X001](#qcr-x001) | parse-error | info | universal | A file that cannot be parsed, or a test file with no test in it. | none |
 | [QCR-X002](#qcr-x002) | suppression-without-reason | info | universal | A suppression comment that does not say why. | none |
 | [QCR-X003](#qcr-x003) | no-static-adapter | info | generic adapter | A test file in a language with no static rules yet. | none |
+| [QCR-K001](#qcr-k001) | perf-no-thresholds | warn | k6 | A load script with no thresholds and no check on response times. | none |
 | [QCR-L000](#qcr-l000) | llm-unavailable | info | LLM mode | The LLM review of a file did not run or gave no usable reply. | none |
 | [QCR-L001](#qcr-l001) | llm-finding | warn | LLM mode | A problem that the LLM review found in a test. | none |
 | [QCR-L002](#qcr-l002) | llm-missing-case | info | LLM mode | A case that the LLM review says is not tested. | none |
 
 The last column names the check in qa-core-verify that looks for the same problem in a Playwright suite. The column was checked against [the rules of qa-core-verify](https://github.com/sprintsynergyio/qa-core-verify/blob/main/docs/rules.md) on 2026-11-30. Two differences in scope: QCV-W010 reports a hard wait only when no assertion follows it, and QCV-L004 reads `locator()` strings only.
 
-Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf-no-thresholds (k6, JMeter).
+Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin), and `QCR-K001` for JMeter (it runs on k6 scripts already).
 
 ## Which rules run on which language
 
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | k6 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | no |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | no |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-K001](#qcr-k001) | assertions | n/a | n/a | n/a | n/a | n/a | n/a | n/a | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -584,6 +586,7 @@ Details:
 - **Not finished** is only reported for a whole statement. `const check = expect(total)` is left alone, because it may be finished later.
 - **Not awaited** covers Playwright web-first matchers, `expect.poll`, `.resolves` and `.rejects`, `assert.rejects`, and expect-webdriverio matchers on an element or on `browser`. An assertion that is returned, or passed to `Promise.all` that is awaited, counts as awaited.
 - **Locator** needs the tool to know that the value is a locator: a call such as `page.locator(...)`, `page.getByRole(...)`, `cy.get(...)`, `$(...)`, or a variable that holds one in the same test. In a Testing Library file, `getByText` throws when the text is missing, so `expect(screen.getByText('x')).toBeTruthy()` is a real check and is not reported.
+- **Present** is a check that a value is there when the adapter knows it always is, such as a k6 response or its status (see [k6 examples](#k6-examples)). Check what the value holds, such as the status code or a field of the body.
 - **Count** means "at least 0": `toBeGreaterThanOrEqual(0)` or `not.toBeLessThan(0)` on a `.length`, a `.size` or a `.count()`.
 
 In Python: the tuple form `assert (value, "message")` is reported as the list case, because a tuple with items is always true. **Not awaited** covers `expect(...)` of the async Playwright API. **Count** covers `len(...)` and `.count()`, also inside `self.assertTrue(len(rows) >= 0)`. **Never reached** is an assertion after a `return` or a `raise` in the same block.
@@ -2373,6 +2376,38 @@ It never changes the exit code unless you run with `--fail-on info`.
 
 Turn it off: `"rules": { "QCR-X003": "off" }` in the config, or `--disable QCR-X003` on the command line.
 
+<a id="qcr-k001"></a>
+## QCR-K001 `perf-no-thresholds` (warn)
+
+A load script with no thresholds and no check on a response time. k6 ends a run green whatever its checks say, unless a threshold fails, so such a script measures the load and decides nothing: the run passes however slow or broken the system is. Reported once per script, at its first scenario.
+
+Bad:
+
+```js
+export const options = { vus: 50, duration: '10m' };
+```
+
+Good:
+
+```js
+export const options = {
+  vus: 50,
+  duration: '10m',
+  thresholds: {
+    http_req_failed: ['rate<0.01'],
+    http_req_duration: ['p(95)<500'],
+  },
+};
+```
+
+Fix: Add thresholds to the options, for the error rate and the response time the system must meet, so that a slow or failing run ends red.
+
+Not reported: a script with any threshold in `options.thresholds` (also one whose value is a variable, such as `thresholds: shared`), or with a check on a response timing such as `(r) => r.timings.duration < 400`. When the options come from another module (`export { options } from './config.js'`, or a spread of an imported object), the tool cannot see the thresholds, so this rule and the assertion rules do not run on the file and the report says why. If your thresholds come from a `--config` file, suppress the rule for those scripts in the config with the reason.
+
+Runs on k6 scripts today. JMeter test plans come later.
+
+Turn it off: `"rules": { "QCR-K001": "off" }` in the config, or `--disable QCR-K001` on the command line.
+
 <a id="qcr-l000"></a>
 ## QCR-L000 `llm-unavailable` (info)
 
@@ -3559,4 +3594,169 @@ Thread.Sleep(500);
 ```csharp
 // qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
 Thread.Sleep(500);
+```
+
+## k6 examples
+
+The same rules, in k6 scripts (JavaScript or TypeScript that imports `k6` or a `k6/...` module). A test is a scenario function: the default function, or an exported function named by a scenario's `exec`. `setup` and `teardown` are hooks. Each named check in `check(res, { ... })` is an assertion, and so is each threshold in `options.thresholds`, on every scenario it covers: a threshold tagged with a scenario (`http_req_duration{scenario:browse}`) covers that scenario only, and a threshold on `checks` covers only the scenarios that have checks. A call to a function that holds a `check`, in the file or in a module it imports, counts too, and so does `fail()`. `sleep()` is think time, not a hard wait, so `QCR-W001` does not report it; in a `k6/browser` script, `page.waitForTimeout()` is a hard wait and is reported. Selectors are read in browser scripts only, so `QCR-S001` runs there. A failed check does not stop a k6 iteration, so k6 has no try block that hides one, and `QCR-E001` does not run. k6 has no skip or focus, mocks or snapshots, so `QCR-F001`, `QCR-F002`, `QCR-M001`, `QCR-C001` and `QCR-P001` do not run or never fire, and `QCR-N001` leaves load scenarios out: error cases belong in functional tests.
+
+A test with no assertion (`QCR-A001`). Check each response with check(), and give the run thresholds, so that errors and slow answers fail it.
+
+```js
+export default function () {
+  http.get('https://api.example.test/products');
+  sleep(1);
+}
+```
+
+```js
+export default function () {
+  const res = http.get('https://api.example.test/products');
+  check(res, { 'products status is 200': (r) => r.status === 200 });
+  sleep(1);
+}
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Make the predicate read the response: its status, its body or its timings.
+
+```js
+check(res, { 'search answered': () => true });
+check(res, { 'status is 200': (r) => r.status = 200 });
+```
+
+```js
+check(res, { 'search answered': (r) => r.status === 200 });
+check(res, { 'has results': (r) => r.json('results').length > 0 });
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the assertion before the return or throw, or remove the early exit.
+
+```js
+return;
+check(res, { 'signed out': (r) => r.status === 204 });
+```
+
+```js
+check(res, { 'signed out': (r) => r.status === 204 });
+return;
+```
+
+An async assertion that is not awaited (`QCR-A003/unawaited`). k6's check() does not wait for a promise, and a promise is always truthy. Use the check() of jslib k6-utils and await it.
+
+```js
+check(page, { 'title shown': (p) => p.locator('.title').isVisible() });
+```
+
+```js
+import { check } from 'https://jslib.k6.io/k6-utils/1.5.0/index.js';
+await check(page.locator('.title'), { 'title shown': async (l) => await l.isVisible() });
+```
+
+A check that a locator object exists (`QCR-A003/locator`). Check what the element shows, and await it: a locator object is always there.
+
+```js
+await check(page, { 'cart has the item': (p) => p.locator('.inventory_item_name') });
+```
+
+```js
+await check(page.locator('.inventory_item_name'), { 'cart has the item': async (l) => (await l.textContent()) === 'Sauce Labs Backpack' });
+```
+
+A check that a value is there, when it always is (`QCR-A003/present`). k6 gives every request a response with a status, even when the connection fails. Check the status code or the body.
+
+```js
+check(res, { 'response received': (r) => r });
+check(res, { 'has a status': (r) => r.status !== undefined });
+```
+
+```js
+check(res, { 'status is 200': (r) => r.status === 200 });
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```js
+check(res, { 'has results': (r) => r.json('results').length >= 0 });
+```
+
+```js
+check(res, { 'has results': (r) => r.json('results').length > 0 });
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Check the response without a condition around the check. The status check fails when the request fails.
+
+```js
+if (res.status === 200) {
+  check(res, { 'new token': (r) => r.json('token') !== '' });
+}
+```
+
+```js
+check(res, {
+  'refresh is 200': (r) => r.status === 200,
+  'new token': (r) => r.status === 200 && r.json('token') !== '',
+});
+```
+
+A fixed sleep (`QCR-W001`). Wait for what the next step needs, such as page.waitForSelector(), locator.waitFor() or page.waitForNavigation(). sleep() between iterations is think time and is not reported.
+
+```js
+await page.waitForTimeout(2000);
+```
+
+```js
+await page.locator('.inventory_list').waitFor();
+```
+
+An XPath that depends on layout (`QCR-S001/xpath`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```js
+await page.locator('//div[@class="inventory_list"]/div[3]//button').click();
+```
+
+```js
+await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or point both scenarios at one function with exec and set them apart with tags.
+
+```js
+export function home() { check(http.get(BASE_URL), { 'home is 200': (r) => r.status === 200 }); }
+export function homeAgain() { check(http.get(BASE_URL), { 'home is 200': (r) => r.status === 200 }); }
+```
+
+```js
+scenarios: {
+  home: { executor: 'constant-vus', exec: 'home', vus: 5, duration: '1m' },
+  home_peak: { executor: 'constant-vus', exec: 'home', vus: 50, duration: '1m', startTime: '1m' },
+}
+```
+
+A load script with no thresholds and no check on response times (`QCR-K001`). Add thresholds to the options, for the error rate and the response time the system must meet, so that a slow or failing run ends red.
+
+```js
+export const options = { vus: 50, duration: '10m' };
+```
+
+```js
+export const options = {
+  vus: 50,
+  duration: '10m',
+  thresholds: {
+    http_req_failed: ['rate<0.01'],
+    http_req_duration: ['p(95)<500'],
+  },
+};
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```js
+// qa-core-review-disable-next-line QCR-K001
+export default function () {
+```
+
+```js
+// qa-core-review-disable-next-line QCR-K001 -- thresholds come from config/thresholds.json with --config
+export default function () {
 ```
