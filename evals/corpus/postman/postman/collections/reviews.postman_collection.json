@@ -1,0 +1,326 @@
+{
+	"info": {
+		"_postman_id": "cd049af1-6b09-44f5-a835-120da19f7a91",
+		"name": "Product Reviews",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Reviews",
+			"item": [
+				{
+					"name": "Post review",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    pm.test(\"Review is saved\", () => {",
+									"        pm.expect(pm.response.json().rating).to.eql(5);",
+									"    });",
+									"    pm.environment.set(\"reviewId\", pm.response.json().id);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rating\": 5,\n    \"text\": \"Holds a laptop and lunch.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/products/sku-1001/reviews",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"sku-1001",
+								"reviews"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List reviews",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const reviews = pm.response.json();",
+									"",
+									"reviews.forEach((review) => {",
+									"    pm.test(`Review ${review.id} has a rating from 1 to 5`, () => {",
+									"        pm.expect(review.rating).to.be.within(1, 5);",
+									"    });",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products/sku-1001/reviews",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"sku-1001",
+								"reviews"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List reviews of a reviewed product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const reviews = pm.response.json();",
+									"pm.test(\"Has the three seeded reviews\", () => {",
+									"    pm.expect(reviews).to.have.lengthOf(3);",
+									"});",
+									"reviews.forEach((review) => {",
+									"    pm.test(`Review ${review.id} has an author`, () => {",
+									"        pm.expect(review.author).to.be.a(\"string\").and.not.be.empty;",
+									"    });",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products/sku-2002/reviews",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"sku-2002",
+								"reviews"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Report review",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Report is accepted\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"reason\": \"spam\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reviews/{{reviewId}}/reports",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reviews",
+								"{{reviewId}}",
+								"reports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete review as another user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", () => {",
+									"    pm.response.to.have.status(403);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{otherUserToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reviews/{{reviewId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reviews",
+								"{{reviewId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Helpful votes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const votesUrl = pm.environment.get(\"baseUrl\") + \"/reviews/\" + pm.environment.get(\"reviewId\") + \"/votes\";",
+									"",
+									"pm.sendRequest(votesUrl, function (err, res) {",
+									"    pm.test(\"Votes are counted\", function () {",
+									"        pm.expect(err).to.be.null;",
+									"        pm.expect(res.json().helpful).to.eql(3);",
+									"    });",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reviews/{{reviewId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reviews",
+								"{{reviewId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Review summary",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const summary = pm.response.json();",
+									"pm.test(\"Average matches the ratings\", () => {",
+									"    pm.expect(summary.count).to.eql(4);",
+									"    pm.expect(summary.average).to.be.closeTo(4.25, 0.01);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products/sku-1001/reviews/summary",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"sku-1001",
+								"reviews",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{authToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}
