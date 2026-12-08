@@ -15,6 +15,7 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | Robot Framework | 49 | SeleniumLibrary, Browser library and RequestsLibrary suites, with shared `.resource` files |
 | Go | 17 | `testing` 9 (table-driven tests, subtests, `httptest`, `TestMain`, examples and benchmarks), testify 8 (`assert`, `require`, `suite`, testify `mock` and gomock) |
 | C# | 36 | NUnit 9, xUnit 9, MSTest 9, Playwright for .NET 9, each a .NET project with page objects or a base test class in separate files |
+| PHP | 18 | PHPUnit 9 (attributes and docblock annotations, data providers, PHPUnit mocks and Mockery, snapshots), Laravel 5 (feature tests with fakes, a Dusk browser test), Selenium 4 (php-webdriver with page objects and a base test class, Symfony Panther) |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 
 The files are written for the eval. None is a copy of a rule fixture, and a test checks that. They mix tests that check nothing with tests that are fine, so about half of the tests in each language carry no label. Many of those look like a problem and are not one: a wait for a condition, a `fail(...)` after a call that must throw, a mock of something the code under test depends on, a check of one exact call on a mock.
