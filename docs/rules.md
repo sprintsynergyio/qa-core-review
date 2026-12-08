@@ -36,30 +36,30 @@ Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | C# |
-| --- | --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
 
-When a file cannot be parsed, the tool reads it line by line. It then knows the tests, their modifiers, their assertions and their sleeps, so only the rules that need nothing more still run, and their findings have low confidence.
+When a file cannot be parsed, the tool reads it line by line. It then knows the tests, their modifiers, their assertions and their sleeps, so only the rules that need nothing more still run, and their findings have low confidence. Ruby has no line-by-line reader yet: a Ruby file that cannot be parsed gets `QCR-X001` only.
 
 ## Settings every rule has
 
@@ -2433,6 +2433,418 @@ The finding is on the line of the suite the model named, when the file has a sui
 
 Turn it off: `"rules": { "QCR-L002": "off" }` in the config, or `--disable QCR-L002` on the command line.
 
+## Ruby examples
+
+The same rules, in Ruby with RSpec, rspec-mocks and Capybara. A check is an expectation finished with a matcher (`expect(x).to eq(1)`, `expect { ... }.to raise_error(...)`, `is_expected.to be_valid`, `x.should == 1`), a Capybara matcher or `assert_` method, a message expectation (`expect(mailer).to receive(:deliver)`, `have_received`), a `raise` under a condition, or a call to a method that holds one of these, in the file or in any file of the project such as `spec/support`. A failed RSpec expectation is not a `StandardError`, so only `rescue Exception` or a rescue of the failure class hides it; a failed Capybara `assert_` method is, so a bare `rescue` hides it too. `fit`, `fdescribe`, `fscenario` and `focus: true` focus; `xit`, `xdescribe`, `xscenario`, `skip: 'why'`, an example with no block and `skip` in the body skip; `pending` runs the example and expects it to fail.
+
+Each case below shows the code to avoid first, then the better form.
+
+A test with no assertion (`QCR-A001`). Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
+
+```ruby
+# Bad
+it 'logs in' do
+  visit '/'
+  click_button 'Login'
+end
+
+# Better
+it 'logs in' do
+  visit '/'
+  click_button 'Login'
+  expect(page).to have_current_path('/inventory.html')
+end
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```ruby
+# Bad
+expect(true).to be(true)
+expect(cart.total).to eq(cart.total)
+
+# Better
+expect(cart.items).to include(backpack)
+expect(cart.total).to eq(29.99)
+```
+
+An assertion that is started and never finished (`QCR-A003/incomplete`). Finish the expectation with .to and a matcher. expect(x) alone, and x.should with no matcher, check nothing.
+
+```ruby
+# Bad
+expect(cart.items)
+
+# Better
+expect(cart.items).to contain_exactly(backpack)
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Take out the return, next or raise before the expectation, or move the expectation above it.
+
+```ruby
+# Bad
+next
+expect(cart.items).to be_empty
+
+# Better
+expect(cart.items).to be_empty
+```
+
+A check that a locator object exists (`QCR-A003/locator`). Check what the element shows, with a Capybara matcher. find raises when the element is missing, so what it returns is never nil or false.
+
+```ruby
+# Bad
+expect(find('#checkout')).to be_truthy
+
+# Better
+expect(page).to have_button('Checkout')
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```ruby
+# Bad
+expect(cart.items.size).to be >= 0
+
+# Better
+expect(cart.items.size).to eq(3)
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Check outside the if or the loop, or first check that there is something to loop over. Capybara matchers wait for the page, so an if around them is rarely needed.
+
+```ruby
+# Bad
+all('.inventory_item_price').each do |price|
+  expect(price.text).to start_with('$')
+end
+
+# Better
+expect(page).to have_css('.inventory_item_price', count: 6)
+all('.inventory_item_price').each do |price|
+  expect(price.text).to start_with('$')
+end
+```
+
+A fixed sleep (`QCR-W001`). Wait for a condition instead: a Capybara matcher such as have_css or have_content waits by itself, and Selenium::WebDriver::Wait#until waits for any condition.
+
+```ruby
+# Bad
+click_button 'Add to cart'
+sleep 3
+expect(page).to have_css('.shopping_cart_badge', text: '1')
+
+# Better
+click_button 'Add to cart'
+expect(page).to have_css('.shopping_cart_badge', text: '1')
+```
+
+A long implicit wait (info) (`QCR-W001/implicit`). Keep the implicit wait at 0 or short, and wait for each condition where the test needs it.
+
+```ruby
+# Bad
+driver.manage.timeouts.implicit_wait = 10
+
+# Better
+Selenium::WebDriver::Wait.new(timeout: 10).until { driver.find_element(css: ".shopping_cart_badge").displayed? }
+```
+
+An XPath that depends on layout (`QCR-S001/xpath`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```ruby
+# Bad
+find(:xpath, '/html/body/div/div[2]/button').click
+
+# Better
+click_button 'Add to cart'
+```
+
+A selector that picks by position (`QCR-S001/position`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```ruby
+# Bad
+find('.inventory_list > div:nth-child(2) button').click
+
+# Better
+find('[data-test="add-to-cart-sauce-labs-backpack"]').click
+```
+
+A generated class or id (`QCR-S001/generated`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```ruby
+# Bad
+find('.css-1q2w3e4').click
+
+# Better
+click_button 'Checkout'
+```
+
+A selector that follows the page structure through 4 or more levels (`QCR-S001/deep`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```ruby
+# Bad
+find('#root > div > main > section > button').click
+
+# Better
+click_button 'Checkout'
+```
+
+A pick by position in a list (info) (`QCR-S001/pick`). Pick the element by something it shows, such as its text, a role with a name or a test id, not by its place in a list.
+
+```ruby
+# Bad
+all('.inventory_item')[2].click_button('Add to cart')
+
+# Better
+find('.inventory_item', text: 'Sauce Labs Backpack').click_button('Add to cart')
+```
+
+A catch block that hides a failed assertion (`QCR-E001`). Take the expectation out of begin/rescue, or raise again in the rescue clause. rescue Exception catches a failed RSpec expectation, and a bare rescue catches a failed Capybara assert_ method.
+
+```ruby
+# Bad
+begin
+  expect(page).to have_content('Thank you for your order!')
+rescue Exception => e
+  puts e.message
+end
+
+# Better
+expect(page).to have_content('Thank you for your order!')
+```
+
+A focused test or suite (`QCR-F001`). Remove the focus before you commit: fit, fdescribe, fscenario and focus: true. To stop it from coming back, let CI fail on focused examples, for example with config.filter_run_when_matching :focus only outside CI.
+
+```ruby
+# Bad
+fit 'adds an item' do
+  # ...
+end
+
+# Better
+it 'adds an item' do
+  # ...
+end
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Turn the example back on, or delete it. If it has to wait, skip it on a condition and say why, with the ticket that tracks it.
+
+```ruby
+# Bad
+xit 'rejects an empty password' do
+  # ...
+end
+
+# Better
+it 'uploads a file' do
+  skip 'the file picker is not supported on Windows CI' if Gem.win_platform?
+  # ...
+end
+```
+
+An expected failure (info) (`QCR-F002/expected-failure`). Say which bug makes the test fail and where it is tracked, and remove the mark when the bug is fixed.
+
+```ruby
+# Bad
+pending 'rounds the tax up' do
+  # ...
+end
+
+# Better
+# Fails until SHOP-142 is fixed: the tax is rounded down.
+pending 'rounds the tax up' do
+  # ...
+end
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or change it so that it checks another case. For the same steps with other data, write one parameterized test.
+
+```ruby
+# Bad
+it 'logs in' do
+  login('standard_user')
+  expect(page).to have_current_path('/inventory.html')
+end
+
+it 'logs in as the standard user' do
+  login('standard_user')
+  expect(page).to have_current_path('/inventory.html')
+end
+
+# Better
+%w[standard_user performance_glitch_user].each do |user|
+  it "logs in as #{user}" do
+    login(user)
+    expect(page).to have_current_path('/inventory.html')
+  end
+end
+```
+
+Two tests with the same title in one file (`QCR-D001/title`). Give each test a title that says what it checks, so that a failure report points to one test.
+
+```ruby
+# Bad
+it 'adds an item' do
+  expect(Cart.new.add('backpack').items.size).to eq(1)
+end
+
+it 'adds an item' do
+  expect(Cart.new.add('backpack').add('onesie').total).to eq(37.98)
+end
+
+# Better
+it 'adds an item' do
+  expect(Cart.new.add('backpack').items.size).to eq(1)
+end
+
+it 'adds the prices of two items' do
+  expect(Cart.new.add('backpack').add('onesie').total).to eq(37.98)
+end
+```
+
+A test with only snapshot assertions (`QCR-P001`). Add assertions on the values that matter, so that the test says what must be true. Keep the snapshot next to them if it helps.
+
+```ruby
+# Bad
+expect(order.to_h).to match_snapshot('order')
+
+# Better
+expect(order.to_h).to match_snapshot('order')
+expect(order.to_h[:total]).to eq(15.98)
+```
+
+Fake timers that are never switched back (`QCR-C001/timers`). Freeze time with a block, or call Timecop.return in an after hook.
+
+```ruby
+# Bad
+Timecop.freeze(Time.utc(2026, 11, 27))
+
+# Better
+Timecop.freeze(Time.utc(2026, 11, 27)) do
+  expect(Sale.active?).to be(true)
+end
+```
+
+An environment variable that is never set back (`QCR-C001/env`). Set the variable for one example only, with ClimateControl.modify or an around hook that puts the old value back.
+
+```ruby
+# Bad
+ENV['SHOP_API_HOST'] = 'https://api.example.test'
+
+# Better
+around do |example|
+  ClimateControl.modify(SHOP_API_HOST: 'https://api.example.test') { example.run }
+end
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Close what the test opens: quit the driver in an after hook or an ensure clause, and use the block form of Tempfile.create and File.open.
+
+```ruby
+# Bad
+driver = Selenium::WebDriver.for :chrome
+
+# Better
+driver = Selenium::WebDriver.for :chrome
+# ...
+ensure
+  driver&.quit
+```
+
+Test data that is never deleted (info) (`QCR-C001/data`). Delete what the test creates, in the test or in an after hook, so that the next run starts from the same data.
+
+```ruby
+# Bad
+post '/orders', order.to_json
+
+# Better
+post '/orders', order.to_json
+delete "/orders/#{JSON.parse(last_response.body)['id']}"
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```ruby
+# Bad
+describe '#apply' do
+  it 'applies ten percent' do
+    expect(Discount.apply(100, 'SAVE10')).to eq(90)
+  end
+
+  it 'applies twenty percent' do
+    expect(Discount.apply(100, 'SAVE20')).to eq(80)
+  end
+end
+
+# Better
+describe '#apply' do
+  it 'applies ten percent' do
+    expect(Discount.apply(100, 'SAVE10')).to eq(90)
+  end
+
+  it 'rejects an unknown code' do
+    expect { Discount.apply(100, 'NOPE') }.to raise_error(Discount::Unknown)
+  end
+end
+```
+
+The code under test is mocked (`QCR-M001/subject`). Double what the class under test depends on, not the class itself. Make the real object with described_class.new.
+
+```ruby
+# Bad
+let(:cart) { instance_double(Cart, total: 42) }
+
+# Better
+let(:tax) { instance_double(TaxTable, rate: 0) }
+let(:cart) { described_class.new(tax: tax) }
+```
+
+A stubbed function is called and checked (`QCR-M001/stubbed`). Call the real method and check what it returns. Stub only what it depends on.
+
+```ruby
+# Bad
+allow(cart).to receive(:total).and_return(42)
+expect(cart.total).to eq(42)
+
+# Better
+allow(tax).to receive(:rate).and_return(0)
+expect(cart.total).to eq(42)
+```
+
+A test that checks only calls on mocks (warn) (`QCR-M001/calls-only`). Also check a result: what the code returns, what it saves, or what the user sees.
+
+```ruby
+# Bad
+checkout.pay(cart)
+expect(mailer).to have_received(:deliver)
+
+# Better
+receipt = checkout.pay(cart)
+expect(receipt.status).to eq(:paid)
+expect(mailer).to have_received(:deliver)
+```
+
+Every network request is faked (warn) (`QCR-M001/network`). Fake only the requests this test is about, and let the others go to the real server or to a test server.
+
+```ruby
+# Bad
+stub_request(:any, /.*/).to_return(body: '[]')
+expect(page).to have_no_css('.inventory_item')
+
+# Better
+stub_request(:get, 'https://api.example.test/recommendations').to_return(body: '[]')
+expect(page).to have_css('.inventory_item', count: 6)
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```ruby
+# Bad
+# qa-core-review-disable-next-line QCR-W001
+sleep 1
+
+# Better
+# qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
+sleep 1
+```
+
 ## Robot Framework examples
 
 The same rules, in Robot Framework. A check is a keyword with the word `should` in its name (`Element Text Should Be`, `Login Should Succeed`), a user keyword that runs a check at any depth, a Browser library getter with an assertion operator (`Get Title    ==    Swag Labs`), or a request with `expected_status`. `Sleep` is a fixed wait. `[Tags]    robot:skip` turns a test off; a plain `skip` tag does not.
@@ -2612,6 +3024,192 @@ A suppression with no reason (`QCR-X002`). Say why the rule does not apply here,
 ```
 # qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
     Sleep    1s
+```
+
+## Go examples
+
+The same rules, in Go. A test is `func TestX(t *testing.T)` in a `_test.go` file, a `t.Run` subtest with a name written out, or a `Test` method of a testify suite. Go has no assertion statement: `if got != want { t.Errorf(...) }` is the check, so the `if` around a fail call is not a condition around the check (`QCR-A004`); a second `if` around it, a loop over results, a handler or a goroutine is. A testify `assert` or `require` call, `s.Equal` in a suite, a gomock `EXPECT()` that is not `AnyTimes()`, and a testify mock `AssertExpectations` are checks too. `t.Log` is not. A helper counts when it checks a value; one that only calls `t.Fatal` when its setup returns an error does not. Go has no try block, and `t.Fatal` and `require` stop a test with `runtime.Goexit`, which `recover` does not catch, so `QCR-E001` does not apply. There is no selector vocabulary for Go yet, so `QCR-S001` does not run.
+
+A test with no assertion (`QCR-A001`). Compare what the code returns with what you expect, and call t.Errorf or t.Fatalf when they differ, or use a testify assert or require check. t.Log only prints.
+
+```go
+func TestAddItem(t *testing.T) {
+    c := cart.New()
+    c.Add("sauce-labs-backpack", 1)
+}
+```
+
+```go
+func TestAddItem(t *testing.T) {
+    c := cart.New()
+    c.Add("sauce-labs-backpack", 1)
+    if got := c.Total(); got != 2999 {
+        t.Errorf("Total() = %d, want 2999", got)
+    }
+}
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```go
+want := got
+if got != want {
+    t.Errorf("got %d, want %d", got, want)
+}
+assert.True(t, true)
+```
+
+```go
+if got := c.Total(); got != 2999 {
+    t.Errorf("Total() = %d, want 2999", got)
+}
+assert.Equal(t, 2999, c.Total())
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the check before the return, t.Fatal or t.FailNow, or remove the early exit.
+
+```go
+t.Fatal("not built yet")
+assert.Equal(t, 1, c.Len())
+```
+
+```go
+assert.Equal(t, 1, c.Len())
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```go
+assert.GreaterOrEqual(t, len(items), 0)
+if len(items) < 0 {
+    t.Error("no items")
+}
+```
+
+```go
+assert.Len(t, items, 6)
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Check the length of the list before the loop, or check outside the condition. In a table test, range over rows written in the test.
+
+```go
+for _, p := range svc.List() {
+    if p.Price <= 0 {
+        t.Errorf("%s has no price", p.SKU)
+    }
+}
+```
+
+```go
+products := svc.List()
+require.Len(t, products, 6)
+for _, p := range products {
+    assert.Positive(t, p.Price, p.SKU)
+}
+```
+
+A fixed sleep (`QCR-W001`). Wait for the condition instead: require.Eventually, a channel the code closes when it is done, or a fake clock. time.Sleep always waits the full time.
+
+```go
+go worker.Run()
+time.Sleep(2 * time.Second)
+assert.Equal(t, "SHIPPED", order.Status())
+```
+
+```go
+go worker.Run()
+require.Eventually(t, func() bool { return order.Status() == "SHIPPED" }, 2*time.Second, 20*time.Millisecond)
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Remove the t.Skip, or skip only when a condition holds, with the reason: if testing.Short() { t.Skip("...") }.
+
+```go
+t.Skip("flaky")
+```
+
+```go
+if testing.Short() {
+    t.Skip("calls https://api.example.test")
+}
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or make it test another case. For many inputs to the same steps, write a table test with t.Run.
+
+```go
+func TestStandardRate(t *testing.T) { ... }
+func TestStandardRateUS(t *testing.T) { ... } // the same body
+```
+
+```go
+for _, tt := range []struct{ name, country string; want int64 }{
+    {"domestic", "US", 599},
+    {"international", "DE", 1899},
+} {
+    t.Run(tt.name, func(t *testing.T) { ... })
+}
+```
+
+An environment variable that is never set back (`QCR-C001/env`). Use t.Setenv, which sets the variable back when the test ends.
+
+```go
+os.Setenv("API_URL", srv.URL)
+```
+
+```go
+t.Setenv("API_URL", srv.URL)
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Close it with defer or t.Cleanup right after it is made, or in TearDownTest of the suite.
+
+```go
+srv := httptest.NewServer(handler)
+```
+
+```go
+srv := httptest.NewServer(handler)
+t.Cleanup(srv.Close)
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```go
+func TestApplyTenPercent(t *testing.T) { ... }
+func TestApplyTwentyPercent(t *testing.T) { ... }
+```
+
+```go
+func TestApplyRejectsUnknownCode(t *testing.T) {
+    _, err := pricing.Apply(10000, "NOPE")
+    require.ErrorIs(t, err, pricing.ErrUnknownCode)
+}
+```
+
+A test that checks only calls on mocks (warn) (`QCR-M001/calls-only`). Also check a result: what the code returns, what it saves, or what the user sees.
+
+```go
+gw.On("Charge", mock.Anything, int64(3239)).Return("ch_1", nil)
+_, _ = svc.Pay(ctx, card, 3239)
+gw.AssertExpectations(t)
+```
+
+```go
+gw.On("Charge", mock.Anything, int64(3239)).Return("ch_1", nil)
+receipt, err := svc.Pay(ctx, card, 3239)
+require.NoError(t, err)
+assert.Equal(t, "ch_1", receipt.ChargeID)
+gw.AssertExpectations(t)
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```go
+// qa-core-review-disable-next-line QCR-W001
+time.Sleep(10 * time.Millisecond)
+```
+
+```go
+// qa-core-review-disable-next-line QCR-W001 -- the cache has no clock to inject
+time.Sleep(10 * time.Millisecond)
 ```
 
 ## C# examples

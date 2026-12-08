@@ -1,0 +1,1630 @@
+{
+  "path": "shop/cart_test.go",
+  "language": "go",
+  "languageHint": null,
+  "adapter": "go",
+  "tier": 2,
+  "runner": "go-testing",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "mocks",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "TestCart",
+      "span": {
+        "startLine": 71,
+        "startColumn": 1,
+        "endLine": 96,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 1,
+            "endLine": 96,
+            "endColumn": 2
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [
+            "srv"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "d93625a84d1d",
+        "fb7c01f11cb7",
+        "fb3c04adc04b"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "2ff341ecf556",
+      "title": "TestPrices",
+      "fullTitle": "TestPrices",
+      "suitePath": [],
+      "span": {
+        "startLine": 41,
+        "startColumn": 1,
+        "endLine": 47,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 41,
+        "startColumn": 31,
+        "endLine": 47,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": {
+        "source": "table",
+        "cases": 2
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 3,
+            "endLine": 45,
+            "endColumn": 4
+          },
+          "text": "if got != tt.want { t.Errorf(\"Price(%q) = %d, want %d\", tt.sku, got, tt.want) }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testing",
+          "actual": {
+            "text": "got",
+            "normalized": "got",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "tt.want",
+            "normalized": "tt.want",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Errorf",
+          "negated": false,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "cf8bf06592bae09ba6eb43051abe037935d1c183"
+    },
+    {
+      "id": "fec850b37181",
+      "title": "TestDiscounts",
+      "fullTitle": "TestDiscounts",
+      "suitePath": [],
+      "span": {
+        "startLine": 49,
+        "startColumn": 1,
+        "endLine": 69,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 49,
+        "startColumn": 34,
+        "endLine": 69,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [
+        "concurrent"
+      ],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": {
+        "source": "table",
+        "cases": 2
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 4,
+            "endLine": 66,
+            "endColumn": 5
+          },
+          "text": "if err != nil { t.Fatalf(\"Discount: %v\", err) }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "testing",
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Fatalf",
+          "negated": false,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 4,
+            "endLine": 66,
+            "endColumn": 5
+          },
+          "text": "if err != nil { t.Errorf(\"Discount = %d, want %d\", got, tt.want) }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testing",
+          "actual": {
+            "text": "got",
+            "normalized": "got",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "tt.want",
+            "normalized": "tt.want",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Errorf",
+          "negated": false,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "05cc02746ceefca564d7eb2a63937906dda903c1"
+    },
+    {
+      "id": "d93625a84d1d",
+      "title": "adds an item",
+      "fullTitle": "TestCart > adds an item",
+      "suitePath": [
+        "TestCart"
+      ],
+      "span": {
+        "startLine": 76,
+        "startColumn": 2,
+        "endLine": 82,
+        "endColumn": 4
+      },
+      "bodySpan": {
+        "startLine": 76,
+        "startColumn": 43,
+        "endLine": 82,
+        "endColumn": 3
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 78,
+            "startColumn": 3,
+            "endLine": 80,
+            "endColumn": 4
+          },
+          "text": "if c.Len() < 1 { t.Fatal(\"cart is empty\") }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testing",
+          "actual": {
+            "text": "c.Len()",
+            "normalized": "c.Len()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Fatal",
+          "negated": false,
+          "operator": ">=",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 3,
+            "endLine": 81,
+            "endColumn": 26
+          },
+          "text": "assertTotal(t, c, 2999)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": "assertTotal",
+          "kind": "other",
+          "library": "helper",
+          "matcher": null,
+          "negated": false,
+          "actual": null,
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "45c2332661a4dc0358b3a2debae2c5a185be3fc0"
+    },
+    {
+      "id": "fb7c01f11cb7",
+      "title": "counts lines",
+      "fullTitle": "TestCart > counts lines",
+      "suitePath": [
+        "TestCart"
+      ],
+      "span": {
+        "startLine": 84,
+        "startColumn": 2,
+        "endLine": 91,
+        "endColumn": 4
+      },
+      "bodySpan": {
+        "startLine": 84,
+        "startColumn": 43,
+        "endLine": 91,
+        "endColumn": 3
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 85,
+            "startColumn": 3,
+            "endLine": 87,
+            "endColumn": 4
+          },
+          "text": "if c.Count() <= 0 || cap(c.Lines()) > 10 { t.Error(\"bad line count\") }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "testing",
+          "actual": {
+            "text": "c.Count() <= 0 || cap(c.Lines()) > 10",
+            "normalized": "c.Count() <= 0 || cap(c.Lines()) > 10",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Error",
+          "negated": true,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "6163419772fd4a25c5fe0b5d40e7b5a8cca19b2b"
+    },
+    {
+      "id": "fb3c04adc04b",
+      "title": "ignores an unknown sku",
+      "fullTitle": "TestCart > ignores an unknown sku",
+      "suitePath": [
+        "TestCart"
+      ],
+      "span": {
+        "startLine": 93,
+        "startColumn": 2,
+        "endLine": 95,
+        "endColumn": 4
+      },
+      "bodySpan": {
+        "startLine": 93,
+        "startColumn": 53,
+        "endLine": 95,
+        "endColumn": 3
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "3232c2a5483ef915ec76d87af70897981a8642f5"
+    },
+    {
+      "id": "5cc862a9b197",
+      "title": "TestCheckoutStatus",
+      "fullTitle": "TestCheckoutStatus",
+      "suitePath": [],
+      "span": {
+        "startLine": 98,
+        "startColumn": 1,
+        "endLine": 114,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 98,
+        "startColumn": 39,
+        "endLine": 114,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 103,
+            "startColumn": 2,
+            "endLine": 105,
+            "endColumn": 3
+          },
+          "text": "if rec.Code != http.StatusCreated { t.Errorf(\"status = %d\", rec.Code) }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "status",
+          "library": "testing",
+          "actual": {
+            "text": "rec.Code",
+            "normalized": "rec.Code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "http.StatusCreated",
+            "normalized": "http.StatusCreated",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Errorf",
+          "negated": false,
+          "statusCodes": [
+            201
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 107,
+            "startColumn": 2,
+            "endLine": 109,
+            "endColumn": 3
+          },
+          "text": "if resp.StatusCode == http.StatusOK { t.Fail() }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testing",
+          "actual": {
+            "text": "resp.StatusCode",
+            "normalized": "resp.StatusCode",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "http.StatusOK",
+            "normalized": "http.StatusOK",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Fail",
+          "negated": true,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 2,
+            "endLine": 99,
+            "endColumn": 31
+          },
+          "text": "t.Setenv(\"SHOP_REGION\", \"EU\")",
+          "kind": "env",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": true
+        },
+        {
+          "span": {
+            "startLine": 100,
+            "startColumn": 9,
+            "endLine": 100,
+            "endColumn": 20
+          },
+          "text": "t.TempDir()",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": true
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 9,
+      "bodyHash": "63c485e3b1f5c55af9b9823797a7cad90d0712ca"
+    },
+    {
+      "id": "293020d0bcfb",
+      "title": "TestCheckoutErrors",
+      "fullTitle": "TestCheckoutErrors",
+      "suitePath": [],
+      "span": {
+        "startLine": 116,
+        "startColumn": 1,
+        "endLine": 131,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 116,
+        "startColumn": 39,
+        "endLine": 131,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 118,
+            "startColumn": 2,
+            "endLine": 120,
+            "endColumn": 3
+          },
+          "text": "if !errors.Is(err, ErrEmptyCart) { t.Errorf(\"err = %v\", err) }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testing",
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "ErrEmptyCart",
+            "normalized": "ErrEmptyCart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Errorf",
+          "negated": false,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 122,
+            "startColumn": 2,
+            "endLine": 124,
+            "endColumn": 3
+          },
+          "text": "if errors.As(err, &target) { t.Fatalf(\"unexpected validation error %v\", target) }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testing",
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "&target",
+            "normalized": "&target",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Fatalf",
+          "negated": true,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 125,
+            "startColumn": 2,
+            "endLine": 127,
+            "endColumn": 3
+          },
+          "text": "if err != ErrEmptyCart { t.FailNow() }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testing",
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "ErrEmptyCart",
+            "normalized": "ErrEmptyCart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "FailNow",
+          "negated": false,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 128,
+            "startColumn": 2,
+            "endLine": 130,
+            "endColumn": 3
+          },
+          "text": "if err == nil { t.Fatal(\"want an error\") }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "testing",
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Fatal",
+          "negated": true,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "5d392668941979bb231f83db77c30f9425adbfe9"
+    },
+    {
+      "id": "30c7c4dca923",
+      "title": "TestSlowPayment",
+      "fullTitle": "TestSlowPayment",
+      "suitePath": [],
+      "span": {
+        "startLine": 133,
+        "startColumn": 1,
+        "endLine": 148,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 133,
+        "startColumn": 36,
+        "endLine": 148,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 145,
+            "startColumn": 2,
+            "endLine": 147,
+            "endColumn": 3
+          },
+          "text": "if PaymentDone() != true { t.Error(\"payment not done\") }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testing",
+          "actual": {
+            "text": "PaymentDone()",
+            "normalized": "PaymentDone()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Error",
+          "negated": false,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 134,
+            "startColumn": 2,
+            "endLine": 134,
+            "endColumn": 29
+          },
+          "text": "time.Sleep(2 * time.Second)",
+          "kind": "fixed-sleep",
+          "ms": 2000
+        },
+        {
+          "span": {
+            "startLine": 135,
+            "startColumn": 2,
+            "endLine": 135,
+            "endColumn": 36
+          },
+          "text": "time.Sleep(time.Millisecond * 500)",
+          "kind": "fixed-sleep",
+          "ms": 500
+        },
+        {
+          "span": {
+            "startLine": 136,
+            "startColumn": 2,
+            "endLine": 136,
+            "endColumn": 17
+          },
+          "text": "time.Sleep(100)",
+          "kind": "fixed-sleep",
+          "ms": 0.0001
+        },
+        {
+          "span": {
+            "startLine": 137,
+            "startColumn": 2,
+            "endLine": 137,
+            "endColumn": 49
+          },
+          "text": "time.Sleep(time.Duration(5) * time.Microsecond)",
+          "kind": "fixed-sleep",
+          "ms": 0.005
+        },
+        {
+          "span": {
+            "startLine": 138,
+            "startColumn": 2,
+            "endLine": 138,
+            "endColumn": 33
+          },
+          "text": "time.Sleep(1 * time.Nanosecond)",
+          "kind": "fixed-sleep",
+          "ms": 0.000001
+        },
+        {
+          "span": {
+            "startLine": 139,
+            "startColumn": 2,
+            "endLine": 139,
+            "endColumn": 25
+          },
+          "text": "time.Sleep(time.Minute)",
+          "kind": "fixed-sleep",
+          "ms": 60000
+        },
+        {
+          "span": {
+            "startLine": 140,
+            "startColumn": 2,
+            "endLine": 140,
+            "endColumn": 23
+          },
+          "text": "time.Sleep(time.Hour)",
+          "kind": "fixed-sleep",
+          "ms": 3600000
+        },
+        {
+          "span": {
+            "startLine": 141,
+            "startColumn": 4,
+            "endLine": 141,
+            "endColumn": 37
+          },
+          "text": "time.After(10 * time.Millisecond)",
+          "kind": "fixed-sleep",
+          "ms": 10
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 10,
+      "bodyHash": "c611c2ba1dc4219a596c6fc93293b50f3d4c7dfd"
+    },
+    {
+      "id": "9356e0050320",
+      "title": "TestResources",
+      "fullTitle": "TestResources",
+      "suitePath": [],
+      "span": {
+        "startLine": 150,
+        "startColumn": 1,
+        "endLine": 175,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 150,
+        "startColumn": 34,
+        "endLine": 175,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 170,
+            "startColumn": 2,
+            "endLine": 172,
+            "endColumn": 3
+          },
+          "text": "if Export(out) != nil { t.Fatal(\"export failed\") }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "testing",
+          "actual": {
+            "text": "Export(out)",
+            "normalized": "Export(out)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "Fatal",
+          "negated": false,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [
+        {
+          "span": {
+            "startLine": 151,
+            "startColumn": 2,
+            "endLine": 151,
+            "endColumn": 55
+          },
+          "text": "os.Setenv(\"SHOP_API_URL\", \"https://api.example.test\")",
+          "kind": "env",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 153,
+            "startColumn": 2,
+            "endLine": 153,
+            "endColumn": 32
+          },
+          "text": "os.Setenv(\"SHOP_MODE\", \"test\")",
+          "kind": "env",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 154,
+            "startColumn": 9,
+            "endLine": 154,
+            "endColumn": 54
+          },
+          "text": "httptest.NewTLSServer(http.NotFoundHandler())",
+          "kind": "server",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 156,
+            "startColumn": 10,
+            "endLine": 156,
+            "endColumn": 61
+          },
+          "text": "httptest.NewUnstartedServer(http.NotFoundHandler())",
+          "kind": "server",
+          "acquiredIn": "test",
+          "released": false,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 157,
+            "startColumn": 10,
+            "endLine": 157,
+            "endColumn": 33
+          },
+          "text": "net.Listen(\"tcp\", \":0\")",
+          "kind": "connection",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 159,
+            "startColumn": 13,
+            "endLine": 159,
+            "endColumn": 46
+          },
+          "text": "grpc.Dial(\"api.example.test:443\")",
+          "kind": "connection",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 161,
+            "startColumn": 15,
+            "endLine": 161,
+            "endColumn": 53
+          },
+          "text": "grpc.NewClient(\"api.example.test:443\")",
+          "kind": "connection",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 162,
+            "startColumn": 10,
+            "endLine": 162,
+            "endColumn": 33
+          },
+          "text": "os.Create(\"orders.csv\")",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 164,
+            "startColumn": 12,
+            "endLine": 164,
+            "endColumn": 39
+          },
+          "text": "os.CreateTemp(\"\", \"orders\")",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        },
+        {
+          "span": {
+            "startLine": 166,
+            "startColumn": 12,
+            "endLine": 166,
+            "endColumn": 38
+          },
+          "text": "os.MkdirTemp(\"\", \"export\")",
+          "kind": "file",
+          "acquiredIn": "test",
+          "released": true,
+          "autoManaged": false
+        }
+      ],
+      "data": [],
+      "steps": [],
+      "statementCount": 22,
+      "bodyHash": "9212e0395f35ac3635442017c2ecffb8452215c2"
+    },
+    {
+      "id": "797fbd590461",
+      "title": "TestUnfinished",
+      "fullTitle": "TestUnfinished",
+      "suitePath": [],
+      "span": {
+        "startLine": 177,
+        "startColumn": 1,
+        "endLine": 182,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 177,
+        "startColumn": 35,
+        "endLine": 182,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "payments sandbox is down"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 179,
+            "startColumn": 2,
+            "endLine": 181,
+            "endColumn": 3
+          },
+          "text": "if Total() != 1 { t.Error(\"total\") }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testing",
+          "actual": {
+            "text": "Total()",
+            "normalized": "Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Error",
+          "negated": false,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "6bf9a4ca4d40dd43a03ab066960f6623a7b580d6"
+    },
+    {
+      "id": "15366ff590fb",
+      "title": "TestOnlyOnLinux",
+      "fullTitle": "TestOnlyOnLinux",
+      "suitePath": [],
+      "span": {
+        "startLine": 184,
+        "startColumn": 1,
+        "endLine": 194,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 184,
+        "startColumn": 36,
+        "endLine": 194,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "needs linux, got %s"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 191,
+            "startColumn": 2,
+            "endLine": 193,
+            "endColumn": 3
+          },
+          "text": "if Total() > 100 { t.Error(\"total too high\") }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "testing",
+          "actual": {
+            "text": "Total()",
+            "normalized": "Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "100",
+            "normalized": "100",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "100"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Error",
+          "negated": false,
+          "operator": "<=",
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "f8fb7be408e92dd196772b87774d13a6c9bff9ea"
+    },
+    {
+      "id": "4549fc97a441",
+      "title": "TestStops",
+      "fullTitle": "TestStops",
+      "suitePath": [],
+      "span": {
+        "startLine": 196,
+        "startColumn": 1,
+        "endLine": 204,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 196,
+        "startColumn": 30,
+        "endLine": 204,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": false,
+        "conditional": true,
+        "reason": "build constraint: integration"
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 201,
+            "startColumn": 2,
+            "endLine": 203,
+            "endColumn": 3
+          },
+          "text": "if Total() != 2 { t.Error(\"never reached\") }",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testing",
+          "actual": {
+            "text": "Total()",
+            "normalized": "Total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "2"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "Error",
+          "negated": false,
+          "guarded": false,
+          "reachable": false
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "53dea737c6059a2b789ddd437680401aa6133406"
+    }
+  ],
+  "fileHooks": [
+    {
+      "span": {
+        "startLine": 30,
+        "startColumn": 1,
+        "endLine": 39,
+        "endColumn": 2
+      },
+      "kind": "beforeAll",
+      "scope": "global",
+      "releases": [
+        "db"
+      ],
+      "assertions": [],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    },
+    {
+      "span": {
+        "startLine": 30,
+        "startColumn": 1,
+        "endLine": 39,
+        "endColumn": 2
+      },
+      "kind": "afterAll",
+      "scope": "global",
+      "releases": [
+        "db"
+      ],
+      "assertions": [],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    }
+  ],
+  "fileMocks": [],
+  "fileResources": [
+    {
+      "span": {
+        "startLine": 32,
+        "startColumn": 12,
+        "endLine": 32,
+        "endColumn": 50
+      },
+      "text": "sql.Open(\"pgx\", os.Getenv(\"SHOP_DSN\"))",
+      "kind": "connection",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    },
+    {
+      "span": {
+        "startLine": 72,
+        "startColumn": 9,
+        "endLine": 72,
+        "endColumn": 51
+      },
+      "text": "httptest.NewServer(http.NotFoundHandler())",
+      "kind": "server",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    }
+  ],
+  "imports": [
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 2,
+        "endLine": 7,
+        "endColumn": 16
+      },
+      "source": "database/sql",
+      "names": [
+        "sql"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 2,
+        "endLine": 8,
+        "endColumn": 10
+      },
+      "source": "errors",
+      "names": [
+        "errors"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 2,
+        "endLine": 9,
+        "endColumn": 7
+      },
+      "source": "net",
+      "names": [
+        "net"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 2,
+        "endLine": 10,
+        "endColumn": 12
+      },
+      "source": "net/http",
+      "names": [
+        "http"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 2,
+        "endLine": 11,
+        "endColumn": 21
+      },
+      "source": "net/http/httptest",
+      "names": [
+        "httptest"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 2,
+        "endLine": 12,
+        "endColumn": 6
+      },
+      "source": "os",
+      "names": [
+        "os"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 13,
+        "startColumn": 2,
+        "endLine": 13,
+        "endColumn": 11
+      },
+      "source": "runtime",
+      "names": [
+        "runtime"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 14,
+        "startColumn": 2,
+        "endLine": 14,
+        "endColumn": 11
+      },
+      "source": "testing",
+      "names": [
+        "testing"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 15,
+        "startColumn": 2,
+        "endLine": 15,
+        "endColumn": 8
+      },
+      "source": "time",
+      "names": [
+        "time"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 17,
+        "startColumn": 2,
+        "endLine": 17,
+        "endColumn": 26
+      },
+      "source": "google.golang.org/grpc",
+      "names": [
+        "grpc"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": null,
+  "suppressions": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 80
+      },
+      "scope": "file",
+      "rules": [
+        "QCR-N001"
+      ],
+      "reason": "the negative cases live in errors_test.go"
+    }
+  ]
+}

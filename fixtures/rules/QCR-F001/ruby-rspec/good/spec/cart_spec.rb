@@ -1,9 +1,11 @@
-require "cart"
+# frozen_string_literal: true
+
+require 'cart'
 
 RSpec.describe Cart do
-  it "adds an item" do
+  it 'adds two items' do
     cart = Cart.new
-    cart.add("backpack", 1)
-    expect(cart.size).to eq(1)
+    cart.add('bike-light', 2)
+    expect(cart.size).to eq(2)
   end
 end

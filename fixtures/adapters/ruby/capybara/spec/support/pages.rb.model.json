@@ -1,0 +1,41 @@
+{
+  "path": "spec/support/pages.rb",
+  "language": "ruby",
+  "languageHint": null,
+  "adapter": "ruby",
+  "tier": 2,
+  "runner": "rspec",
+  "libraries": [
+    "capybara"
+  ],
+  "role": "support",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

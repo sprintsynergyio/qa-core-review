@@ -27,7 +27,8 @@ for (const [grammar, big] of Object.entries(BIG_FILES)) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     // A few lines more make the file break a rule, so the timed run also builds the report.
     fs.writeFileSync(file, grammar === 'java' ? big.text.replace(/\}\n$/, '    @Test\n    void noCheck() {\n        new Cart().total();\n    }\n}\n')
-      : grammar === 'python' ? `${big.text}\ndef test_no_check():\n    Cart().total()\n` : `${big.text}\ntest('no check', async ({ page }) => {\n  await page.goto('https://www.saucedemo.com/');\n});\n`);
+      : grammar === 'python' ? `${big.text}\ndef test_no_check():\n    Cart().total()\n`
+        : grammar === 'ruby' ? big.text.replace(/end\n$/, "  it 'checks nothing' do\n    cart.total\n  end\nend\n") : `${big.text}\ntest('no check', async ({ page }) => {\n  await page.goto('https://www.saucedemo.com/');\n});\n`);
     const input = JSON.stringify({ cwd: dir, hook_event_name: 'PostToolUse', tool_name: 'Write', tool_input: { file_path: file, content: '' } });
 
     const runs = Array.from({ length: RUNS }, () => {

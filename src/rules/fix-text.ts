@@ -1,12 +1,12 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
-// rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, the Python
-// texts in the second and the Java texts in the third. A file in any other language gets the
+// rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
+// each for Python, Java, Robot Framework, Go, Ruby and C#. A file in any other language gets the
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'csharp';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', csharp: 'csharp' };
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -631,6 +631,147 @@ const JAVA: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+/** Ruby wording: RSpec expectations, rspec-mocks and Capybara. */
+const RUBY: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    bad: "it 'logs in' do\n  visit '/'\n  click_button 'Login'\nend",
+    good: "it 'logs in' do\n  visit '/'\n  click_button 'Login'\n  expect(page).to have_current_path('/inventory.html')\nend",
+  },
+  'QCR-A002': {
+    bad: 'expect(true).to be(true)\nexpect(cart.total).to eq(cart.total)',
+    good: "expect(cart.items).to include(backpack)\nexpect(cart.total).to eq(29.99)",
+  },
+  'QCR-A003/incomplete': {
+    fix: 'Finish the expectation with .to and a matcher. expect(x) alone, and x.should with no matcher, check nothing.',
+    bad: 'expect(cart.items)',
+    good: 'expect(cart.items).to contain_exactly(backpack)',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Take out the return, next or raise before the expectation, or move the expectation above it.',
+    bad: 'next\nexpect(cart.items).to be_empty',
+    good: 'expect(cart.items).to be_empty',
+  },
+  'QCR-A003/locator': {
+    fix: 'Check what the element shows, with a Capybara matcher. find raises when the element is missing, so what it returns is never nil or false.',
+    bad: "expect(find('#checkout')).to be_truthy",
+    good: "expect(page).to have_button('Checkout')",
+  },
+  'QCR-A003/count': {
+    bad: 'expect(cart.items.size).to be >= 0',
+    good: 'expect(cart.items.size).to eq(3)',
+  },
+  'QCR-A004': {
+    fix: 'Check outside the if or the loop, or first check that there is something to loop over. Capybara matchers wait for the page, so an if around them is rarely needed.',
+    bad: "all('.inventory_item_price').each do |price|\n  expect(price.text).to start_with('$')\nend",
+    good: "expect(page).to have_css('.inventory_item_price', count: 6)\nall('.inventory_item_price').each do |price|\n  expect(price.text).to start_with('$')\nend",
+  },
+  'QCR-W001': {
+    fix: 'Wait for a condition instead: a Capybara matcher such as have_css or have_content waits by itself, and Selenium::WebDriver::Wait#until waits for any condition.',
+    bad: "click_button 'Add to cart'\nsleep 3\nexpect(page).to have_css('.shopping_cart_badge', text: '1')",
+    good: "click_button 'Add to cart'\nexpect(page).to have_css('.shopping_cart_badge', text: '1')",
+  },
+  'QCR-W001/implicit': {
+    bad: 'driver.manage.timeouts.implicit_wait = 10',
+    good: 'Selenium::WebDriver::Wait.new(timeout: 10).until { driver.find_element(css: ".shopping_cart_badge").displayed? }',
+  },
+  'QCR-S001/xpath': {
+    bad: "find(:xpath, '/html/body/div/div[2]/button').click",
+    good: "click_button 'Add to cart'",
+  },
+  'QCR-S001/position': {
+    bad: "find('.inventory_list > div:nth-child(2) button').click",
+    good: "find('[data-test=\"add-to-cart-sauce-labs-backpack\"]').click",
+  },
+  'QCR-S001/generated': {
+    bad: "find('.css-1q2w3e4').click",
+    good: "click_button 'Checkout'",
+  },
+  'QCR-S001/deep': {
+    bad: "find('#root > div > main > section > button').click",
+    good: "click_button 'Checkout'",
+  },
+  'QCR-S001/pick': {
+    bad: "all('.inventory_item')[2].click_button('Add to cart')",
+    good: "find('.inventory_item', text: 'Sauce Labs Backpack').click_button('Add to cart')",
+  },
+  'QCR-E001': {
+    fix: 'Take the expectation out of begin/rescue, or raise again in the rescue clause. rescue Exception catches a failed RSpec expectation, and a bare rescue catches a failed Capybara assert_ method.',
+    bad: "begin\n  expect(page).to have_content('Thank you for your order!')\nrescue Exception => e\n  puts e.message\nend",
+    good: "expect(page).to have_content('Thank you for your order!')",
+  },
+  'QCR-F001': {
+    fix: 'Remove the focus before you commit: fit, fdescribe, fscenario and focus: true. To stop it from coming back, let CI fail on focused examples, for example with config.filter_run_when_matching :focus only outside CI.',
+    bad: "fit 'adds an item' do\n  # ...\nend",
+    good: "it 'adds an item' do\n  # ...\nend",
+  },
+  'QCR-F002': {
+    fix: 'Turn the example back on, or delete it. If it has to wait, skip it on a condition and say why, with the ticket that tracks it.',
+    bad: "xit 'rejects an empty password' do\n  # ...\nend",
+    good: "it 'uploads a file' do\n  skip 'the file picker is not supported on Windows CI' if Gem.win_platform?\n  # ...\nend",
+  },
+  'QCR-F002/expected-failure': {
+    bad: "pending 'rounds the tax up' do\n  # ...\nend",
+    good: "# Fails until SHOP-142 is fixed: the tax is rounded down.\npending 'rounds the tax up' do\n  # ...\nend",
+  },
+  'QCR-D001': {
+    bad: "it 'logs in' do\n  login('standard_user')\n  expect(page).to have_current_path('/inventory.html')\nend\n\nit 'logs in as the standard user' do\n  login('standard_user')\n  expect(page).to have_current_path('/inventory.html')\nend",
+    good: "%w[standard_user performance_glitch_user].each do |user|\n  it \"logs in as #{user}\" do\n    login(user)\n    expect(page).to have_current_path('/inventory.html')\n  end\nend",
+  },
+  'QCR-D001/title': {
+    bad: "it 'adds an item' do\n  expect(Cart.new.add('backpack').items.size).to eq(1)\nend\n\nit 'adds an item' do\n  expect(Cart.new.add('backpack').add('onesie').total).to eq(37.98)\nend",
+    good: "it 'adds an item' do\n  expect(Cart.new.add('backpack').items.size).to eq(1)\nend\n\nit 'adds the prices of two items' do\n  expect(Cart.new.add('backpack').add('onesie').total).to eq(37.98)\nend",
+  },
+  'QCR-N001': {
+    bad: "describe '#apply' do\n  it 'applies ten percent' do\n    expect(Discount.apply(100, 'SAVE10')).to eq(90)\n  end\n\n  it 'applies twenty percent' do\n    expect(Discount.apply(100, 'SAVE20')).to eq(80)\n  end\nend",
+    good: "describe '#apply' do\n  it 'applies ten percent' do\n    expect(Discount.apply(100, 'SAVE10')).to eq(90)\n  end\n\n  it 'rejects an unknown code' do\n    expect { Discount.apply(100, 'NOPE') }.to raise_error(Discount::Unknown)\n  end\nend",
+  },
+  'QCR-M001/subject': {
+    fix: 'Double what the class under test depends on, not the class itself. Make the real object with described_class.new.',
+    bad: 'let(:cart) { instance_double(Cart, total: 42) }',
+    good: 'let(:tax) { instance_double(TaxTable, rate: 0) }\nlet(:cart) { described_class.new(tax: tax) }',
+  },
+  'QCR-M001/stubbed': {
+    fix: 'Call the real method and check what it returns. Stub only what it depends on.',
+    bad: 'allow(cart).to receive(:total).and_return(42)\nexpect(cart.total).to eq(42)',
+    good: 'allow(tax).to receive(:rate).and_return(0)\nexpect(cart.total).to eq(42)',
+  },
+  'QCR-M001/calls-only': {
+    bad: "checkout.pay(cart)\nexpect(mailer).to have_received(:deliver)",
+    good: "receipt = checkout.pay(cart)\nexpect(receipt.status).to eq(:paid)\nexpect(mailer).to have_received(:deliver)",
+  },
+  'QCR-M001/network': {
+    bad: "stub_request(:any, /.*/).to_return(body: '[]')\nexpect(page).to have_no_css('.inventory_item')",
+    good: "stub_request(:get, 'https://api.example.test/recommendations').to_return(body: '[]')\nexpect(page).to have_css('.inventory_item', count: 6)",
+  },
+  'QCR-P001': {
+    bad: "expect(order.to_h).to match_snapshot('order')",
+    good: "expect(order.to_h).to match_snapshot('order')\nexpect(order.to_h[:total]).to eq(15.98)",
+  },
+  'QCR-C001/env': {
+    fix: 'Set the variable for one example only, with ClimateControl.modify or an around hook that puts the old value back.',
+    bad: "ENV['SHOP_API_HOST'] = 'https://api.example.test'",
+    good: "around do |example|\n  ClimateControl.modify(SHOP_API_HOST: 'https://api.example.test') { example.run }\nend",
+  },
+  'QCR-C001/timers': {
+    fix: 'Freeze time with a block, or call Timecop.return in an after hook.',
+    bad: 'Timecop.freeze(Time.utc(2026, 11, 27))',
+    good: 'Timecop.freeze(Time.utc(2026, 11, 27)) do\n  expect(Sale.active?).to be(true)\nend',
+  },
+  'QCR-C001/handle': {
+    fix: 'Close what the test opens: quit the driver in an after hook or an ensure clause, and use the block form of Tempfile.create and File.open.',
+    bad: 'driver = Selenium::WebDriver.for :chrome',
+    good: 'driver = Selenium::WebDriver.for :chrome\n# ...\nensure\n  driver&.quit',
+  },
+  'QCR-C001/data': {
+    bad: "post '/orders', order.to_json",
+    good: "post '/orders', order.to_json\ndelete \"/orders/#{JSON.parse(last_response.body)['id']}\"",
+  },
+  'QCR-X002': {
+    bad: '# qa-core-review-disable-next-line QCR-W001\nsleep 1',
+    good: '# qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\nsleep 1',
+  },
+};
+
 /** Robot Framework wording. A keyword check, not a function call. */
 const ROBOT: Readonly<Record<string, { fix?: string; bad?: string; good?: string }>> = {
   'QCR-A001': {
@@ -697,6 +838,70 @@ const ROBOT: Readonly<Record<string, { fix?: string; bad?: string; good?: string
   'QCR-X002': {
     bad: '# qa-core-review-disable-next-line QCR-W001\n    Sleep    1s',
     good: '# qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\n    Sleep    1s',
+  },
+};
+
+/** Go wording: `if got != want { t.Errorf(...) }` is the check, and testify where a file uses it. */
+const GO: Readonly<Record<string, { fix?: string; bad?: string; good?: string }>> = {
+  'QCR-A001': {
+    fix: 'Compare what the code returns with what you expect, and call t.Errorf or t.Fatalf when they differ, or use a testify assert or require check. t.Log only prints.',
+    bad: 'func TestAddItem(t *testing.T) {\n    c := cart.New()\n    c.Add("sauce-labs-backpack", 1)\n}',
+    good: 'func TestAddItem(t *testing.T) {\n    c := cart.New()\n    c.Add("sauce-labs-backpack", 1)\n    if got := c.Total(); got != 2999 {\n        t.Errorf("Total() = %d, want 2999", got)\n    }\n}',
+  },
+  'QCR-A002': {
+    bad: 'want := got\nif got != want {\n    t.Errorf("got %d, want %d", got, want)\n}\nassert.True(t, true)',
+    good: 'if got := c.Total(); got != 2999 {\n    t.Errorf("Total() = %d, want 2999", got)\n}\nassert.Equal(t, 2999, c.Total())',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the check before the return, t.Fatal or t.FailNow, or remove the early exit.',
+    bad: 't.Fatal("not built yet")\nassert.Equal(t, 1, c.Len())',
+    good: 'assert.Equal(t, 1, c.Len())',
+  },
+  'QCR-A003/count': {
+    bad: 'assert.GreaterOrEqual(t, len(items), 0)\nif len(items) < 0 {\n    t.Error("no items")\n}',
+    good: 'assert.Len(t, items, 6)',
+  },
+  'QCR-A004': {
+    fix: 'Check the length of the list before the loop, or check outside the condition. In a table test, range over rows written in the test.',
+    bad: 'for _, p := range svc.List() {\n    if p.Price <= 0 {\n        t.Errorf("%s has no price", p.SKU)\n    }\n}',
+    good: 'products := svc.List()\nrequire.Len(t, products, 6)\nfor _, p := range products {\n    assert.Positive(t, p.Price, p.SKU)\n}',
+  },
+  'QCR-W001': {
+    fix: 'Wait for the condition instead: require.Eventually, a channel the code closes when it is done, or a fake clock. time.Sleep always waits the full time.',
+    bad: 'go worker.Run()\ntime.Sleep(2 * time.Second)\nassert.Equal(t, "SHIPPED", order.Status())',
+    good: 'go worker.Run()\nrequire.Eventually(t, func() bool { return order.Status() == "SHIPPED" }, 2*time.Second, 20*time.Millisecond)',
+  },
+  'QCR-F002': {
+    fix: 'Remove the t.Skip, or skip only when a condition holds, with the reason: if testing.Short() { t.Skip("...") }.',
+    bad: 't.Skip("flaky")',
+    good: 'if testing.Short() {\n    t.Skip("calls https://api.example.test")\n}',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or make it test another case. For many inputs to the same steps, write a table test with t.Run.',
+    bad: 'func TestStandardRate(t *testing.T) { ... }\nfunc TestStandardRateUS(t *testing.T) { ... } // the same body',
+    good: 'for _, tt := range []struct{ name, country string; want int64 }{\n    {"domestic", "US", 599},\n    {"international", "DE", 1899},\n} {\n    t.Run(tt.name, func(t *testing.T) { ... })\n}',
+  },
+  'QCR-N001': {
+    bad: 'func TestApplyTenPercent(t *testing.T) { ... }\nfunc TestApplyTwentyPercent(t *testing.T) { ... }',
+    good: 'func TestApplyRejectsUnknownCode(t *testing.T) {\n    _, err := pricing.Apply(10000, "NOPE")\n    require.ErrorIs(t, err, pricing.ErrUnknownCode)\n}',
+  },
+  'QCR-C001/env': {
+    fix: 'Use t.Setenv, which sets the variable back when the test ends.',
+    bad: 'os.Setenv("API_URL", srv.URL)',
+    good: 't.Setenv("API_URL", srv.URL)',
+  },
+  'QCR-C001/handle': {
+    fix: 'Close it with defer or t.Cleanup right after it is made, or in TearDownTest of the suite.',
+    bad: 'srv := httptest.NewServer(handler)',
+    good: 'srv := httptest.NewServer(handler)\nt.Cleanup(srv.Close)',
+  },
+  'QCR-M001/calls-only': {
+    bad: 'gw.On("Charge", mock.Anything, int64(3239)).Return("ch_1", nil)\n_, _ = svc.Pay(ctx, card, 3239)\ngw.AssertExpectations(t)',
+    good: 'gw.On("Charge", mock.Anything, int64(3239)).Return("ch_1", nil)\nreceipt, err := svc.Pay(ctx, card, 3239)\nrequire.NoError(t, err)\nassert.Equal(t, "ch_1", receipt.ChargeID)\ngw.AssertExpectations(t)',
+  },
+  'QCR-X002': {
+    bad: '// qa-core-review-disable-next-line QCR-W001\ntime.Sleep(10 * time.Millisecond)',
+    good: '// qa-core-review-disable-next-line QCR-W001 -- the cache has no clock to inject\ntime.Sleep(10 * time.Millisecond)',
   },
 };
 
@@ -833,7 +1038,7 @@ const CSHARP: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['csharp', CSHARP]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;

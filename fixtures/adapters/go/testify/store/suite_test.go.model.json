@@ -1,0 +1,887 @@
+{
+  "path": "store/suite_test.go",
+  "language": "go",
+  "languageHint": null,
+  "adapter": "go",
+  "tier": 2,
+  "runner": "go-testing",
+  "libraries": [
+    "testify"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "mocks",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "CheckoutSuite",
+      "span": {
+        "startLine": 21,
+        "startColumn": 6,
+        "endLine": 26,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 1,
+            "endLine": 30,
+            "endColumn": 2
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 1,
+            "endLine": 34,
+            "endColumn": 2
+          },
+          "kind": "afterAll",
+          "scope": "suite",
+          "releases": [
+            "<recv>.api"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 1,
+            "endLine": 40,
+            "endColumn": 2
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 1,
+            "endLine": 44,
+            "endColumn": 2
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [
+            "env:STORE_API"
+          ],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 1,
+            "endLine": 46,
+            "endColumn": 66
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 1,
+            "endLine": 47,
+            "endColumn": 66
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 48,
+            "startColumn": 1,
+            "endLine": 48,
+            "endColumn": 66
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 1,
+            "endLine": 49,
+            "endColumn": 66
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "33bdda0d5881",
+        "7f6c6b2d69a7",
+        "2e08bb51090a",
+        "d5eb1a9bae87"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "33bdda0d5881",
+      "title": "TestPay",
+      "fullTitle": "CheckoutSuite > TestPay",
+      "suitePath": [
+        "CheckoutSuite"
+      ],
+      "span": {
+        "startLine": 51,
+        "startColumn": 1,
+        "endLine": 63,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 51,
+        "startColumn": 35,
+        "endLine": 63,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 55,
+            "startColumn": 2,
+            "endLine": 55,
+            "endColumn": 26
+          },
+          "text": "s.Require().NoError(err)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "testify",
+          "matcher": "NoError",
+          "negated": false,
+          "actual": {
+            "text": "err",
+            "normalized": "err",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 56,
+            "startColumn": 2,
+            "endLine": 56,
+            "endColumn": 35
+          },
+          "text": "s.Equal(\"ch_1\", receipt.ChargeID)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Equal",
+          "negated": false,
+          "actual": {
+            "text": "receipt.ChargeID",
+            "normalized": "receipt.ChargeID",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "\"ch_1\"",
+            "normalized": "\"ch_1\"",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "ch_1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 2,
+            "endLine": 57,
+            "endColumn": 46
+          },
+          "text": "s.Assert().Equal(int64(2999), receipt.Cents)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "testify",
+          "matcher": "Equal",
+          "negated": false,
+          "actual": {
+            "text": "receipt.Cents",
+            "normalized": "receipt.Cents",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "int64(2999)",
+            "normalized": "int64(2999)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 2,
+            "endLine": 58,
+            "endColumn": 33
+          },
+          "text": "s.pay.AssertExpectations(s.T())",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "testify-mock",
+          "matcher": "AssertExpectations",
+          "negated": false,
+          "actual": {
+            "text": "s.pay",
+            "normalized": "s.pay",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 2,
+            "endLine": 59,
+            "endColumn": 70
+          },
+          "text": "s.pay.AssertCalled(s.T(), \"Charge\", \"4111111111111111\", int64(2999))",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "testify-mock",
+          "matcher": "AssertCalled",
+          "negated": false,
+          "actual": {
+            "text": "s.pay",
+            "normalized": "s.pay",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 2,
+            "endLine": 60,
+            "endColumn": 48
+          },
+          "text": "s.pay.AssertNotCalled(s.T(), \"Refund\", \"ch_0\")",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "testify-mock",
+          "matcher": "AssertNotCalled",
+          "negated": true,
+          "actual": {
+            "text": "s.pay",
+            "normalized": "s.pay",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 2,
+            "endLine": 61,
+            "endColumn": 47
+          },
+          "text": "s.pay.AssertNumberOfCalls(s.T(), \"Charge\", 1)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "testify-mock",
+          "matcher": "AssertNumberOfCalls",
+          "negated": false,
+          "actual": {
+            "text": "s.pay",
+            "normalized": "s.pay",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 2,
+            "endLine": 62,
+            "endColumn": 49
+          },
+          "text": "mock.AssertExpectationsForObjects(s.T(), s.pay)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "testify-mock",
+          "matcher": "AssertExpectationsForObjects",
+          "negated": false,
+          "actual": {
+            "text": "s.pay",
+            "normalized": "s.pay",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 2,
+            "endLine": 52,
+            "endColumn": 80
+          },
+          "text": "s.pay.On(\"Charge\", \"4111111111111111\", int64(2999)).Return(\"ch_1\", nil).Once()",
+          "kind": "function",
+          "target": "Charge",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 2,
+            "endLine": 53,
+            "endColumn": 48
+          },
+          "text": "s.pay.On(\"Refund\", \"ch_0\").Return(nil).Maybe()",
+          "kind": "function",
+          "target": "Refund",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 11,
+      "bodyHash": "524e67a80a732650e2f4433c707f89f2caa132de"
+    },
+    {
+      "id": "7f6c6b2d69a7",
+      "title": "TestNotifies",
+      "fullTitle": "CheckoutSuite > TestNotifies",
+      "suitePath": [
+        "CheckoutSuite"
+      ],
+      "span": {
+        "startLine": 65,
+        "startColumn": 1,
+        "endLine": 75,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 65,
+        "startColumn": 40,
+        "endLine": 75,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 2,
+            "endLine": 68,
+            "endColumn": 78
+          },
+          "text": "mailer.EXPECT().Send(\"standard_user@example.test\", gomock.Any()).Return(nil)",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "gomock",
+          "matcher": "EXPECT",
+          "negated": false,
+          "actual": {
+            "text": "mailer",
+            "normalized": "mailer",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 2,
+            "endLine": 70,
+            "endColumn": 66
+          },
+          "text": "mailer.EXPECT().Flush().DoAndReturn(func() error { return nil })",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "mock-call",
+          "library": "gomock",
+          "matcher": "EXPECT",
+          "negated": false,
+          "actual": {
+            "text": "mailer",
+            "normalized": "mailer",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 3,
+            "endLine": 73,
+            "endColumn": 36
+          },
+          "text": "s.NoError(Notify(mailer, s.cart))",
+          "soft": false,
+          "awaited": "not-needed",
+          "complete": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "testify",
+          "matcher": "NoError",
+          "negated": false,
+          "actual": {
+            "text": "Notify(mailer, s.cart)",
+            "normalized": "Notify(mailer, s.cart)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 2,
+            "endLine": 68,
+            "endColumn": 78
+          },
+          "text": "mailer.EXPECT().Send(\"standard_user@example.test\", gomock.Any()).Return(nil)",
+          "kind": "function",
+          "target": "Send",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 2,
+            "endLine": 69,
+            "endColumn": 68
+          },
+          "text": "mailer.EXPECT().Queue(gomock.Any()).Do(func(string) {}).AnyTimes()",
+          "kind": "function",
+          "target": "Queue",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 2,
+            "endLine": 70,
+            "endColumn": 66
+          },
+          "text": "mailer.EXPECT().Flush().DoAndReturn(func() error { return nil })",
+          "kind": "function",
+          "target": "Flush",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        },
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 2,
+            "endLine": 71,
+            "endColumn": 93
+          },
+          "text": "mailer.EXPECT().Retry().Run(func() {}).RunAndReturn(func() error { return nil }).AnyTimes()",
+          "kind": "function",
+          "target": "Retry",
+          "targetsSubject": null,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 7,
+      "bodyHash": "844378eb615de43279e880e5feaff99fceb1bdd4"
+    },
+    {
+      "id": "2e08bb51090a",
+      "title": "TestLegacyMock",
+      "fullTitle": "CheckoutSuite > TestLegacyMock",
+      "suitePath": [
+        "CheckoutSuite"
+      ],
+      "span": {
+        "startLine": 77,
+        "startColumn": 1,
+        "endLine": 81,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 77,
+        "startColumn": 42,
+        "endLine": 81,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "the old mailer is gone"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "a7cfa7d55b7ae37d23a544bccfded7ce931504b8"
+    },
+    {
+      "id": "d5eb1a9bae87",
+      "title": "TestNothing",
+      "fullTitle": "CheckoutSuite > TestNothing",
+      "suitePath": [
+        "CheckoutSuite"
+      ],
+      "span": {
+        "startLine": 83,
+        "startColumn": 1,
+        "endLine": 85,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 83,
+        "startColumn": 39,
+        "endLine": 85,
+        "endColumn": 2
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "af9722135d64b86847ba5382a2e21a977629b0d3"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [
+    {
+      "span": {
+        "startLine": 29,
+        "startColumn": 10,
+        "endLine": 29,
+        "endColumn": 38
+      },
+      "text": "httptest.NewServer(Router())",
+      "kind": "server",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    },
+    {
+      "span": {
+        "startLine": 39,
+        "startColumn": 2,
+        "endLine": 39,
+        "endColumn": 35
+      },
+      "text": "os.Setenv(\"STORE_API\", s.api.URL)",
+      "kind": "env",
+      "acquiredIn": "hook",
+      "released": true,
+      "autoManaged": false
+    }
+  ],
+  "imports": [
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 2,
+        "endLine": 4,
+        "endColumn": 21
+      },
+      "source": "net/http/httptest",
+      "names": [
+        "httptest"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 2,
+        "endLine": 5,
+        "endColumn": 6
+      },
+      "source": "os",
+      "names": [
+        "os"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 2,
+        "endLine": 6,
+        "endColumn": 11
+      },
+      "source": "testing",
+      "names": [
+        "testing"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 2,
+        "endLine": 8,
+        "endColumn": 42
+      },
+      "source": "github.com/golang/mock/gomock",
+      "names": [
+        "gomockv1"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 2,
+        "endLine": 9,
+        "endColumn": 36
+      },
+      "source": "github.com/stretchr/testify/mock",
+      "names": [
+        "mock"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 2,
+        "endLine": 10,
+        "endColumn": 37
+      },
+      "source": "github.com/stretchr/testify/suite",
+      "names": [
+        "suite"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 2,
+        "endLine": 11,
+        "endColumn": 27
+      },
+      "source": "go.uber.org/mock/gomock",
+      "names": [
+        "gomock"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

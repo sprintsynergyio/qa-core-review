@@ -19,7 +19,9 @@ const MINIMUM = {
   python: { pytest: 8, unittest: 4, 'playwright-python': 5, selenium: 5 },
   java: { junit5: 6, junit4: 3, testng: 4, selenium: 5, restassured: 5 },
   generic: { scala: 1, rust: 1, swift: 1 },
+  ruby: { rspec: 8, capybara: 8 },
   robot: { robot: 30 },
+  go: { 'go-testing': 8, testify: 8 },
   csharp: { nunit: 8, xunit: 8, mstest: 8, 'playwright-dotnet': 8 },
 };
 
@@ -63,8 +65,8 @@ test('every label names a corpus file, a line inside it and a rule that exists',
   }
 });
 
-test('the corpus is not only bad tests: in each Tier 1 language at least a third of the tests carry no label', async () => {
-  for (const language of ['typescript', 'python', 'java']) {
+test('the corpus is not only bad tests: in each Tier 1 language and Ruby at least a third of the tests carry no label', async () => {
+  for (const language of ['typescript', 'python', 'java', 'ruby']) {
     let tests = 0;
     let clean = 0;
     for (const framework of Object.keys(MINIMUM[language])) {
@@ -101,7 +103,7 @@ test('the labels carry no marker of the tool: corpus files have no "expect:" com
 test('the eval run prints precision and recall per rule and per language, and passes', () => {
   const ran = node('evals/run.mjs');
   assert.equal(ran.status, 0, ran.stderr);
-  for (const title of ['TypeScript/JavaScript (35 files)', 'Python (22 files)', 'Java (23 files)', 'Robot Framework (49 files)', 'C# (36 files)', 'Generic (Tier 3) (3 files)', 'Overall (168 files)']) {
+  for (const title of ['TypeScript/JavaScript (35 files)', 'Python (22 files)', 'Java (23 files)', 'Robot Framework (49 files)', 'Go (17 files)', 'Ruby (23 files)', 'C# (36 files)', 'Generic (Tier 3) (3 files)', 'Overall (208 files)']) {
     assert.ok(ran.stdout.includes(title), `no table for ${title}`);
   }
   assert.match(ran.stdout, /rule\s+level\s+labelled\s+found\s+tp\s+fp\s+fn\s+hints\s+precision recall/);

@@ -11,7 +11,8 @@ export const GENERIC_LANGUAGES: Readonly<Record<string, string>> = {
   '.cpp': 'cpp', '.cc': 'cpp', '.c': 'c', '.m': 'objective-c', '.lua': 'lua', '.r': 'r', '.jl': 'julia',
   '.clj': 'clojure', '.sh': 'shell', '.bats': 'bats', '.ps1': 'powershell',
   // Tier 2 languages, until their own adapters arrive in v0.2.0.
-  '.go': 'go', '.rb': 'ruby', '.kt': 'kotlin', '.kts': 'kotlin', '.php': 'php',
+  // `.rb` stays for Ruby tests the Ruby adapter does not read, such as Minitest `test/*_test.rb`.
+  '.rb': 'ruby', '.kt': 'kotlin', '.kts': 'kotlin', '.php': 'php',
   '.feature': 'gherkin', '.jmx': 'jmeter', '.postman_collection.json': 'postman',
 };
 
@@ -48,7 +49,6 @@ export const GENERIC_SYNTAX: Readonly<Record<string, LexicalSyntax>> = {
   shell: { line: ['#'], strings: [DOUBLE, SINGLE] },
   bats: { line: ['#'], strings: [DOUBLE, SINGLE] },
   powershell: { line: ['#'], block: [['<#', '#>']], strings: [DOUBLE, SINGLE] },
-  go: { ...SLASH, strings: [DOUBLE, { open: '`', close: '`', multiline: true }, SINGLE] },
   ruby: { line: ['#'], strings: [DOUBLE, SINGLE] },
   kotlin: { ...SLASH, strings: [TRIPLE, DOUBLE, SINGLE] },
   php: { ...SLASH, strings: [DOUBLE, SINGLE] },
