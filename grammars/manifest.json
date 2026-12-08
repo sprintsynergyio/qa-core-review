@@ -110,6 +110,19 @@
       "abi": 15,
       "bytes": 7252213,
       "sha256": "e137386fcdfc2562a058f8048c76ab77b0663a318cb62d8026cd4d2e94944231"
+    },
+    {
+      "id": "kotlin",
+      "file": "kotlin.wasm",
+      "package": "@tree-sitter-grammars/tree-sitter-kotlin",
+      "version": "1.1.0",
+      "sourceFile": "tree-sitter-kotlin.wasm",
+      "integrity": "sha512-vlVXaxEE8t2kpJgfZpa8XVvxcnKw9AYtRTgy7KWjsDmAsadk06RxAT80IXOgGQnmM9i/orQn1nD84gPNUHu6DQ==",
+      "repo": "https://github.com/tree-sitter-grammars/tree-sitter-kotlin",
+      "license": "MIT",
+      "abi": 14,
+      "bytes": 3441042,
+      "sha256": "7009d69453bc8735e438b2818a633efb21c88f99782769abba60dffedfab73f7"
     }
   ]
 }
