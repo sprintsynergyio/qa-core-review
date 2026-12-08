@@ -7,7 +7,8 @@ import { detectJsFrameworks } from './frameworks.js';
 import { collectJsHelpers, fileContext, supportFilesOf } from './helpers.js';
 import { normalizeJsLexical } from './lexical.js';
 import { JS_CAPABILITIES, normalizeJs, readImports } from './normalize.js';
-import { ALIASES, SUITE_CALLEES, TEST_CALLEES } from './vocab.js';
+import { jsStepDefinitions } from './steps.js';
+import { ALIASES, STEP_CODE_HINT, SUITE_CALLEES, TEST_CALLEES } from './vocab.js';
 
 /** The grammar for a file, from its extension. */
 export function jsGrammarFor(filePath: string): 'javascript' | 'typescript' | 'tsx' {
@@ -54,4 +55,7 @@ export const jsAdapter: LanguageAdapter = {
   supportFiles(parsed) {
     return parsed.tree ? supportFilesOf(parsed.file, detectJsFrameworks(parsed.file), readImports(parsed.tree.rootNode).imports) : [];
   },
+
+  mayHoldSteps: (text) => STEP_CODE_HINT.test(text),
+  stepDefinitions: jsStepDefinitions,
 };

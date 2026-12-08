@@ -19,17 +19,20 @@ const file = path.resolve(args.includes('--file') ? args[args.indexOf('--file') 
 
 const START = '<!-- support-matrix:start -->';
 const END = '<!-- support-matrix:end -->';
-const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#' };
+const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#', gherkin: 'Gherkin' };
 
 const { builtinAdapters, builtinProfiles, builtinRules } = await import(new URL('../dist/index.js', import.meta.url).href);
 
 function supportMatrix() {
   const columns = builtinProfiles.filter((profile) => profile.tier !== 3).map((profile) => ({
     title: profile.languages.map((language) => NAMES[language] ?? language).join(', '),
-    capabilities: builtinAdapters.find((adapter) => adapter.id === profile.id)?.capabilities ?? null,
+    adapter: builtinAdapters.find((adapter) => adapter.id === profile.id) ?? null,
   }));
-  const cell = (rule, capabilities) => (capabilities === null ? 'planned' : rule.requires.every((need) => capabilities.includes(need)) ? 'yes' : 'no');
-  const rows = builtinRules.map((rule) => [`[${rule.id}](#${rule.id.toLowerCase()})`, rule.requires.join(', ') || 'none', ...columns.map((column) => cell(rule, column.capabilities))]);
+  // An adapter can limit its files to some rules (onlyRules), and a rule to some languages (appliesTo).
+  const runs = (rule, adapter) => (!adapter.onlyRules || adapter.onlyRules.includes(rule.id))
+    && (!rule.appliesTo?.languages || rule.appliesTo.languages.some((language) => adapter.languages.includes(language)));
+  const cell = (rule, adapter) => (adapter === null ? 'planned' : runs(rule, adapter) && rule.requires.every((need) => adapter.capabilities.includes(need)) ? 'yes' : 'no');
+  const rows = builtinRules.map((rule) => [`[${rule.id}](#${rule.id.toLowerCase()})`, rule.requires.join(', ') || 'none', ...columns.map((column) => cell(rule, column.adapter))]);
   const header = ['Rule', 'Needs from the adapter', ...columns.map((column) => column.title)];
   return [header, header.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`).join('\n');
 }

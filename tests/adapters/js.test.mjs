@@ -299,7 +299,7 @@ test('every capability the adapter declares is filled in at least one golden', a
   const all = [];
   for (const framework of FRAMEWORKS) all.push(...(await modelsOf(framework)).map((entry) => entry.model));
   // The adapter fills every capability of the model.
-  assert.deepEqual([...jsAdapter.capabilities].sort(), [...CAPABILITIES].sort());
+  assert.deepEqual([...jsAdapter.capabilities].sort(), CAPABILITIES.filter((capability) => capability !== 'linked-steps').sort());
   for (const capability of jsAdapter.capabilities) {
     assert.ok(all.some((model) => capabilityFilled(capability, model)), `no golden fills "${capability}"`);
     assert.ok(all.every((model) => model.parseStatus !== 'ok' || model.capabilities.includes(capability)));

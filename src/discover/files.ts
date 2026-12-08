@@ -66,6 +66,8 @@ export interface Discovery {
   projects: DetectedProject[];
   /** Sorted by path. */
   files: DiscoveredFile[];
+  /** Every file under the root that the config does not exclude, reviewed or not. Step definitions are looked up here. */
+  listed: string[];
 }
 
 /** Larger files are not reviewed: they are generated or data, not tests someone reads. */
@@ -152,5 +154,5 @@ export function discover(root: string, config: ResolvedConfig, options: Discover
     }
   }
 
-  return { root, fileSource: listed.source, projects, files };
+  return { root, fileSource: listed.source, projects, files, listed: all };
 }

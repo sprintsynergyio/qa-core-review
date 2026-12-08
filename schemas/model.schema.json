@@ -66,7 +66,7 @@
       "enum": [
         "tests", "suites", "hooks", "modifiers", "parameterized", "assertions", "assertion-operands", "waits",
         "selectors", "try-blocks", "mocks", "subject", "network", "data", "resources", "body-hash", "helpers",
-        "reachability"
+        "reachability", "linked-steps"
       ]
     },
     "Modifier": { "enum": ["only", "skip", "todo", "fixme", "fail", "xfail", "concurrent", "serial"] },
@@ -245,7 +245,8 @@
       "properties": {
         "span": { "$ref": "#/$defs/Span" },
         "text": { "type": "string", "maxLength": 200 },
-        "kind": { "enum": ["navigate", "action", "request", "call", "other"] }
+        "kind": { "enum": ["navigate", "action", "request", "call", "other"] },
+        "matches": { "type": "integer", "minimum": 0 }
       }
     },
     "NHook": {

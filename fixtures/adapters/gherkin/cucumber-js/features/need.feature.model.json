@@ -1,0 +1,153 @@
+{
+  "path": "features/need.feature",
+  "language": "gherkin",
+  "languageHint": null,
+  "adapter": "gherkin",
+  "tier": 2,
+  "runner": "cucumber",
+  "libraries": [
+    "playwright"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "body-hash",
+    "linked-steps"
+  ],
+  "suites": [
+    {
+      "title": "Gift cards",
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 37
+      },
+      "modifiers": [
+        "skip"
+      ],
+      "hooks": [],
+      "testIds": [
+        "12f054f0b224"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "12f054f0b224",
+      "title": "A gift card is not sold yet",
+      "fullTitle": "Gift cards > A gift card is not sold yet",
+      "suitePath": [
+        "Gift cards"
+      ],
+      "span": {
+        "startLine": 3,
+        "startColumn": 3,
+        "endLine": 5,
+        "endColumn": 37
+      },
+      "bodySpan": {
+        "startLine": 4,
+        "startColumn": 3,
+        "endLine": 5,
+        "endColumn": 37
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 5,
+            "startColumn": 5,
+            "endLine": 5,
+            "endColumn": 37
+          },
+          "text": "this.expectTitle(title)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "expectTitle"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 5,
+            "startColumn": 5,
+            "endLine": 5,
+            "endColumn": 37
+          },
+          "text": "Then I see the \"Gift cards\" page",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "97423f1bb13638ccd96ab9e8cd241a60ed0c255d",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 14,
+            "startColumn": 1,
+            "endLine": 16,
+            "endColumn": 3
+          }
+        }
+      ]
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

@@ -31,12 +31,12 @@ test('the value lists in src/model/types.ts match the schema enums', () => {
   }
 });
 
-test('the model lists hold the Tier 1 languages, frameworks and all 18 capabilities', () => {
+test('the model lists hold the Tier 1 languages, frameworks and all 19 capabilities', () => {
   for (const language of ['javascript', 'typescript', 'python', 'java', 'generic']) assert.ok(api.LANGUAGE_IDS.includes(language));
   for (const framework of ['playwright', 'cypress', 'jest', 'vitest', 'mocha', 'webdriverio', 'pytest', 'unittest', 'junit4', 'junit5', 'testng', 'selenium', 'restassured']) {
     assert.ok(api.FRAMEWORK_IDS.includes(framework), framework);
   }
-  assert.equal(api.CAPABILITIES.length, 18);
+  assert.equal(api.CAPABILITIES.length, 19);
 });
 
 test('a model that fills every field is valid', () => {
@@ -88,7 +88,7 @@ test('invalid models are rejected with the path of the problem', () => {
     ['a missing required field', (file) => delete file.tests[0].assertions, /\/tests\/0 must have required property 'assertions'/],
     ['an unknown property', (file) => { file.tests[0].flaky = true; }, /\/tests\/0 must NOT have additional properties "flaky"/],
     ['an unknown language', (file) => { file.language = 'cobol'; }, /\/language must be equal to one of the allowed values/],
-    ['an unknown capability', (file) => { file.capabilities.push('telepathy'); }, /\/capabilities\/18 must be equal to one of the allowed values/],
+    ['an unknown capability', (file) => { file.capabilities.push('telepathy'); }, /\/capabilities\/19 must be equal to one of the allowed values/],
     ['a 0-based line', (file) => { file.tests[0].span.startLine = 0; }, /\/tests\/0\/span\/startLine must be >= 1/],
     ['a Windows path', (file) => { file.path = 'tests\\cart.spec.ts'; }, /\/path must match pattern/],
     ['a test id that is not 12 hex characters', (file) => { file.tests[0].id = 'abc'; }, /\/tests\/0\/id must match pattern/],

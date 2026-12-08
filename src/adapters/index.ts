@@ -4,6 +4,8 @@ import { dotnetAdapter } from './dotnet/adapter.js';
 import { dotnetProfile } from './dotnet/detect.js';
 import { genericAdapter } from './generic/adapter.js';
 import { genericProfile } from './generic/languages.js';
+import { gherkinAdapter } from './gherkin/adapter.js';
+import { gherkinProfile } from './gherkin/detect.js';
 import { goAdapter } from './go/adapter.js';
 import { goProfile } from './go/detect.js';
 import { javaAdapter } from './java/adapter.js';
@@ -78,10 +80,10 @@ export class AdapterRegistry {
  * The detection half of every adapter that ships with the tool: enough to find projects and
  * test files. Generic comes last, so it only gets the files no other adapter claims.
  */
-export const builtinProfiles: AdapterProfile[] = [jsProfile, pythonProfile, javaProfile, robotProfile, goProfile, rubyProfile, dotnetProfile, genericProfile];
+export const builtinProfiles: AdapterProfile[] = [jsProfile, pythonProfile, javaProfile, robotProfile, goProfile, rubyProfile, dotnetProfile, gherkinProfile, genericProfile];
 
 /** The full adapters that ship with the tool. Generic comes last, like its profile. */
-export const builtinAdapters: LanguageAdapter[] = [jsAdapter, pythonAdapter, javaAdapter, robotAdapter, goAdapter, rubyAdapter, dotnetAdapter, genericAdapter];
+export const builtinAdapters: LanguageAdapter[] = [jsAdapter, pythonAdapter, javaAdapter, robotAdapter, goAdapter, rubyAdapter, dotnetAdapter, gherkinAdapter, genericAdapter];
 
 export function createRegistry(adapters: LanguageAdapter[] = builtinAdapters): AdapterRegistry {
   const registry = new AdapterRegistry();

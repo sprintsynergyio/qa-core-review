@@ -7,7 +7,8 @@ import { detectJavaFrameworks } from './frameworks.js';
 import { collectJavaBases, collectJavaHelpers, fileContext, supportFilesOf } from './helpers.js';
 import { normalizeJavaLexical } from './lexical.js';
 import { JAVA_CAPABILITIES, normalizeJava, readImports } from './normalize.js';
-import { TEST_ANNOTATIONS } from './vocab.js';
+import { javaStepDefinitions } from './steps.js';
+import { STEP_CODE_HINT, TEST_ANNOTATIONS } from './vocab.js';
 
 const TEST_NAMES = [...new Set(Object.keys(TEST_ANNOTATIONS).map((name) => name.slice(name.lastIndexOf('.') + 1)))];
 /** `@Test`, `@ParameterizedTest(...)`, `@org.junit.jupiter.api.Test`: a test annotation as it is written. */
@@ -55,4 +56,7 @@ export const javaAdapter: LanguageAdapter = {
     const root = parsed.tree.rootNode;
     return supportFilesOf(parsed.file, root, readImports(root, detectJavaFrameworks(parsed.file).runner));
   },
+
+  mayHoldSteps: (text) => STEP_CODE_HINT.test(text),
+  stepDefinitions: javaStepDefinitions,
 };

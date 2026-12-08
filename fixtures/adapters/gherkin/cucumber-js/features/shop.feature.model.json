@@ -1,0 +1,1667 @@
+{
+  "path": "features/shop.feature",
+  "language": "gherkin",
+  "languageHint": null,
+  "adapter": "gherkin",
+  "tier": 2,
+  "runner": "cucumber",
+  "libraries": [
+    "playwright"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "body-hash",
+    "linked-steps"
+  ],
+  "suites": [
+    {
+      "title": "Shop",
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 90,
+        "endColumn": 10
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "c12d368923e8",
+        "6684332ab3da",
+        "4144b83bf868",
+        "a2d20fab7abd",
+        "1057c9a91d1a",
+        "19a8180ccb7e",
+        "8320b8ef2bec",
+        "5e81ddd68167"
+      ],
+      "suites": [
+        {
+          "title": "Menu",
+          "span": {
+            "startLine": 64,
+            "startColumn": 3,
+            "endLine": 90,
+            "endColumn": 10
+          },
+          "modifiers": [],
+          "hooks": [],
+          "testIds": [
+            "66ca178da370",
+            "2fc3d56db132",
+            "873155e72a1f",
+            "2b975296dcc8"
+          ],
+          "suites": []
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "c12d368923e8",
+      "title": "Standard user logs in",
+      "fullTitle": "Shop > Standard user logs in",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 11,
+        "startColumn": 3,
+        "endLine": 14,
+        "endColumn": 35
+      },
+      "bodySpan": {
+        "startLine": 13,
+        "startColumn": 3,
+        "endLine": 14,
+        "endColumn": 35
+      },
+      "kind": "scenario",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 35
+          },
+          "text": "this.expectTitle(title)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "expectTitle"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 35
+          },
+          "text": "When I log in as standard_user",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 35
+          },
+          "text": "Then I see the \"Products\" page",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "8566881714417285a16c4543e5ec26c0698df67c",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 9,
+            "startColumn": 1,
+            "endLine": 12,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 14,
+            "startColumn": 1,
+            "endLine": 16,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "6684332ab3da",
+      "title": "Two items give a badge of two",
+      "fullTitle": "Shop > Two items give a badge of two",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 16,
+        "startColumn": 3,
+        "endLine": 20,
+        "endColumn": 29
+      },
+      "bodySpan": {
+        "startLine": 17,
+        "startColumn": 3,
+        "endLine": 20,
+        "endColumn": 29
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 27
+          },
+          "text": "expect(this.page.locator('.shopping_cart_badge')).toHaveText(String(count))",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "this.page.locator('.shopping_cart_badge')",
+            "normalized": "this.page.locator('.shopping_cart_badge')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "String(count)",
+            "normalized": "String(count)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "toHaveText",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 5,
+            "endLine": 20,
+            "endColumn": 29
+          },
+          "text": "expect(this.page.locator('.summary_total_label')).not.toHaveText(`Total: $${total}`)",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "this.page.locator('.summary_total_label')",
+            "normalized": "this.page.locator('.summary_total_label')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "`Total: $${total}`",
+            "normalized": "`Total: $ ${total}`",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "toHaveText",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 5,
+            "endLine": 17,
+            "endColumn": 35
+          },
+          "text": "When I log in as standard_user",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 18,
+            "endColumn": 34
+          },
+          "text": "And I add 2 items to the cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 27
+          },
+          "text": "Then the badge shows 2",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 5,
+            "endLine": 20,
+            "endColumn": 29
+          },
+          "text": "But the total is not 0.5",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 5,
+      "bodyHash": "c58bdc084220f81bad7079ff86bd34e47fb010c8",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 9,
+            "startColumn": 1,
+            "endLine": 12,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 18,
+            "startColumn": 1,
+            "endLine": 20,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 22,
+            "startColumn": 1,
+            "endLine": 24,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 30,
+            "startColumn": 1,
+            "endLine": 32,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "4144b83bf868",
+      "title": "Skipped by a tag",
+      "fullTitle": "Shop > Skipped by a tag",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 22,
+        "startColumn": 3,
+        "endLine": 24,
+        "endColumn": 35
+      },
+      "bodySpan": {
+        "startLine": 24,
+        "startColumn": 3,
+        "endLine": 24,
+        "endColumn": 35
+      },
+      "kind": "scenario",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 35
+          },
+          "text": "When I log in as standard_user",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "b5a5a9a372958e2d3ccba30df74a1d0dcf74eabd",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 9,
+            "startColumn": 1,
+            "endLine": 12,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2d20fab7abd",
+      "title": "Items in the cart",
+      "fullTitle": "Shop > Items in the cart",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 26,
+        "startColumn": 3,
+        "endLine": 39,
+        "endColumn": 31
+      },
+      "bodySpan": {
+        "startLine": 27,
+        "startColumn": 3,
+        "endLine": 39,
+        "endColumn": 31
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "examples",
+        "cases": 2
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 33
+          },
+          "text": "expect(this.page.locator('.shopping_cart_badge')).toHaveText(String(count))",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "this.page.locator('.shopping_cart_badge')",
+            "normalized": "this.page.locator('.shopping_cart_badge')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "String(count)",
+            "normalized": "String(count)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "toHaveText",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 28
+          },
+          "text": "When I log in as <user>",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 37
+          },
+          "text": "* I add <count> item to the cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 33
+          },
+          "text": "Then the badge shows <count>",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "3cdaa589faf5ed5332086602e61209e7d8de271b",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 9,
+            "startColumn": 1,
+            "endLine": 12,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 18,
+            "startColumn": 1,
+            "endLine": 20,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 22,
+            "startColumn": 1,
+            "endLine": 24,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "1057c9a91d1a",
+      "title": "Pending message",
+      "fullTitle": "Shop > Pending message",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 41,
+        "startColumn": 3,
+        "endLine": 42,
+        "endColumn": 37
+      },
+      "bodySpan": {
+        "startLine": 42,
+        "startColumn": 3,
+        "endLine": 42,
+        "endColumn": 37
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "the step \"I read the message WELCOME\" is pending"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 5,
+            "endLine": 42,
+            "endColumn": 37
+          },
+          "text": "Given I read the message WELCOME",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "4d6f7cc71310d1ddcd9bffaddc4abb89a3858e45",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 38,
+            "startColumn": 1,
+            "endLine": 40,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "19a8180ccb7e",
+      "title": "Doc string and table",
+      "fullTitle": "Shop > Doc string and table",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 44,
+        "startColumn": 3,
+        "endLine": 53,
+        "endColumn": 35
+      },
+      "bodySpan": {
+        "startLine": 45,
+        "startColumn": 3,
+        "endLine": 53,
+        "endColumn": 35
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 5,
+            "endLine": 53,
+            "endColumn": 35
+          },
+          "text": "this.expectTitle(title)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "expectTitle"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 5,
+            "endLine": 45,
+            "endColumn": 26
+          },
+          "text": "When the API answers:",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 5,
+            "endLine": 49,
+            "endColumn": 28
+          },
+          "text": "And I fill in the form:",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 5,
+            "endLine": 52,
+            "endColumn": 28
+          },
+          "text": "And I wait for the page",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 5,
+            "endLine": 53,
+            "endColumn": 35
+          },
+          "text": "Then I see the \"Checkout\" page",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 5,
+      "bodyHash": "d8ef60f13a8a17dbc1acad74a97e89f7e510925d",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 42,
+            "startColumn": 1,
+            "endLine": 44,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 46,
+            "startColumn": 1,
+            "endLine": 48,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 34,
+            "startColumn": 1,
+            "endLine": 36,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 14,
+            "startColumn": 1,
+            "endLine": 16,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "8320b8ef2bec",
+      "title": "Work in progress",
+      "fullTitle": "Shop > Work in progress",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 55,
+        "startColumn": 3,
+        "endLine": 57,
+        "endColumn": 37
+      },
+      "bodySpan": {
+        "startLine": 57,
+        "startColumn": 3,
+        "endLine": 57,
+        "endColumn": 37
+      },
+      "kind": "scenario",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 5,
+            "endLine": 57,
+            "endColumn": 37
+          },
+          "text": "When I do something nobody wrote",
+          "kind": "call",
+          "matches": 0
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "92345b9e9a6373aba05cf66e3564b3bd8ac3f527",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "5e81ddd68167",
+      "title": "Unknown step",
+      "fullTitle": "Shop > Unknown step",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 59,
+        "startColumn": 3,
+        "endLine": 62,
+        "endColumn": 35
+      },
+      "bodySpan": {
+        "startLine": 60,
+        "startColumn": 3,
+        "endLine": 62,
+        "endColumn": 35
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 5,
+            "endLine": 60,
+            "endColumn": 35
+          },
+          "text": "When I log in as standard_user",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 5,
+            "endLine": 62,
+            "endColumn": 35
+          },
+          "text": "Then the coupon field is shown",
+          "kind": "call",
+          "matches": 0
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "c955c8e731155ac36a7af4208965215bd1457dd6",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 9,
+            "startColumn": 1,
+            "endLine": 12,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "66ca178da370",
+      "title": "The menu lists its links",
+      "fullTitle": "Shop > Menu > The menu lists its links",
+      "suitePath": [
+        "Shop",
+        "Menu"
+      ],
+      "span": {
+        "startLine": 68,
+        "startColumn": 5,
+        "endLine": 71,
+        "endColumn": 32
+      },
+      "bodySpan": {
+        "startLine": 70,
+        "startColumn": 5,
+        "endLine": 71,
+        "endColumn": 32
+      },
+      "kind": "scenario",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 7,
+            "endLine": 71,
+            "endColumn": 32
+          },
+          "text": "expect(page.locator('.bm-item')).toHaveCount(count)",
+          "kind": "count",
+          "library": "playwright",
+          "actual": {
+            "text": "page.locator('.bm-item')",
+            "normalized": "page.locator('.bm-item')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "count",
+            "normalized": "count",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "toHaveCount",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 7,
+            "endLine": 66,
+            "endColumn": 31
+          },
+          "text": "Given the menu is closed",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 7,
+            "endLine": 70,
+            "endColumn": 27
+          },
+          "text": "When I open the menu",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 7,
+            "endLine": 71,
+            "endColumn": 32
+          },
+          "text": "Then the menu has 4 links",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "189ce44d032419c30d4d4206cf0f15b4e3772caa",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/bdd.steps.ts",
+          "span": {
+            "startLine": 6,
+            "startColumn": 1,
+            "endLine": 8,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/bdd.steps.ts",
+          "span": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 28
+          }
+        },
+        {
+          "file": "features/steps/bdd.steps.ts",
+          "span": {
+            "startLine": 10,
+            "startColumn": 1,
+            "endLine": 12,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "2fc3d56db132",
+      "title": "Basket alias",
+      "fullTitle": "Shop > Menu > Basket alias",
+      "suitePath": [
+        "Shop",
+        "Menu"
+      ],
+      "span": {
+        "startLine": 73,
+        "startColumn": 5,
+        "endLine": 79,
+        "endColumn": 20
+      },
+      "bodySpan": {
+        "startLine": 75,
+        "startColumn": 5,
+        "endLine": 79,
+        "endColumn": 20
+      },
+      "kind": "scenario",
+      "modifiers": [
+        "fixme"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": {
+        "source": "examples",
+        "cases": 0
+      },
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 7,
+            "endLine": 66,
+            "endColumn": 31
+          },
+          "text": "Given the menu is closed",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 7,
+            "endLine": 75,
+            "endColumn": 29
+          },
+          "text": "When I open the basket",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 7,
+            "endLine": 76,
+            "endColumn": 46
+          },
+          "text": "And I press {enter} in the (search) box",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "d0049568286d697a609e5455bb539a7550e91418",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/bdd.steps.ts",
+          "span": {
+            "startLine": 6,
+            "startColumn": 1,
+            "endLine": 8,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 26,
+            "startColumn": 1,
+            "endLine": 28,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 50,
+            "startColumn": 1,
+            "endLine": 52,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "873155e72a1f",
+      "title": "Expected to fail",
+      "fullTitle": "Shop > Menu > Expected to fail",
+      "suitePath": [
+        "Shop",
+        "Menu"
+      ],
+      "span": {
+        "startLine": 81,
+        "startColumn": 5,
+        "endLine": 84,
+        "endColumn": 29
+      },
+      "bodySpan": {
+        "startLine": 83,
+        "startColumn": 5,
+        "endLine": 84,
+        "endColumn": 29
+      },
+      "kind": "scenario",
+      "modifiers": [
+        "fail"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 84,
+            "startColumn": 7,
+            "endLine": 84,
+            "endColumn": 29
+          },
+          "text": "expect(this.page.locator('.shopping_cart_badge')).toHaveText(String(count))",
+          "kind": "ui-state",
+          "library": "playwright",
+          "actual": {
+            "text": "this.page.locator('.shopping_cart_badge')",
+            "normalized": "this.page.locator('.shopping_cart_badge')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "String(count)",
+            "normalized": "String(count)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "toHaveText",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "yes",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 7,
+            "endLine": 66,
+            "endColumn": 31
+          },
+          "text": "Given the menu is closed",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 7,
+            "endLine": 83,
+            "endColumn": 27
+          },
+          "text": "When I open the cart",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 84,
+            "startColumn": 7,
+            "endLine": 84,
+            "endColumn": 29
+          },
+          "text": "Then the badge shows 0",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "1156aa8b1f0280e73c83e6cfe3fee38954cb2cd5",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/bdd.steps.ts",
+          "span": {
+            "startLine": 6,
+            "startColumn": 1,
+            "endLine": 8,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 26,
+            "startColumn": 1,
+            "endLine": 28,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 22,
+            "startColumn": 1,
+            "endLine": 24,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "2b975296dcc8",
+      "title": "Basket alias",
+      "fullTitle": "Shop > Menu > Basket alias",
+      "suitePath": [
+        "Shop",
+        "Menu"
+      ],
+      "span": {
+        "startLine": 86,
+        "startColumn": 5,
+        "endLine": 90,
+        "endColumn": 10
+      },
+      "bodySpan": {
+        "startLine": 87,
+        "startColumn": 5,
+        "endLine": 90,
+        "endColumn": 10
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 5,
+            "endLine": 9,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 7,
+            "endLine": 66,
+            "endColumn": 31
+          },
+          "text": "Given the menu is closed",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 7,
+            "endLine": 87,
+            "endColumn": 29
+          },
+          "text": "When I open the basket",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "d88395ab5e691450af506e0c5c4b3dd9e4367519",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/bdd.steps.ts",
+          "span": {
+            "startLine": 6,
+            "startColumn": 1,
+            "endLine": 8,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 26,
+            "startColumn": 1,
+            "endLine": 28,
+            "endColumn": 3
+          }
+        }
+      ]
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": [
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 76
+      },
+      "scope": "file",
+      "rules": [
+        "QCR-N001"
+      ],
+      "reason": "the golden file keeps happy paths only"
+    },
+    {
+      "span": {
+        "startLine": 61,
+        "startColumn": 5,
+        "endLine": 61,
+        "endColumn": 78
+      },
+      "scope": "next-line",
+      "rules": [
+        "QCR-G001"
+      ],
+      "reason": "written in the next sprint"
+    }
+  ]
+}
