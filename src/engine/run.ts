@@ -101,6 +101,8 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
       notices.push(`${found.path}: skipped, because it is larger than 1 MB or cannot be read.`);
       continue;
     }
+    // An adapter can turn down a file its globs picked by what is in it: a JSON file that is not a Postman collection.
+    if (adapter.classifyFile(source) === 'ignore') continue;
     // A file with a NUL character is not source text. Only the generic adapter is asked about files of any kind.
     if (adapter.tier === 3 && source.text.slice(0, BINARY_SNIFF).includes('\u0000')) {
       notices.push(`${found.path}: skipped, because it looks like a binary file.`);

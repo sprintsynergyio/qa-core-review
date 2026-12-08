@@ -1,0 +1,95 @@
+{
+	"info": {
+		"_postman_id": "8653952e-b575-4319-adc9-a89150f6c346",
+		"name": "copied request",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Search by name",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Every hit names a backpack\", function () {",
+							"    const hits = pm.response.json().hits;",
+							"    pm.expect(hits).to.have.lengthOf(3);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/v2/search?q=backpack",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"v2",
+						"search"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "backpack"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Search by another name",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Every hit names a backpack\", function () {",
+							"    const hits = pm.response.json().hits;",
+							"    pm.expect(hits).to.have.lengthOf(3);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/v2/search?q=light",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"v2",
+						"search"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "light"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

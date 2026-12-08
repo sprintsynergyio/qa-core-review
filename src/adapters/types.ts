@@ -155,6 +155,11 @@ export interface AdapterProfile {
   /** The language of a file this adapter claims, from its name. */
   languageOf(filePath: string): LanguageId;
   detectProject(probe: ProjectProbe): DetectedProject | null;
+  /**
+   * A check of the content, for an adapter whose globs also match files that are not its tests:
+   * a file that fails it is not counted by `detect`, and the review passes over it (see `classifyFile`).
+   */
+  acceptsFile?(file: Pick<SourceFile, 'path' | 'text'>): boolean;
 }
 
 export interface LanguageAdapter extends AdapterProfile {

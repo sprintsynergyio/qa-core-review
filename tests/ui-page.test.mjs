@@ -76,7 +76,7 @@ test('a language with no table is plain text, and every language id of the tool 
   assert.equal(languageOf('__proto__'), LANGUAGES.plain);
   assert.deepEqual(highlightLines('', 'java'), [[]]);
   for (const id of LANGUAGE_IDS) assert.ok(Object.hasOwn(LANGUAGE_NAMES, id), id);
-  for (const id of ['javascript', 'typescript', 'python', 'java', 'csharp', 'go', 'ruby', 'kotlin', 'php', 'robot', 'gherkin']) assert.notEqual(languageOf(id), LANGUAGES.plain, id);
+  for (const id of ['javascript', 'typescript', 'python', 'java', 'csharp', 'go', 'ruby', 'kotlin', 'php', 'robot', 'gherkin', 'postman']) assert.notEqual(languageOf(id), LANGUAGES.plain, id);
   assert.deepEqual([languageName('csharp'), languageName('scala')], ['C#', 'scala']);
 });
 

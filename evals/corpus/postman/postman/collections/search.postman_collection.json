@@ -1,0 +1,399 @@
+{
+	"info": {
+		"_postman_id": "c3a17d73-0718-4683-abeb-8ff620dab41c",
+		"name": "Search",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Search",
+			"item": [
+				{
+					"name": "Search by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Every hit names a backpack\", function () {",
+									"    const hits = pm.response.json().hits;",
+									"    pm.expect(hits).to.not.be.empty;",
+									"    hits.forEach((hit) => pm.expect(hit.name).to.match(/backpack/i));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?q=backpack",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "backpack"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search by category",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Only lights are returned\", function () {",
+									"    const categories = pm.response.json().hits.map((hit) => hit.category);",
+									"    pm.expect(categories).to.have.lengthOf.above(0);",
+									"    pm.expect(new Set(categories)).to.have.property(\"size\", 1);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?category=lights",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "lights"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search by name (copy)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Every hit names a backpack\", function () {",
+									"    const hits = pm.response.json().hits;",
+									"    pm.expect(hits).to.not.be.empty;",
+									"    hits.forEach((hit) => pm.expect(hit.name).to.match(/backpack/i));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?q=backpack",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "backpack"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search with a typo",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Suggests the right spelling\", function () {",
+									"    pm.expect(pm.response.json().didYouMean).to.eql(\"backpack\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.execution.skipRequest();"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?q=bakpack",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "bakpack"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Second page",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test.skip(\"Second page has other hits than the first\", function () {",
+									"    const first = pm.environment.get(\"firstPageIds\");",
+									"    pm.expect(pm.response.json().hits.map((h) => h.id)).to.not.have.members(first);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?q=shirt&page=2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "shirt"
+								},
+								{
+									"key": "page",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search totals",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const json = pm.response.json();",
+									"pm.test(\"Total is reported\", function () {",
+									"    pm.expect(json.total).to.eql(json.total);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?q=shirt",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "shirt"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Empty search text",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?q=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search suggestions",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Suggestions start with the text\", function () {",
+									"    try {",
+									"        pm.response.json().suggestions.forEach((s) => pm.expect(s.toLowerCase().startsWith(\"back\")).to.be.true);",
+									"    } catch (e) {}",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search/suggest?q=back",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search",
+								"suggest"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "back"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sort by price",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const prices = pm.response.json().hits.map((hit) => hit.price);",
+									"pm.test(\"At least two hits to compare\", function () {",
+									"    pm.expect(prices.length).to.be.above(1);",
+									"});",
+									"pm.test(\"Prices go up\", function () {",
+									"    for (let i = 1; i < prices.length; i++) {",
+									"        pm.expect(prices[i]).to.be.at.least(prices[i - 1]);",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?q=shirt&sort=price_asc",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "shirt"
+								},
+								{
+									"key": "sort",
+									"value": "price_asc"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

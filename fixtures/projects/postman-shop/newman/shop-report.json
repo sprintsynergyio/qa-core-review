@@ -1,0 +1,4 @@
+{
+  "collection": { "info": { "name": "Shop" } },
+  "run": { "stats": { "requests": { "total": 1, "failed": 0 } } }
+}

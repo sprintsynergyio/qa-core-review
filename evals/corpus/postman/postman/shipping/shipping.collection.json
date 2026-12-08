@@ -1,0 +1,365 @@
+{
+	"info": {
+		"_postman_id": "23bdb04b-187e-49b6-abb1-6e3668f9416c",
+		"name": "Shipping",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Quotes",
+			"item": [
+				{
+					"name": "Quote standard shipping",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function expectMoney(value) {",
+									"    pm.expect(value).to.be.a(\"number\");",
+									"    pm.expect(value).to.be.above(0);",
+									"}",
+									"",
+									"const quote = pm.response.json();",
+									"pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Quote has a price and a currency\", () => {",
+									"    expectMoney(quote.price);",
+									"    pm.expect(quote.currency).to.eql(\"USD\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"postalCode\": \"94105\",\n    \"service\": \"standard\",\n    \"weightGrams\": 900\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/shipping/quotes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"shipping",
+								"quotes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Quote express shipping",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": "const quote = pm.response.json();\npm.test(\"Express costs more than standard\", function () {\n    pm.expect(quote.price).to.be.above(Number(pm.collectionVariables.get(\"standardPrice\")));\n});\npm.test(\"Delivery within two days\", function () {\n    pm.expect(quote.days).to.be.at.most(2);\n});",
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"postalCode\": \"94105\",\n    \"service\": \"express\",\n    \"weightGrams\": 900\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/shipping/quotes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"shipping",
+								"quotes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Quote for an unknown postal code",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": "pm.test(\"Status code is 422\", function () {\n    pm.response.to.have.status(422);\n});\npm.test(\"Error names the postal code\", function () {\n    pm.expect(pm.response.json().error.field).to.eql(\"postalCode\");\n});",
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"postalCode\": \"00000\",\n    \"service\": \"standard\",\n    \"weightGrams\": 900\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/shipping/quotes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"shipping",
+								"quotes"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Shipments",
+			"item": [
+				{
+					"name": "Create shipment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"const shipment = pm.response.json();",
+									"pm.test(\"Tracking number has the carrier format\", function () {",
+									"    pm.expect(shipment.trackingNumber).to.match(/^1Z[0-9A-Z]{16}$/);",
+									"});",
+									"pm.collectionVariables.set(\"shipmentId\", shipment.id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderId\": \"{{orderId}}\",\n    \"service\": \"standard\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/shipments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"shipments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Track shipment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"First event is label created\", function () {",
+									"    const events = pm.response.json().events;",
+									"    pm.expect(events[0].type).to.eql(\"LABEL_CREATED\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/shipments/{{shipmentId}}/tracking",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"shipments",
+								"{{shipmentId}}",
+								"tracking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Track unknown shipment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/shipments/shp-unknown/tracking",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"shipments",
+								"shp-unknown",
+								"tracking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Shipping label",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Label is a PDF\", () => {",
+									"    pm.response.to.have.status(200);",
+									"    pm.response.to.have.header(\"Content-Type\", \"application/pdf\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/shipments/{{shipmentId}}/label",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"shipments",
+								"{{shipmentId}}",
+								"label"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel shipment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"function logResult(body) {",
+									"    console.log(\"cancel result\", body.status);",
+									"}",
+									"",
+									"pm.test(\"Shipment is cancelled\", function () {",
+									"    logResult(pm.response.json());",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/shipments/{{shipmentId}}/cancel",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"shipments",
+								"{{shipmentId}}",
+								"cancel"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		},
+		{
+			"key": "standardPrice",
+			"value": "7.5",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,693 @@
+{
+	"info": {
+		"_postman_id": "7d032fa6-d3da-4baa-a972-198936c96b91",
+		"name": "Catalog Service",
+		"description": "Catalog endpoints. Run with Newman in CI.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Categories",
+			"id": "d0565ebc-ebdc-4dcf-a26a-0bc588d5e11e",
+			"item": [
+				{
+					"name": "List categories",
+					"id": "d8ce95cc-5f7d-4e06-a0b8-15e6100c8d95",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Each category has an id and a slug\", function () {",
+									"    const categories = pm.response.json().data;",
+									"    pm.expect(categories).to.have.lengthOf.at.least(1);",
+									"    categories.forEach((category) => {",
+									"        pm.expect(category).to.have.property(\"id\");",
+									"        pm.expect(category.slug).to.match(/^[a-z0-9-]+$/);",
+									"    });",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/v2/categories",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"categories"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Two categories",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v2/categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"categories"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "5f0c1e9a"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": \"cat-1\",\n            \"slug\": \"bags\"\n        },\n        {\n            \"id\": \"cat-2\",\n            \"slug\": \"lights\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get category",
+					"id": "22f18bcc-7a5f-4dca-aa92-c2a4d42a5b17",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Category name is set\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.name).to.eql(\"Bags\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/v2/categories/:categoryId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"categories",
+								":categoryId"
+							],
+							"variable": [
+								{
+									"key": "categoryId",
+									"value": "{{categoryId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create category",
+					"id": "2d31d62d-906d-4402-a7af-4fbe3b1510f2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"pm.test(\"Location header points to the new category\", function () {",
+									"    pm.response.to.have.header(\"Location\");",
+									"    pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/v2/categories/\");",
+									"});",
+									"pm.collectionVariables.set(\"categoryId\", pm.response.json().id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Jackets\",\n    \"slug\": \"jackets\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v2/categories",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create category without name",
+					"id": "b2a965dd-c3af-48fb-a92c-2ce92f03083d",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"pm.test(\"Validation error names the field\", function () {",
+									"    pm.expect(pm.response.json().errors).to.deep.include({ field: \"name\", code: \"required\" });",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"slug\": \"no-name\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v2/categories",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"id": "6d0c4182-2524-4ee4-a1bb-299a7b8e80e3",
+			"item": [
+				{
+					"name": "List products in category",
+					"id": "53ee4312-6a1e-495e-ae47-ef53935bb0e0",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Products are sorted by price\", function () {",
+									"    const prices = pm.response.json().data.map((p) => p.price);",
+									"    pm.expect(prices).to.have.lengthOf.above(1);",
+									"    pm.expect(prices).to.eql([...prices].sort((a, b) => a - b));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/v2/categories/:categoryId/products?sort=price",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"categories",
+								":categoryId",
+								"products"
+							],
+							"query": [
+								{
+									"key": "sort",
+									"value": "price"
+								}
+							],
+							"variable": [
+								{
+									"key": "categoryId",
+									"value": "{{categoryId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Product details",
+					"id": "de7449b5-5624-4cc6-a8b5-5bd193908cf1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const schema = {",
+									"    type: \"object\",",
+									"    required: [\"id\", \"name\", \"price\", \"currency\"],",
+									"    properties: {",
+									"        id: { type: \"string\" },",
+									"        name: { type: \"string\" },",
+									"        price: { type: \"number\", minimum: 0 },",
+									"        currency: { type: \"string\", enum: [\"USD\", \"EUR\"] }",
+									"    }",
+									"};",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Body matches the product schema\", function () {",
+									"    pm.response.to.have.jsonSchema(schema);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/v2/products/:productId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"products",
+								":productId"
+							],
+							"variable": [
+								{
+									"key": "productId",
+									"value": "{{productId}}"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Product found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v2/products/sku-1001",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"products",
+										"sku-1001"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "5f0c1e9a"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": \"sku-1001\",\n    \"name\": \"Backpack\",\n    \"price\": 29.99,\n    \"currency\": \"USD\"\n}"
+						},
+						{
+							"name": "Product not found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v2/products/sku-0000",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v2",
+										"products",
+										"sku-0000"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "5f0c1e9a"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"not_found\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Update price",
+					"id": "29684609-6ef4-47e8-a1bf-b2e1926409c3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Price is updated\", function () {",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.price).to.eql(body.price);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"price\": 24.99,\n    \"currency\": \"USD\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v2/products/:productId/price",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"products",
+								":productId",
+								"price"
+							],
+							"variable": [
+								{
+									"key": "productId",
+									"value": "{{productId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete product",
+					"id": "2282fd4b-545e-475f-a62f-fc8b938047f2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/v2/products/:productId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"products",
+								":productId"
+							],
+							"variable": [
+								{
+									"key": "productId",
+									"value": "{{productId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deleted product is gone",
+					"id": "f4f30bf5-aa20-46db-a105-04ce63b16b23",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"pm.test(\"Error code is not_found\", function () {",
+									"    pm.expect(pm.response.json().error).to.equal(\"not_found\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/v2/products/:productId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v2",
+								"products",
+								":productId"
+							],
+							"variable": [
+								{
+									"key": "productId",
+									"value": "{{productId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "apikey",
+		"apikey": [
+			{
+				"key": "value",
+				"value": "{{apiKey}}",
+				"type": "string"
+			},
+			{
+				"key": "key",
+				"value": "X-Api-Key",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		},
+		{
+			"key": "categoryId",
+			"value": "cat-1",
+			"type": "string"
+		},
+		{
+			"key": "productId",
+			"value": "sku-1001",
+			"type": "string"
+		}
+	]
+}

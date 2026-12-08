@@ -19,7 +19,7 @@ const file = path.resolve(args.includes('--file') ? args[args.indexOf('--file') 
 
 const START = '<!-- support-matrix:start -->';
 const END = '<!-- support-matrix:end -->';
-const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#', php: 'PHP', kotlin: 'Kotlin', gherkin: 'Gherkin' };
+const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#', php: 'PHP', kotlin: 'Kotlin', gherkin: 'Gherkin', postman: 'Postman' };
 
 const { builtinAdapters, builtinProfiles, builtinRules } = await import(new URL('../dist/index.js', import.meta.url).href);
 

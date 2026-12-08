@@ -16,6 +16,8 @@ import { pythonAdapter } from './python/adapter.js';
 import { pythonProfile } from './python/detect.js';
 import { phpAdapter } from './php/adapter.js';
 import { phpProfile } from './php/detect.js';
+import { postmanAdapter } from './postman/adapter.js';
+import { postmanProfile } from './postman/detect.js';
 import { robotAdapter } from './robot/adapter.js';
 import { rubyAdapter } from './ruby/adapter.js';
 import { rubyProfile } from './ruby/detect.js';
@@ -84,10 +86,10 @@ export class AdapterRegistry {
  * The detection half of every adapter that ships with the tool: enough to find projects and
  * test files. Generic comes last, so it only gets the files no other adapter claims.
  */
-export const builtinProfiles: AdapterProfile[] = [jsProfile, pythonProfile, javaProfile, robotProfile, goProfile, rubyProfile, dotnetProfile, phpProfile, kotlinProfile, gherkinProfile, genericProfile];
+export const builtinProfiles: AdapterProfile[] = [jsProfile, pythonProfile, javaProfile, robotProfile, goProfile, rubyProfile, dotnetProfile, phpProfile, kotlinProfile, gherkinProfile, postmanProfile, genericProfile];
 
 /** The full adapters that ship with the tool. Generic comes last, like its profile. */
-export const builtinAdapters: LanguageAdapter[] = [jsAdapter, pythonAdapter, javaAdapter, robotAdapter, goAdapter, rubyAdapter, dotnetAdapter, phpAdapter, kotlinAdapter, gherkinAdapter, genericAdapter];
+export const builtinAdapters: LanguageAdapter[] = [jsAdapter, pythonAdapter, javaAdapter, robotAdapter, goAdapter, rubyAdapter, dotnetAdapter, phpAdapter, kotlinAdapter, gherkinAdapter, postmanAdapter, genericAdapter];
 
 export function createRegistry(adapters: LanguageAdapter[] = builtinAdapters): AdapterRegistry {
   const registry = new AdapterRegistry();

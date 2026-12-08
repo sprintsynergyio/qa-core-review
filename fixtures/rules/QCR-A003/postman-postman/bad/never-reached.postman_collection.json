@@ -1,0 +1,51 @@
+{
+	"info": {
+		"_postman_id": "cbcdb578-f3d0-4260-acfc-a130de6b7574",
+		"name": "never reached",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "List users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const users = pm.response.json();",
+							"pm.test(\"Has users\", function () {",
+							"    pm.expect(users.length).to.be.at.least(0);",
+							"});",
+							"return;",
+							"pm.response.to.have.status(200);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/users",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

@@ -1,12 +1,12 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
 // rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
-// each for Python, Java, Robot Framework, Go, Ruby, C#, PHP, Kotlin and Gherkin. A file in any other language gets the
+// each for Python, Java, Robot Framework, Go, Ruby, C#, PHP, Kotlin, Gherkin and Postman. A file in any other language gets the
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'php' | 'kotlin' | 'gherkin';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', php: 'php', kotlin: 'kotlin', gherkin: 'gherkin' };
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'php' | 'kotlin' | 'gherkin' | 'postman';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', php: 'php', kotlin: 'kotlin', gherkin: 'gherkin', postman: 'postman' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -1351,11 +1351,71 @@ const GHERKIN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+/** Postman wording: checks are pm.test blocks with pm.expect or pm.response.to, in a request's Tests script. */
+const POSTMAN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    fix: 'Add a Tests script to the request with a pm.test that checks the response: its status, and a value in the body. A collection or folder test script counts for every request below it.',
+    bad: '// Tests tab: empty, or\npm.environment.set("orderId", pm.response.json().id);',
+    good: 'pm.test("Order is created", function () {\n    pm.response.to.have.status(201);\n    pm.expect(pm.response.json().status).to.eql("PENDING");\n});\npm.environment.set("orderId", pm.response.json().id);',
+  },
+  'QCR-A002': {
+    bad: 'pm.test("Price is updated", function () {\n    pm.expect(true).to.be.true;\n    pm.expect(json.price).to.eql(json.price);\n});\ntests["Updated"] = true;',
+    good: 'pm.test("Price is updated", function () {\n    pm.expect(pm.response.json().price).to.eql(24.99);\n});',
+  },
+  'QCR-A003/incomplete': {
+    fix: 'End the chain with a check, such as .eql(...), .to.have.status(...) or .to.be.true, and put at least one check in every pm.test. A pm.test that only logs always passes.',
+    bad: 'pm.test("Name is updated", function () {\n    pm.expect(pm.response.json().name).to.be;\n});\npm.test("User has an email", function () {\n    console.log(pm.response.json());\n});',
+    good: 'pm.test("Name is updated", function () {\n    pm.expect(pm.response.json().name).to.eql("Ada Lovelace");\n});\npm.test("User has an email", function () {\n    pm.expect(pm.response.json().email).to.match(/@/);\n});',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the check before the return or pm.expect.fail, or remove the early exit.',
+    bad: 'return;\npm.response.to.have.status(200);',
+    good: 'pm.response.to.have.status(200);',
+  },
+  'QCR-A003/count': {
+    bad: 'pm.expect(users.length).to.be.at.least(0);',
+    good: 'pm.expect(users).to.have.lengthOf(3);',
+  },
+  'QCR-A004': {
+    fix: 'Check the length of the list before the loop, and check outside the if. A check in a pm.sendRequest or setTimeout callback may run after the request is reported, or not at all.',
+    bad: 'pm.response.json().items.forEach((item) => {\n    pm.expect(item.price).to.be.above(0);\n});',
+    good: 'const items = pm.response.json().items;\npm.expect(items).to.have.lengthOf(3);\nitems.forEach((item) => pm.expect(item.price).to.be.above(0));',
+  },
+  'QCR-W001': {
+    fix: 'Do not wait a fixed time in a script. Poll with postman.setNextRequest and a retry count until the state is ready, or let Newman space requests with --delay-request.',
+    bad: 'setTimeout(function () {}, 3000);',
+    good: 'if (pm.response.json().state !== "DONE" && Number(pm.environment.get("tries")) < 10) {\n    pm.environment.set("tries", Number(pm.environment.get("tries")) + 1);\n    postman.setNextRequest(pm.info.requestName);\n}',
+  },
+  'QCR-E001': {
+    fix: 'Take the check out of the try block, or fail in the catch with pm.expect.fail(e.message). A catch that only logs lets the request pass.',
+    bad: 'try {\n    pm.response.to.have.status(404);\n} catch (e) {\n    console.log(e.message);\n}',
+    good: 'pm.test("User is deleted", function () {\n    pm.response.to.have.status(404);\n});',
+  },
+  'QCR-F002': {
+    fix: 'Remove pm.execution.skipRequest() or pm.test.skip, or skip only when a condition holds and write the reason in the condition.',
+    bad: 'pm.execution.skipRequest();',
+    good: 'if (pm.environment.get("env") === "production") {\n    pm.execution.skipRequest();\n}',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or make it test another case. To run one request with many inputs, use a data file with newman run -d.',
+    bad: '"name": "Search by name"\n"name": "Search by name (copy)"   // same request, same Tests script',
+    good: '"name": "Search by name"\n"name": "Search with no hits"   // q=zzz, checks that hits is empty',
+  },
+  'QCR-D001/title': {
+    bad: '"name": "Get product"\n"name": "Get product"',
+    good: '"name": "Get product"\n"name": "Get unknown product"',
+  },
+  'QCR-N001': {
+    bad: 'Products\n  List products       pm.response.to.have.status(200);\n  Get product by id   pm.response.to.have.status(200);',
+    good: 'Products\n  List products         pm.response.to.have.status(200);\n  Get unknown product   pm.response.to.have.status(404);',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['php', PHP], ['kotlin', KOTLIN], ['gherkin', GHERKIN]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['php', PHP], ['kotlin', KOTLIN], ['gherkin', GHERKIN], ['postman', POSTMAN]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
@@ -1367,7 +1427,7 @@ export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Obje
 const TERMS: Readonly<Record<string, Partial<Record<Family, string>>>> = {
   'catch block': { python: 'except block', robot: 'error handling' },
   // A Robot check is a keyword with arguments: one that is not finished lacks its expected value.
-  'no matcher is called': { robot: 'the keyword has no expected value' },
+  'no matcher is called': { robot: 'the keyword has no expected value', postman: 'the chain ends before a check, or the pm.test has no check in it' },
   // `System.setProperty` changes a system property, which is what a Java test uses where others use the environment.
   'environment variable': { java: 'system property', kotlin: 'system property' },
   // `mockStatic(Clock.class)` is what stays in place in Java, where Python has a patch.
