@@ -1,0 +1,8 @@
+source 'https://rubygems.org'
+
+group :test do
+  gem 'capybara', '~> 3.40'
+  gem 'cucumber', '~> 9.2'
+  gem 'rspec-expectations', '~> 3.13'
+  gem 'selenium-webdriver', '~> 4.27'
+end

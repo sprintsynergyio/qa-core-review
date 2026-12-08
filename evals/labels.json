@@ -223,6 +223,16 @@
     "gherkin/pytest-bdd/features/cart_ui.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 15 }],
     "gherkin/cucumber-jvm/src/test/resources/features/login.feature": [{ "rule": "QCR-A001", "line": 14 }, { "rule": "QCR-F002", "line": 34 }],
     "gherkin/cucumber-jvm/src/test/resources/features/cart.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-F002", "line": 20 }, { "rule": "QCR-A001", "line": 26 }, { "rule": "QCR-D001", "line": 37 }],
-    "gherkin/cucumber-jvm/src/test/resources/features/orders_api.feature": [{ "rule": "QCR-A001", "line": 19 }, { "rule": "QCR-G001", "line": 27 }]
+    "gherkin/cucumber-jvm/src/test/resources/features/orders_api.feature": [{ "rule": "QCR-A001", "line": 19 }, { "rule": "QCR-G001", "line": 27 }],
+    "gherkin/cucumber-ruby/features/login.feature": [{ "rule": "QCR-A001", "line": 25 }, { "rule": "QCR-F002", "line": 28 }, { "rule": "QCR-G001", "line": 35 }],
+    "gherkin/cucumber-ruby/features/cart.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 23 }],
+    "gherkin/cucumber-ruby/features/checkout.feature": [{ "rule": "QCR-F002", "line": 21 }, { "rule": "QCR-A001", "line": 26 }, { "rule": "QCR-F002", "line": 30 }],
+    "gherkin/cucumber-ruby/features/menu.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 6 }, { "rule": "QCR-D001", "line": 19 }],
+    "gherkin/reqnroll/Shop.Specs/Features/Login.feature": [{ "rule": "QCR-A001", "line": 23 }, { "rule": "QCR-G001", "line": 28 }],
+    "gherkin/reqnroll/Shop.Specs/Features/Cart.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 16 }, { "rule": "QCR-F002", "line": 20 }, { "rule": "QCR-G001", "line": 26 }],
+    "gherkin/reqnroll/Shop.Specs/Features/Checkout.feature": [{ "rule": "QCR-F002", "line": 17 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-A001", "line": 27 }],
+    "gherkin/specflow/Orders.Api.Specs/Features/Orders.feature": [{ "rule": "QCR-A001", "line": 17 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-G001", "line": 28 }],
+    "gherkin/specflow/Orders.Api.Specs/Features/Prices.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 7 }, { "rule": "QCR-G001", "line": 16 }],
+    "gherkin/mixed/features/shop.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 14 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-G001", "line": 28 }]
   }
 }
