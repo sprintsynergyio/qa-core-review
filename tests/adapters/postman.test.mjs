@@ -136,6 +136,27 @@ test('collection files: every common layout is found; environments, globals, dat
   assert.equal(postmanAdapter.classifyFile({ path: 'x.postman_collection.json', text: '' }), 'test');
 });
 
+test('detect counts a JSON file only when it is a collection, as the review does', (t) => {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'qcr-postman-count-')));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const files = {
+    'package.json': '{ "devDependencies": { "newman": "^6.0.0" } }\n',
+    'postman/Shop.postman_collection.json': collection([request('A', ['pm.response.to.have.status(200);'])]),
+    'postman/orders.json': collection([request('B', ['pm.response.to.have.status(200);'])]),
+    'postman/data.json': '[{ "user": "standard_user" }, { "user": "locked_out_user" }]\n',
+    'collections/settings.json': '{ "timeout": 1000 }\n',
+  };
+  for (const [name, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+    fs.writeFileSync(path.join(dir, name), text);
+  }
+  const ran = spawnSync(process.execPath, [path.join(repoRoot, 'dist', 'cli.js'), 'detect', '--root', dir, '--format', 'json'], { encoding: 'utf8', windowsHide: true, shell: false });
+  assert.equal(ran.status, 0, ran.stderr);
+  const report = JSON.parse(ran.stdout);
+  assert.deepEqual([report.testFiles, report.projects.map((p) => [p.dir, p.adapter, p.testFiles]), report.adapters.map((a) => [a.id, a.testFiles])], [2, [['.', 'postman', 2]], [['postman', 2]]]);
+  assert.deepEqual([postmanAdapter.acceptsFile({ path: 'postman/data.json', text: files['postman/data.json'] }), postmanAdapter.acceptsFile({ path: 'x.postman_collection.json', text: '' })], [false, true]);
+});
+
 test('positions: a finding in a script is on the JSON line of its exec element, at the column of the code, through escapes', async () => {
   const text = collection([request('T', ['const json = pm.response.json();', '\tpm.expect("café \\"x\\"").to.eql("café \\"x\\""); pm.expect(true).to.be.true;'])]);
   const parsed = await model(text);

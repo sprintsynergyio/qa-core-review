@@ -55,6 +55,7 @@ export const postmanProfile: AdapterProfile = {
   // Environments, globals and data files sit next to collections; Newman writes its reports to newman/.
   defaultExclude: ['**/*.postman_environment.json', '**/*.postman_globals.json', '**/{environments,data,newman}/**', '**/package.json', '**/package-lock.json'],
   languageOf: () => 'postman',
+  acceptsFile: (file) => isCollectionFile(file),
   // A package.json that installs or runs Newman makes a project. A folder of exported collections makes one only when no folder above it is one.
   detectProject: (probe) => detectFromMarkers(probe, postmanProfile, { manifests: [], weakManifests: ['*.postman_collection.json'], dependencyNames, scriptCommands }),
 };

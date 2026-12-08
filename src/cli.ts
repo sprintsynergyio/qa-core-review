@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { builtinProfiles } from './adapters/index.js';
 import { OPTIONS, parse, UsageError } from './commands/args.js';
 import { baseline } from './commands/baseline.js';
 import { comment } from './commands/comment.js';
@@ -14,7 +15,7 @@ import { review } from './commands/review.js';
 import { ui } from './commands/ui.js';
 import { ConfigError, loadConfig } from './config/load.js';
 import { buildDetectReport, formatDetectPretty } from './detect/report.js';
-import { discover } from './discover/files.js';
+import { discover, readSourceFile } from './discover/files.js';
 import { VERSION } from './version.js';
 
 const HELP_HINT = 'Run qa-core-review --help';
@@ -77,7 +78,14 @@ function detect(argv: string[]): number {
   const loaded = loadConfig({ root, ...(values.config ? { configPath: values.config as string } : {}) });
   for (const warning of loaded.warnings) process.stderr.write(`qa-core-review: warning: ${warning}\n`);
   const shownConfig = loaded.file === null ? null : path.relative(root, loaded.file).split(path.sep).join('/');
-  const report = buildDetectReport(discover(root, loaded.config), shownConfig);
+  const found = discover(root, loaded.config);
+  // A file that its adapter turns down by its content, such as a JSON data file next to a Postman collection, is not a test file.
+  found.files = found.files.filter((file) => {
+    const check = builtinProfiles.find((profile) => profile.id === file.adapterId)?.acceptsFile;
+    const source = check ? readSourceFile(root, file) : null;
+    return !check || (source !== null && check(source));
+  });
+  const report = buildDetectReport(found, shownConfig);
   process.stdout.write(format === 'json' ? `${JSON.stringify(report, null, 2)}\n` : formatDetectPretty(report));
   return EXIT_OK;
 }
