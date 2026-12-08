@@ -234,7 +234,7 @@
     "perf/jmeter/inventory-sync.jmx": [{ "rule": "QCR-A004", "line": 101 }, { "rule": "QCR-A004", "line": 238 }],
     "perf/jmeter/login-stress.jmx": [{ "rule": "QCR-K001", "line": 53 }],
     "perf/jmeter/orders-lifecycle.jmx": [{ "rule": "QCR-A003", "line": 236 }],
-    "perf/jmeter/payments-scripted.jmx": [{ "rule": "QCR-A003", "line": 125 }, { "rule": "QCR-A003", "line": 178 }],
+    "perf/jmeter/payments-scripted.jmx": [{ "rule": "QCR-A003", "line": 132 }, { "rule": "QCR-A003", "line": 186 }],
     "perf/jmeter/reports-admin.jmx": [{ "rule": "QCR-F002", "line": 88 }, { "rule": "QCR-A001", "line": 133 }],
     "perf/jmeter/shop-api-load.jmx": [],
     "perf/jmeter/soak-home.jmx": [{ "rule": "QCR-A001", "line": 28 }, { "rule": "QCR-K001", "line": 28 }],
