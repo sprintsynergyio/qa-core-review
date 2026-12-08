@@ -10,7 +10,7 @@ import { readJson, repoRoot } from './helpers/schema.mjs';
 
 const manifest = readJson('grammars', 'manifest.json');
 const grammarsDir = path.join(repoRoot, 'grammars');
-const GRAMMARS = ['javascript', 'typescript', 'tsx', 'python', 'java', 'go'];
+const GRAMMARS = ['javascript', 'typescript', 'tsx', 'python', 'java', 'go', 'ruby'];
 const ALLOWED_LICENSES = ['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause'];
 
 const SAMPLES = {
@@ -20,9 +20,10 @@ const SAMPLES = {
   python: 'def test_adds(cart):\n    cart.add("backpack")\n    assert cart.total() == 29.99\n',
   java: 'class CartTest {\n    @Test\n    void adds() {\n        assertEquals(1, cart.size());\n    }\n}\n',
   go: 'package cart\n\nfunc TestAdds(t *testing.T) {\n\tif got := Total(); got != 2999 {\n\t\tt.Errorf("Total() = %d", got)\n\t}\n}\n',
+  ruby: "RSpec.describe Cart do\n  it 'adds' do\n    expect(cart.size).to eq(1)\n  end\nend\n",
 };
 
-test('the manifest lists the Tier 1 grammars and the Go grammar with unique ids', () => {
+test('the manifest lists the Tier 1 grammars and the Tier 2 grammars with unique ids', () => {
   assert.equal(manifest.schemaVersion, 1);
   assert.deepEqual(manifest.grammars.map((grammar) => grammar.id), GRAMMARS);
   for (const key of ['id', 'file', 'package', 'version', 'sourceFile', 'integrity', 'repo', 'license', 'abi', 'bytes', 'sha256']) {

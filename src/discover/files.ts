@@ -133,15 +133,19 @@ export function discover(root: string, config: ResolvedConfig, options: Discover
       // A `projects` entry with a language limits its folder to that language.
       const profile = claimed.find((candidate) => !override?.language || candidate.languages.includes(override.language));
       if (!profile || adapterExcluded.get(profile.id)!(file)) continue;
-      if (!included.get(profile.id)!(file) && !extra) continue;
-      const language = profile.languageOf(file);
-      if (wanted(language)) files.push({ path: file, adapterId: profile.id, language, languageHint: null, project: nearestProject(projects, profile.id, file) });
-      continue;
+      if (included.get(profile.id)!(file) || extra) {
+        const language = profile.languageOf(file);
+        if (wanted(language)) files.push({ path: file, adapterId: profile.id, language, languageHint: null, project: nearestProject(projects, profile.id, file) });
+        continue;
+      }
+      // Not a test file of that adapter (a Minitest `test/*_test.rb` next to RSpec, say): the
+      // generic adapter may still list it below when its name looks like a test. A `generic`
+      // config entry never takes a file whose extension a static adapter owns.
     }
 
-    // No static adapter knows this extension: a `generic` config entry, or a common test name.
+    // No static adapter reads this file: a `generic` config entry, or a common test name.
     if (!generic || override?.language || !wanted('generic')) continue;
-    const entry = config.generic.find((candidate) => matchGlob(candidate.glob, file));
+    const entry = claimed.length > 0 ? undefined : config.generic.find((candidate) => matchGlob(candidate.glob, file));
     const hint = entry ? entry.language : languageHintFor(file);
     if (entry || (hint !== null && (included.get(generic.id)!(file) || extra))) {
       files.push({ path: file, adapterId: generic.id, language: 'generic', languageHint: hint, project: null });

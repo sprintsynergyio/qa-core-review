@@ -161,20 +161,20 @@ test('init --cursor: no detected language gives empty globs, Tier 3 files are na
   ok(['init', '--codex'], empty.dir);
   assert.match(empty.text('AGENTS.md'), /\nNo test files were found when this section was written\. It applies to test files in any language that qa-core-review reviews\.\n/);
 
-  const ruby = project(t, { Gemfile: "gem 'rspec'\n", 'spec/cart_spec.rb': 'describe Cart do\nend\n', ...MANIFESTS.python });
-  assert.match(ok(['init', '--cursor'], ruby.dir), /^Test files of: python \(Python\)\.\nNot covered, because qa-core-review has no static rules for them yet: Ruby \(a "generic" config entry with patterns adds them\)\.\n/);
-  assert.deepEqual(ruleGlobs(ruby.dir), PYTHON_GLOBS);
+  const swift = project(t, { 'Package.swift': '// swift-tools-version:5.9\n', 'Tests/CartTests.swift': 'import XCTest\n', ...MANIFESTS.python });
+  assert.match(ok(['init', '--cursor'], swift.dir), /^Test files of: python \(Python\)\.\nNot covered, because qa-core-review has no static rules for them yet: Swift \(a "generic" config entry with patterns adds them\)\.\n/);
+  assert.deepEqual(ruleGlobs(swift.dir), PYTHON_GLOBS);
 
-  const generic = { glob: '**/*_spec.rb', language: 'ruby', patterns: { testPattern: '^\\s*it ', assertionPattern: 'expect\\(' } };
-  ruby.write('qa-core-review.config.json', JSON.stringify({ generic: [generic, { glob: '**/*Spec.scala', language: 'scala' }] }));
-  assert.match(ok(['init', '--cursor', '--force'], ruby.dir), /^Test files of: python \(Python\), generic \(Ruby, from the config\)\.\nReplaced \.cursor\/rules\/qa-core-review\.mdc\n/);
-  assert.deepEqual(ruleGlobs(ruby.dir), [...PYTHON_GLOBS, '**/*_spec.rb']);
+  const generic = { glob: '**/*Tests.swift', language: 'swift', patterns: { testPattern: '^\\s*func test', assertionPattern: 'XCTAssert' } };
+  swift.write('qa-core-review.config.json', JSON.stringify({ generic: [generic, { glob: '**/*Spec.scala', language: 'scala' }] }));
+  assert.match(ok(['init', '--cursor', '--force'], swift.dir), /^Test files of: python \(Python\), generic \(Swift, from the config\)\.\nReplaced \.cursor\/rules\/qa-core-review\.mdc\n/);
+  assert.deepEqual(ruleGlobs(swift.dir), [...PYTHON_GLOBS, '**/*Tests.swift']);
 
-  ruby.write('qa-core-review.config.json', JSON.stringify({ include: ['qa/**/*.{py,ts}'] }));
-  assert.match(ok(['init', '--cursor', '--force'], ruby.dir), /^Test files of: the include globs of the config\.\n/);
-  assert.deepEqual(ruleGlobs(ruby.dir), ['qa/**/*.py', 'qa/**/*.ts']);
+  swift.write('qa-core-review.config.json', JSON.stringify({ include: ['qa/**/*.{py,ts}'] }));
+  assert.match(ok(['init', '--cursor', '--force'], swift.dir), /^Test files of: the include globs of the config\.\n/);
+  assert.deepEqual(ruleGlobs(swift.dir), ['qa/**/*.py', 'qa/**/*.ts']);
   // The library function gives the same answer.
-  assert.deepEqual(agentGlobs(ruby.dir, loadConfig({ root: ruby.dir }).config), { globs: ['qa/**/*.{py,ts}'], covered: ['the include globs of the config'], skipped: [] });
+  assert.deepEqual(agentGlobs(swift.dir, loadConfig({ root: swift.dir }).config), { globs: ['qa/**/*.{py,ts}'], covered: ['the include globs of the config'], skipped: [] });
 });
 
 test('init --cursor keeps every hook and rule of the user, adds nothing twice, and uses npx when the project has the tool', (t) => {

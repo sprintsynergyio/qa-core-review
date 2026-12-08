@@ -74,6 +74,15 @@ test('default discovery: each adapter uses its own include globs, and generic ta
   assert.equal(found.files.find((file) => file.path === 'app/test_cart.py').project, null);
 });
 
+test('a test file a static adapter does not read goes to generic by its name; a source file and a generic entry do not', (t) => {
+  const dir = project(t, { 'Gemfile': "gem 'rspec'\n", 'spec/cart_spec.rb': '', 'test/cart_test.rb': '', 'lib/cart.rb': '' });
+  assert.deepEqual(discover(dir, config()).files.map((file) => [file.path, file.adapterId, file.languageHint ?? file.language]), [
+    ['spec/cart_spec.rb', 'ruby', 'ruby'],
+    ['test/cart_test.rb', 'generic', 'ruby'],
+  ]);
+  assert.deepEqual(paths(discover(dir, config({ generic: [{ glob: 'lib/**', language: 'ruby' }] }))), ['spec/cart_spec.rb', 'test/cart_test.rb']);
+});
+
 test('config include replaces every default include, and config exclude and languages narrow the result', (t) => {
   const dir = project(t, MIXED);
   assert.deepEqual(paths(discover(dir, config({ include: ['qa/**', '**/*.zig', 'src/*.ts'] }))), ['qa/checks/login_check.py', 'src/cart.test.ts', 'src/cart.ts']);

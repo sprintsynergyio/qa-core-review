@@ -1,0 +1,3335 @@
+{
+  "path": "spec/shop/cart_spec.rb",
+  "language": "ruby",
+  "languageHint": null,
+  "adapter": "ruby",
+  "tier": 2,
+  "runner": "rspec",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "Shop::Cart#add",
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 136,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 3,
+            "endLine": 12,
+            "endColumn": 24
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 3,
+            "endLine": 13,
+            "endColumn": 34
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 3,
+            "endLine": 14,
+            "endColumn": 53
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 3,
+            "endLine": 15,
+            "endColumn": 45
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 3,
+            "endLine": 16,
+            "endColumn": 43
+          },
+          "kind": "beforeAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 3,
+            "endLine": 17,
+            "endColumn": 23
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 3,
+            "endLine": 18,
+            "endColumn": 41
+          },
+          "kind": "afterEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 3,
+            "endLine": 19,
+            "endColumn": 44
+          },
+          "kind": "afterAll",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 3,
+            "endLine": 20,
+            "endColumn": 35
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "2e5021966e17",
+        "190f7c0e6b4a",
+        "d006267b5d1a",
+        "6d058f97884b",
+        "3db85c987612",
+        "bc9aded5eeca",
+        "cb4d9df99486",
+        "4cc8d6ebc78a",
+        "5dc92252db31",
+        "418c7c651481",
+        "2078fbed326f",
+        "5436dbdce937",
+        "5a57673f1e1c",
+        "4d4fbbd215fe",
+        "96a17eb09d39",
+        "ab56a6b8f5bc"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "2e5021966e17",
+      "title": "adds a product",
+      "fullTitle": "Shop::Cart#add > adds a product",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 22,
+        "startColumn": 3,
+        "endLine": 31,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 22,
+        "startColumn": 23,
+        "endLine": 31,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 41
+          },
+          "text": "expect(cart.items).to eq([backpack])",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "[backpack]",
+            "normalized": "[backpack]",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 5,
+            "endLine": 25,
+            "endColumn": 42
+          },
+          "text": "expect(cart.items).to eql([backpack])",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "[backpack]",
+            "normalized": "[backpack]",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eql",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 5,
+            "endLine": 26,
+            "endColumn": 48
+          },
+          "text": "expect(cart.items.first).to equal(backpack)",
+          "actual": {
+            "text": "cart.items.first",
+            "normalized": "cart.items().first()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "backpack",
+            "normalized": "backpack",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "equal",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 50
+          },
+          "text": "expect(cart.items).to match_array([backpack])",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "[backpack]",
+            "normalized": "[backpack]",
+            "kind": "collection",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "match_array",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 52
+          },
+          "text": "expect(cart.items).to contain_exactly(backpack)",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "backpack",
+            "normalized": "backpack",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "contain_exactly",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 44
+          },
+          "text": "expect(cart.items).to include(backpack)",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "backpack",
+            "normalized": "backpack",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "include",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 37
+          },
+          "text": "expect(cart.items.size).to be(1)",
+          "actual": {
+            "text": "cart.items.size",
+            "normalized": "cart.items().size()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 8,
+      "bodyHash": "c00636a45838667d664b5bcd50e6014699956a5a"
+    },
+    {
+      "id": "190f7c0e6b4a",
+      "title": "totals the cart",
+      "fullTitle": "Shop::Cart#add > totals the cart",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 33,
+        "startColumn": 3,
+        "endLine": 47,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 33,
+        "startColumn": 29,
+        "endLine": 47,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 5,
+            "endLine": 35,
+            "endColumn": 52
+          },
+          "text": "expect(cart.total).to be_within(0.01).of(29.99)",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_within",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 45
+          },
+          "text": "expect(cart.total).to be_between(29, 30)",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "29",
+            "normalized": "29",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "29"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be_between",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 38
+          },
+          "text": "expect(cart.total).to be_positive",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_positive",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 45
+          },
+          "text": "expect(cart.discount).not_to be_negative",
+          "actual": {
+            "text": "cart.discount",
+            "normalized": "cart.discount()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_negative",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 5,
+            "endLine": 39,
+            "endColumn": 32
+          },
+          "text": "expect(cart.tax).to be_zero",
+          "actual": {
+            "text": "cart.tax",
+            "normalized": "cart.tax()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_zero",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 40,
+            "endColumn": 34
+          },
+          "text": "expect(cart.total).to be > 29",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "29",
+            "normalized": "29",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "29"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 5,
+            "endLine": 41,
+            "endColumn": 38
+          },
+          "text": "expect(cart.total).to be >= 29.99",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "29.99",
+            "normalized": "29.99",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "29.99"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 5,
+            "endLine": 42,
+            "endColumn": 34
+          },
+          "text": "expect(cart.total).to be < 30",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "30",
+            "normalized": "30",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "30"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 5,
+            "endLine": 43,
+            "endColumn": 38
+          },
+          "text": "expect(cart.total).to be <= 29.99",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "29.99",
+            "normalized": "29.99",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "29.99"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": "<="
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 5,
+            "endLine": 44,
+            "endColumn": 38
+          },
+          "text": "expect(cart.total).to be == 29.99",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "29.99",
+            "normalized": "29.99",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "29.99"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 5,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "expect(cart.items.length).to be >= 0",
+          "actual": {
+            "text": "cart.items.length",
+            "normalized": "cart.items().length()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 5,
+            "endLine": 46,
+            "endColumn": 43
+          },
+          "text": "expect(cart.items.count).to_not be < 0",
+          "actual": {
+            "text": "cart.items.count",
+            "normalized": "cart.items().count()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": "<"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 13,
+      "bodyHash": "fbb85f2770518a5802053081b3315909dc2ec79b"
+    },
+    {
+      "id": "d006267b5d1a",
+      "title": "describes the cart",
+      "fullTitle": "Shop::Cart#add > describes the cart",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 49,
+        "startColumn": 3,
+        "endLine": 62,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 49,
+        "startColumn": 32,
+        "endLine": 62,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 5,
+            "endLine": 50,
+            "endColumn": 44
+          },
+          "text": "expect(cart.to_s).to start_with('Cart')",
+          "actual": {
+            "text": "cart.to_s",
+            "normalized": "cart.to_s()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Cart'",
+            "normalized": "'Cart'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Cart"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "start_with",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 5,
+            "endLine": 51,
+            "endColumn": 43
+          },
+          "text": "expect(cart.to_s).to end_with('items')",
+          "actual": {
+            "text": "cart.to_s",
+            "normalized": "cart.to_s()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'items'",
+            "normalized": "'items'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "items"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "end_with",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 5,
+            "endLine": 52,
+            "endColumn": 39
+          },
+          "text": "expect(cart.to_s).to match(/Cart/)",
+          "actual": {
+            "text": "cart.to_s",
+            "normalized": "cart.to_s()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "/Cart/",
+            "normalized": "/Cart/",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "match",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 5,
+            "endLine": 53,
+            "endColumn": 53
+          },
+          "text": "expect(cart).to have_attributes(currency: 'USD')",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "have_attributes",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 5,
+            "endLine": 54,
+            "endColumn": 51
+          },
+          "text": "expect(cart.items).to all(be_a(Shop::Product))",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "be_a(Shop::Product)",
+            "normalized": "be_a(Shop::Product)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "all",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 55,
+            "startColumn": 5,
+            "endLine": 55,
+            "endColumn": 57
+          },
+          "text": "expect(cart.total).to satisfy { |total| total >= 0 }",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "satisfy",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 56,
+            "startColumn": 5,
+            "endLine": 56,
+            "endColumn": 39
+          },
+          "text": "expect(cart.total).to be_an(Float)",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Float",
+            "normalized": "Float",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be_an",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 5,
+            "endLine": 57,
+            "endColumn": 43
+          },
+          "text": "expect(cart).to be_kind_of(Shop::Cart)",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Shop::Cart",
+            "normalized": "Shop::Cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be_kind_of",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 5,
+            "endLine": 58,
+            "endColumn": 41
+          },
+          "text": "expect(cart).to be_a_kind_of(Object)",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Object",
+            "normalized": "Object",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be_a_kind_of",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 5,
+            "endLine": 59,
+            "endColumn": 47
+          },
+          "text": "expect(cart).to be_instance_of(Shop::Cart)",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Shop::Cart",
+            "normalized": "Shop::Cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be_instance_of",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 5,
+            "endLine": 60,
+            "endColumn": 50
+          },
+          "text": "expect(cart).to be_an_instance_of(Shop::Cart)",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Shop::Cart",
+            "normalized": "Shop::Cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be_an_instance_of",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 5,
+            "endLine": 61,
+            "endColumn": 37
+          },
+          "text": "expect(cart).to respond_to(:add)",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":add",
+            "normalized": ":add",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "add"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "respond_to",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 12,
+      "bodyHash": "264174e9c569683a4a1f338b25071b6a1ef2e619"
+    },
+    {
+      "id": "6d058f97884b",
+      "title": "checks truth and nothing",
+      "fullTitle": "Shop::Cart#add > checks truth and nothing",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 64,
+        "startColumn": 3,
+        "endLine": 71,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 64,
+        "startColumn": 33,
+        "endLine": 71,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 65,
+            "startColumn": 5,
+            "endLine": 65,
+            "endColumn": 37
+          },
+          "text": "expect(cart.empty?).to be_truthy",
+          "actual": {
+            "text": "cart.empty?",
+            "normalized": "cart.empty?()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_truthy",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 66,
+            "startColumn": 5,
+            "endLine": 66,
+            "endColumn": 38
+          },
+          "text": "expect(cart.locked?).to be_falsey",
+          "actual": {
+            "text": "cart.locked?",
+            "normalized": "cart.locked?()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_falsey",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 67,
+            "startColumn": 5,
+            "endLine": 67,
+            "endColumn": 37
+          },
+          "text": "expect(cart.frozen?).to be_falsy",
+          "actual": {
+            "text": "cart.frozen?",
+            "normalized": "cart.frozen?()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_falsy",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 68,
+            "startColumn": 5,
+            "endLine": 68,
+            "endColumn": 34
+          },
+          "text": "expect(cart.coupon).to be_nil",
+          "actual": {
+            "text": "cart.coupon",
+            "normalized": "cart.coupon()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_nil",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 69,
+            "startColumn": 5,
+            "endLine": 69,
+            "endColumn": 29
+          },
+          "text": "expect(cart).to be_empty",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_empty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 5,
+            "endLine": 70,
+            "endColumn": 23
+          },
+          "text": "expect(cart.items)",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "bdbc034a7e77033062934af122164f995a09bca1"
+    },
+    {
+      "id": "3db85c987612",
+      "title": "changes, raises, throws and prints",
+      "fullTitle": "Shop::Cart#add > changes, raises, throws and prints",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 73,
+        "startColumn": 3,
+        "endLine": 79,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 73,
+        "startColumn": 43,
+        "endLine": 79,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 5,
+            "endLine": 74,
+            "endColumn": 70
+          },
+          "text": "expect { cart.add(backpack) }.to change { cart.items.size }.by(1)",
+          "actual": {
+            "text": "{ cart.add(backpack) }",
+            "normalized": "{ cart.add(backpack) }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "change",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 5,
+            "endLine": 75,
+            "endColumn": 59
+          },
+          "text": "expect { cart.add(nil) }.to raise_error(ArgumentError)",
+          "actual": {
+            "text": "{ cart.add(nil) }",
+            "normalized": "{ cart.add(nil) }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "ArgumentError",
+            "normalized": "ArgumentError",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "raise_error",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 5,
+            "endLine": 76,
+            "endColumn": 59
+          },
+          "text": "expect { cart.add(-1) }.to raise_exception(RangeError)",
+          "actual": {
+            "text": "{ cart.add(-1) }",
+            "normalized": "{ cart.add(-1) }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "RangeError",
+            "normalized": "RangeError",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "raise_exception",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 5,
+            "endLine": 77,
+            "endColumn": 54
+          },
+          "text": "expect { cart.checkout! }.to throw_symbol(:empty)",
+          "actual": {
+            "text": "{ cart.checkout! }",
+            "normalized": "{ cart.checkout!() }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": ":empty",
+            "normalized": ":empty",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "empty"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "throw_symbol",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "throws",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 78,
+            "startColumn": 5,
+            "endLine": 78,
+            "endColumn": 54
+          },
+          "text": "expect { cart.print }.to output(/Cart/).to_stdout",
+          "actual": {
+            "text": "{ cart.print }",
+            "normalized": "{ cart.print() }",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "/Cart/",
+            "normalized": "/Cart/",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "output",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": true,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 5,
+      "bodyHash": "7e81cda0d2bc54d19e905d3314635442f76f6bf2"
+    },
+    {
+      "id": "bc9aded5eeca",
+      "title": "is_expected.to be_empty",
+      "fullTitle": "Shop::Cart#add > is_expected.to be_empty",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 81,
+        "startColumn": 3,
+        "endLine": 81,
+        "endColumn": 33
+      },
+      "bodySpan": {
+        "startLine": 81,
+        "startColumn": 6,
+        "endLine": 81,
+        "endColumn": 33
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 8,
+            "endLine": 81,
+            "endColumn": 31
+          },
+          "text": "is_expected.to be_empty",
+          "actual": {
+            "text": "subject",
+            "normalized": "subject()",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_empty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c5273d9de99b58ed10a76db1ed7495b9a9896269"
+    },
+    {
+      "id": "cb4d9df99486",
+      "title": "should be_empty",
+      "fullTitle": "Shop::Cart#add > should be_empty",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 82,
+        "startColumn": 3,
+        "endLine": 82,
+        "endColumn": 25
+      },
+      "bodySpan": {
+        "startLine": 82,
+        "startColumn": 6,
+        "endLine": 82,
+        "endColumn": 25
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 82,
+            "startColumn": 8,
+            "endLine": 82,
+            "endColumn": 23
+          },
+          "text": "should be_empty",
+          "actual": {
+            "text": "subject",
+            "normalized": "subject()",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_empty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "b1874e9d3c3168dc37def8fe96caed2a052f107e"
+    },
+    {
+      "id": "4cc8d6ebc78a",
+      "title": "should_not be_locked",
+      "fullTitle": "Shop::Cart#add > should_not be_locked",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 83,
+        "startColumn": 3,
+        "endLine": 83,
+        "endColumn": 30
+      },
+      "bodySpan": {
+        "startLine": 83,
+        "startColumn": 6,
+        "endLine": 83,
+        "endColumn": 30
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 83,
+            "startColumn": 8,
+            "endLine": 83,
+            "endColumn": 28
+          },
+          "text": "should_not be_locked",
+          "actual": {
+            "text": "subject",
+            "normalized": "subject()",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_locked",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "9ac954e2aa8d710dcd14cb5486eb782f5d8f956b"
+    },
+    {
+      "id": "5dc92252db31",
+      "title": "currency",
+      "fullTitle": "Shop::Cart#add > currency",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 84,
+        "startColumn": 3,
+        "endLine": 84,
+        "endColumn": 46
+      },
+      "bodySpan": {
+        "startLine": 84,
+        "startColumn": 18,
+        "endLine": 84,
+        "endColumn": 46
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 84,
+            "startColumn": 20,
+            "endLine": 84,
+            "endColumn": 44
+          },
+          "text": "is_expected.to eq('USD')",
+          "actual": {
+            "text": "subject",
+            "normalized": "subject()",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'USD'",
+            "normalized": "'USD'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "USD"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "fcba48ccbd22a62f33f35ae92b384a41844a0bdd"
+    },
+    {
+      "id": "418c7c651481",
+      "title": "uses the old should syntax",
+      "fullTitle": "Shop::Cart#add > uses the old should syntax",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 86,
+        "startColumn": 3,
+        "endLine": 90,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 86,
+        "startColumn": 35,
+        "endLine": 90,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 5,
+            "endLine": 87,
+            "endColumn": 27
+          },
+          "text": "cart.total.should == 0",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 5,
+            "endLine": 88,
+            "endColumn": 44
+          },
+          "text": "cart.items.should_not include(backpack)",
+          "actual": {
+            "text": "cart.items",
+            "normalized": "cart.items()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "backpack",
+            "normalized": "backpack",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "include",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 89,
+            "startColumn": 5,
+            "endLine": 89,
+            "endColumn": 22
+          },
+          "text": "cart.total.should",
+          "actual": {
+            "text": "cart.total",
+            "normalized": "cart.total()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "other",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "f49a3febc7daa934d71ee7aae57859f0fabf7a0b"
+    },
+    {
+      "id": "2078fbed326f",
+      "title": "serialises to a snapshot",
+      "fullTitle": "Shop::Cart#add > serialises to a snapshot",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 92,
+        "startColumn": 3,
+        "endLine": 94,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 92,
+        "startColumn": 33,
+        "endLine": 94,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 93,
+            "startColumn": 5,
+            "endLine": 93,
+            "endColumn": 48
+          },
+          "text": "expect(cart.to_h).to match_snapshot('cart')",
+          "actual": {
+            "text": "cart.to_h",
+            "normalized": "cart.to_h()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'cart'",
+            "normalized": "'cart'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "cart"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "match_snapshot",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "snapshot",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "cc95b38dd810afaab85ad283b2fc4a3321272930"
+    },
+    {
+      "id": "5436dbdce937",
+      "title": "uses a money helper",
+      "fullTitle": "Shop::Cart#add > uses a money helper",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 96,
+        "startColumn": 3,
+        "endLine": 98,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 96,
+        "startColumn": 28,
+        "endLine": 98,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 97,
+            "startColumn": 5,
+            "endLine": 97,
+            "endColumn": 40
+          },
+          "text": "expect_cents(build_money(1.5), 150)",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "expect_cents",
+          "kind": "other",
+          "library": "helper"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "1d6c79db0c7be19ce20d17006646b6f7ee9e4f4c"
+    },
+    {
+      "id": "5a57673f1e1c",
+      "title": "checks every item",
+      "fullTitle": "Shop::Cart#add > checks every item",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 100,
+        "startColumn": 3,
+        "endLine": 118,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 100,
+        "startColumn": 26,
+        "endLine": 118,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 30,
+            "endLine": 101,
+            "endColumn": 58
+          },
+          "text": "expect(item.price).to be > 0",
+          "actual": {
+            "text": "item.price",
+            "normalized": "item.price()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 48,
+            "endLine": 102,
+            "endColumn": 82
+          },
+          "text": "expect(item.position).to eq(index)",
+          "actual": {
+            "text": "item.position",
+            "normalized": "item.position()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "index",
+            "normalized": "index",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 103,
+            "startColumn": 52,
+            "endLine": 103,
+            "endColumn": 85
+          },
+          "text": "expect(seen).not_to include(item)",
+          "actual": {
+            "text": "seen",
+            "normalized": "seen",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "item",
+            "normalized": "item",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "include",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "contains",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 104,
+            "startColumn": 40,
+            "endLine": 104,
+            "endColumn": 62
+          },
+          "text": "expect(value).to eq(1)",
+          "actual": {
+            "text": "value",
+            "normalized": "value",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "1"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 105,
+            "startColumn": 39,
+            "endLine": 105,
+            "endColumn": 67
+          },
+          "text": "expect(pair.size).to be <= 2",
+          "actual": {
+            "text": "pair.size",
+            "normalized": "pair.size()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "2"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": "<="
+        },
+        {
+          "span": {
+            "startLine": 106,
+            "startColumn": 29,
+            "endLine": 106,
+            "endColumn": 59
+          },
+          "text": "expect(item.sku).not_to be_nil",
+          "actual": {
+            "text": "item.sku",
+            "normalized": "item.sku()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_nil",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "nullness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 107,
+            "startColumn": 34,
+            "endLine": 107,
+            "endColumn": 66
+          },
+          "text": "expect(item.tags).to be_a(Array)",
+          "actual": {
+            "text": "item.tags",
+            "normalized": "item.tags()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Array",
+            "normalized": "Array",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be_a",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "type",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 108,
+            "startColumn": 32,
+            "endLine": 108,
+            "endColumn": 56
+          },
+          "text": "expect(item).to be_valid",
+          "actual": {
+            "text": "item",
+            "normalized": "item",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 109,
+            "startColumn": 32,
+            "endLine": 109,
+            "endColumn": 56
+          },
+          "text": "expect(item).to be_valid",
+          "actual": {
+            "text": "item",
+            "normalized": "item",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 32,
+            "endLine": 110,
+            "endColumn": 56
+          },
+          "text": "expect(item).to be_valid",
+          "actual": {
+            "text": "item",
+            "normalized": "item",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 111,
+            "startColumn": 30,
+            "endLine": 111,
+            "endColumn": 54
+          },
+          "text": "expect(item).to be_valid",
+          "actual": {
+            "text": "item",
+            "normalized": "item",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 112,
+            "startColumn": 32,
+            "endLine": 112,
+            "endColumn": 56
+          },
+          "text": "expect(item).to be_valid",
+          "actual": {
+            "text": "item",
+            "normalized": "item",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 113,
+            "startColumn": 15,
+            "endLine": 113,
+            "endColumn": 54
+          },
+          "text": "expect(cart.add(backpack)).to be_truthy",
+          "actual": {
+            "text": "cart.add(backpack)",
+            "normalized": "cart.add(backpack)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_truthy",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 114,
+            "startColumn": 21,
+            "endLine": 114,
+            "endColumn": 40
+          },
+          "text": "expect(n).to be > 0",
+          "actual": {
+            "text": "n",
+            "normalized": "n",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 115,
+            "startColumn": 23,
+            "endLine": 115,
+            "endColumn": 42
+          },
+          "text": "expect(n).to be > 0",
+          "actual": {
+            "text": "n",
+            "normalized": "n",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 116,
+            "startColumn": 21,
+            "endLine": 116,
+            "endColumn": 40
+          },
+          "text": "expect(n).to be > 0",
+          "actual": {
+            "text": "n",
+            "normalized": "n",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "literal": {
+              "type": "number",
+              "value": "0"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "comparison",
+          "library": "rspec",
+          "operator": ">"
+        },
+        {
+          "span": {
+            "startLine": 117,
+            "startColumn": 12,
+            "endLine": 117,
+            "endColumn": 36
+          },
+          "text": "expect(cart).to be_valid",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": true,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 17,
+      "bodyHash": "5795be5ffc09d5f59bb547f96b11d4e7cea1c282"
+    },
+    {
+      "id": "4d4fbbd215fe",
+      "title": "stops early",
+      "fullTitle": "Shop::Cart#add > stops early",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 120,
+        "startColumn": 3,
+        "endLine": 124,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 120,
+        "startColumn": 20,
+        "endLine": 124,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 121,
+            "startColumn": 5,
+            "endLine": 121,
+            "endColumn": 29
+          },
+          "text": "expect(cart).to be_valid",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 123,
+            "startColumn": 5,
+            "endLine": 123,
+            "endColumn": 29
+          },
+          "text": "expect(cart).to be_empty",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_empty",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": false,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "81ac602f3be8f79e69569f2f3218a680db6accc0"
+    },
+    {
+      "id": "96a17eb09d39",
+      "title": "skips the rest",
+      "fullTitle": "Shop::Cart#add > skips the rest",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 126,
+        "startColumn": 3,
+        "endLine": 129,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 126,
+        "startColumn": 23,
+        "endLine": 129,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 128,
+            "startColumn": 5,
+            "endLine": 128,
+            "endColumn": 29
+          },
+          "text": "expect(cart).to be_valid",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": false,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "f0aa96bc4203db1afb38018438620c3bdeee5c90"
+    },
+    {
+      "id": "ab56a6b8f5bc",
+      "title": "fails when the cart is locked",
+      "fullTitle": "Shop::Cart#add > fails when the cart is locked",
+      "suitePath": [
+        "Shop::Cart#add"
+      ],
+      "span": {
+        "startLine": 131,
+        "startColumn": 3,
+        "endLine": 135,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 131,
+        "startColumn": 38,
+        "endLine": 135,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 132,
+            "startColumn": 5,
+            "endLine": 132,
+            "endColumn": 31
+          },
+          "text": "raise 'the cart is locked'",
+          "actual": {
+            "text": "cart.locked?",
+            "normalized": "cart.locked?()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "fail-call",
+          "library": "ruby"
+        },
+        {
+          "span": {
+            "startLine": 133,
+            "startColumn": 5,
+            "endLine": 133,
+            "endColumn": 30
+          },
+          "text": "fail 'the cart is frozen'",
+          "actual": {
+            "text": "cart.unlocked?",
+            "normalized": "cart.unlocked?()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "fail-call",
+          "library": "ruby"
+        },
+        {
+          "span": {
+            "startLine": 134,
+            "startColumn": 5,
+            "endLine": 134,
+            "endColumn": 29
+          },
+          "text": "expect(cart).to be_valid",
+          "actual": {
+            "text": "cart",
+            "normalized": "cart",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_valid",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "58ce0d7c29c2cf80a5c2749401cea61b1c5a5ea8"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 22
+      },
+      "source": "spec_helper",
+      "names": [],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 20
+      },
+      "source": "shop/cart",
+      "names": [],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "Shop::Cart",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

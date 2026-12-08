@@ -1,0 +1,2420 @@
+{
+  "path": "spec/features/shop_spec.rb",
+  "language": "ruby",
+  "languageHint": null,
+  "adapter": "ruby",
+  "tier": 2,
+  "runner": "rspec",
+  "libraries": [
+    "capybara",
+    "selenium"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "Shop",
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 119,
+        "endColumn": 4
+      },
+      "modifiers": [],
+      "hooks": [
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 3,
+            "endLine": 11,
+            "endColumn": 6
+          },
+          "kind": "beforeEach",
+          "scope": "suite",
+          "releases": [],
+          "assertions": [],
+          "waits": [],
+          "selectors": [],
+          "data": []
+        }
+      ],
+      "testIds": [
+        "f6594a85d525",
+        "9c4e669c2ec3",
+        "8531296c2afe",
+        "361580f17e67",
+        "5f0f829330cd"
+      ],
+      "suites": [
+        {
+          "title": "focused feature",
+          "span": {
+            "startLine": 108,
+            "startColumn": 3,
+            "endLine": 112,
+            "endColumn": 6
+          },
+          "modifiers": [
+            "only"
+          ],
+          "hooks": [],
+          "testIds": [
+            "a9d43454652f"
+          ],
+          "suites": []
+        },
+        {
+          "title": "skipped feature",
+          "span": {
+            "startLine": 114,
+            "startColumn": 3,
+            "endLine": 118,
+            "endColumn": 6
+          },
+          "modifiers": [
+            "skip"
+          ],
+          "hooks": [],
+          "testIds": [
+            "6584c0a101aa"
+          ],
+          "suites": []
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "f6594a85d525",
+      "title": "shows the inventory",
+      "fullTitle": "Shop > shows the inventory",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 13,
+        "startColumn": 3,
+        "endLine": 31,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 13,
+        "startColumn": 34,
+        "endLine": 31,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 45
+          },
+          "text": "expect(page).to have_content('Products')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Products'",
+            "normalized": "'Products'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Products"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_content",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 5,
+            "endLine": 15,
+            "endColumn": 53
+          },
+          "text": "expect(page).to have_text('Sauce Labs Backpack')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Sauce Labs Backpack'",
+            "normalized": "'Sauce Labs Backpack'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Sauce Labs Backpack"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_text",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 5,
+            "endLine": 16,
+            "endColumn": 58
+          },
+          "text": "expect(page).to have_css('.inventory_item', count: 6)",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'.inventory_item'",
+            "normalized": "'.inventory_item'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": ".inventory_item"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_css",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 5,
+            "endLine": 17,
+            "endColumn": 59
+          },
+          "text": "expect(page).to have_selector(:css, '.inventory_list')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'.inventory_list'",
+            "normalized": "'.inventory_list'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": ".inventory_list"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_selector",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 18,
+            "endColumn": 65
+          },
+          "text": "expect(page).to have_xpath('//div[@class=\"inventory_list\"]')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'//div[@class=\"inventory_list\"]'",
+            "normalized": "'//div[@class=\"inventory_list\"]'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "//div[@class=\"inventory_list\"]"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_xpath",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 53
+          },
+          "text": "expect(page).to have_link('Sauce Labs Backpack')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Sauce Labs Backpack'",
+            "normalized": "'Sauce Labs Backpack'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Sauce Labs Backpack"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_link",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 5,
+            "endLine": 20,
+            "endColumn": 47
+          },
+          "text": "expect(page).to have_button('Add to cart')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Add to cart'",
+            "normalized": "'Add to cart'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Add to cart"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_button",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 5,
+            "endLine": 21,
+            "endColumn": 41
+          },
+          "text": "expect(page).to have_field('search')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'search'",
+            "normalized": "'search'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "search"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_field",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 22,
+            "startColumn": 5,
+            "endLine": 22,
+            "endColumn": 51
+          },
+          "text": "expect(page).to have_checked_field('remember')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'remember'",
+            "normalized": "'remember'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "remember"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_checked_field",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 5,
+            "endLine": 23,
+            "endColumn": 55
+          },
+          "text": "expect(page).to have_unchecked_field('newsletter')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'newsletter'",
+            "normalized": "'newsletter'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "newsletter"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_unchecked_field",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 58
+          },
+          "text": "expect(page).to have_select('product_sort_container')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'product_sort_container'",
+            "normalized": "'product_sort_container'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "product_sort_container"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_select",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 5,
+            "endLine": 25,
+            "endColumn": 41
+          },
+          "text": "expect(page).to have_table('orders')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'orders'",
+            "normalized": "'orders'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "orders"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_table",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 5,
+            "endLine": 26,
+            "endColumn": 44
+          },
+          "text": "expect(page).to have_title('Swag Labs')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Swag Labs'",
+            "normalized": "'Swag Labs'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Swag Labs"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_title",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 57
+          },
+          "text": "expect(page).to have_current_path('/inventory.html')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'/inventory.html'",
+            "normalized": "'/inventory.html'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "/inventory.html"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_current_path",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 45
+          },
+          "text": "expect(page).to have_no_content('Error')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Error'",
+            "normalized": "'Error'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Error"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_no_content",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 55
+          },
+          "text": "expect(page).to have_no_css('[data-test=\"error\"]')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'[data-test=\"error\"]'",
+            "normalized": "'[data-test=\"error\"]'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "[data-test=\"error\"]"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_no_css",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 5,
+            "endLine": 30,
+            "endColumn": 57
+          },
+          "text": "expect(find('#react-burger-menu-btn')).to be_visible",
+          "actual": {
+            "text": "find('#react-burger-menu-btn')",
+            "normalized": "find('#react-burger-menu-btn')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_visible",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "api": "have_css",
+          "strategy": "css",
+          "value": ".inventory_item",
+          "span": {
+            "startLine": 16,
+            "startColumn": 21,
+            "endLine": 16,
+            "endColumn": 58
+          },
+          "text": "have_css('.inventory_item', count: 6)"
+        },
+        {
+          "api": "have_selector",
+          "strategy": "css",
+          "value": ".inventory_list",
+          "span": {
+            "startLine": 17,
+            "startColumn": 21,
+            "endLine": 17,
+            "endColumn": 59
+          },
+          "text": "have_selector(:css, '.inventory_list')"
+        },
+        {
+          "api": "have_xpath",
+          "strategy": "xpath",
+          "value": "//div[@class=\"inventory_list\"]",
+          "span": {
+            "startLine": 18,
+            "startColumn": 21,
+            "endLine": 18,
+            "endColumn": 65
+          },
+          "text": "have_xpath('//div[@class=\"inventory_list\"]')"
+        },
+        {
+          "api": "have_no_css",
+          "strategy": "css",
+          "value": "[data-test=\"error\"]",
+          "span": {
+            "startLine": 29,
+            "startColumn": 21,
+            "endLine": 29,
+            "endColumn": 55
+          },
+          "text": "have_no_css('[data-test=\"error\"]')"
+        },
+        {
+          "api": "find",
+          "strategy": "css",
+          "value": "#react-burger-menu-btn",
+          "span": {
+            "startLine": 30,
+            "startColumn": 12,
+            "endLine": 30,
+            "endColumn": 42
+          },
+          "text": "find('#react-burger-menu-btn')"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 17,
+      "bodyHash": "2042cb2338456ecab58704f560d39a812863288f"
+    },
+    {
+      "id": "9c4e669c2ec3",
+      "title": "uses the assertion methods",
+      "fullTitle": "Shop > uses the assertion methods",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 33,
+        "startColumn": 3,
+        "endLine": 43,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 33,
+        "startColumn": 41,
+        "endLine": 43,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 5,
+            "endLine": 34,
+            "endColumn": 33
+          },
+          "text": "page.assert_text('Products')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Products'",
+            "normalized": "'Products'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Products"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_text",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 5,
+            "endLine": 35,
+            "endColumn": 36
+          },
+          "text": "page.assert_content('Backpack')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Backpack'",
+            "normalized": "'Backpack'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Backpack"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_content",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 49
+          },
+          "text": "assert_selector('.inventory_item', count: 6)",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'.inventory_item'",
+            "normalized": "'.inventory_item'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": ".inventory_item"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_selector",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 34
+          },
+          "text": "assert_css('.inventory_list')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'.inventory_list'",
+            "normalized": "'.inventory_list'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": ".inventory_list"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_css",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 53
+          },
+          "text": "assert_xpath('//div[@id=\"inventory_container\"]')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'//div[@id=\"inventory_container\"]'",
+            "normalized": "'//div[@id=\"inventory_container\"]'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "//div[@id=\"inventory_container\"]"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_xpath",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 5,
+            "endLine": 39,
+            "endColumn": 43
+          },
+          "text": "assert_current_path('/inventory.html')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'/inventory.html'",
+            "normalized": "'/inventory.html'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "/inventory.html"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_current_path",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 40,
+            "endColumn": 30
+          },
+          "text": "assert_title('Swag Labs')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Swag Labs'",
+            "normalized": "'Swag Labs'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Swag Labs"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_title",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 5,
+            "endLine": 41,
+            "endColumn": 28
+          },
+          "text": "assert_no_text('Error')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Error'",
+            "normalized": "'Error'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Error"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_no_text",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 5,
+            "endLine": 42,
+            "endColumn": 30
+          },
+          "text": "inventory.expect_badge(0)",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "expect_badge",
+          "kind": "other",
+          "library": "helper"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "api": "assert_selector",
+          "strategy": "css",
+          "value": ".inventory_item",
+          "span": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 49
+          },
+          "text": "assert_selector('.inventory_item', count: 6)"
+        },
+        {
+          "api": "assert_css",
+          "strategy": "css",
+          "value": ".inventory_list",
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 34
+          },
+          "text": "assert_css('.inventory_list')"
+        },
+        {
+          "api": "assert_xpath",
+          "strategy": "xpath",
+          "value": "//div[@id=\"inventory_container\"]",
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 53
+          },
+          "text": "assert_xpath('//div[@id=\"inventory_container\"]')"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 9,
+      "bodyHash": "d16a8352abc4e0abe62af188c2c477373ad07884"
+    },
+    {
+      "id": "8531296c2afe",
+      "title": "rescues a failed Capybara assertion",
+      "fullTitle": "Shop > rescues a failed Capybara assertion",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 45,
+        "startColumn": 3,
+        "endLine": 66,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 45,
+        "startColumn": 50,
+        "endLine": 66,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 7,
+            "endLine": 47,
+            "endColumn": 36
+          },
+          "text": "page.assert_text('Thank you')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Thank you'",
+            "normalized": "'Thank you'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Thank you"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_text",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 7,
+            "endLine": 52,
+            "endColumn": 42
+          },
+          "text": "assert_selector('.complete-header')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'.complete-header'",
+            "normalized": "'.complete-header'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": ".complete-header"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_selector",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 7,
+            "endLine": 57,
+            "endColumn": 53
+          },
+          "text": "assert_current_path('/checkout-complete.html')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'/checkout-complete.html'",
+            "normalized": "'/checkout-complete.html'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "/checkout-complete.html"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assert_current_path",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 7,
+            "endLine": 62,
+            "endColumn": 48
+          },
+          "text": "expect(page).to have_content('Thank you')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Thank you'",
+            "normalized": "'Thank you'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Thank you"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_content",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "api": "assert_selector",
+          "strategy": "css",
+          "value": ".complete-header",
+          "span": {
+            "startLine": 52,
+            "startColumn": 7,
+            "endLine": 52,
+            "endColumn": 42
+          },
+          "text": "assert_selector('.complete-header')"
+        }
+      ],
+      "tryBlocks": [
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 5,
+            "endLine": 50,
+            "endColumn": 8
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "StandardError"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 5,
+            "endLine": 55,
+            "endColumn": 8
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "Capybara::CapybaraError",
+            "Capybara::ElementNotFound"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        },
+        {
+          "span": {
+            "startLine": 56,
+            "startColumn": 5,
+            "endLine": 60,
+            "endColumn": 8
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "Capybara::ExpectationNotMet"
+          ],
+          "catchesAssertionFailures": true,
+          "handlerRethrows": true,
+          "handlerFails": false,
+          "handlerAsserts": true
+        },
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 5,
+            "endLine": 65,
+            "endColumn": 8
+          },
+          "kind": "rescue",
+          "assertionsInside": 1,
+          "catches": [
+            "StandardError"
+          ],
+          "catchesAssertionFailures": false,
+          "handlerRethrows": false,
+          "handlerFails": false,
+          "handlerAsserts": false
+        }
+      ],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 4,
+      "bodyHash": "bcc3d57197bb00f13b74f12e415bc34fd768a4af"
+    },
+    {
+      "id": "361580f17e67",
+      "title": "finds elements",
+      "fullTitle": "Shop > finds elements",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 68,
+        "startColumn": 3,
+        "endLine": 90,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 68,
+        "startColumn": 29,
+        "endLine": 90,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 86,
+            "startColumn": 5,
+            "endLine": 86,
+            "endColumn": 51
+          },
+          "text": "expect(page).to have_no_selector('.cart_item')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'.cart_item'",
+            "normalized": "'.cart_item'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": ".cart_item"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_no_selector",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 5,
+            "endLine": 87,
+            "endColumn": 63
+          },
+          "text": "expect(page).to have_no_xpath('//div[@class=\"cart_item\"]')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'//div[@class=\"cart_item\"]'",
+            "normalized": "'//div[@class=\"cart_item\"]'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "//div[@class=\"cart_item\"]"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_no_xpath",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        },
+        {
+          "span": {
+            "startLine": 88,
+            "startColumn": 5,
+            "endLine": 88,
+            "endColumn": 52
+          },
+          "text": "expect(page.has_css?('.cart_item')).to be(true)",
+          "actual": {
+            "text": "page.has_css?('.cart_item')",
+            "normalized": "page.has_css?('.cart_item')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "be",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        },
+        {
+          "span": {
+            "startLine": 89,
+            "startColumn": 5,
+            "endLine": 89,
+            "endColumn": 44
+          },
+          "text": "expect(find('.cart_item')).to be_truthy",
+          "actual": {
+            "text": "find('.cart_item')",
+            "normalized": "find('.cart_item')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "be_truthy",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "truthiness",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "api": "find",
+          "strategy": "css",
+          "value": "#add-to-cart-sauce-labs-backpack",
+          "span": {
+            "startLine": 69,
+            "startColumn": 5,
+            "endLine": 69,
+            "endColumn": 45
+          },
+          "text": "find('#add-to-cart-sauce-labs-backpack')"
+        },
+        {
+          "api": "find",
+          "strategy": "xpath",
+          "value": "/html/body/div/div[2]/button",
+          "span": {
+            "startLine": 70,
+            "startColumn": 5,
+            "endLine": 70,
+            "endColumn": 49
+          },
+          "text": "find(:xpath, '/html/body/div/div[2]/button')"
+        },
+        {
+          "api": "find",
+          "strategy": "id",
+          "value": "checkout",
+          "span": {
+            "startLine": 71,
+            "startColumn": 5,
+            "endLine": 71,
+            "endColumn": 26
+          },
+          "text": "find(:id, 'checkout')"
+        },
+        {
+          "api": "find",
+          "strategy": "label",
+          "value": "Remove",
+          "span": {
+            "startLine": 72,
+            "startColumn": 5,
+            "endLine": 72,
+            "endColumn": 28
+          },
+          "text": "find(:button, 'Remove')"
+        },
+        {
+          "api": "find",
+          "strategy": "label",
+          "value": "first-name",
+          "span": {
+            "startLine": 73,
+            "startColumn": 5,
+            "endLine": 73,
+            "endColumn": 31
+          },
+          "text": "find(:field, 'first-name')"
+        },
+        {
+          "api": "find",
+          "strategy": "label",
+          "value": "last-name",
+          "span": {
+            "startLine": 74,
+            "startColumn": 5,
+            "endLine": 74,
+            "endColumn": 39
+          },
+          "text": "find(:fillable_field, 'last-name')"
+        },
+        {
+          "api": "find",
+          "strategy": "link-text",
+          "value": "Logout",
+          "span": {
+            "startLine": 75,
+            "startColumn": 5,
+            "endLine": 75,
+            "endColumn": 26
+          },
+          "text": "find(:link, 'Logout')"
+        },
+        {
+          "api": "find",
+          "strategy": "text",
+          "value": "Continue",
+          "span": {
+            "startLine": 76,
+            "startColumn": 5,
+            "endLine": 76,
+            "endColumn": 38
+          },
+          "text": "find(:link_or_button, 'Continue')"
+        },
+        {
+          "api": "find_all",
+          "strategy": "css",
+          "value": ".inventory_item",
+          "span": {
+            "startLine": 77,
+            "startColumn": 5,
+            "endLine": 77,
+            "endColumn": 32
+          },
+          "text": "find_all('.inventory_item')"
+        },
+        {
+          "api": "all",
+          "strategy": "css",
+          "value": ".inventory_item",
+          "span": {
+            "startLine": 78,
+            "startColumn": 5,
+            "endLine": 78,
+            "endColumn": 30
+          },
+          "text": "all('.inventory_item')[2]",
+          "positional": {
+            "kind": "nth",
+            "index": 2,
+            "baseStrategy": "css"
+          }
+        },
+        {
+          "api": "first",
+          "strategy": "css",
+          "value": ".inventory_item_name",
+          "span": {
+            "startLine": 79,
+            "startColumn": 5,
+            "endLine": 79,
+            "endColumn": 34
+          },
+          "text": "first('.inventory_item_name')",
+          "positional": {
+            "kind": "first",
+            "index": null,
+            "baseStrategy": "css"
+          }
+        },
+        {
+          "api": "first",
+          "strategy": "css",
+          "value": ".inventory_item_price",
+          "span": {
+            "startLine": 80,
+            "startColumn": 5,
+            "endLine": 80,
+            "endColumn": 40
+          },
+          "text": "page.first('.inventory_item_price')",
+          "positional": {
+            "kind": "first",
+            "index": null,
+            "baseStrategy": "css"
+          }
+        },
+        {
+          "api": "within",
+          "strategy": "css",
+          "value": ".cart_list",
+          "span": {
+            "startLine": 81,
+            "startColumn": 5,
+            "endLine": 81,
+            "endColumn": 53
+          },
+          "text": "within('.cart_list') { click_button 'Checkout' }"
+        },
+        {
+          "api": "within_element",
+          "strategy": "css",
+          "value": "#header_container",
+          "span": {
+            "startLine": 82,
+            "startColumn": 5,
+            "endLine": 82,
+            "endColumn": 69
+          },
+          "text": "within_element('#header_container') { click_button 'Open Menu' }"
+        },
+        {
+          "api": "has_css?",
+          "strategy": "css",
+          "value": ".cart_item",
+          "span": {
+            "startLine": 83,
+            "startColumn": 5,
+            "endLine": 83,
+            "endColumn": 32
+          },
+          "text": "page.has_css?('.cart_item')"
+        },
+        {
+          "api": "has_selector?",
+          "strategy": "css",
+          "value": ".cart_item",
+          "span": {
+            "startLine": 84,
+            "startColumn": 5,
+            "endLine": 84,
+            "endColumn": 37
+          },
+          "text": "page.has_selector?('.cart_item')"
+        },
+        {
+          "api": "has_xpath?",
+          "strategy": "xpath",
+          "value": "//div[@class=\"cart_item\"]",
+          "span": {
+            "startLine": 85,
+            "startColumn": 5,
+            "endLine": 85,
+            "endColumn": 49
+          },
+          "text": "page.has_xpath?('//div[@class=\"cart_item\"]')"
+        },
+        {
+          "api": "have_no_selector",
+          "strategy": "css",
+          "value": ".cart_item",
+          "span": {
+            "startLine": 86,
+            "startColumn": 21,
+            "endLine": 86,
+            "endColumn": 51
+          },
+          "text": "have_no_selector('.cart_item')"
+        },
+        {
+          "api": "have_no_xpath",
+          "strategy": "xpath",
+          "value": "//div[@class=\"cart_item\"]",
+          "span": {
+            "startLine": 87,
+            "startColumn": 21,
+            "endLine": 87,
+            "endColumn": 63
+          },
+          "text": "have_no_xpath('//div[@class=\"cart_item\"]')"
+        },
+        {
+          "api": "has_css?",
+          "strategy": "css",
+          "value": ".cart_item",
+          "span": {
+            "startLine": 88,
+            "startColumn": 12,
+            "endLine": 88,
+            "endColumn": 39
+          },
+          "text": "page.has_css?('.cart_item')"
+        },
+        {
+          "api": "find",
+          "strategy": "css",
+          "value": ".cart_item",
+          "span": {
+            "startLine": 89,
+            "startColumn": 12,
+            "endLine": 89,
+            "endColumn": 30
+          },
+          "text": "find('.cart_item')"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 21,
+      "bodyHash": "1f9c1834fa5e72829613360b2e5bfd7fd35e0edb"
+    },
+    {
+      "id": "5f0f829330cd",
+      "title": "uses Selenium",
+      "fullTitle": "Shop > uses Selenium",
+      "suitePath": [
+        "Shop"
+      ],
+      "span": {
+        "startLine": 92,
+        "startColumn": 3,
+        "endLine": 106,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 92,
+        "startColumn": 28,
+        "endLine": 106,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 105,
+            "startColumn": 5,
+            "endLine": 105,
+            "endColumn": 44
+          },
+          "text": "expect(driver.title).to eq('Swag Labs')",
+          "actual": {
+            "text": "driver.title",
+            "normalized": "driver.title()",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Swag Labs'",
+            "normalized": "'Swag Labs'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": "Swag Labs"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "eq",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "equality",
+          "library": "rspec"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 94,
+            "startColumn": 5,
+            "endLine": 94,
+            "endColumn": 46
+          },
+          "text": "driver.manage.timeouts.implicit_wait = 10",
+          "kind": "implicit-wait-config",
+          "ms": 10000
+        }
+      ],
+      "selectors": [
+        {
+          "api": "find_element",
+          "strategy": "xpath",
+          "value": "//form/div[3]/input",
+          "span": {
+            "startLine": 95,
+            "startColumn": 5,
+            "endLine": 95,
+            "endColumn": 55
+          },
+          "text": "driver.find_element(:xpath, '//form/div[3]/input')"
+        },
+        {
+          "api": "find_element",
+          "strategy": "css",
+          "value": ".title",
+          "span": {
+            "startLine": 96,
+            "startColumn": 5,
+            "endLine": 96,
+            "endColumn": 39
+          },
+          "text": "driver.find_element(css: '.title')"
+        },
+        {
+          "api": "find_element",
+          "strategy": "id",
+          "value": "login-button",
+          "span": {
+            "startLine": 97,
+            "startColumn": 5,
+            "endLine": 97,
+            "endColumn": 44
+          },
+          "text": "driver.find_element(id: 'login-button')"
+        },
+        {
+          "api": "find_element",
+          "strategy": "class",
+          "value": "login_logo",
+          "span": {
+            "startLine": 98,
+            "startColumn": 5,
+            "endLine": 98,
+            "endColumn": 45
+          },
+          "text": "driver.find_element(class: 'login_logo')"
+        },
+        {
+          "api": "find_element",
+          "strategy": "class",
+          "value": "bot_column",
+          "span": {
+            "startLine": 99,
+            "startColumn": 5,
+            "endLine": 99,
+            "endColumn": 50
+          },
+          "text": "driver.find_element(class_name: 'bot_column')"
+        },
+        {
+          "api": "find_element",
+          "strategy": "name",
+          "value": "user-name",
+          "span": {
+            "startLine": 100,
+            "startColumn": 5,
+            "endLine": 100,
+            "endColumn": 43
+          },
+          "text": "driver.find_element(name: 'user-name')"
+        },
+        {
+          "api": "find_element",
+          "strategy": "link-text",
+          "value": "About",
+          "span": {
+            "startLine": 101,
+            "startColumn": 5,
+            "endLine": 101,
+            "endColumn": 39
+          },
+          "text": "driver.find_element(link: 'About')"
+        },
+        {
+          "api": "find_element",
+          "strategy": "link-text",
+          "value": "Logout",
+          "span": {
+            "startLine": 102,
+            "startColumn": 5,
+            "endLine": 102,
+            "endColumn": 45
+          },
+          "text": "driver.find_element(link_text: 'Logout')"
+        },
+        {
+          "api": "find_element",
+          "strategy": "link-text",
+          "value": "Log",
+          "span": {
+            "startLine": 103,
+            "startColumn": 5,
+            "endLine": 103,
+            "endColumn": 50
+          },
+          "text": "driver.find_element(partial_link_text: 'Log')"
+        },
+        {
+          "api": "find_elements",
+          "strategy": "other",
+          "value": "button",
+          "span": {
+            "startLine": 104,
+            "startColumn": 5,
+            "endLine": 104,
+            "endColumn": 48
+          },
+          "text": "driver.find_elements(tag_name: 'button')[1]",
+          "positional": {
+            "kind": "nth",
+            "index": 1,
+            "baseStrategy": "other"
+          }
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 13,
+      "bodyHash": "5d28650339e411d612e6bd333656edb4871b4862"
+    },
+    {
+      "id": "a9d43454652f",
+      "title": "runs alone",
+      "fullTitle": "Shop > focused feature > runs alone",
+      "suitePath": [
+        "Shop",
+        "focused feature"
+      ],
+      "span": {
+        "startLine": 109,
+        "startColumn": 5,
+        "endLine": 111,
+        "endColumn": 8
+      },
+      "bodySpan": {
+        "startLine": 109,
+        "startColumn": 28,
+        "endLine": 111,
+        "endColumn": 8
+      },
+      "kind": "test",
+      "modifiers": [
+        "only"
+      ],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 110,
+            "startColumn": 7,
+            "endLine": 110,
+            "endColumn": 41
+          },
+          "text": "expect(page).to have_css('.title')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'.title'",
+            "normalized": "'.title'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": ".title"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_css",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "api": "have_css",
+          "strategy": "css",
+          "value": ".title",
+          "span": {
+            "startLine": 110,
+            "startColumn": 23,
+            "endLine": 110,
+            "endColumn": 41
+          },
+          "text": "have_css('.title')"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "9d67697d1ddea502c129bc3d857114bbdbefb54e"
+    },
+    {
+      "id": "6584c0a101aa",
+      "title": "is skipped",
+      "fullTitle": "Shop > skipped feature > is skipped",
+      "suitePath": [
+        "Shop",
+        "skipped feature"
+      ],
+      "span": {
+        "startLine": 115,
+        "startColumn": 5,
+        "endLine": 117,
+        "endColumn": 8
+      },
+      "bodySpan": {
+        "startLine": 115,
+        "startColumn": 28,
+        "endLine": 117,
+        "endColumn": 8
+      },
+      "kind": "test",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": null
+      },
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 116,
+            "startColumn": 7,
+            "endLine": 116,
+            "endColumn": 41
+          },
+          "text": "expect(page).to have_css('.title')",
+          "actual": {
+            "text": "page",
+            "normalized": "page",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'.title'",
+            "normalized": "'.title'",
+            "kind": "literal",
+            "literal": {
+              "type": "string",
+              "value": ".title"
+            },
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "have_css",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "kind": "ui-state",
+          "library": "capybara"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [
+        {
+          "api": "have_css",
+          "strategy": "css",
+          "value": ".title",
+          "span": {
+            "startLine": 116,
+            "startColumn": 23,
+            "endLine": 116,
+            "endColumn": 41
+          },
+          "text": "have_css('.title')"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "9d67697d1ddea502c129bc3d857114bbdbefb54e"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

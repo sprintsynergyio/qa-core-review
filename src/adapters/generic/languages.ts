@@ -11,6 +11,7 @@ export const GENERIC_LANGUAGES: Readonly<Record<string, string>> = {
   '.cpp': 'cpp', '.cc': 'cpp', '.c': 'c', '.m': 'objective-c', '.lua': 'lua', '.r': 'r', '.jl': 'julia',
   '.clj': 'clojure', '.sh': 'shell', '.bats': 'bats', '.ps1': 'powershell',
   // Tier 2 languages, until their own adapters arrive in v0.2.0.
+  // `.rb` stays for Ruby tests the Ruby adapter does not read, such as Minitest `test/*_test.rb`.
   '.cs': 'csharp', '.rb': 'ruby', '.kt': 'kotlin', '.kts': 'kotlin', '.php': 'php',
   '.feature': 'gherkin', '.jmx': 'jmeter', '.postman_collection.json': 'postman',
 };

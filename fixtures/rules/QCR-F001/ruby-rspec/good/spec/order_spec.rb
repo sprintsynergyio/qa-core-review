@@ -1,8 +1,9 @@
-require "order"
+# frozen_string_literal: true
 
 RSpec.describe Order do
-  it "keeps the focus on the first open order" do
-    orders = [Order.new("backpack"), Order.new("onesie")]
-    expect(Order.focus(orders).item).to eq("backpack")
+  it 'is cancelled', :aggregate_failures do
+    order = Order.new(total: 3).cancel!
+    expect(order.state).to eq(:cancelled)
+    expect(order.refund).to eq(3)
   end
 end
