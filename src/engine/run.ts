@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRegistry, builtinProfiles, type AdapterRegistry } from '../adapters/index.js';
-import type { AdapterProfile, HelperDef, ParsedFile } from '../adapters/types.js';
+import type { AdapterProfile, HelperDef, StepDefinition } from '../adapters/types.js';
 import type { ResolvedConfig } from '../config/types.js';
 import { touches, type ChangedLines } from '../discover/diff.js';
 import { discover, readSourceFile, type DiscoveredFile, type PathSelection } from '../discover/files.js';
@@ -18,6 +18,7 @@ import type { FileResult, Finding, Location, Report, Rule, SkippedRule } from '.
 import { VERSION } from '../version.js';
 import { selectRules } from './capabilities.js';
 import { fingerprint } from './fingerprint.js';
+import { findStepSources, scopeOf, STEP_FILE_LIMIT, type Loaded } from './steps.js';
 import { applySuppressions } from './suppress.js';
 import { sortFindings, summarize } from './summary.js';
 import { verdictOf } from './verdict.js';
@@ -52,8 +53,6 @@ export interface ReviewResult {
   /** Things the user should know that are not findings: skipped files, languages with no adapter yet. */
   notices: string[];
 }
-
-interface Loaded { found: DiscoveredFile; parsed: ParsedFile }
 
 /** In diff mode these are reported for a changed file wherever they sit in it. */
 const ALWAYS_IN_CHANGED_FILES = ['QCR-F001', 'QCR-X001', 'QCR-X003'];
@@ -117,13 +116,19 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
   }
   for (const [name, count] of noAdapter) notices.push(`${count} ${name} ${count === 1 ? 'file is' : 'files are'} listed but not reviewed: this build has no static adapter for ${name}.`);
 
+  // Feature files take their checks from the step definitions of their project, in files the review may not cover.
+  const steps = await findStepSources(root, loaded, discovery.listed, discovery.projects, registry, { config, helperIndex: createHelperIndex([]), parser });
+  for (const [scope, sources] of steps.byScope) {
+    if (sources === null) notices.push(`${scope}: more than ${STEP_FILE_LIMIT} source files, so its step definitions were not read. QCR-A001 and QCR-G001 do not run on its feature files.`);
+  }
+
   // Helpers also live in files that discovery does not pick: a page object in src/pages, Cypress
   // support files. Follow what the reviewed files load, two steps deep (a spec, its fixtures file,
   // the page objects that file imports). These files feed the helper index and are not reviewed.
   const extras: Loaded[] = [];
-  const known = new Set(loaded.map(({ found }) => found.path));
+  const known = new Set([...loaded, ...steps.extra].map(({ found }) => found.path));
   const excluded = createGlobMatcher(config.exclude);
-  let frontier = loaded;
+  let frontier = [...loaded, ...steps.extra];
   for (let depth = 0; depth < SUPPORT_DEPTH && extras.length < SUPPORT_LIMIT; depth += 1) {
     const next: Loaded[] = [];
     for (const { found, parsed } of frontier) {
@@ -156,7 +161,7 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
   // The helper index of a project holds the assertion helpers of all its files, support files included.
   const projectOf = ({ found }: Loaded): string => `${found.adapterId}\0${found.project?.dir ?? ''}`;
   const helpers = new Map<string, HelperDef[]>();
-  for (const entry of [...loaded, ...extras]) {
+  for (const entry of [...loaded, ...steps.extra, ...extras]) {
     try {
       const list = helpers.get(projectOf(entry)) ?? [];
       list.push(...(registry.get(entry.found.adapterId)!.collectHelpers?.(entry.parsed) ?? []));
@@ -165,17 +170,29 @@ export async function runReview(options: ReviewOptions): Promise<ReviewResult> {
       notices.push(`${entry.found.path}: its assertion helpers could not be read (${error instanceof Error ? error.message : String(error)}).`);
     }
   }
+  const indexOf = (entry: Loaded): ReturnType<typeof createHelperIndex> => createHelperIndex(helpers.get(projectOf(entry)) ?? [], config.assertionHelpers);
+  // What each step definition checks, with the helpers of its own project. Read before the trees of the reviewed files are freed.
+  const definitions = new Map<Loaded, StepDefinition[]>();
+  for (const entry of new Set([...steps.byScope.values()].flatMap((sources) => sources ?? []))) {
+    try {
+      definitions.set(entry, registry.get(entry.found.adapterId)!.stepDefinitions!(entry.parsed, { config, helperIndex: indexOf(entry), parser }));
+    } catch (error) {
+      notices.push(`${entry.found.path}: its step definitions could not be read (${error instanceof Error ? error.message : String(error)}).`);
+    }
+  }
   for (const entry of loaded) {
     try {
-      const helperIndex = createHelperIndex(helpers.get(projectOf(entry)) ?? [], config.assertionHelpers);
-      models.set(entry.found.path, registry.get(entry.found.adapterId)!.normalize(entry.parsed, { config, helperIndex, parser }));
+      const adapter = registry.get(entry.found.adapterId)!;
+      const sources = adapter.linksSteps ? steps.byScope.get(scopeOf(entry)) : null;
+      const linked = sources ? { stepDefinitions: sources.flatMap((source) => definitions.get(source) ?? []) } : {};
+      models.set(entry.found.path, adapter.normalize(entry.parsed, { config, helperIndex: indexOf(entry), parser, ...linked }));
     } catch (error) {
       failed(entry.found, error);
     } finally {
       entry.parsed.tree?.delete();
     }
   }
-  for (const extra of extras) extra.parsed.tree?.delete();
+  for (const extra of [...steps.extra, ...extras]) extra.parsed.tree?.delete();
 
   // Which rules run at all: the config, then the command line.
   const rules = (options.rules ?? builtinRules).filter((rule) => config.rules[rule.id]?.enabled !== false

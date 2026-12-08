@@ -29,7 +29,8 @@ test('rules lists every rule with its severity, scope and description', () => {
   assert.deepEqual(lines.slice(1 + builtinRules.length, -3).map((line) => line.split(/ {2,}/)), llmRules.map((rule) => [rule.id, rule.name, rule.defaultSeverity, 'llm', rule.description]));
   assert.deepEqual(llmRules.map((rule) => [rule.id, rule.name, rule.defaultSeverity]), [['QCR-L000', 'llm-unavailable', 'info'], ['QCR-L001', 'llm-finding', 'warn'], ['QCR-L002', 'llm-missing-case', 'info']]);
   assert.deepEqual(lines.slice(-3), ['', `${builtinRules.length + 3} rules. Run qa-core-review explain <ruleId> for more.`, '']);
-  assert.ok(ok(['rules', '--language', 'python']).includes(`\n${builtinRules.length + 3} rules for Python. `));
+  // QCR-G001 is for Gherkin only.
+  assert.ok(ok(['rules', '--language', 'python']).includes(`\n${builtinRules.length + 2} rules for Python. `));
   assert.match(ok(['rules', '--help']), /^Usage: qa-core-review rules/);
   usageError(['rules', '--language', 'elvish'], /--language must be .*, not "elvish"/);
   usageError(['rules', 'extra'], /rules takes no arguments \(got "extra"\)/);
@@ -78,7 +79,8 @@ test('adapters lists every adapter with its tier, languages, frameworks and capa
   assert.deepEqual(blocks.map((block) => block.split('\n')[0]), builtinProfiles.map((profile) => `${profile.id}  Tier ${profile.tier}`));
   assert.deepEqual(blocks[0].split('\n').slice(1), [
     '  Languages: JavaScript, TypeScript', '  Frameworks: playwright, cypress, jest, vitest, mocha, webdriverio, node-test', '  Extensions: .js .jsx .mjs .cjs .ts .tsx .mts .cts',
-    `  Capabilities: ${[...CAPABILITIES].filter((capability) => blocks[0].includes(capability)).length === CAPABILITIES.length ? blocks[0].split('Capabilities: ')[1] : 'missing'}`,
+    // Every capability but the Gherkin one, which is about steps defined in other files.
+    `  Capabilities: ${[...CAPABILITIES].filter((capability) => blocks[0].includes(capability)).length === CAPABILITIES.length - 1 ? blocks[0].split('Capabilities: ')[1] : 'missing'}`,
   ]);
   assert.equal(blocks[1], `python  Tier 1\n  Languages: Python\n  Frameworks: pytest, unittest, playwright-python, selenium\n  Extensions: .py\n  Capabilities: ${pythonAdapter.capabilities.join(', ')}`);
   assert.equal(blocks[2], `java  Tier 1\n  Languages: Java\n  Frameworks: junit5, junit4, testng, selenium, restassured, playwright-java, cucumber\n  Extensions: .java\n  Capabilities: ${javaAdapter.capabilities.join(', ')}`);

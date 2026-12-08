@@ -395,7 +395,7 @@ test('every capability the adapter declares is filled in at least one golden', a
   const all = [];
   for (const framework of FRAMEWORKS) all.push(...(await modelsOf(framework)).map((entry) => entry.model));
   // Every capability of the model, as for JS/TS.
-  assert.deepEqual([...pythonAdapter.capabilities].sort(), [...CAPABILITIES].sort());
+  assert.deepEqual([...pythonAdapter.capabilities].sort(), CAPABILITIES.filter((capability) => capability !== 'linked-steps').sort());
   for (const capability of pythonAdapter.capabilities) {
     assert.ok(all.some((model) => capabilityFilled(capability, model)), `no golden fills "${capability}"`);
     assert.ok(all.every((model) => model.capabilities.includes(capability)));
@@ -904,7 +904,8 @@ test('the rules read the Python model: a swallowed failure is QCR-E001, an unawa
     'routes.py:67 C001', 'routes.py:68 C001', 'routes.py:69 C001', 'routes.py:70 C001', 'routes.py:101 C001',
   ]);
   const { report } = await runReview({ root: fixtureRoot('adapters', 'python', 'selenium'), config: resolveConfig({}).config, git: false, rules: builtinRules });
-  assert.deepEqual(report.files.flatMap((entry) => entry.rulesSkipped), []);
+  // Every rule runs on a Python file, but the one about Gherkin steps.
+  assert.deepEqual(report.files.flatMap((entry) => entry.rulesSkipped).filter((rule) => rule.ruleId !== 'QCR-G001'), []);
 });
 
 // What a body does.

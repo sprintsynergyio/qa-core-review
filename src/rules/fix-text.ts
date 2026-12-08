@@ -1,12 +1,12 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
 // rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
-// each for Python, Java, Robot Framework, Go, Ruby, C# and Postman. A file in any other language gets the
+// each for Python, Java, Robot Framework, Go, Ruby, C#, PHP, Kotlin, Gherkin and Postman. A file in any other language gets the
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'postman';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', postman: 'postman' };
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'php' | 'kotlin' | 'gherkin' | 'postman';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', php: 'php', kotlin: 'kotlin', gherkin: 'gherkin', postman: 'postman' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -319,6 +319,11 @@ const BASE: Readonly<Record<string, Entry>> = {
       bad: "await page.route('**/*', (route) => route.fulfill({ json: { items: [] } }));\nawait page.goto('https://www.saucedemo.com/cart.html');\nawait expect(page.getByTestId('cart-list')).toBeVisible();",
       good: "await page.route('**/api/cart', (route) => route.fulfill({ json: { items: [] } }));\nawait page.goto('https://www.saucedemo.com/cart.html');\nawait expect(page.getByTestId('cart-list')).toBeVisible();",
     } },
+  },
+  'QCR-G001': {
+    title: 'A Gherkin step with no step definition',
+    fix: 'Write a step definition for this step, or change the step text to match one that exists. Look for a typo, a changed word, or a parameter type that does not fit, such as {int} for a value in quotes.',
+    examples: {},
   },
   'QCR-X002': {
     title: 'A suppression with no reason',
@@ -1034,6 +1039,318 @@ const CSHARP: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+const PHP: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    bad: "public function testUserCanLogIn(): void\n{\n    $this->driver->get('https://www.saucedemo.com');\n    $this->driver->findElement(WebDriverBy::id('login-button'))->click();\n}",
+    good: "public function testUserCanLogIn(): void\n{\n    $this->driver->get('https://www.saucedemo.com');\n    $this->driver->findElement(WebDriverBy::id('login-button'))->click();\n    $this->assertSame('Products', $this->driver->findElement(WebDriverBy::className('title'))->getText());\n}",
+  },
+  'QCR-A002': {
+    bad: '$this->assertTrue(true);\n$this->assertSame($cart->total(), $cart->total());',
+    good: "$this->assertContains('sauce-labs-backpack', $cart->skus());\n$this->assertSame(2999, $cart->total());",
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the assertion above the return, the throw or the $this->fail() call, or take the early exit out.',
+    bad: 'return;\n$this->assertCount(1, $cart->lines());',
+    good: '$this->assertCount(1, $cart->lines());',
+  },
+  'QCR-A003/locator': {
+    fix: 'Check what the element shows or does, for example isDisplayed() or getText(). findElement() never returns null: it throws when the element is missing.',
+    bad: "$this->assertNotNull($this->driver->findElement(WebDriverBy::id('checkout')));",
+    good: "$this->assertTrue($this->driver->findElement(WebDriverBy::id('checkout'))->isDisplayed());",
+  },
+  'QCR-A003/count': {
+    bad: '$this->assertGreaterThanOrEqual(0, count($rows));',
+    good: '$this->assertCount(3, $rows);',
+  },
+  'QCR-A003/collection': {
+    fix: 'Check the value itself. An array that is written out with items is always truthy.',
+    bad: '$this->assertTrue([$cart->total(), 42]);',
+    good: '$this->assertSame(42, $cart->total());',
+  },
+  'QCR-A004': {
+    fix: 'Check outside the if or the loop, or first check that there is something to loop over, for example with assertNotEmpty() or assertCount().',
+    bad: "foreach ($this->getJson('/api/products')->json('data') as $product) {\n    $this->assertGreaterThan(0, $product['price']);\n}",
+    good: "$products = $this->getJson('/api/products')->json('data');\n$this->assertCount(3, $products);\n$this->assertContainsOnly('int', array_column($products, 'price'));",
+  },
+  'QCR-W001': {
+    fix: 'Wait for a condition instead: $driver->wait(10)->until(...) in php-webdriver, waitFor() or waitForText() in Dusk and Panther, or an injected clock for time-based code. For timing failures that come and go, see qa-core-flaky.',
+    bad: "$this->driver->findElement(WebDriverBy::id('add-to-cart-sauce-labs-backpack'))->click();\nsleep(3);",
+    good: "$this->driver->findElement(WebDriverBy::id('add-to-cart-sauce-labs-backpack'))->click();\n$this->driver->wait(10)->until(WebDriverExpectedCondition::elementTextIs(WebDriverBy::className('shopping_cart_badge'), '1'));\n$browser->waitForText('Products');",
+  },
+  'QCR-W001/implicit': {
+    bad: '$this->driver->manage()->timeouts()->implicitlyWait(30);',
+    good: "$this->driver->wait(10)->until(WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::id('checkout')));",
+  },
+  'QCR-S001/xpath': {
+    bad: "$this->driver->findElement(WebDriverBy::xpath('//div[3]/div[2]/button[2]'))->click();",
+    good: "$this->driver->findElement(WebDriverBy::cssSelector('[data-test=\"add-to-cart-sauce-labs-backpack\"]'))->click();",
+  },
+  'QCR-S001/position': {
+    bad: "$browser->click('#app > div > div:nth-child(2) > button');",
+    good: "$browser->click('@add-to-cart');",
+  },
+  'QCR-S001/generated': {
+    bad: "$this->driver->findElement(WebDriverBy::className('css-1q2w3e4'))->click();",
+    good: "$this->driver->findElement(WebDriverBy::cssSelector('[data-test=\"checkout\"]'))->click();",
+  },
+  'QCR-S001/deep': {
+    bad: "$crawler->filter('main > div > ul > li > span > a')->click();",
+    good: "$client->clickLink('Sauce Labs Backpack');",
+  },
+  'QCR-S001/pick': {
+    bad: "$this->driver->findElements(WebDriverBy::className('inventory_item_name'))[2]->click();",
+    good: "$this->driver->findElement(WebDriverBy::linkText('Sauce Labs Bolt T-Shirt'))->click();",
+  },
+  'QCR-E001': {
+    fix: 'Take the assertion out of the try block, or throw the error again in the catch. In PHPUnit a failed assertion throws AssertionFailedError, which is an Exception, so catch (Exception), catch (RuntimeException) and catch (Throwable) hide it.',
+    bad: "try {\n    $this->assertSame('$32.39', $total->getText());\n} catch (\\Exception $e) {\n    error_log($e->getMessage());\n}",
+    good: "$this->assertSame('$32.39', $total->getText());",
+  },
+  'QCR-F002': {
+    fix: 'Run the test again, or delete it. To skip only where it cannot run, put markTestSkipped() under a condition, or use #[RequiresPhpExtension(...)] or #[RequiresOperatingSystemFamily(...)].',
+    bad: "public function testRejectsAnEmptyPassword(): void\n{\n    $this->markTestSkipped('flaky');\n}",
+    good: "#[RequiresOperatingSystemFamily('Linux')]\npublic function testUploadsAFile(): void\n{\n    // ...\n}",
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or turn the copies into one test with a data provider: #[DataProvider(\'users\')], or #[TestWith([...])] for a few cases.',
+    bad: "public function testLoginWorks(): void { $this->logIn('standard_user'); $this->assertOnInventory(); }\npublic function testLoginWorksAgain(): void { $this->logIn('standard_user'); $this->assertOnInventory(); }",
+    good: "#[TestWith(['standard_user'])]\n#[TestWith(['performance_glitch_user'])]\npublic function testLoginWorks(string $user): void { $this->logIn($user); $this->assertOnInventory(); }",
+  },
+  'QCR-N001': {
+    bad: "public function testAppliesTenPercent(): void { $this->assertSame(90, $this->discounts->apply(100, 'SAVE10')); }\npublic function testAppliesTwentyPercent(): void { $this->assertSame(80, $this->discounts->apply(100, 'SAVE20')); }",
+    good: "public function testRejectsAnUnknownCode(): void\n{\n    $this->expectException(InvalidCoupon::class);\n    $this->discounts->apply(100, 'NOPE');\n}",
+  },
+  'QCR-M001/subject': {
+    bad: "$service = $this->createMock(DiscountService::class);\n$service->method('apply')->willReturn(90);",
+    good: "$coupons = $this->createMock(CouponRepository::class);\n$service = new DiscountService($coupons);",
+  },
+  'QCR-M001/stubbed': {
+    bad: "$this->users->method('find')->willReturn(new User(3, 'kim'));\n$this->assertSame('kim', $this->users->find(3)->name());",
+    good: "$this->users->method('find')->willReturn(new User(3, 'kim'));\n$this->assertSame('kim', $this->service->displayName(3));",
+  },
+  'QCR-M001/calls-only': {
+    bad: "$this->mailer->expects($this->once())->method('send');\n$this->service->register('ada@example.test');",
+    good: "$this->mailer->expects($this->once())->method('send');\n$user = $this->service->register('ada@example.test');\n$this->assertFalse($user->isActive());",
+  },
+  'QCR-M001/everything': {
+    bad: "$this->createMock(Cart::class);\n$this->createMock(TaxTable::class);\n$this->createMock(Clock::class);",
+    good: '$taxes = $this->createMock(TaxTable::class);\n$cart = new Cart($taxes, new FixedClock(\'2026-01-01\'));',
+  },
+  'QCR-M001/network': {
+    bad: "Http::fake();\n$this->get('/products')->assertSee('Sauce Labs Backpack');",
+    good: "Http::fake(['api.example.test/recommendations' => Http::response(['backpack'])]);\n$this->get('/products')->assertSee('Sauce Labs Backpack');",
+  },
+  'QCR-P001': {
+    bad: '$this->assertMatchesSnapshot($renderer->text($order));',
+    good: "$text = $renderer->text($order);\n$this->assertStringContainsString('Total: $32.39', $text);\n$this->assertMatchesSnapshot($text);",
+  },
+  'QCR-P001/visual': {
+    bad: '$this->assertMatchesImageSnapshot($screenshot);',
+    good: "$this->assertSame('Products', $this->driver->findElement(WebDriverBy::className('title'))->getText());\n$this->assertMatchesImageSnapshot($screenshot);",
+  },
+  'QCR-C001/handle': {
+    fix: 'Quit the driver in the test, in tearDown() or tearDownAfterClass(), or in a finally block. A Panther client made with createPantherClient() is closed for you.',
+    bad: "$driver = RemoteWebDriver::create($host, DesiredCapabilities::firefox());\n$driver->get('https://www.saucedemo.com');",
+    good: "$driver = RemoteWebDriver::create($host, DesiredCapabilities::firefox());\ntry {\n    $driver->get('https://www.saucedemo.com');\n} finally {\n    $driver->quit();\n}",
+  },
+  'QCR-C001/env': {
+    fix: 'Put the variable back in tearDown(): putenv(\'NAME\') takes it out, unset($_ENV[\'NAME\']) removes it from $_ENV.',
+    bad: "putenv('SHOP_BETA_PRICING=1');",
+    good: "protected function tearDown(): void\n{\n    putenv('SHOP_BETA_PRICING');\n}",
+  },
+  'QCR-C001/global': {
+    fix: 'Take the handler back with restore_error_handler() or restore_exception_handler(), in the test or in tearDown().',
+    bad: 'set_error_handler(fn () => true);',
+    good: "set_error_handler(fn () => true);\ntry {\n    $this->assertSame('ok', $parser->parse($input));\n} finally {\n    restore_error_handler();\n}",
+  },
+  'QCR-C001/data': {
+    fix: 'Delete what the test made, or let the database be reset after each test, for example with the RefreshDatabase or DatabaseTransactions trait in Laravel.',
+    bad: "$this->postJson('/api/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated();",
+    good: "use RefreshDatabase;\n\npublic function test_creates_an_order(): void\n{\n    $this->postJson('/api/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated();\n}",
+  },
+  'QCR-X002': {
+    bad: '// qa-core-review-disable-next-line QCR-W001\nusleep(500000);',
+    good: '// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\nusleep(500000);',
+  },
+};
+
+const KOTLIN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    bad: '@Test\nfun `user can log in`() {\n    driver.get("https://www.saucedemo.com")\n    driver.findElement(By.id("login-button")).click()\n}',
+    good: '@Test\nfun `user can log in`() {\n    driver.get("https://www.saucedemo.com")\n    driver.findElement(By.id("login-button")).click()\n    assertEquals("Products", driver.findElement(By.className("title")).text)\n}',
+  },
+  'QCR-A002': {
+    bad: 'assertTrue(true)\ncart.total shouldBe cart.total',
+    good: 'cart.items shouldContain item\ncart.total shouldBe 29.99',
+  },
+  'QCR-A003/incomplete': {
+    fix: 'Finish the assertion: call a check on assertThat(...), such as isEqualTo(...), or use a Kotest matcher such as shouldBe.',
+    bad: 'assertThat(cart.total)',
+    good: 'assertThat(cart.total).isEqualTo(29.99)',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Take out the return, throw or fail(...) before the assertion, such as a fail(...) left over from a test that was not written yet.',
+    bad: 'cart.add("apple")\nfail("not written yet")\ncart.items shouldHaveSize 1',
+    good: 'cart.add("apple")\ncart.items shouldHaveSize 1',
+  },
+  'QCR-A003/locator': {
+    fix: 'Check what the element shows or does, for example isDisplayed or its text. findElement never gives null: it throws when the element is missing.',
+    bad: 'assertNotNull(driver.findElement(By.id("checkout")))',
+    good: 'driver.findElement(By.id("checkout")).isDisplayed shouldBe true',
+  },
+  'QCR-A003/count': {
+    bad: 'rows.size shouldBeGreaterThanOrEqual 0\nassertTrue(rows.size >= 0)',
+    good: 'rows shouldHaveSize 3',
+  },
+  'QCR-A003/mock': {
+    fix: 'Name the call you expect inside verify { }, or after verify(mock) with Mockito: verify { mailer.send(any()) }.',
+    bad: 'verify(mailer)',
+    good: 'verify { mailer.send("ana", "receipt") }',
+  },
+  'QCR-A004': {
+    bad: 'api.items().forEach { item ->\n    item.price shouldBeGreaterThan 0.0\n}',
+    good: 'val items = api.items()\nitems.shouldNotBeEmpty()\nitems.forEach { item -> item.price shouldBeGreaterThan 0.0 }',
+  },
+  'QCR-W001': {
+    fix: 'Wait for a condition instead: WebDriverWait(driver, timeout).until(...) in Selenium, eventually { } in Kotest, or a suspend call that returns when the work is done. In runTest { }, delay(...) uses virtual time and does not wait. For timing failures that come and go, see qa-core-flaky.',
+    bad: 'driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click()\nThread.sleep(3000)\ndriver.findElement(By.className("shopping_cart_badge")).text shouldBe "1"',
+    good: 'driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click()\nWebDriverWait(driver, Duration.ofSeconds(10))\n    .until(ExpectedConditions.textToBe(By.className("shopping_cart_badge"), "1"))',
+  },
+  'QCR-W001/implicit': {
+    bad: 'driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30))',
+    good: 'WebDriverWait(driver, Duration.ofSeconds(10))\n    .until(ExpectedConditions.visibilityOfElementLocated(By.className("shopping_cart_badge")))',
+  },
+  'QCR-S001/xpath': {
+    bad: 'driver.findElement(By.xpath("//div[2]/div[1]/div/form/input[3]")).click()',
+    good: 'driver.findElement(By.id("login-button")).click()',
+  },
+  'QCR-S001/position': {
+    bad: 'driver.findElement(By.cssSelector("ul.inventory_list > li:nth-child(3) button")).click()',
+    good: 'driver.findElement(By.cssSelector("[data-test=\'add-to-cart-sauce-labs-bolt-t-shirt\']")).click()',
+  },
+  'QCR-S001/generated': {
+    bad: 'driver.findElement(By.cssSelector(".css-1x2y3z4")).click()',
+    good: 'driver.findElement(By.cssSelector("[data-test=\'checkout\']")).click()',
+  },
+  'QCR-S001/deep': {
+    bad: 'driver.findElement(By.cssSelector("#root > div > div > main > section > button")).click()',
+    good: 'driver.findElement(By.id("checkout")).click()',
+  },
+  'QCR-S001/pick': {
+    bad: 'driver.findElements(By.className("inventory_item"))[2].click()',
+    good: 'driver.findElement(By.cssSelector("[data-test=\'add-to-cart-sauce-labs-bolt-t-shirt\']")).click()',
+  },
+  'QCR-E001': {
+    fix: 'Take the assertion out of the try block or runCatching { }, or throw the error again. catch (e: Exception) does not catch a failed assertion (it is an Error), but Throwable, Error and runCatching do. To go on after a failed check, use assertSoftly { } or assertAll(...).',
+    bad: 'runCatching {\n    cart.total shouldBe 32.39\n}',
+    good: 'cart.total shouldBe 32.39',
+  },
+  'QCR-F001': {
+    fix: 'Take the focus off before you commit: fit, ftest and fdescribe are it, test and describe again, and a name loses its f: prefix.',
+    bad: 'fit("adds an item") {\n    cart.add("apple")\n    cart.items shouldHaveSize 1\n}',
+    good: 'it("adds an item") {\n    cart.add("apple")\n    cart.items shouldHaveSize 1\n}',
+  },
+  'QCR-F002': {
+    fix: 'Turn the test back on, or delete it. If it has to wait, say why, with the ticket that tracks it: @Disabled("SHOP-123: the coupon service is down"), or .config(enabledIf = { ... }) for a condition.',
+    bad: '@Disabled\n@Test\nfun `applies a coupon`() {\n    assertEquals(9.0, cart.apply("SAVE10"), 0.001)\n}',
+    good: '@Test\nfun `applies a coupon`() {\n    assertEquals(9.0, cart.apply("SAVE10"), 0.001)\n}',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or change it so that it checks another case. For the same steps with other data, write one @ParameterizedTest, or use withData in Kotest.',
+    bad: 'test("adds an apple") {\n    cart.add("apple")\n    cart.items shouldHaveSize 1\n}\n\ntest("adds a pear") {\n    cart.add("apple")\n    cart.items shouldHaveSize 1\n}',
+    good: 'context("adds an item") {\n    withData("apple", "pear") { name ->\n        cart.add(name)\n        cart.items shouldHaveSize 1\n    }\n}',
+  },
+  'QCR-D001/title': {
+    bad: 'test("adds an item") { ... }\ntest("adds an item") { ... }',
+    good: 'test("adds an apple") { ... }\ntest("adds a pear") { ... }',
+  },
+  'QCR-N001': {
+    bad: 'test("adds an item") { ... }\ntest("totals the cart") { ... }',
+    good: 'test("adds an item") { ... }\ntest("rejects a negative quantity") {\n    shouldThrow<IllegalArgumentException> { cart.add("apple", -1) }\n}',
+  },
+  'QCR-M001/subject': {
+    fix: 'Mock what the class under test depends on, not the class itself. Make the real object with its constructor, or with @InjectMockKs.',
+    bad: 'val prices = mockk<Prices>()\nevery { prices.of("apple") } returns 99\nprices.of("apple") shouldBe 99',
+    good: 'val table = mockk<PriceTable>()\nevery { table.lookup("apple") } returns 99\nPrices(table).of("apple") shouldBe 99',
+  },
+  'QCR-M001/stubbed': {
+    fix: 'Call the real code and check what it returns. Give fixed replies only to the things it depends on.',
+    bad: 'every { gateway.fee("4111") } returns 30\ngateway.fee("4111") shouldBe 30',
+    good: 'every { gateway.fee("4111") } returns 30\ncheckout.total(cart, "4111") shouldBe 1030',
+  },
+  'QCR-M001/calls-only': {
+    bad: 'checkout.pay(cart, "4111")\nverify { mailer.send("ana", "receipt") }',
+    good: 'val receipt = checkout.pay(cart, "4111")\nreceipt.status shouldBe "paid"\nverify { mailer.send("ana", "receipt") }',
+  },
+  'QCR-C001/spy': {
+    fix: 'Undo the static or object mock after the test: unmockkStatic(...) or unmockkAll() in an @AfterEach method or an afterTest { } hook.',
+    bad: 'mockkStatic(Clock::class)\nevery { Clock.now() } returns NOON',
+    good: '@AfterEach\nfun undoMocks() {\n    unmockkAll()\n}',
+  },
+  'QCR-C001/env': {
+    fix: 'Clear the property, or set it back to its old value, in an @AfterEach method or an afterTest { } hook. Those also run when the test fails.',
+    bad: 'test("uses euros") {\n    System.setProperty("shop.currency", "EUR")\n    Prices.currency() shouldBe "EUR"\n}',
+    good: 'afterTest {\n    System.clearProperty("shop.currency")\n}\n\ntest("uses euros") {\n    System.setProperty("shop.currency", "EUR")\n    Prices.currency() shouldBe "EUR"\n}',
+  },
+  'QCR-C001/handle': {
+    fix: 'Quit or close it in an @AfterEach method or an afterTest { } or afterSpec { } hook, or use it inside .use { }, so that it is closed when the test fails too.',
+    bad: '@Test\nfun `shows the login page`() {\n    val driver = ChromeDriver()\n    driver.get("https://www.saucedemo.com")\n    assertEquals("Swag Labs", driver.title)\n}',
+    good: 'private lateinit var driver: WebDriver\n\n@BeforeEach\nfun start() {\n    driver = ChromeDriver()\n}\n\n@AfterEach\nfun stop() {\n    driver.quit()\n}',
+  },
+  'QCR-C001/data': {
+    bad: 'given().body(order).post("/orders").then().statusCode(201)',
+    good: 'val id: String = given().body(order).post("/orders").then().statusCode(201).extract().path("id")\ngiven().delete("/orders/$id").then().statusCode(204)',
+  },
+  'QCR-X002': {
+    bad: '// qa-core-review-disable-next-line QCR-W001\nThread.sleep(500)',
+    good: '// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\nThread.sleep(500)',
+  },
+};
+
+/** Gherkin wording: the checks are in the step definitions, and the tags switch scenarios on and off. */
+const GHERKIN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    fix: 'End the scenario with a Then step whose step definition checks the outcome, such as the page the user lands on or the text shown. A step definition that only clicks, reads a value or logs checks nothing.',
+    bad: 'Scenario: User logs out\n  When I log in as the standard user\n  And I log out',
+    good: 'Scenario: User logs out\n  When I log in as the standard user\n  And I log out\n  Then I see the login page',
+  },
+  'QCR-F001': {
+    fix: 'Remove the @only or @focus tag before you merge, so that every scenario runs.',
+    bad: '@only\nScenario: Standard user logs in',
+    good: 'Scenario: Standard user logs in',
+  },
+  'QCR-F002': {
+    fix: 'Remove the @skip, @ignore, @wip or @fixme tag, or delete the scenario. For a pending step, write the step definition. Keep switched-off scenarios in a tracked list, not in the suite.',
+    bad: '@skip\nScenario: Pay with a saved card',
+    good: 'Scenario: Pay with a saved card',
+  },
+  'QCR-F002/expected-failure': {
+    bad: '@fail\nScenario: Problem user sees the right images',
+    good: '@fail @issue-142\nScenario: Problem user sees the right images',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or make it test another case. For the same steps with other data, use a Scenario Outline with Examples.',
+    bad: 'Scenario: Add the backpack\n  When I add "Sauce Labs Backpack" to the cart\n  Then the cart badge shows 1\n\nScenario: Add one product\n  When I add "Sauce Labs Backpack" to the cart\n  Then the cart badge shows 1',
+    good: 'Scenario Outline: Add one product\n  When I add "<product>" to the cart\n  Then the cart badge shows 1\n\n  Examples:\n    | product               |\n    | Sauce Labs Backpack   |\n    | Sauce Labs Bike Light |',
+  },
+  'QCR-D001/title': {
+    bad: 'Scenario: Add to cart\n  ...\nScenario: Add to cart\n  ...',
+    good: 'Scenario: Add one product to the cart\n  ...\nScenario: Add two products to the cart\n  ...',
+  },
+  'QCR-N001': {
+    bad: 'Scenario: Standard user logs in\n  When I log in as "standard_user"\n  Then I see the products page',
+    good: 'Scenario: Standard user logs in\n  When I log in as "standard_user"\n  Then I see the products page\n\nScenario: Locked user is rejected\n  When I log in as "locked_out_user"\n  Then I see the error "Sorry, this user has been locked out."',
+  },
+  'QCR-G001': {
+    bad: 'Then I should see the inventory',
+    good: 'Then the inventory page is shown',
+  },
+  'QCR-X002': {
+    bad: '# qa-core-review-disable-next-line QCR-G001\nThen the order is paid',
+    good: '# qa-core-review-disable-next-line QCR-G001 -- the payment steps are in the payments repository\nThen the order is paid',
+  },
+};
+
 /** Postman wording: checks are pm.test blocks with pm.expect or pm.response.to, in a request's Tests script. */
 const POSTMAN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   'QCR-A001': {
@@ -1098,7 +1415,7 @@ const POSTMAN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['postman', POSTMAN]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['php', PHP], ['kotlin', KOTLIN], ['gherkin', GHERKIN], ['postman', POSTMAN]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
@@ -1112,9 +1429,9 @@ const TERMS: Readonly<Record<string, Partial<Record<Family, string>>>> = {
   // A Robot check is a keyword with arguments: one that is not finished lacks its expected value.
   'no matcher is called': { robot: 'the keyword has no expected value', postman: 'the chain ends before a check, or the pm.test has no check in it' },
   // `System.setProperty` changes a system property, which is what a Java test uses where others use the environment.
-  'environment variable': { java: 'system property' },
+  'environment variable': { java: 'system property', kotlin: 'system property' },
   // `mockStatic(Clock.class)` is what stays in place in Java, where Python has a patch.
-  patch: { java: 'static mock' },
+  patch: { java: 'static mock', kotlin: 'static mock' },
 };
 
 /** The word a message uses in a file of this language: `catch block` is `except block` in Python. */

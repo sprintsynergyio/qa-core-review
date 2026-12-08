@@ -14,7 +14,9 @@ Every folder `corpus/<language>/<framework>/` is a small project of its own, wit
 | Ruby | 23 | RSpec 13 (models, services with rspec-mocks, a Rack API, shared examples), Capybara 10 (feature specs with page objects, one plain Selenium spec) |
 | Robot Framework | 49 | SeleniumLibrary, Browser library and RequestsLibrary suites, with shared `.resource` files |
 | Go | 17 | `testing` 9 (table-driven tests, subtests, `httptest`, `TestMain`, examples and benchmarks), testify 8 (`assert`, `require`, `suite`, testify `mock` and gomock) |
+| Kotlin | 18 | JUnit 5 8 (kotlin.test and JUnit asserts, AssertJ, MockK, coroutines, Selenium with page objects and a base class, REST Assured), Kotest 10 (FunSpec, StringSpec, DescribeSpec, BehaviorSpec, ShouldSpec, FreeSpec, data tests, MockK, Selenium) |
 | C# | 36 | NUnit 9, xUnit 9, MSTest 9, Playwright for .NET 9, each a .NET project with page objects or a base test class in separate files |
+| PHP | 23 | PHPUnit 11 (attributes and docblock annotations, PHPUnit 9 leftovers, data providers, PHPUnit mocks, Mockery and Prophecy, snapshots), Laravel 7 (feature tests with fakes, a Dusk browser test, one Pest file that must stay unreviewed), Selenium 5 (php-webdriver with page objects and a base test class, Symfony Panther) |
 | Postman | 19 | Collections run with Newman: an e-commerce API with a login that stores a token, Postman exports with item ids, saved examples and `protocolProfileBehavior`, collection-level tests, the old `tests[]` syntax, v2.0 with disabled events, an OpenAPI-generated collection, `pm.sendRequest` callbacks, lodash loops and a `done` callback. An environment and a data file sit next to them and are not tests |
 | Generic (Tier 3) | 3 | Scala, Rust, Swift |
 

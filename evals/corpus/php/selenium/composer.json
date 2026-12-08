@@ -1,0 +1,14 @@
+{
+    "name": "example/saucedemo-ui-tests",
+    "description": "Browser tests for https://www.saucedemo.com with php-webdriver and Panther.",
+    "type": "project",
+    "require-dev": {
+        "php": "^8.2",
+        "php-webdriver/webdriver": "^1.15",
+        "phpunit/phpunit": "^10.5",
+        "symfony/panther": "^2.1"
+    },
+    "autoload-dev": {
+        "psr-4": { "SauceDemo\\Tests\\": "tests/" }
+    }
+}

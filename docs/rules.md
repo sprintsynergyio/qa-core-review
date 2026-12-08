@@ -23,38 +23,40 @@ This page covers every rule that is built. Each case is shown in TypeScript firs
 | [QCR-X001](#qcr-x001) | parse-error | info | universal | A file that cannot be parsed, or a test file with no test in it. | none |
 | [QCR-X002](#qcr-x002) | suppression-without-reason | info | universal | A suppression comment that does not say why. | none |
 | [QCR-X003](#qcr-x003) | no-static-adapter | info | generic adapter | A test file in a language with no static rules yet. | none |
+| [QCR-G001](#qcr-g001) | unmatched-step | warn | Gherkin | A Gherkin step that no step definition of the project matches. | none |
 | [QCR-L000](#qcr-l000) | llm-unavailable | info | LLM mode | The LLM review of a file did not run or gave no usable reply. | none |
 | [QCR-L001](#qcr-l001) | llm-finding | warn | LLM mode | A problem that the LLM review found in a test. | none |
 | [QCR-L002](#qcr-l002) | llm-missing-case | info | LLM mode | A case that the LLM review says is not tested. | none |
 
 The last column names the check in qa-core-verify that looks for the same problem in a Playwright suite. The column was checked against [the rules of qa-core-verify](https://github.com/sprintsynergyio/qa-core-verify/blob/main/docs/rules.md) on 2026-11-30. Two differences in scope: QCV-W010 reports a hard wait only when no assertion follows it, and QCV-L004 reads `locator()` strings only.
 
-Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf-no-thresholds (k6, JMeter).
+Not built yet, for v0.2: `QCR-K001` perf-no-thresholds (k6, JMeter).
 
 ## Which rules run on which language
 
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | Postman |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | no |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | no |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | no |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | PHP | Kotlin | Gherkin | Postman |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes | yes | no | no |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes | yes | no | yes |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | yes | yes | no | no |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | no |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | no | yes |
+| [QCR-G001](#qcr-g001) | linked-steps | no | no | no | no | no | no | no | no | no | yes | no |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -2375,6 +2377,39 @@ It never changes the exit code unless you run with `--fail-on info`.
 
 Turn it off: `"rules": { "QCR-X003": "off" }` in the config, or `--disable QCR-X003` on the command line.
 
+<a id="qcr-g001"></a>
+## QCR-G001 `unmatched-step` (warn)
+
+A step in a `.feature` file that no step definition of the project matches. Cucumber reports the step as undefined and stops the scenario there, so what the scenario says it checks is never run. Often it is a typo, a word changed in one place only, or a value that does not fit the parameter type, such as `many` for `{int}`.
+
+Bad:
+
+```gherkin
+Then I should see the inventory
+```
+
+Good:
+
+```gherkin
+Then the inventory page is shown
+```
+
+Fix: Write a step definition for this step, or change the step text to match one that exists. Look for a typo, a changed word, or a parameter type that does not fit, such as {int} for a value in quotes.
+
+How a step is matched: the text after the keyword is matched against every step definition of the project the feature file belongs to (see [Gherkin and Cucumber](adapters.md#gherkin-and-cucumber)), the way the runner of the step definitions matches it. Cucumber expressions and regular expressions in Cucumber.js, playwright-bdd and Cucumber-JVM match a step of any keyword. behave and pytest-bdd match only the keyword of the definition (`@given` matches `Given` and the `And` and `But` steps after it; `@step` matches any). A step of a Scenario Outline is matched once per row of its Examples, and is reported when any row matches nothing.
+
+Reported once per step: a Background step is reported on its own line, once for the file.
+
+Not reported:
+
+- Steps of a scenario that is switched off (`@skip`, `@ignore`, `@wip`, `@fixme`, or a skipped feature or rule).
+- Any step in a project where no step definition was found at all, as in a repository of feature files whose steps live elsewhere. The rule is then listed as skipped for the file, and so is `QCR-A001`, since nothing is known about what the steps check.
+- Any step in a project with a pattern the tool cannot read, since that pattern might match it.
+
+A scenario with a step reported here is not also reported by `QCR-A001`: the missing step may be the one that checks.
+
+Turn it off: `"rules": { "QCR-G001": "off" }` in the config, or `--disable QCR-G001` on the command line.
+
 <a id="qcr-l000"></a>
 ## QCR-L000 `llm-unavailable` (info)
 
@@ -3561,6 +3596,903 @@ Thread.Sleep(500);
 ```csharp
 // qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
 Thread.Sleep(500);
+```
+
+## PHP examples
+
+The same rules, in PHP with PHPUnit, Laravel's test helpers, Laravel Dusk, Symfony Panther and php-webdriver. A check is a PHPUnit assertion on `$this`, `self::`, `static::` or `Assert::` (`assertSame`, `assertThat` with a constraint, `fail`, `expectException`), any `assert...` call on a response, a Dusk browser or a page object, a PHPUnit mock expectation with a count (`expects($this->once())`, not `any()`), a Mockery count (`shouldReceive('x')->once()`) or spy check, a Prophecy `shouldBeCalled()`, or a Laravel fake check such as `Mail::assertSent()`. A failed assertion throws `AssertionFailedError`, an `Exception`, so `catch (Exception)`, `catch (RuntimeException)` and `catch (Throwable)` hide it; a class name is read the way PHP reads it, after the `use` statements and the namespace. An unconditional `markTestSkipped()` or `markTestIncomplete()` turns a test off; under an `if`, and with `#[Requires...]` attributes or `@requires`, it is a condition. Pest and Codeception files are listed for LLM review and get no static finding.
+
+A test with no assertion (`QCR-A001`). Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
+
+```php
+public function testUserCanLogIn(): void
+{
+    $this->driver->get('https://www.saucedemo.com');
+    $this->driver->findElement(WebDriverBy::id('login-button'))->click();
+}
+```
+
+```php
+public function testUserCanLogIn(): void
+{
+    $this->driver->get('https://www.saucedemo.com');
+    $this->driver->findElement(WebDriverBy::id('login-button'))->click();
+    $this->assertSame('Products', $this->driver->findElement(WebDriverBy::className('title'))->getText());
+}
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```php
+$this->assertTrue(true);
+$this->assertSame($cart->total(), $cart->total());
+```
+
+```php
+$this->assertContains('sauce-labs-backpack', $cart->skus());
+$this->assertSame(2999, $cart->total());
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Move the assertion above the return, the throw or the $this->fail() call, or take the early exit out.
+
+```php
+return;
+$this->assertCount(1, $cart->lines());
+```
+
+```php
+$this->assertCount(1, $cart->lines());
+```
+
+A check that a locator object exists (`QCR-A003/locator`). Check what the element shows or does, for example isDisplayed() or getText(). findElement() never returns null: it throws when the element is missing.
+
+```php
+$this->assertNotNull($this->driver->findElement(WebDriverBy::id('checkout')));
+```
+
+```php
+$this->assertTrue($this->driver->findElement(WebDriverBy::id('checkout'))->isDisplayed());
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```php
+$this->assertGreaterThanOrEqual(0, count($rows));
+```
+
+```php
+$this->assertCount(3, $rows);
+```
+
+A list or object literal checked for being truthy (`QCR-A003/collection`). Check the value itself. An array that is written out with items is always truthy.
+
+```php
+$this->assertTrue([$cart->total(), 42]);
+```
+
+```php
+$this->assertSame(42, $cart->total());
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Check outside the if or the loop, or first check that there is something to loop over, for example with assertNotEmpty() or assertCount().
+
+```php
+foreach ($this->getJson('/api/products')->json('data') as $product) {
+    $this->assertGreaterThan(0, $product['price']);
+}
+```
+
+```php
+$products = $this->getJson('/api/products')->json('data');
+$this->assertCount(3, $products);
+$this->assertContainsOnly('int', array_column($products, 'price'));
+```
+
+A fixed sleep (`QCR-W001`). Wait for a condition instead: $driver->wait(10)->until(...) in php-webdriver, waitFor() or waitForText() in Dusk and Panther, or an injected clock for time-based code. For timing failures that come and go, see qa-core-flaky.
+
+```php
+$this->driver->findElement(WebDriverBy::id('add-to-cart-sauce-labs-backpack'))->click();
+sleep(3);
+```
+
+```php
+$this->driver->findElement(WebDriverBy::id('add-to-cart-sauce-labs-backpack'))->click();
+$this->driver->wait(10)->until(WebDriverExpectedCondition::elementTextIs(WebDriverBy::className('shopping_cart_badge'), '1'));
+$browser->waitForText('Products');
+```
+
+A long implicit wait (info) (`QCR-W001/implicit`). Keep the implicit wait at 0 or short, and wait for each condition where the test needs it.
+
+```php
+$this->driver->manage()->timeouts()->implicitlyWait(30);
+```
+
+```php
+$this->driver->wait(10)->until(WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::id('checkout')));
+```
+
+An XPath that depends on layout (`QCR-S001/xpath`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```php
+$this->driver->findElement(WebDriverBy::xpath('//div[3]/div[2]/button[2]'))->click();
+```
+
+```php
+$this->driver->findElement(WebDriverBy::cssSelector('[data-test="add-to-cart-sauce-labs-backpack"]'))->click();
+```
+
+A selector that picks by position (`QCR-S001/position`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```php
+$browser->click('#app > div > div:nth-child(2) > button');
+```
+
+```php
+$browser->click('@add-to-cart');
+```
+
+A generated class or id (`QCR-S001/generated`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```php
+$this->driver->findElement(WebDriverBy::className('css-1q2w3e4'))->click();
+```
+
+```php
+$this->driver->findElement(WebDriverBy::cssSelector('[data-test="checkout"]'))->click();
+```
+
+A selector that follows the page structure through 4 or more levels (`QCR-S001/deep`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```php
+$crawler->filter('main > div > ul > li > span > a')->click();
+```
+
+```php
+$client->clickLink('Sauce Labs Backpack');
+```
+
+A pick by position in a list (info) (`QCR-S001/pick`). Pick the element by something it shows, such as its text, a role with a name or a test id, not by its place in a list.
+
+```php
+$this->driver->findElements(WebDriverBy::className('inventory_item_name'))[2]->click();
+```
+
+```php
+$this->driver->findElement(WebDriverBy::linkText('Sauce Labs Bolt T-Shirt'))->click();
+```
+
+A catch block that hides a failed assertion (`QCR-E001`). Take the assertion out of the try block, or throw the error again in the catch. In PHPUnit a failed assertion throws AssertionFailedError, which is an Exception, so catch (Exception), catch (RuntimeException) and catch (Throwable) hide it.
+
+```php
+try {
+    $this->assertSame('$32.39', $total->getText());
+} catch (\Exception $e) {
+    error_log($e->getMessage());
+}
+```
+
+```php
+$this->assertSame('$32.39', $total->getText());
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Run the test again, or delete it. To skip only where it cannot run, put markTestSkipped() under a condition, or use #[RequiresPhpExtension(...)] or #[RequiresOperatingSystemFamily(...)].
+
+```php
+public function testRejectsAnEmptyPassword(): void
+{
+    $this->markTestSkipped('flaky');
+}
+```
+
+```php
+#[RequiresOperatingSystemFamily('Linux')]
+public function testUploadsAFile(): void
+{
+    // ...
+}
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or turn the copies into one test with a data provider: #[DataProvider('users')], or #[TestWith([...])] for a few cases.
+
+```php
+public function testLoginWorks(): void { $this->logIn('standard_user'); $this->assertOnInventory(); }
+public function testLoginWorksAgain(): void { $this->logIn('standard_user'); $this->assertOnInventory(); }
+```
+
+```php
+#[TestWith(['standard_user'])]
+#[TestWith(['performance_glitch_user'])]
+public function testLoginWorks(string $user): void { $this->logIn($user); $this->assertOnInventory(); }
+```
+
+A test with only snapshot assertions (`QCR-P001`). Add assertions on the values that matter, so that the test says what must be true. Keep the snapshot next to them if it helps.
+
+```php
+$this->assertMatchesSnapshot($renderer->text($order));
+```
+
+```php
+$text = $renderer->text($order);
+$this->assertStringContainsString('Total: $32.39', $text);
+$this->assertMatchesSnapshot($text);
+```
+
+A test with only visual checks (info) (`QCR-P001/visual`). Look at each new baseline image before you commit it. One assertion on what the page must show makes a failure easier to read.
+
+```php
+$this->assertMatchesImageSnapshot($screenshot);
+```
+
+```php
+$this->assertSame('Products', $this->driver->findElement(WebDriverBy::className('title'))->getText());
+$this->assertMatchesImageSnapshot($screenshot);
+```
+
+An environment variable that is never set back (`QCR-C001/env`). Put the variable back in tearDown(): putenv('NAME') takes it out, unset($_ENV['NAME']) removes it from $_ENV.
+
+```php
+putenv('SHOP_BETA_PRICING=1');
+```
+
+```php
+protected function tearDown(): void
+{
+    putenv('SHOP_BETA_PRICING');
+}
+```
+
+A global that is never put back (`QCR-C001/global`). Take the handler back with restore_error_handler() or restore_exception_handler(), in the test or in tearDown().
+
+```php
+set_error_handler(fn () => true);
+```
+
+```php
+set_error_handler(fn () => true);
+try {
+    $this->assertSame('ok', $parser->parse($input));
+} finally {
+    restore_error_handler();
+}
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Quit the driver in the test, in tearDown() or tearDownAfterClass(), or in a finally block. A Panther client made with createPantherClient() is closed for you.
+
+```php
+$driver = RemoteWebDriver::create($host, DesiredCapabilities::firefox());
+$driver->get('https://www.saucedemo.com');
+```
+
+```php
+$driver = RemoteWebDriver::create($host, DesiredCapabilities::firefox());
+try {
+    $driver->get('https://www.saucedemo.com');
+} finally {
+    $driver->quit();
+}
+```
+
+Test data that is never deleted (info) (`QCR-C001/data`). Delete what the test made, or let the database be reset after each test, for example with the RefreshDatabase or DatabaseTransactions trait in Laravel.
+
+```php
+$this->postJson('/api/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated();
+```
+
+```php
+use RefreshDatabase;
+
+public function test_creates_an_order(): void
+{
+    $this->postJson('/api/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated();
+}
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```php
+public function testAppliesTenPercent(): void { $this->assertSame(90, $this->discounts->apply(100, 'SAVE10')); }
+public function testAppliesTwentyPercent(): void { $this->assertSame(80, $this->discounts->apply(100, 'SAVE20')); }
+```
+
+```php
+public function testRejectsAnUnknownCode(): void
+{
+    $this->expectException(InvalidCoupon::class);
+    $this->discounts->apply(100, 'NOPE');
+}
+```
+
+The code under test is mocked (`QCR-M001/subject`). Mock what the code under test depends on, not the code under test itself.
+
+```php
+$service = $this->createMock(DiscountService::class);
+$service->method('apply')->willReturn(90);
+```
+
+```php
+$coupons = $this->createMock(CouponRepository::class);
+$service = new DiscountService($coupons);
+```
+
+A stubbed function is called and checked (`QCR-M001/stubbed`). Call the real function and check what it returns. Give fixed replies only to the things it depends on.
+
+```php
+$this->users->method('find')->willReturn(new User(3, 'kim'));
+$this->assertSame('kim', $this->users->find(3)->name());
+```
+
+```php
+$this->users->method('find')->willReturn(new User(3, 'kim'));
+$this->assertSame('kim', $this->service->displayName(3));
+```
+
+A test that checks only calls on mocks (warn) (`QCR-M001/calls-only`). Also check a result: what the code returns, what it saves, or what the user sees.
+
+```php
+$this->mailer->expects($this->once())->method('send');
+$this->service->register('ada@example.test');
+```
+
+```php
+$this->mailer->expects($this->once())->method('send');
+$user = $this->service->register('ada@example.test');
+$this->assertFalse($user->isActive());
+```
+
+Every import of the file is mocked (warn) (`QCR-M001/everything`). Keep the module under test real. Mock only what is slow, random or outside your control.
+
+```php
+$this->createMock(Cart::class);
+$this->createMock(TaxTable::class);
+$this->createMock(Clock::class);
+```
+
+```php
+$taxes = $this->createMock(TaxTable::class);
+$cart = new Cart($taxes, new FixedClock('2026-01-01'));
+```
+
+Every network request is faked (warn) (`QCR-M001/network`). Fake only the requests this test is about, and let the others go to the real server or to a test server.
+
+```php
+Http::fake();
+$this->get('/products')->assertSee('Sauce Labs Backpack');
+```
+
+```php
+Http::fake(['api.example.test/recommendations' => Http::response(['backpack'])]);
+$this->get('/products')->assertSee('Sauce Labs Backpack');
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```php
+// qa-core-review-disable-next-line QCR-W001
+usleep(500000);
+```
+
+```php
+// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
+usleep(500000);
+```
+
+## Kotlin examples
+
+The same rules, in Kotlin with JUnit 5 (JUnit 4 and TestNG too, through the Java vocabulary), kotlin.test and Kotest, with MockK, AssertJ, Selenium and REST Assured. A check is a JUnit or kotlin.test `assert...` call, a Kotest matcher (`total shouldBe 3`, `items.shouldBeEmpty()`, `shouldThrow<X> { }`), an AssertJ, AssertK, Truth or Strikt chain, a REST Assured check after `then()`, a MockK `verify { }` or `confirmVerified(...)`, or an Espresso `check(matches(...))`. A failed assertion is an `Error`, so `catch (e: Exception)` does not hide it, but `catch (e: Throwable)`, `catch (e: AssertionError)` and `runCatching { }` do. `@Disabled`, `@Ignore`, `xtest`, `xit`, a name that starts with `!` and `.config(enabled = false)` turn a test off; `fit`, `ftest`, `fdescribe` and a name that starts with `f:` focus it. `delay(...)` is a hard wait, except inside `runTest { }`, whose clock is virtual.
+
+A test with no assertion (`QCR-A001`). Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
+
+```kotlin
+@Test
+fun `user can log in`() {
+    driver.get("https://www.saucedemo.com")
+    driver.findElement(By.id("login-button")).click()
+}
+```
+
+```kotlin
+@Test
+fun `user can log in`() {
+    driver.get("https://www.saucedemo.com")
+    driver.findElement(By.id("login-button")).click()
+    assertEquals("Products", driver.findElement(By.className("title")).text)
+}
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```kotlin
+assertTrue(true)
+cart.total shouldBe cart.total
+```
+
+```kotlin
+cart.items shouldContain item
+cart.total shouldBe 29.99
+```
+
+An assertion that is started and never finished (`QCR-A003/incomplete`). Finish the assertion: call a check on assertThat(...), such as isEqualTo(...), or use a Kotest matcher such as shouldBe.
+
+```kotlin
+assertThat(cart.total)
+```
+
+```kotlin
+assertThat(cart.total).isEqualTo(29.99)
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Take out the return, throw or fail(...) before the assertion, such as a fail(...) left over from a test that was not written yet.
+
+```kotlin
+cart.add("apple")
+fail("not written yet")
+cart.items shouldHaveSize 1
+```
+
+```kotlin
+cart.add("apple")
+cart.items shouldHaveSize 1
+```
+
+A check that a locator object exists (`QCR-A003/locator`). Check what the element shows or does, for example isDisplayed or its text. findElement never gives null: it throws when the element is missing.
+
+```kotlin
+assertNotNull(driver.findElement(By.id("checkout")))
+```
+
+```kotlin
+driver.findElement(By.id("checkout")).isDisplayed shouldBe true
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```kotlin
+rows.size shouldBeGreaterThanOrEqual 0
+assertTrue(rows.size >= 0)
+```
+
+```kotlin
+rows shouldHaveSize 3
+```
+
+A check on a mock that does not exist or is never called (`QCR-A003/mock`). Name the call you expect inside verify { }, or after verify(mock) with Mockito: verify { mailer.send(any()) }.
+
+```kotlin
+verify(mailer)
+```
+
+```kotlin
+verify { mailer.send("ana", "receipt") }
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Assert without the condition, or first check that there is something to check: for example the length of the list before the loop.
+
+```kotlin
+api.items().forEach { item ->
+    item.price shouldBeGreaterThan 0.0
+}
+```
+
+```kotlin
+val items = api.items()
+items.shouldNotBeEmpty()
+items.forEach { item -> item.price shouldBeGreaterThan 0.0 }
+```
+
+A fixed sleep (`QCR-W001`). Wait for a condition instead: WebDriverWait(driver, timeout).until(...) in Selenium, eventually { } in Kotest, or a suspend call that returns when the work is done. In runTest { }, delay(...) uses virtual time and does not wait. For timing failures that come and go, see qa-core-flaky.
+
+```kotlin
+driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click()
+Thread.sleep(3000)
+driver.findElement(By.className("shopping_cart_badge")).text shouldBe "1"
+```
+
+```kotlin
+driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click()
+WebDriverWait(driver, Duration.ofSeconds(10))
+    .until(ExpectedConditions.textToBe(By.className("shopping_cart_badge"), "1"))
+```
+
+A long implicit wait (info) (`QCR-W001/implicit`). Keep the implicit wait at 0 or short, and wait for each condition where the test needs it.
+
+```kotlin
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30))
+```
+
+```kotlin
+WebDriverWait(driver, Duration.ofSeconds(10))
+    .until(ExpectedConditions.visibilityOfElementLocated(By.className("shopping_cart_badge")))
+```
+
+An XPath that depends on layout (`QCR-S001/xpath`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```kotlin
+driver.findElement(By.xpath("//div[2]/div[1]/div/form/input[3]")).click()
+```
+
+```kotlin
+driver.findElement(By.id("login-button")).click()
+```
+
+A selector that picks by position (`QCR-S001/position`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```kotlin
+driver.findElement(By.cssSelector("ul.inventory_list > li:nth-child(3) button")).click()
+```
+
+```kotlin
+driver.findElement(By.cssSelector("[data-test='add-to-cart-sauce-labs-bolt-t-shirt']")).click()
+```
+
+A generated class or id (`QCR-S001/generated`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```kotlin
+driver.findElement(By.cssSelector(".css-1x2y3z4")).click()
+```
+
+```kotlin
+driver.findElement(By.cssSelector("[data-test='checkout']")).click()
+```
+
+A selector that follows the page structure through 4 or more levels (`QCR-S001/deep`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```kotlin
+driver.findElement(By.cssSelector("#root > div > div > main > section > button")).click()
+```
+
+```kotlin
+driver.findElement(By.id("checkout")).click()
+```
+
+A pick by position in a list (info) (`QCR-S001/pick`). Pick the element by something it shows, such as its text, a role with a name or a test id, not by its place in a list.
+
+```kotlin
+driver.findElements(By.className("inventory_item"))[2].click()
+```
+
+```kotlin
+driver.findElement(By.cssSelector("[data-test='add-to-cart-sauce-labs-bolt-t-shirt']")).click()
+```
+
+A catch block that hides a failed assertion (`QCR-E001`). Take the assertion out of the try block or runCatching { }, or throw the error again. catch (e: Exception) does not catch a failed assertion (it is an Error), but Throwable, Error and runCatching do. To go on after a failed check, use assertSoftly { } or assertAll(...).
+
+```kotlin
+runCatching {
+    cart.total shouldBe 32.39
+}
+```
+
+```kotlin
+cart.total shouldBe 32.39
+```
+
+A focused test or suite (`QCR-F001`). Take the focus off before you commit: fit, ftest and fdescribe are it, test and describe again, and a name loses its f: prefix.
+
+```kotlin
+fit("adds an item") {
+    cart.add("apple")
+    cart.items shouldHaveSize 1
+}
+```
+
+```kotlin
+it("adds an item") {
+    cart.add("apple")
+    cart.items shouldHaveSize 1
+}
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Turn the test back on, or delete it. If it has to wait, say why, with the ticket that tracks it: @Disabled("SHOP-123: the coupon service is down"), or .config(enabledIf = { ... }) for a condition.
+
+```kotlin
+@Disabled
+@Test
+fun `applies a coupon`() {
+    assertEquals(9.0, cart.apply("SAVE10"), 0.001)
+}
+```
+
+```kotlin
+@Test
+fun `applies a coupon`() {
+    assertEquals(9.0, cart.apply("SAVE10"), 0.001)
+}
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or change it so that it checks another case. For the same steps with other data, write one @ParameterizedTest, or use withData in Kotest.
+
+```kotlin
+test("adds an apple") {
+    cart.add("apple")
+    cart.items shouldHaveSize 1
+}
+
+test("adds a pear") {
+    cart.add("apple")
+    cart.items shouldHaveSize 1
+}
+```
+
+```kotlin
+context("adds an item") {
+    withData("apple", "pear") { name ->
+        cart.add(name)
+        cart.items shouldHaveSize 1
+    }
+}
+```
+
+Two tests with the same title in one file (`QCR-D001/title`). Give each test a title that says what it checks, so that a failure report points to one test.
+
+```kotlin
+test("adds an item") { ... }
+test("adds an item") { ... }
+```
+
+```kotlin
+test("adds an apple") { ... }
+test("adds a pear") { ... }
+```
+
+A spy or stub that is never restored (`QCR-C001/spy`). Undo the static or object mock after the test: unmockkStatic(...) or unmockkAll() in an @AfterEach method or an afterTest { } hook.
+
+```kotlin
+mockkStatic(Clock::class)
+every { Clock.now() } returns NOON
+```
+
+```kotlin
+@AfterEach
+fun undoMocks() {
+    unmockkAll()
+}
+```
+
+An environment variable that is never set back (`QCR-C001/env`). Clear the property, or set it back to its old value, in an @AfterEach method or an afterTest { } hook. Those also run when the test fails.
+
+```kotlin
+test("uses euros") {
+    System.setProperty("shop.currency", "EUR")
+    Prices.currency() shouldBe "EUR"
+}
+```
+
+```kotlin
+afterTest {
+    System.clearProperty("shop.currency")
+}
+
+test("uses euros") {
+    System.setProperty("shop.currency", "EUR")
+    Prices.currency() shouldBe "EUR"
+}
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Quit or close it in an @AfterEach method or an afterTest { } or afterSpec { } hook, or use it inside .use { }, so that it is closed when the test fails too.
+
+```kotlin
+@Test
+fun `shows the login page`() {
+    val driver = ChromeDriver()
+    driver.get("https://www.saucedemo.com")
+    assertEquals("Swag Labs", driver.title)
+}
+```
+
+```kotlin
+private lateinit var driver: WebDriver
+
+@BeforeEach
+fun start() {
+    driver = ChromeDriver()
+}
+
+@AfterEach
+fun stop() {
+    driver.quit()
+}
+```
+
+Test data that is never deleted (info) (`QCR-C001/data`). Delete what the test creates, in the test or in an after hook, so that the next run starts from the same data.
+
+```kotlin
+given().body(order).post("/orders").then().statusCode(201)
+```
+
+```kotlin
+val id: String = given().body(order).post("/orders").then().statusCode(201).extract().path("id")
+given().delete("/orders/$id").then().statusCode(204)
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```kotlin
+test("adds an item") { ... }
+test("totals the cart") { ... }
+```
+
+```kotlin
+test("adds an item") { ... }
+test("rejects a negative quantity") {
+    shouldThrow<IllegalArgumentException> { cart.add("apple", -1) }
+}
+```
+
+The code under test is mocked (`QCR-M001/subject`). Mock what the class under test depends on, not the class itself. Make the real object with its constructor, or with @InjectMockKs.
+
+```kotlin
+val prices = mockk<Prices>()
+every { prices.of("apple") } returns 99
+prices.of("apple") shouldBe 99
+```
+
+```kotlin
+val table = mockk<PriceTable>()
+every { table.lookup("apple") } returns 99
+Prices(table).of("apple") shouldBe 99
+```
+
+A stubbed function is called and checked (`QCR-M001/stubbed`). Call the real code and check what it returns. Give fixed replies only to the things it depends on.
+
+```kotlin
+every { gateway.fee("4111") } returns 30
+gateway.fee("4111") shouldBe 30
+```
+
+```kotlin
+every { gateway.fee("4111") } returns 30
+checkout.total(cart, "4111") shouldBe 1030
+```
+
+A test that checks only calls on mocks (warn) (`QCR-M001/calls-only`). Also check a result: what the code returns, what it saves, or what the user sees.
+
+```kotlin
+checkout.pay(cart, "4111")
+verify { mailer.send("ana", "receipt") }
+```
+
+```kotlin
+val receipt = checkout.pay(cart, "4111")
+receipt.status shouldBe "paid"
+verify { mailer.send("ana", "receipt") }
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```kotlin
+// qa-core-review-disable-next-line QCR-W001
+Thread.sleep(500)
+```
+
+```kotlin
+// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
+Thread.sleep(500)
+```
+
+## Gherkin examples
+
+The rules that run on `.feature` files, in Gherkin. A scenario is a test, and what it checks is what the step definitions of its steps check, in JavaScript or TypeScript (Cucumber.js, playwright-bdd), Python (behave, pytest-bdd) or Java (Cucumber-JVM). The checks are those the adapter of that language knows, helpers included. `@only` and `@focus` focus; `@skip`, `@ignore`, `@wip` and `@fixme` switch a scenario, a rule or a feature off; `@fail` is an expected failure. A scenario that uses a pending step (`return 'pending'`, `raise NotImplementedError`, `throw new PendingException()`) is reported as skipped, with the step as the reason, and not as a scenario with no check.
+
+Only these rules run on a feature file: `QCR-A001`, `QCR-F001`, `QCR-F002`, `QCR-D001`, `QCR-N001`, `QCR-G001`, `QCR-X001` and `QCR-X002`. The others are about code, which is in the step definition files.
+
+Each case shows the bad version first and the better one after it.
+
+A test with no assertion (`QCR-A001`). End the scenario with a Then step whose step definition checks the outcome, such as the page the user lands on or the text shown. A step definition that only clicks, reads a value or logs checks nothing.
+
+```gherkin
+Scenario: User logs out
+  When I log in as the standard user
+  And I log out
+```
+
+```gherkin
+Scenario: User logs out
+  When I log in as the standard user
+  And I log out
+  Then I see the login page
+```
+
+A focused test or suite (`QCR-F001`). Remove the @only or @focus tag before you merge, so that every scenario runs.
+
+```gherkin
+@only
+Scenario: Standard user logs in
+```
+
+```gherkin
+Scenario: Standard user logs in
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Remove the @skip, @ignore, @wip or @fixme tag, or delete the scenario. For a pending step, write the step definition. Keep switched-off scenarios in a tracked list, not in the suite.
+
+```gherkin
+@skip
+Scenario: Pay with a saved card
+```
+
+```gherkin
+Scenario: Pay with a saved card
+```
+
+An expected failure (info) (`QCR-F002/expected-failure`). Say which bug makes the test fail and where it is tracked, and remove the mark when the bug is fixed.
+
+```gherkin
+@fail
+Scenario: Problem user sees the right images
+```
+
+```gherkin
+@fail @issue-142
+Scenario: Problem user sees the right images
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or make it test another case. For the same steps with other data, use a Scenario Outline with Examples.
+
+```gherkin
+Scenario: Add the backpack
+  When I add "Sauce Labs Backpack" to the cart
+  Then the cart badge shows 1
+
+Scenario: Add one product
+  When I add "Sauce Labs Backpack" to the cart
+  Then the cart badge shows 1
+```
+
+```gherkin
+Scenario Outline: Add one product
+  When I add "<product>" to the cart
+  Then the cart badge shows 1
+
+  Examples:
+    | product               |
+    | Sauce Labs Backpack   |
+    | Sauce Labs Bike Light |
+```
+
+Two tests with the same title in one file (`QCR-D001/title`). Give each test a title that says what it checks, so that a failure report points to one test.
+
+```gherkin
+Scenario: Add to cart
+  ...
+Scenario: Add to cart
+  ...
+```
+
+```gherkin
+Scenario: Add one product to the cart
+  ...
+Scenario: Add two products to the cart
+  ...
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```gherkin
+Scenario: Standard user logs in
+  When I log in as "standard_user"
+  Then I see the products page
+```
+
+```gherkin
+Scenario: Standard user logs in
+  When I log in as "standard_user"
+  Then I see the products page
+
+Scenario: Locked user is rejected
+  When I log in as "locked_out_user"
+  Then I see the error "Sorry, this user has been locked out."
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```gherkin
+# qa-core-review-disable-next-line QCR-G001
+Then the order is paid
+```
+
+```gherkin
+# qa-core-review-disable-next-line QCR-G001 -- the payment steps are in the payments repository
+Then the order is paid
 ```
 
 ## Postman examples

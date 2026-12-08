@@ -479,7 +479,7 @@ test('every capability the adapter declares is filled in at least one golden', a
   const all = [];
   for (const framework of FRAMEWORKS) all.push(...(await modelsOf(framework)).map((entry) => entry.model));
   // From a syntax tree the adapter fills in everything.
-  assert.deepEqual(javaAdapter.capabilities, CAPABILITIES);
+  assert.deepEqual(javaAdapter.capabilities, CAPABILITIES.filter((capability) => capability !== 'linked-steps'));
   for (const capability of javaAdapter.capabilities) {
     assert.ok(all.some((model) => capabilityFilled(capability, model)), `no golden fills "${capability}"`);
     assert.ok(all.every((model) => model.capabilities.includes(capability)));
@@ -588,7 +588,7 @@ test('the rules read the Java model: skipped tests and a test file with no test 
   assert.deepEqual(testng.lines.filter((line) => line.includes('QCR-F002')).map((line) => line.split(' ').slice(0, 2).join(' ')), [
     'CartTest.java:45 QCR-F002', 'CartTest.java:51 QCR-F002', 'CartTest.java:55 QCR-F002', 'CartTest.java:91 QCR-F002', 'CheckoutTest.java:27 QCR-F002', 'LegacyCheckoutTest.java:8 QCR-F002',
   ]);
-  // Every rule runs on a Java file.
+  // Every rule runs on a Java file, but the one about Gherkin steps.
   const ran = testng.report.files.find((file) => file.file.endsWith('/CartTest.java'));
-  assert.deepEqual(ran.rulesSkipped.map((rule) => rule.ruleId), []);
+  assert.deepEqual(ran.rulesSkipped.map((rule) => rule.ruleId), ['QCR-G001']);
 });

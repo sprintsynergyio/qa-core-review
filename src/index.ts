@@ -26,13 +26,16 @@ export { JAVA_VOCAB_SURFACE } from './adapters/java/vocab.js';
 export { pythonAdapter } from './adapters/python/adapter.js';
 export { robotAdapter } from './adapters/robot/adapter.js';
 export { dotnetAdapter } from './adapters/dotnet/adapter.js';
+export { kotlinAdapter } from './adapters/kotlin/adapter.js';
 export { goAdapter } from './adapters/go/adapter.js';
 export { postmanAdapter } from './adapters/postman/adapter.js';
 export { rubyAdapter } from './adapters/ruby/adapter.js';
+export { gherkinAdapter } from './adapters/gherkin/adapter.js';
+export { phpAdapter } from './adapters/php/adapter.js';
 export { PYTHON_VOCAB_SURFACE } from './adapters/python/vocab.js';
 export type {
   AdapterContext, AdapterProfile, DetectedProject, FrameworkDescriptor, FrameworkGuess, HelperDef, HelperIndex, LanguageAdapter,
-  ParsedFile, ProjectMarker, ProjectProbe, SourceFile, SyntaxTree, TreeSitterService,
+  ParsedFile, ProjectMarker, ProjectProbe, SourceFile, StepDefinition, SyntaxTree, TreeSitterService,
 } from './adapters/types.js';
 
 // Project detection and file discovery (SPEC.md Section 7.4).

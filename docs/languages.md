@@ -10,7 +10,7 @@ qa-core-review reviews test files in any language. How much it can say about a f
 | 2 | v0.2.0 | C#/.NET: NUnit, xUnit, MSTest, Playwright for .NET. Go: `testing`, testify. Ruby: RSpec, Capybara. Robot Framework. Gherkin/Cucumber feature files plus step definitions. k6 and JMeter. Postman/Newman collections. Kotlin. PHP: PHPUnit | Full static rules + optional LLM |
 | 3 | v0.1.0 | Anything else (Scala, Swift, Rust, Dart, Elixir, C++, shell test suites, Tier 2 before v0.2.0, and so on) through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks |
 
-Robot Framework, Go, Ruby (RSpec), C#/.NET (NUnit, xUnit, MSTest, Playwright for .NET, Selenium) and Postman/Newman collections have their static adapters already. Which rule runs on which language is in the [support matrix](rules.md#which-rules-run-on-which-language), which is made from the code. `qa-core-review adapters` prints the adapters of your build, and `qa-core-review detect` shows which files of your project go to which adapter.
+Robot Framework, Go, Ruby (RSpec), C#/.NET (NUnit, xUnit, MSTest, Playwright for .NET, Selenium), PHP (PHPUnit, with Laravel, Dusk, Panther and php-webdriver), Kotlin (JUnit 5, kotlin.test, Kotest, MockK) and Postman/Newman collections have their static adapters already. Which rule runs on which language is in the [support matrix](rules.md#which-rules-run-on-which-language), which is made from the code. `qa-core-review adapters` prints the adapters of your build, and `qa-core-review detect` shows which files of your project go to which adapter.
 
 ## Tier 3: the generic adapter
 
@@ -21,7 +21,7 @@ A test file in a language with no static adapter is still found, so no test file
 - A `generic` entry in the config matches it (any extension).
 - It has a known source extension and a common test name: `*Test.*`, `*Tests.*`, `*Spec.*`, `*_test.*`, `*_spec.*`, `*.test.*`, `*.spec.*`, `test_*.*`, or any file in a `test`, `tests`, `spec` or `specs` folder.
 
-The known extensions are `.scala .swift .rs .dart .ex .exs .cpp .cc .c .m .lua .r .jl .clj .sh .bats .ps1`, and until v0.2.0 also the Tier 2 ones that do not have an adapter yet: `.kt .kts .php .feature .jmx`. Robot Framework (`.robot`), Go (`.go`), Ruby (`.rb`, RSpec), C# (`.cs`) and Postman collections (`.json`) have static adapters; a Ruby test file that the Ruby adapter does not read, such as Minitest, is still listed here.
+The known extensions are `.scala .swift .rs .dart .ex .exs .cpp .cc .c .m .lua .r .jl .clj .sh .bats .ps1`, and until v0.2.0 also the Tier 2 ones that do not have an adapter yet: `.kts .php .jmx`. Robot Framework (`.robot`), Go (`.go`), Ruby (`.rb`, RSpec), C# (`.cs`), PHP (`.php`, PHPUnit), Kotlin (`.kt`), Gherkin (`.feature`, with step definitions in JS/TS, Python and Java) and Postman collections (`.json`) have static adapters; a Ruby test file that the Ruby adapter does not read, such as Minitest, and a PHP spec outside the test folders, such as phpspec `spec/*Spec.php`, are still listed here, and so are Kotlin scripts (`.kts`). Pest files and Codeception Cest classes are read by the PHP adapter and listed for the LLM review in the same way.
 
 **What you get by default.** The file is listed in every report with `parseStatus: "llm-only"` and one info finding:
 
