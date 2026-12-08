@@ -1,12 +1,12 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
 // rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
-// each for Python, Java, Robot Framework, Go, Ruby and C#. A file in any other language gets the
+// each for Python, Java, Robot Framework, Go, Ruby, C# and PHP. A file in any other language gets the
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp' };
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'php';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', php: 'php' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -1034,11 +1034,146 @@ const CSHARP: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+const PHP: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    bad: "public function testUserCanLogIn(): void\n{\n    $this->driver->get('https://www.saucedemo.com');\n    $this->driver->findElement(WebDriverBy::id('login-button'))->click();\n}",
+    good: "public function testUserCanLogIn(): void\n{\n    $this->driver->get('https://www.saucedemo.com');\n    $this->driver->findElement(WebDriverBy::id('login-button'))->click();\n    $this->assertSame('Products', $this->driver->findElement(WebDriverBy::className('title'))->getText());\n}",
+  },
+  'QCR-A002': {
+    bad: '$this->assertTrue(true);\n$this->assertSame($cart->total(), $cart->total());',
+    good: "$this->assertContains('sauce-labs-backpack', $cart->skus());\n$this->assertSame(2999, $cart->total());",
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the assertion above the return, the throw or the $this->fail() call, or take the early exit out.',
+    bad: 'return;\n$this->assertCount(1, $cart->lines());',
+    good: '$this->assertCount(1, $cart->lines());',
+  },
+  'QCR-A003/locator': {
+    fix: 'Check what the element shows or does, for example isDisplayed() or getText(). findElement() never returns null: it throws when the element is missing.',
+    bad: "$this->assertNotNull($this->driver->findElement(WebDriverBy::id('checkout')));",
+    good: "$this->assertTrue($this->driver->findElement(WebDriverBy::id('checkout'))->isDisplayed());",
+  },
+  'QCR-A003/count': {
+    bad: '$this->assertGreaterThanOrEqual(0, count($rows));',
+    good: '$this->assertCount(3, $rows);',
+  },
+  'QCR-A003/collection': {
+    fix: 'Check the value itself. An array that is written out with items is always truthy.',
+    bad: '$this->assertTrue([$cart->total(), 42]);',
+    good: '$this->assertSame(42, $cart->total());',
+  },
+  'QCR-A004': {
+    fix: 'Check outside the if or the loop, or first check that there is something to loop over, for example with assertNotEmpty() or assertCount().',
+    bad: "foreach ($this->getJson('/api/products')->json('data') as $product) {\n    $this->assertGreaterThan(0, $product['price']);\n}",
+    good: "$products = $this->getJson('/api/products')->json('data');\n$this->assertCount(3, $products);\n$this->assertContainsOnly('int', array_column($products, 'price'));",
+  },
+  'QCR-W001': {
+    fix: 'Wait for a condition instead: $driver->wait(10)->until(...) in php-webdriver, waitFor() or waitForText() in Dusk and Panther, or an injected clock for time-based code. For timing failures that come and go, see qa-core-flaky.',
+    bad: "$this->driver->findElement(WebDriverBy::id('add-to-cart-sauce-labs-backpack'))->click();\nsleep(3);",
+    good: "$this->driver->findElement(WebDriverBy::id('add-to-cart-sauce-labs-backpack'))->click();\n$this->driver->wait(10)->until(WebDriverExpectedCondition::elementTextIs(WebDriverBy::className('shopping_cart_badge'), '1'));\n$browser->waitForText('Products');",
+  },
+  'QCR-W001/implicit': {
+    bad: '$this->driver->manage()->timeouts()->implicitlyWait(30);',
+    good: "$this->driver->wait(10)->until(WebDriverExpectedCondition::visibilityOfElementLocated(WebDriverBy::id('checkout')));",
+  },
+  'QCR-S001/xpath': {
+    bad: "$this->driver->findElement(WebDriverBy::xpath('//div[3]/div[2]/button[2]'))->click();",
+    good: "$this->driver->findElement(WebDriverBy::cssSelector('[data-test=\"add-to-cart-sauce-labs-backpack\"]'))->click();",
+  },
+  'QCR-S001/position': {
+    bad: "$browser->click('#app > div > div:nth-child(2) > button');",
+    good: "$browser->click('@add-to-cart');",
+  },
+  'QCR-S001/generated': {
+    bad: "$this->driver->findElement(WebDriverBy::className('css-1q2w3e4'))->click();",
+    good: "$this->driver->findElement(WebDriverBy::cssSelector('[data-test=\"checkout\"]'))->click();",
+  },
+  'QCR-S001/deep': {
+    bad: "$crawler->filter('main > div > ul > li > span > a')->click();",
+    good: "$client->clickLink('Sauce Labs Backpack');",
+  },
+  'QCR-S001/pick': {
+    bad: "$this->driver->findElements(WebDriverBy::className('inventory_item_name'))[2]->click();",
+    good: "$this->driver->findElement(WebDriverBy::linkText('Sauce Labs Bolt T-Shirt'))->click();",
+  },
+  'QCR-E001': {
+    fix: 'Take the assertion out of the try block, or throw the error again in the catch. In PHPUnit a failed assertion throws AssertionFailedError, which is an Exception, so catch (Exception), catch (RuntimeException) and catch (Throwable) hide it.',
+    bad: "try {\n    $this->assertSame('$32.39', $total->getText());\n} catch (\\Exception $e) {\n    error_log($e->getMessage());\n}",
+    good: "$this->assertSame('$32.39', $total->getText());",
+  },
+  'QCR-F002': {
+    fix: 'Run the test again, or delete it. To skip only where it cannot run, put markTestSkipped() under a condition, or use #[RequiresPhpExtension(...)] or #[RequiresOperatingSystemFamily(...)].',
+    bad: "public function testRejectsAnEmptyPassword(): void\n{\n    $this->markTestSkipped('flaky');\n}",
+    good: "#[RequiresOperatingSystemFamily('Linux')]\npublic function testUploadsAFile(): void\n{\n    // ...\n}",
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or turn the copies into one test with a data provider: #[DataProvider(\'users\')], or #[TestWith([...])] for a few cases.',
+    bad: "public function testLoginWorks(): void { $this->logIn('standard_user'); $this->assertOnInventory(); }\npublic function testLoginWorksAgain(): void { $this->logIn('standard_user'); $this->assertOnInventory(); }",
+    good: "#[TestWith(['standard_user'])]\n#[TestWith(['performance_glitch_user'])]\npublic function testLoginWorks(string $user): void { $this->logIn($user); $this->assertOnInventory(); }",
+  },
+  'QCR-N001': {
+    bad: "public function testAppliesTenPercent(): void { $this->assertSame(90, $this->discounts->apply(100, 'SAVE10')); }\npublic function testAppliesTwentyPercent(): void { $this->assertSame(80, $this->discounts->apply(100, 'SAVE20')); }",
+    good: "public function testRejectsAnUnknownCode(): void\n{\n    $this->expectException(InvalidCoupon::class);\n    $this->discounts->apply(100, 'NOPE');\n}",
+  },
+  'QCR-M001/subject': {
+    bad: "$service = $this->createMock(DiscountService::class);\n$service->method('apply')->willReturn(90);",
+    good: "$coupons = $this->createMock(CouponRepository::class);\n$service = new DiscountService($coupons);",
+  },
+  'QCR-M001/stubbed': {
+    bad: "$this->users->method('find')->willReturn(new User(3, 'kim'));\n$this->assertSame('kim', $this->users->find(3)->name());",
+    good: "$this->users->method('find')->willReturn(new User(3, 'kim'));\n$this->assertSame('kim', $this->service->displayName(3));",
+  },
+  'QCR-M001/calls-only': {
+    bad: "$this->mailer->expects($this->once())->method('send');\n$this->service->register('ada@example.test');",
+    good: "$this->mailer->expects($this->once())->method('send');\n$user = $this->service->register('ada@example.test');\n$this->assertFalse($user->isActive());",
+  },
+  'QCR-M001/everything': {
+    bad: "$this->createMock(Cart::class);\n$this->createMock(TaxTable::class);\n$this->createMock(Clock::class);",
+    good: '$taxes = $this->createMock(TaxTable::class);\n$cart = new Cart($taxes, new FixedClock(\'2026-01-01\'));',
+  },
+  'QCR-M001/network': {
+    bad: "Http::fake();\n$this->get('/products')->assertSee('Sauce Labs Backpack');",
+    good: "Http::fake(['api.example.test/recommendations' => Http::response(['backpack'])]);\n$this->get('/products')->assertSee('Sauce Labs Backpack');",
+  },
+  'QCR-P001': {
+    bad: '$this->assertMatchesSnapshot($renderer->text($order));',
+    good: "$text = $renderer->text($order);\n$this->assertStringContainsString('Total: $32.39', $text);\n$this->assertMatchesSnapshot($text);",
+  },
+  'QCR-P001/visual': {
+    bad: '$this->assertMatchesImageSnapshot($screenshot);',
+    good: "$this->assertSame('Products', $this->driver->findElement(WebDriverBy::className('title'))->getText());\n$this->assertMatchesImageSnapshot($screenshot);",
+  },
+  'QCR-C001/handle': {
+    fix: 'Quit the driver in the test, in tearDown() or tearDownAfterClass(), or in a finally block. A Panther client made with createPantherClient() is closed for you.',
+    bad: "$driver = RemoteWebDriver::create($host, DesiredCapabilities::firefox());\n$driver->get('https://www.saucedemo.com');",
+    good: "$driver = RemoteWebDriver::create($host, DesiredCapabilities::firefox());\ntry {\n    $driver->get('https://www.saucedemo.com');\n} finally {\n    $driver->quit();\n}",
+  },
+  'QCR-C001/env': {
+    fix: 'Put the variable back in tearDown(): putenv(\'NAME\') takes it out, unset($_ENV[\'NAME\']) removes it from $_ENV.',
+    bad: "putenv('SHOP_BETA_PRICING=1');",
+    good: "protected function tearDown(): void\n{\n    putenv('SHOP_BETA_PRICING');\n}",
+  },
+  'QCR-C001/global': {
+    fix: 'Take the handler back with restore_error_handler() or restore_exception_handler(), in the test or in tearDown().',
+    bad: 'set_error_handler(fn () => true);',
+    good: "set_error_handler(fn () => true);\ntry {\n    $this->assertSame('ok', $parser->parse($input));\n} finally {\n    restore_error_handler();\n}",
+  },
+  'QCR-C001/data': {
+    fix: 'Delete what the test made, or let the database be reset after each test, for example with the RefreshDatabase or DatabaseTransactions trait in Laravel.',
+    bad: "$this->postJson('/api/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated();",
+    good: "use RefreshDatabase;\n\npublic function test_creates_an_order(): void\n{\n    $this->postJson('/api/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated();\n}",
+  },
+  'QCR-X002': {
+    bad: '// qa-core-review-disable-next-line QCR-W001\nusleep(500000);',
+    good: '// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for\nusleep(500000);',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['php', PHP]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
