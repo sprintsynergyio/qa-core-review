@@ -1,0 +1,2118 @@
+{
+  "path": "tests/Feature/CheckoutTest.php",
+  "language": "php",
+  "languageHint": null,
+  "adapter": "php",
+  "tier": 2,
+  "runner": "phpunit",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "network",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "CheckoutTest",
+      "span": {
+        "startLine": 22,
+        "startColumn": 1,
+        "endLine": 84,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "d7bf3dd9987f",
+        "6279099aba44",
+        "1fdf665e0685"
+      ],
+      "suites": []
+    },
+    {
+      "title": "OrderApiTest",
+      "span": {
+        "startLine": 86,
+        "startColumn": 1,
+        "endLine": 106,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "214fb6417111"
+      ],
+      "suites": []
+    },
+    {
+      "title": "DatabaseTraitsTest",
+      "span": {
+        "startLine": 108,
+        "startColumn": 1,
+        "endLine": 119,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "483d696fc01e"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "d7bf3dd9987f",
+      "title": "test_status_checks",
+      "fullTitle": "CheckoutTest > test_status_checks",
+      "suitePath": [
+        "CheckoutTest"
+      ],
+      "span": {
+        "startLine": 26,
+        "startColumn": 5,
+        "endLine": 48,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 27,
+        "startColumn": 5,
+        "endLine": 48,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 9,
+            "endLine": 28,
+            "endColumn": 49
+          },
+          "text": "$this->get('/orders')->assertStatus(200)",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->get('/orders')",
+            "normalized": "this.get('/orders')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertStatus",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 9,
+            "endLine": 28,
+            "endColumn": 61
+          },
+          "text": "$this->get('/orders')->assertStatus(200)->assertOk()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->get('/orders')->assertStatus(200)",
+            "normalized": "this.get('/orders').assertStatus(200)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertOk",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 9,
+            "endLine": 28,
+            "endColumn": 81
+          },
+          "text": "$this->get('/orders')->assertStatus(200)->assertOk()->assertSuccessful()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->get('/orders')->assertStatus(200)->assertOk()",
+            "normalized": "this.get('/orders').assertStatus(200).assertOk()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertSuccessful",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 9,
+            "endLine": 29,
+            "endColumn": 82
+          },
+          "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])",
+            "normalized": "this.post('/orders',['sku'=>'sauce-labs-backpack'])",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertCreated",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            201
+          ]
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 9,
+            "endLine": 29,
+            "endColumn": 111
+          },
+          "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated()->assertRedirect('/orders/1')",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated()",
+            "normalized": "this.post('/orders',['sku'=>'sauce-labs-backpack']).assertCreated()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertRedirect",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            302
+          ]
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 9,
+            "endLine": 29,
+            "endColumn": 126
+          },
+          "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated()->assertRedirect('/orders/1')->assertFound()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated()->assertRedirect('/orders/1')",
+            "normalized": "this.post('/orders',['sku'=>'sauce-labs-backpack']).assertCreated().assertRedirect('/orders/1')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertFound",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            302
+          ]
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 9,
+            "endLine": 30,
+            "endColumn": 71
+          },
+          "text": "$this->putJson('/orders/1', ['note' => 'x'])->assertAccepted()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->putJson('/orders/1', ['note' => 'x'])",
+            "normalized": "this.putJson('/orders/1',['note'=>'x'])",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertAccepted",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            202
+          ]
+        },
+        {
+          "span": {
+            "startLine": 31,
+            "startColumn": 9,
+            "endLine": 31,
+            "endColumn": 58
+          },
+          "text": "$this->deleteJson('/orders/1')->assertNoContent()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->deleteJson('/orders/1')",
+            "normalized": "this.deleteJson('/orders/1')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNoContent",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            204
+          ]
+        },
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 9,
+            "endLine": 32,
+            "endColumn": 62
+          },
+          "text": "$this->patchJson('/orders/1', [])->assertBadRequest()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->patchJson('/orders/1', [])",
+            "normalized": "this.patchJson('/orders/1',[])",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertBadRequest",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 9,
+            "endLine": 33,
+            "endColumn": 55
+          },
+          "text": "$this->getJson('/admin')->assertUnauthorized()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/admin')",
+            "normalized": "this.getJson('/admin')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertUnauthorized",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            401
+          ]
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 9,
+            "endLine": 34,
+            "endColumn": 59
+          },
+          "text": "$this->getJson('/admin/orders')->assertForbidden()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/admin/orders')",
+            "normalized": "this.getJson('/admin/orders')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertForbidden",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 9,
+            "endLine": 35,
+            "endColumn": 56
+          },
+          "text": "$this->getJson('/orders/999')->assertNotFound()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/orders/999')",
+            "normalized": "this.getJson('/orders/999')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertNotFound",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            404
+          ]
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 15,
+            "endLine": 37,
+            "endColumn": 31
+          },
+          "text": "->assertConflict()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->postJson('/orders', [])",
+            "normalized": "this.postJson('/orders',[])",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertConflict",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            409
+          ]
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 15,
+            "endLine": 38,
+            "endColumn": 36
+          },
+          "text": "->assertUnprocessable()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->postJson('/orders', []) ->assertConflict()",
+            "normalized": "this.postJson('/orders',[]).assertConflict()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertUnprocessable",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            422
+          ]
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 15,
+            "endLine": 39,
+            "endColumn": 50
+          },
+          "text": "->assertJsonValidationErrors(['sku'])",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertJsonValidationErrors",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 9,
+            "endLine": 40,
+            "endColumn": 67
+          },
+          "text": "$this->getJson('/orders?burst=1')->assertTooManyRequests()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/orders?burst=1')",
+            "normalized": "this.getJson('/orders?burst=1')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertTooManyRequests",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            429
+          ]
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 9,
+            "endLine": 40,
+            "endColumn": 88
+          },
+          "text": "$this->getJson('/orders?burst=1')->assertTooManyRequests()->assertClientError()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/orders?burst=1')->assertTooManyRequests()",
+            "normalized": "this.getJson('/orders?burst=1').assertTooManyRequests()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertClientError",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 9,
+            "endLine": 41,
+            "endColumn": 70
+          },
+          "text": "$this->getJson('/orders/broken')->assertInternalServerError()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/orders/broken')",
+            "normalized": "this.getJson('/orders/broken')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertInternalServerError",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 9,
+            "endLine": 41,
+            "endColumn": 91
+          },
+          "text": "$this->getJson('/orders/broken')->assertInternalServerError()->assertServerError()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/orders/broken')->assertInternalServerError()",
+            "normalized": "this.getJson('/orders/broken').assertInternalServerError()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertServerError",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 9,
+            "endLine": 42,
+            "endColumn": 62
+          },
+          "text": "$this->getJson('/health')->assertServiceUnavailable()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/health')",
+            "normalized": "this.getJson('/health')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertServiceUnavailable",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            503
+          ]
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 9,
+            "endLine": 43,
+            "endColumn": 68
+          },
+          "text": "$this->put('/orders/1', [])->assertSessionHasErrors('note')",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertSessionHasErrors",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 9,
+            "endLine": 44,
+            "endColumn": 66
+          },
+          "text": "$this->patch('/orders/1', [])->assertSessionHasNoErrors()",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertSessionHasNoErrors",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 9,
+            "endLine": 45,
+            "endColumn": 53
+          },
+          "text": "$this->delete('/orders/1')->assertRedirect()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->delete('/orders/1')",
+            "normalized": "this.delete('/orders/1')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertRedirect",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            302
+          ]
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 9,
+            "endLine": 46,
+            "endColumn": 62
+          },
+          "text": "$this->getJson('/orders')->assertJsonCount(1, 'data')",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertJsonCount",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 9,
+            "endLine": 47,
+            "endColumn": 56
+          },
+          "text": "$this->assertDatabaseHas('orders', ['id' => 1])",
+          "kind": "other",
+          "library": "phpunit",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertDatabaseHas",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 9,
+            "endLine": 28,
+            "endColumn": 30
+          },
+          "text": "$this->get('/orders')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 9,
+            "endLine": 29,
+            "endColumn": 65
+          },
+          "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 9,
+            "endLine": 30,
+            "endColumn": 53
+          },
+          "text": "$this->putJson('/orders/1', ['note' => 'x'])",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 31,
+            "startColumn": 9,
+            "endLine": 31,
+            "endColumn": 39
+          },
+          "text": "$this->deleteJson('/orders/1')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 9,
+            "endLine": 32,
+            "endColumn": 42
+          },
+          "text": "$this->patchJson('/orders/1', [])",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 9,
+            "endLine": 33,
+            "endColumn": 33
+          },
+          "text": "$this->getJson('/admin')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 9,
+            "endLine": 34,
+            "endColumn": 40
+          },
+          "text": "$this->getJson('/admin/orders')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 9,
+            "endLine": 35,
+            "endColumn": 38
+          },
+          "text": "$this->getJson('/orders/999')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 9,
+            "endLine": 36,
+            "endColumn": 39
+          },
+          "text": "$this->postJson('/orders', [])",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 9,
+            "endLine": 40,
+            "endColumn": 42
+          },
+          "text": "$this->getJson('/orders?burst=1')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 9,
+            "endLine": 41,
+            "endColumn": 41
+          },
+          "text": "$this->getJson('/orders/broken')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 9,
+            "endLine": 42,
+            "endColumn": 34
+          },
+          "text": "$this->getJson('/health')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 9,
+            "endLine": 43,
+            "endColumn": 36
+          },
+          "text": "$this->put('/orders/1', [])",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 9,
+            "endLine": 44,
+            "endColumn": 38
+          },
+          "text": "$this->patch('/orders/1', [])",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 9,
+            "endLine": 45,
+            "endColumn": 35
+          },
+          "text": "$this->delete('/orders/1')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 9,
+            "endLine": 46,
+            "endColumn": 34
+          },
+          "text": "$this->getJson('/orders')",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 17,
+      "bodyHash": "e73cfb201daa068a42fb849303b1afdc480c3b71"
+    },
+    {
+      "id": "6279099aba44",
+      "title": "test_fakes",
+      "fullTitle": "CheckoutTest > test_fakes",
+      "suitePath": [
+        "CheckoutTest"
+      ],
+      "span": {
+        "startLine": 50,
+        "startColumn": 5,
+        "endLine": 65,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 51,
+        "startColumn": 5,
+        "endLine": 65,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 59,
+            "startColumn": 9,
+            "endLine": 59,
+            "endColumn": 51
+          },
+          "text": "Mail::assertSent(OrderConfirmation::class)",
+          "kind": "mock-call",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertSent",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 60,
+            "startColumn": 9,
+            "endLine": 60,
+            "endColumn": 46
+          },
+          "text": "Queue::assertPushed(ShipOrder::class)",
+          "kind": "mock-call",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertPushed",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 61,
+            "startColumn": 9,
+            "endLine": 61,
+            "endColumn": 41
+          },
+          "text": "Event::assertNothingDispatched()",
+          "kind": "mock-call",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertNothingDispatched",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 62,
+            "startColumn": 9,
+            "endLine": 62,
+            "endColumn": 42
+          },
+          "text": "Notification::assertNothingSent()",
+          "kind": "mock-call",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertNothingSent",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 63,
+            "startColumn": 9,
+            "endLine": 63,
+            "endColumn": 48
+          },
+          "text": "Bus::assertDispatched(ShipOrder::class)",
+          "kind": "mock-call",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertDispatched",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 64,
+            "startColumn": 9,
+            "endLine": 64,
+            "endColumn": 33
+          },
+          "text": "Http::assertSentCount(1)",
+          "kind": "mock-call",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertSentCount",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 57,
+            "startColumn": 9,
+            "endLine": 57,
+            "endColumn": 21
+          },
+          "text": "Http::fake()",
+          "kind": "network",
+          "target": "*",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 9,
+            "endLine": 58,
+            "endColumn": 33
+          },
+          "text": "$this->post('/checkout')",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 13,
+      "bodyHash": "7f3a3e3a412435642f0197c118da26f5c8034bd1"
+    },
+    {
+      "id": "1fdf665e0685",
+      "title": "test_console",
+      "fullTitle": "CheckoutTest > test_console",
+      "suitePath": [
+        "CheckoutTest"
+      ],
+      "span": {
+        "startLine": 67,
+        "startColumn": 5,
+        "endLine": 83,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 68,
+        "startColumn": 5,
+        "endLine": 83,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 15,
+            "endLine": 70,
+            "endColumn": 57
+          },
+          "text": "->expectsQuestion('Which month?', '2026-11')",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectsQuestion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 71,
+            "startColumn": 15,
+            "endLine": 71,
+            "endColumn": 64
+          },
+          "text": "->expectsConfirmation('Overwrite the file?', 'yes')",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectsConfirmation",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 72,
+            "startColumn": 15,
+            "endLine": 72,
+            "endColumn": 62
+          },
+          "text": "->expectsChoice('Format', 'csv', ['csv', 'json'])",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectsChoice",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 15,
+            "endLine": 73,
+            "endColumn": 49
+          },
+          "text": "->expectsOutput('Exported 3 orders')",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectsOutput",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 74,
+            "startColumn": 15,
+            "endLine": 74,
+            "endColumn": 51
+          },
+          "text": "->expectsOutputToContain('orders.csv')",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectsOutputToContain",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 15,
+            "endLine": 75,
+            "endColumn": 42
+          },
+          "text": "->doesntExpectOutput('Error')",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "doesntExpectOutput",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 15,
+            "endLine": 76,
+            "endColumn": 52
+          },
+          "text": "->doesntExpectOutputToContain('failed')",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "doesntExpectOutputToContain",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 77,
+            "startColumn": 15,
+            "endLine": 77,
+            "endColumn": 57
+          },
+          "text": "->expectsTable(['id', 'total'], [[1, 2999]])",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "expectsTable",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 78,
+            "startColumn": 15,
+            "endLine": 78,
+            "endColumn": 32
+          },
+          "text": "->assertExitCode(0)",
+          "kind": "other",
+          "library": "laravel",
+          "actual": null,
+          "expected": null,
+          "matcher": "assertExitCode",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 5,
+      "bodyHash": "3a36cbe5ea9f4ea0d5090a2e56721119c1c7d963"
+    },
+    {
+      "id": "214fb6417111",
+      "title": "test_http_data",
+      "fullTitle": "OrderApiTest > test_http_data",
+      "suitePath": [
+        "OrderApiTest"
+      ],
+      "span": {
+        "startLine": 88,
+        "startColumn": 5,
+        "endLine": 105,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 89,
+        "startColumn": 5,
+        "endLine": 105,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 9,
+            "endLine": 102,
+            "endColumn": 88
+          },
+          "text": "$this->postJson('/api/orders', ['sku' => 'sauce-labs-onesie'])->assertCreated()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->postJson('/api/orders', ['sku' => 'sauce-labs-onesie'])",
+            "normalized": "this.postJson('/api/orders',['sku'=>'sauce-labs-onesie'])",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertCreated",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            201
+          ]
+        },
+        {
+          "span": {
+            "startLine": 103,
+            "startColumn": 9,
+            "endLine": 103,
+            "endColumn": 50
+          },
+          "text": "$this->getJson('/api/orders')->assertOk()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->getJson('/api/orders')",
+            "normalized": "this.getJson('/api/orders')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertOk",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ]
+        },
+        {
+          "span": {
+            "startLine": 104,
+            "startColumn": 9,
+            "endLine": 104,
+            "endColumn": 45
+          },
+          "text": "$this->assertSame(1, Order::count())",
+          "kind": "equality",
+          "library": "phpunit",
+          "actual": {
+            "text": "Order::count()",
+            "normalized": "Order.count()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "assertSame",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 90,
+            "startColumn": 9,
+            "endLine": 90,
+            "endColumn": 48
+          },
+          "text": "Http::fake(['*' => Http::response([])])",
+          "kind": "network",
+          "target": "*",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        },
+        {
+          "span": {
+            "startLine": 91,
+            "startColumn": 9,
+            "endLine": 91,
+            "endColumn": 49
+          },
+          "text": "Http::fake(['**' => Http::response([])])",
+          "kind": "network",
+          "target": "**",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        },
+        {
+          "span": {
+            "startLine": 92,
+            "startColumn": 9,
+            "endLine": 92,
+            "endColumn": 50
+          },
+          "text": "Http::fake(['*/*' => Http::response([])])",
+          "kind": "network",
+          "target": "*/*",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": true
+        },
+        {
+          "span": {
+            "startLine": 93,
+            "startColumn": 9,
+            "endLine": 93,
+            "endColumn": 49
+          },
+          "text": "Http::fakeSequence('api.example.test/*')",
+          "kind": "network",
+          "target": "api.example.test/*",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [
+        {
+          "span": {
+            "startLine": 95,
+            "startColumn": 9,
+            "endLine": 95,
+            "endColumn": 90
+          },
+          "text": "$client->request('POST', '/orders', ['json' => ['sku' => 'sauce-labs-backpack']])",
+          "op": "create",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 96,
+            "startColumn": 9,
+            "endLine": 96,
+            "endColumn": 43
+          },
+          "text": "$client->request('GET', '/orders')",
+          "op": "read",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 97,
+            "startColumn": 9,
+            "endLine": 97,
+            "endColumn": 45
+          },
+          "text": "$client->request('PUT', '/orders/1')",
+          "op": "update",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 98,
+            "startColumn": 9,
+            "endLine": 98,
+            "endColumn": 47
+          },
+          "text": "$client->request('PATCH', '/orders/1')",
+          "op": "update",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 9,
+            "endLine": 99,
+            "endColumn": 48
+          },
+          "text": "$client->request('DELETE', '/orders/1')",
+          "op": "delete",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 9,
+            "endLine": 101,
+            "endColumn": 30
+          },
+          "text": "$api->post('/orders')",
+          "op": "create",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 9,
+            "endLine": 102,
+            "endColumn": 71
+          },
+          "text": "$this->postJson('/api/orders', ['sku' => 'sauce-labs-onesie'])",
+          "op": "create",
+          "via": "http"
+        },
+        {
+          "span": {
+            "startLine": 103,
+            "startColumn": 9,
+            "endLine": 103,
+            "endColumn": 38
+          },
+          "text": "$this->getJson('/api/orders')",
+          "op": "read",
+          "via": "http"
+        }
+      ],
+      "steps": [
+        {
+          "span": {
+            "startLine": 95,
+            "startColumn": 9,
+            "endLine": 95,
+            "endColumn": 90
+          },
+          "text": "$client->request('POST', '/orders', ['json' => ['sku' => 'sauce-labs-backpack']])",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 96,
+            "startColumn": 9,
+            "endLine": 96,
+            "endColumn": 43
+          },
+          "text": "$client->request('GET', '/orders')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 97,
+            "startColumn": 9,
+            "endLine": 97,
+            "endColumn": 45
+          },
+          "text": "$client->request('PUT', '/orders/1')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 98,
+            "startColumn": 9,
+            "endLine": 98,
+            "endColumn": 47
+          },
+          "text": "$client->request('PATCH', '/orders/1')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 99,
+            "startColumn": 9,
+            "endLine": 99,
+            "endColumn": 48
+          },
+          "text": "$client->request('DELETE', '/orders/1')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 101,
+            "startColumn": 9,
+            "endLine": 101,
+            "endColumn": 30
+          },
+          "text": "$api->post('/orders')",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 102,
+            "startColumn": 9,
+            "endLine": 102,
+            "endColumn": 71
+          },
+          "text": "$this->postJson('/api/orders', ['sku' => 'sauce-labs-onesie'])",
+          "kind": "request"
+        },
+        {
+          "span": {
+            "startLine": 103,
+            "startColumn": 9,
+            "endLine": 103,
+            "endColumn": 38
+          },
+          "text": "$this->getJson('/api/orders')",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 15,
+      "bodyHash": "13e1435e378371f1df5e81550f7af4dfd8bfef41"
+    },
+    {
+      "id": "483d696fc01e",
+      "title": "test_creates_inside_a_transaction",
+      "fullTitle": "DatabaseTraitsTest > test_creates_inside_a_transaction",
+      "suitePath": [
+        "DatabaseTraitsTest"
+      ],
+      "span": {
+        "startLine": 115,
+        "startColumn": 5,
+        "endLine": 118,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 116,
+        "startColumn": 5,
+        "endLine": 118,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 117,
+            "startColumn": 9,
+            "endLine": 117,
+            "endColumn": 82
+          },
+          "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])->assertCreated()",
+          "kind": "status",
+          "library": "laravel",
+          "actual": {
+            "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])",
+            "normalized": "this.post('/orders',['sku'=>'sauce-labs-backpack'])",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "assertCreated",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "statusCodes": [
+            201
+          ]
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 117,
+            "startColumn": 9,
+            "endLine": 117,
+            "endColumn": 65
+          },
+          "text": "$this->post('/orders', ['sku' => 'sauce-labs-backpack'])",
+          "kind": "request"
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": "f8b22c1df125b818a6f874ae815bff6e08de59be"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 5,
+        "endLine": 5,
+        "endColumn": 23
+      },
+      "source": "App\\Jobs\\ShipOrder",
+      "names": [
+        "ShipOrder"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 5,
+        "endLine": 6,
+        "endColumn": 31
+      },
+      "source": "App\\Mail\\OrderConfirmation",
+      "names": [
+        "OrderConfirmation"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 5,
+        "endLine": 7,
+        "endColumn": 21
+      },
+      "source": "App\\Models\\Order",
+      "names": [
+        "Order"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 5,
+        "endLine": 8,
+        "endColumn": 22
+      },
+      "source": "GuzzleHttp\\Client",
+      "names": [
+        "Client"
+      ],
+      "typeOnly": false,
+      "framework": false
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 5,
+        "endLine": 9,
+        "endColumn": 53
+      },
+      "source": "Illuminate\\Foundation\\Testing\\DatabaseMigrations",
+      "names": [
+        "DatabaseMigrations"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 5,
+        "endLine": 10,
+        "endColumn": 55
+      },
+      "source": "Illuminate\\Foundation\\Testing\\DatabaseTransactions",
+      "names": [
+        "DatabaseTransactions"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 5,
+        "endLine": 11,
+        "endColumn": 53
+      },
+      "source": "Illuminate\\Foundation\\Testing\\DatabaseTruncation",
+      "names": [
+        "DatabaseTruncation"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 5,
+        "endLine": 12,
+        "endColumn": 56
+      },
+      "source": "Illuminate\\Foundation\\Testing\\LazilyRefreshDatabase",
+      "names": [
+        "LazilyRefreshDatabase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 13,
+        "startColumn": 5,
+        "endLine": 13,
+        "endColumn": 50
+      },
+      "source": "Illuminate\\Foundation\\Testing\\RefreshDatabase",
+      "names": [
+        "RefreshDatabase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 14,
+        "startColumn": 5,
+        "endLine": 14,
+        "endColumn": 35
+      },
+      "source": "Illuminate\\Support\\Facades\\Bus",
+      "names": [
+        "Bus"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 15,
+        "startColumn": 5,
+        "endLine": 15,
+        "endColumn": 37
+      },
+      "source": "Illuminate\\Support\\Facades\\Event",
+      "names": [
+        "Event"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 16,
+        "startColumn": 5,
+        "endLine": 16,
+        "endColumn": 36
+      },
+      "source": "Illuminate\\Support\\Facades\\Http",
+      "names": [
+        "Http"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 17,
+        "startColumn": 5,
+        "endLine": 17,
+        "endColumn": 36
+      },
+      "source": "Illuminate\\Support\\Facades\\Mail",
+      "names": [
+        "Mail"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 18,
+        "startColumn": 5,
+        "endLine": 18,
+        "endColumn": 44
+      },
+      "source": "Illuminate\\Support\\Facades\\Notification",
+      "names": [
+        "Notification"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 19,
+        "startColumn": 5,
+        "endLine": 19,
+        "endColumn": 37
+      },
+      "source": "Illuminate\\Support\\Facades\\Queue",
+      "names": [
+        "Queue"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 20,
+        "startColumn": 5,
+        "endLine": 20,
+        "endColumn": 19
+      },
+      "source": "Tests\\TestCase",
+      "names": [
+        "TestCase"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": {
+    "module": "Checkout",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}

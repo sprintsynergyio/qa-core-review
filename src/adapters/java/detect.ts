@@ -2,9 +2,21 @@
 // The parser half of the adapter is added in Milestone 14. Build files are read as text and
 // searched for Maven and Gradle coordinates. Maven and Gradle are never run.
 import { detectFromMarkers } from '../../detect/markers.js';
-import type { AdapterProfile, FrameworkDescriptor, ProjectMarker } from '../types.js';
+import type { AdapterProfile, FrameworkDescriptor, ProjectMarker, ProjectProbe } from '../types.js';
 
-const BUILD_FILES = ['pom.xml', 'build.gradle', 'build.gradle.kts'];
+export const BUILD_FILES = ['pom.xml', 'build.gradle', 'build.gradle.kts'];
+export const SETTINGS_FILES = ['settings.gradle', 'settings.gradle.kts'];
+
+/**
+ * True when a build folder uses Kotlin: its build files name Kotlin (`kotlin("jvm")`, `org.jetbrains.kotlin`,
+ * `kotlin-maven-plugin`), or it has Kotlin files. The Kotlin adapter reports such a folder, with Java as a
+ * second language when it has Java files too, so the Java profile leaves it alone.
+ */
+export function usesKotlin(probe: ProjectProbe): boolean {
+  const builds = [...BUILD_FILES, ...SETTINGS_FILES].filter((file) => probe.hasFile(file));
+  if (builds.length === 0) return false;
+  return builds.some((file) => /\bkotlin\b/i.test(probe.readText(file, 512 * 1024) ?? '')) || probe.list('**/*.kt', 1).length > 0;
+}
 const declares = (...names: string[]): ProjectMarker[] => names.flatMap((contains) => BUILD_FILES.map((file) => ({ file, contains })));
 
 const frameworks: FrameworkDescriptor[] = [
@@ -34,5 +46,5 @@ export const javaProfile: AdapterProfile = {
   defaultInclude: ['**/src/test/java/**/*.java', '**/*Test.java', '**/*Tests.java', '**/*IT.java', '**/Test*.java'],
   defaultExclude: [],
   languageOf: () => 'java',
-  detectProject: (probe) => detectFromMarkers(probe, javaProfile, { manifests: BUILD_FILES, weakManifests: ['settings.gradle', 'settings.gradle.kts'] }),
+  detectProject: (probe) => (usesKotlin(probe) ? null : detectFromMarkers(probe, javaProfile, { manifests: BUILD_FILES, weakManifests: SETTINGS_FILES })),
 };

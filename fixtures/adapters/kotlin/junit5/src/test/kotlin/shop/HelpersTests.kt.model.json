@@ -1,0 +1,706 @@
+{
+  "path": "src/test/kotlin/shop/HelpersTests.kt",
+  "language": "kotlin",
+  "languageHint": null,
+  "adapter": "kotlin",
+  "tier": 2,
+  "runner": "junit5",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "try-blocks",
+    "mocks",
+    "subject",
+    "data",
+    "resources",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [
+    {
+      "title": "HelpersTests",
+      "span": {
+        "startLine": 19,
+        "startColumn": 1,
+        "endLine": 44,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "e07f50015d74"
+      ],
+      "suites": []
+    },
+    {
+      "title": "PaymentsIT",
+      "span": {
+        "startLine": 46,
+        "startColumn": 1,
+        "endLine": 51,
+        "endColumn": 2
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "cbd398b7364d"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "e07f50015d74",
+      "title": "runs every lambda",
+      "fullTitle": "HelpersTests > runs every lambda",
+      "suitePath": [
+        "HelpersTests"
+      ],
+      "span": {
+        "startLine": 32,
+        "startColumn": 5,
+        "endLine": 43,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 33,
+        "startColumn": 45,
+        "endLine": 43,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 26,
+            "endLine": 36,
+            "endColumn": 58
+          },
+          "text": "assertThat(total).isEqualTo(1.2)",
+          "kind": "equality",
+          "library": "assertj",
+          "actual": {
+            "text": "total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "assignedFrom": "withContext(Dispatchers.IO){prices.of(\"apple\")}"
+          },
+          "expected": {
+            "text": "1.2",
+            "normalized": "1.2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1.2"
+            }
+          },
+          "matcher": "isEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 22,
+            "endLine": 37,
+            "endColumn": 45
+          },
+          "text": "then(it).isEqualTo(1.2)",
+          "kind": "equality",
+          "library": "assertj",
+          "actual": {
+            "text": "it",
+            "normalized": "it",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1.2",
+            "normalized": "1.2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1.2"
+            }
+          },
+          "matcher": "isEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 21,
+            "endLine": 38,
+            "endColumn": 42
+          },
+          "text": "then(it).isPositive()",
+          "kind": "comparison",
+          "library": "assertj",
+          "actual": {
+            "text": "it",
+            "normalized": "it",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "isPositive",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 15,
+            "endLine": 39,
+            "endColumn": 54
+          },
+          "text": "assertThat(prices.count()).isEqualTo(1)",
+          "kind": "equality",
+          "library": "assertj",
+          "actual": {
+            "text": "prices.count()",
+            "normalized": "prices.count()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "isEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 24,
+            "endLine": 40,
+            "endColumn": 56
+          },
+          "text": "assertThat(count()).isEqualTo(1)",
+          "kind": "equality",
+          "library": "assertj",
+          "actual": {
+            "text": "count()",
+            "normalized": "count()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1",
+            "normalized": "1",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1"
+            }
+          },
+          "matcher": "isEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 20,
+            "endLine": 41,
+            "endColumn": 64
+          },
+          "text": "assertThat(prices.of(\"pear\")).isEqualTo(0.5)",
+          "kind": "equality",
+          "library": "assertj",
+          "actual": {
+            "text": "prices.of(\"pear\")",
+            "normalized": "prices.of(\"pear\")",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.5",
+            "normalized": "0.5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.5"
+            }
+          },
+          "matcher": "isEqualTo",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 42,
+            "startColumn": 9,
+            "endLine": 42,
+            "endColumn": 48
+          },
+          "text": "verify(repository, never()).save(any())",
+          "kind": "mock-call",
+          "library": "mockito",
+          "actual": {
+            "text": "repository",
+            "normalized": "repository",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": true
+          },
+          "expected": null,
+          "matcher": "verify",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 9,
+            "endLine": 34,
+            "endColumn": 51
+          },
+          "text": "given(table.rate(\"apple\")).willReturn(0.2)",
+          "kind": "function",
+          "target": "table.rate",
+          "targetsSubject": false,
+          "passthrough": false,
+          "stubbedReturn": true,
+          "fulfillsAllNetwork": false
+        }
+      ],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 9,
+      "bodyHash": "3e49a0cb811eafee8d50394f824dd7dbb8a8f12b"
+    },
+    {
+      "id": "cbd398b7364d",
+      "title": "pays",
+      "fullTitle": "PaymentsIT > pays",
+      "suitePath": [
+        "PaymentsIT"
+      ],
+      "span": {
+        "startLine": 47,
+        "startColumn": 5,
+        "endLine": 50,
+        "endColumn": 6
+      },
+      "bodySpan": {
+        "startLine": 48,
+        "startColumn": 18,
+        "endLine": 50,
+        "endColumn": 6
+      },
+      "kind": "test",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 9,
+            "endLine": 49,
+            "endColumn": 49
+          },
+          "text": "assertThat(Payments().pay(1.0)).isTrue()",
+          "kind": "truthiness",
+          "library": "assertj",
+          "actual": {
+            "text": "Payments().pay(1.0)",
+            "normalized": "Payments().pay(1.0)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "isTrue",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "39feb543727926a2e0647b0720b3edcb128c344c"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [
+    {
+      "span": {
+        "startLine": 20,
+        "startColumn": 5,
+        "endLine": 21,
+        "endColumn": 33
+      },
+      "text": "@Mock lateinit var table: TaxTable",
+      "kind": "class",
+      "target": "TaxTable",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 23,
+        "startColumn": 5,
+        "endLine": 24,
+        "endColumn": 30
+      },
+      "text": "@Spy var rounding = Rounding()",
+      "kind": "class",
+      "target": "Rounding",
+      "targetsSubject": false,
+      "passthrough": true,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    },
+    {
+      "span": {
+        "startLine": 26,
+        "startColumn": 5,
+        "endLine": 27,
+        "endColumn": 45
+      },
+      "text": "@MockBean lateinit var repository: OrderRepository",
+      "kind": "class",
+      "target": "OrderRepository",
+      "targetsSubject": false,
+      "passthrough": false,
+      "stubbedReturn": false,
+      "fulfillsAllNetwork": false
+    }
+  ],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 48
+      },
+      "source": "com.google.common.truth.Truth.assertThat",
+      "names": [
+        "assertThat"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 41
+      },
+      "source": "kotlinx.coroutines.coroutineScope",
+      "names": [
+        "coroutineScope"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 38
+      },
+      "source": "kotlinx.coroutines.withContext",
+      "names": [
+        "withContext"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 6,
+        "endColumn": 38
+      },
+      "source": "kotlinx.coroutines.Dispatchers",
+      "names": [
+        "Dispatchers"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 7,
+        "startColumn": 1,
+        "endLine": 7,
+        "endColumn": 38
+      },
+      "source": "kotlinx.coroutines.runBlocking",
+      "names": [
+        "runBlocking"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 8,
+        "startColumn": 1,
+        "endLine": 8,
+        "endColumn": 47
+      },
+      "source": "org.assertj.core.api.BDDAssertions.then",
+      "names": [
+        "then"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 9,
+        "startColumn": 1,
+        "endLine": 9,
+        "endColumn": 34
+      },
+      "source": "org.junit.jupiter.api.Test",
+      "names": [
+        "Test"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 10,
+        "startColumn": 1,
+        "endLine": 10,
+        "endColumn": 36
+      },
+      "source": "org.mockito.BDDMockito.given",
+      "names": [
+        "given"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 11,
+        "startColumn": 1,
+        "endLine": 11,
+        "endColumn": 31
+      },
+      "source": "org.mockito.InjectMocks",
+      "names": [
+        "InjectMocks"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 12,
+        "startColumn": 1,
+        "endLine": 12,
+        "endColumn": 24
+      },
+      "source": "org.mockito.Mock",
+      "names": [
+        "Mock"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 13,
+        "startColumn": 1,
+        "endLine": 13,
+        "endColumn": 23
+      },
+      "source": "org.mockito.Spy",
+      "names": [
+        "Spy"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 14,
+        "startColumn": 1,
+        "endLine": 14,
+        "endColumn": 30
+      },
+      "source": "org.mockito.kotlin.any",
+      "names": [
+        "any"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 15,
+        "startColumn": 1,
+        "endLine": 15,
+        "endColumn": 32
+      },
+      "source": "org.mockito.kotlin.never",
+      "names": [
+        "never"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 16,
+        "startColumn": 1,
+        "endLine": 16,
+        "endColumn": 33
+      },
+      "source": "org.mockito.kotlin.verify",
+      "names": [
+        "verify"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 17,
+        "startColumn": 1,
+        "endLine": 17,
+        "endColumn": 59
+      },
+      "source": "org.springframework.boot.test.mock.mockito.MockBean",
+      "names": [
+        "MockBean"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": {
+    "module": "Helpers",
+    "via": "class-under-test"
+  },
+  "suppressions": []
+}
