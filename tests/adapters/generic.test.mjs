@@ -58,7 +58,7 @@ test('the generic adapter is registered last, for Tier 3, with what line pattern
 
 test('listed: every fixture matches its golden model and the schema, and is left to the LLM review', async () => {
   const results = await modelsOf(LISTED);
-  assert.equal(results.length, 25);
+  assert.equal(results.length, 23);
   for (const { file, model } of results) {
     assert.deepEqual(schemaErrors('model.schema.json', model), [], file);
     expectGolden(model, path.join(LISTED, `${file}.model.json`));

@@ -1,0 +1,793 @@
+{
+  "path": "features/shop.feature",
+  "language": "gherkin",
+  "languageHint": null,
+  "adapter": "gherkin",
+  "tier": 2,
+  "runner": "cucumber",
+  "libraries": [
+    "selenium"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "body-hash",
+    "linked-steps"
+  ],
+  "suites": [
+    {
+      "title": "Shop with behave",
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 28,
+        "endColumn": 23
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "c39b856cf1a5",
+        "09c61acb933d",
+        "3574484df213",
+        "42ec5278e25f",
+        "e74e8c7153d3",
+        "806e557b63c2"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "c39b856cf1a5",
+      "title": "Badge after adding",
+      "fullTitle": "Shop with behave > Badge after adding",
+      "suitePath": [
+        "Shop with behave"
+      ],
+      "span": {
+        "startLine": 6,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 27
+      },
+      "bodySpan": {
+        "startLine": 7,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 27
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 27
+          },
+          "text": "context.cart.assert_count(count)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "assert_count"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 5,
+            "endLine": 7,
+            "endColumn": 23
+          },
+          "text": "When I add 2 items",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 27
+          },
+          "text": "Then the badge shows 2",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "34065b296d49d709bb04f85bafa7eb56390650b9",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 4,
+            "startColumn": 1,
+            "endLine": 4,
+            "endColumn": 27
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 9,
+            "startColumn": 1,
+            "endLine": 9,
+            "endColumn": 31
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 15,
+            "startColumn": 1,
+            "endLine": 15,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "09c61acb933d",
+      "title": "The keyword of a step matters",
+      "fullTitle": "Shop with behave > The keyword of a step matters",
+      "suitePath": [
+        "Shop with behave"
+      ],
+      "span": {
+        "startLine": 10,
+        "startColumn": 3,
+        "endLine": 11,
+        "endColumn": 23
+      },
+      "bodySpan": {
+        "startLine": 11,
+        "startColumn": 3,
+        "endLine": 11,
+        "endColumn": 23
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 11,
+            "startColumn": 5,
+            "endLine": 11,
+            "endColumn": 23
+          },
+          "text": "Then I add 2 items",
+          "kind": "call",
+          "matches": 0
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "3f05fcb908b350989de3730d8a3890fcb0513076",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 4,
+            "startColumn": 1,
+            "endLine": 4,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    {
+      "id": "3574484df213",
+      "title": "Prices and rates",
+      "fullTitle": "Shop with behave > Prices and rates",
+      "suitePath": [
+        "Shop with behave"
+      ],
+      "span": {
+        "startLine": 13,
+        "startColumn": 3,
+        "endLine": 16,
+        "endColumn": 15
+      },
+      "bodySpan": {
+        "startLine": 14,
+        "startColumn": 3,
+        "endLine": 16,
+        "endColumn": 15
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 28
+          },
+          "text": "assert context.driver.find_element(\"css selector\", \".inventory_item_price\").text == f\"${price}\"",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "context.driver.find_element(\"css selector\", \".inventory_item_price\").text",
+            "normalized": "context.driver.find_element(\"css selector\",\".inventory_item_price\").text",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "f\"${price}\"",
+            "normalized": "f\"${price}\"",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 5,
+            "endLine": 15,
+            "endColumn": 36
+          },
+          "text": "assert rate > 0",
+          "kind": "comparison",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "rate",
+            "normalized": "rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": ">",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 28
+          },
+          "text": "Then the price is 29.99",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 5,
+            "endLine": 15,
+            "endColumn": 36
+          },
+          "text": "And the rate is 0.5 or 1e3 or 2",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 5,
+            "endLine": 16,
+            "endColumn": 15
+          },
+          "text": "And I wait",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "1d0d3989832b50846c8b89a2ed01274753b11a93",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 4,
+            "startColumn": 1,
+            "endLine": 4,
+            "endColumn": 27
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 20,
+            "startColumn": 1,
+            "endLine": 20,
+            "endColumn": 32
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 25,
+            "startColumn": 1,
+            "endLine": 25,
+            "endColumn": 54
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 35,
+            "startColumn": 1,
+            "endLine": 35,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "42ec5278e25f",
+      "title": "Typing",
+      "fullTitle": "Shop with behave > Typing",
+      "suitePath": [
+        "Shop with behave"
+      ],
+      "span": {
+        "startLine": 18,
+        "startColumn": 3,
+        "endLine": 21,
+        "endColumn": 29
+      },
+      "bodySpan": {
+        "startLine": 19,
+        "startColumn": 3,
+        "endLine": 21,
+        "endColumn": 29
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 5,
+            "endLine": 21,
+            "endColumn": 29
+          },
+          "text": "assert len(context.driver.find_elements(\"css selector\", \".inventory_item\")) == count",
+          "kind": "equality",
+          "library": "pytest-assert",
+          "actual": {
+            "text": "len(context.driver.find_elements(\"css selector\", \".inventory_item\"))",
+            "normalized": "len(context.driver.find_elements(\"css selector\",\".inventory_item\"))",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "count",
+            "normalized": "count",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "==",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 49
+          },
+          "text": "When I type hello then !! then x-1 and 1,000",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 5,
+            "endLine": 20,
+            "endColumn": 24
+          },
+          "text": "And I sort by price",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 5,
+            "endLine": 21,
+            "endColumn": 29
+          },
+          "text": "Then the list has 6 rows",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "e1b81ad4a418df82b399931734533fd16426d352",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 4,
+            "startColumn": 1,
+            "endLine": 4,
+            "endColumn": 27
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 30,
+            "startColumn": 1,
+            "endLine": 30,
+            "endColumn": 71
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 48,
+            "startColumn": 1,
+            "endLine": 48,
+            "endColumn": 42
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 56,
+            "startColumn": 1,
+            "endLine": 56,
+            "endColumn": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "e74e8c7153d3",
+      "title": "A pending step",
+      "fullTitle": "Shop with behave > A pending step",
+      "suitePath": [
+        "Shop with behave"
+      ],
+      "span": {
+        "startLine": 23,
+        "startColumn": 3,
+        "endLine": 24,
+        "endColumn": 40
+      },
+      "bodySpan": {
+        "startLine": 24,
+        "startColumn": 3,
+        "endLine": 24,
+        "endColumn": 40
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "the step \"the message \"Welcome\" is shown\" is pending"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 5,
+            "endLine": 24,
+            "endColumn": 40
+          },
+          "text": "Then the message \"Welcome\" is shown",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "dcbc5029b5715ff8b1c3fbf5b7c6281d83d6b2d6",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 4,
+            "startColumn": 1,
+            "endLine": 4,
+            "endColumn": 27
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 40,
+            "startColumn": 1,
+            "endLine": 40,
+            "endColumn": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "806e557b63c2",
+      "title": "Only waits",
+      "fullTitle": "Shop with behave > Only waits",
+      "suitePath": [
+        "Shop with behave"
+      ],
+      "span": {
+        "startLine": 26,
+        "startColumn": 3,
+        "endLine": 28,
+        "endColumn": 23
+      },
+      "bodySpan": {
+        "startLine": 27,
+        "startColumn": 3,
+        "endLine": 28,
+        "endColumn": 23
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 16
+          },
+          "text": "When I wait",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 23
+          },
+          "text": "And I sort by name",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 3,
+      "bodyHash": "29beeabc3e328ffd778368919508303658c8c0fd",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 4,
+            "startColumn": 1,
+            "endLine": 4,
+            "endColumn": 27
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 35,
+            "startColumn": 1,
+            "endLine": 35,
+            "endColumn": 16
+          }
+        },
+        {
+          "file": "features/steps/shop_steps.py",
+          "span": {
+            "startLine": 48,
+            "startColumn": 1,
+            "endLine": 48,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

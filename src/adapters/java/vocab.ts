@@ -532,3 +532,18 @@ export const JAVA_VOCAB_SURFACE: readonly string[] = [...new Set([
   ...Object.keys(RESOURCE_TYPES).map((name) => `new ${name}(`), ...Object.keys(RESOURCE_CALLS).map((name) => `${name}(`), `${DRIVER_MANAGER.root}.`, `.${DRIVER_MANAGER.method}()`,
   ...RELEASE_METHODS.map((name) => `.${name}()`), `${PROPERTY_SET}(`, `${PROPERTY_CLEAR}(`,
 ])];
+
+// ---- Cucumber step definitions (SPEC.md Section 9.4, gherkin): Cucumber-JVM ----
+/** Step annotations of `io.cucumber.java.en`. Cucumber-JVM matches a step of any keyword. */
+export const STEP_ANNOTATIONS = ['Given', 'When', 'Then', 'And', 'But'].map((name) => `io.cucumber.java.en.${name}`);
+export const CUCUMBER_PACKAGE = 'io.cucumber';
+/** Step lambdas of `io.cucumber.java8`: `Given("...", () -> { ... })`. */
+export const STEP_LAMBDA_PACKAGE = 'io.cucumber.java8';
+export const STEP_LAMBDAS = ['Given', 'When', 'Then', 'And', 'But'] as const;
+/** Cucumber-JVM reads a pattern that starts with ^ or ends with $ as a regular expression, any other as a Cucumber expression. */
+export const STEP_REGEX_START = '^';
+export const STEP_REGEX_END = '$';
+/** What a step body throws to say it is not written yet. */
+export const STEP_PENDING_EXCEPTION = 'PendingException';
+/** A file that may define steps, or hold the hooks they use. */
+export const STEP_CODE_HINT = /@(?:[\w.]+\.)?(?:Given|When|Then|And|But|Before|After)\b|\bio\.cucumber\.java8\b/;

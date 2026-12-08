@@ -17,10 +17,11 @@ import { hardWait } from './qcr-w001-hard-wait.js';
 import { parseError } from './qcr-x001-parse-error.js';
 import { suppressionWithoutReason } from './qcr-x002-suppression-without-reason.js';
 import { noStaticAdapter } from './qcr-x003-no-static-adapter.js';
+import { unmatchedStep } from '../adapters/gherkin/rules/qcr-g001-unmatched-step.js';
 import { perfNoThresholds } from '../adapters/perf/rules/qcr-k001-perf-no-thresholds.js';
 import type { Rule } from './types.js';
 
-export const builtinRules: readonly Rule[] = [noAssertion, trivialAssertion, cannotFailAssertion, conditionalAssertion, hardWait, brittleSelector, swallowedError, focusedTest, skippedTest, duplicateTest, missingNegativeCase, overMocking, snapshotOnly, missingCleanup, parseError, suppressionWithoutReason, noStaticAdapter, perfNoThresholds];
+export const builtinRules: readonly Rule[] = [noAssertion, trivialAssertion, cannotFailAssertion, conditionalAssertion, hardWait, brittleSelector, swallowedError, focusedTest, skippedTest, duplicateTest, missingNegativeCase, overMocking, snapshotOnly, missingCleanup, parseError, suppressionWithoutReason, noStaticAdapter, unmatchedStep, perfNoThresholds];
 
 /** Where a rule is documented. */
 export function docsUrlFor(ruleId: string): string {

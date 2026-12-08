@@ -1,0 +1,256 @@
+{
+  "path": "features/ability.feature",
+  "language": "gherkin",
+  "languageHint": null,
+  "adapter": "gherkin",
+  "tier": 2,
+  "runner": "cucumber",
+  "libraries": [
+    "playwright"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "body-hash",
+    "linked-steps"
+  ],
+  "suites": [
+    {
+      "title": "Search",
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 8,
+        "endColumn": 35
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "7ace38a5fcb1",
+        "b29523aa437a"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "7ace38a5fcb1",
+      "title": "(untitled)",
+      "fullTitle": "Search > (untitled)",
+      "suitePath": [
+        "Search"
+      ],
+      "span": {
+        "startLine": 2,
+        "startColumn": 3,
+        "endLine": 4,
+        "endColumn": 35
+      },
+      "bodySpan": {
+        "startLine": 3,
+        "startColumn": 3,
+        "endLine": 4,
+        "endColumn": 35
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 35
+          },
+          "text": "this.expectTitle(title)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "expectTitle"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 3,
+            "startColumn": 5,
+            "endLine": 3,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 35
+          },
+          "text": "Then I see the \"Products\" page",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "6fc7b501d5680f459d639fd82c5f00a60ed85718",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 14,
+            "startColumn": 1,
+            "endLine": 16,
+            "endColumn": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "b29523aa437a",
+      "title": "(untitled)",
+      "fullTitle": "Search > (untitled)",
+      "suitePath": [
+        "Search"
+      ],
+      "span": {
+        "startLine": 6,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 35
+      },
+      "bodySpan": {
+        "startLine": 7,
+        "startColumn": 3,
+        "endLine": 8,
+        "endColumn": 35
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 35
+          },
+          "text": "this.expectTitle(title)",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "expectTitle"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 5,
+            "endLine": 7,
+            "endColumn": 27
+          },
+          "text": "Given I am on the shop",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 5,
+            "endLine": 8,
+            "endColumn": 35
+          },
+          "text": "Then I see the \"Products\" page",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "6fc7b501d5680f459d639fd82c5f00a60ed85718",
+      "linkedSteps": [
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 5,
+            "startColumn": 1,
+            "endLine": 7,
+            "endColumn": 3
+          }
+        },
+        {
+          "file": "features/steps/shop.steps.ts",
+          "span": {
+            "startLine": 14,
+            "startColumn": 1,
+            "endLine": 16,
+            "endColumn": 3
+          }
+        }
+      ]
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

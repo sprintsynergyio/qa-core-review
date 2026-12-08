@@ -3,7 +3,7 @@
 // An adapter owns everything that is specific to one language: how to find its projects and
 // test files, how to parse them, and how to turn a parsed file into the normalized model.
 import type { ResolvedConfig } from '../config/types.js';
-import type { Capability, FrameworkId, LanguageId, NFile, NHook, ParseStatus, Span, Tier } from '../model/types.js';
+import type { Capability, FrameworkId, LanguageId, NAssertion, NFile, NHook, ParseStatus, Span, Tier } from '../model/types.js';
 import type { SyntaxTree, TreeSitterService } from '../parse/treesitter.js';
 import type { Rule } from '../rules/types.js';
 
@@ -88,10 +88,38 @@ export interface HelperIndex {
   get(name: string): HelperDef[];
 }
 
+/**
+ * A Cucumber step definition (SPEC.md Section 9.4, gherkin), read by the adapter of the language
+ * it is written in. The Gherkin adapter matches feature steps against these, with no parser.
+ */
+export interface StepDefinition {
+  /** The pattern as written, without the quotes or the slashes around it. */
+  pattern: string;
+  /**
+   * How the runner reads the pattern: a Cucumber expression, a regular expression, the format of
+   * the Python `parse` library (behave and pytest-bdd), or a plain text that must equal the step. 'unknown' is a pattern
+   * the adapter cannot read, such as one held in a constant: it might match any step.
+   */
+  kind: 'cucumber-expression' | 'regex' | 'parse' | 'exact' | 'unknown';
+  /** Flags of a regular expression literal, such as 'i'. */
+  flags: string;
+  /** The step keyword the definition is limited to, or null when it matches a step of any keyword. */
+  keyword: 'given' | 'when' | 'then' | null;
+  language: LanguageId;
+  file: string;
+  span: Span;
+  /** What the body checks, helpers of its project included. Spans are in `file`. */
+  assertions: NAssertion[];
+  /** The body says the step is not written yet: `return 'pending'`, `throw new PendingException()`. */
+  pending: boolean;
+}
+
 export interface AdapterContext {
   config: ResolvedConfig;
   helperIndex: HelperIndex;
   parser: TreeSitterService;
+  /** For an adapter with `linksSteps`: the step definitions of the file's project. Missing when none were looked for. */
+  stepDefinitions?: readonly StepDefinition[];
 }
 
 /** The result of `parse`: a syntax tree, or lexical tokens from the fallback scanner. */
@@ -161,4 +189,13 @@ export interface LanguageAdapter extends AdapterProfile {
   onlyRules?: readonly string[];
   /** Framework-specific rules owned by this adapter. */
   rules?: Rule[];
+  /** Set on an adapter whose tests are made of steps defined in other files (Gherkin): the engine gives it `ctx.stepDefinitions`. */
+  linksSteps?: boolean;
+  /**
+   * A quick look at a file, by its root-relative path and text: true when it may define Cucumber steps, or hold the hooks,
+   * world and page objects they use.
+   */
+  mayHoldSteps?(text: string, path: string): boolean;
+  /** The Cucumber step definitions of a file, with what each one checks. `ctx.helperIndex` is that of the file's project. */
+  stepDefinitions?(parsed: ParsedFile, ctx: AdapterContext): StepDefinition[];
 }

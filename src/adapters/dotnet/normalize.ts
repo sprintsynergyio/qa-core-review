@@ -25,7 +25,7 @@ export const DOTNET_CAPABILITIES: Capability[] = [
 const LEXICAL_CAPABILITIES: Capability[] = ['tests', 'modifiers', 'assertions', 'waits'];
 const TYPES = /^(class|struct|record)_declaration$/;
 
-interface Attribute { name: string; args: SyntaxNode[] }
+export interface Attribute { name: string; args: SyntaxNode[] }
 /** `[Test, Ignore("why")]`: the attributes of a declaration, by simple name without `Attribute`. */
 export function attributesOf(declaration: SyntaxNode): Attribute[] {
   return declaration.namedChildren.filter((child) => child.type === 'attribute_list').flatMap((list) => list.namedChildren.filter((child) => child.type === 'attribute')).map((attribute) => ({

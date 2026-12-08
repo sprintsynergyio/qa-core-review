@@ -468,3 +468,11 @@ export const VOCAB_SURFACE: readonly string[] = [
   ...Object.keys(RESOURCE_CALLS), ...Object.keys(RELEASE_CALLS), `${API_CONTEXT_OWNER}.newContext(`,
   ...Object.keys(AUTO_FIXTURES).map((name) => `${name} }`),
 ];
+
+// ---- Cucumber step definitions (SPEC.md Section 9.4, gherkin) ----
+/** Calls that define a step in Cucumber.js and playwright-bdd. They match a step of any keyword. */
+export const STEP_DEFINERS = ['Given', 'When', 'Then', 'And', 'But', 'Step', 'defineStep'] as const;
+/** What a step body returns to say it is not written yet. */
+export const STEP_PENDING = 'pending';
+/** A file that may define steps, or hold the hooks and world they use. */
+export const STEP_CODE_HINT = /(?<![\w$.])(?:Given|When|Then|And|But|Step|defineStep|Before|BeforeAll|setWorldConstructor|createBdd)\s*\(/;

@@ -23,6 +23,8 @@ const MINIMUM = {
   robot: { robot: 30 },
   go: { 'go-testing': 8, testify: 8 },
   csharp: { nunit: 8, xunit: 8, mstest: 8, 'playwright-dotnet': 8 },
+  php: { phpunit: 8, laravel: 4, selenium: 4 },
+  kotlin: { junit5: 8, kotest: 8 },
   perf: { k6: 12 },
 };
 
@@ -66,8 +68,8 @@ test('every label names a corpus file, a line inside it and a rule that exists',
   }
 });
 
-test('the corpus is not only bad tests: in each Tier 1 language and Ruby at least a third of the tests carry no label', async () => {
-  for (const language of ['typescript', 'python', 'java', 'ruby']) {
+test('the corpus is not only bad tests: in each Tier 1 language, Ruby, PHP and Kotlin at least a third of the tests carry no label', async () => {
+  for (const language of ['typescript', 'python', 'java', 'ruby', 'php', 'kotlin']) {
     let tests = 0;
     let clean = 0;
     for (const framework of Object.keys(MINIMUM[language])) {
@@ -85,7 +87,7 @@ test('the corpus is not only bad tests: in each Tier 1 language and Ruby at leas
 });
 
 test('no corpus file and no example file is a copy of a fixture (manifests such as requirements.txt aside)', () => {
-  const code = /\.(ts|js|mjs|cjs|py|java|scala|rs|swift)$/;
+  const code = /\.(ts|js|mjs|cjs|py|java|kt|scala|rs|swift)$/;
   const fixtures = new Set(['fixtures', 'tests/fixtures'].flatMap((dir) => filesUnder(path.join(root, dir))).map((file) => fs.readFileSync(file, 'utf8').trim()));
   for (const dir of ['evals/corpus', 'example-project']) {
     for (const file of filesUnder(path.join(root, dir)).filter((name) => code.test(name))) {
@@ -104,7 +106,7 @@ test('the labels carry no marker of the tool: corpus files have no "expect:" com
 test('the eval run prints precision and recall per rule and per language, and passes', () => {
   const ran = node('evals/run.mjs');
   assert.equal(ran.status, 0, ran.stderr);
-  for (const title of ['TypeScript/JavaScript (35 files)', 'Python (22 files)', 'Java (23 files)', 'Robot Framework (49 files)', 'Go (17 files)', 'Ruby (23 files)', 'C# (36 files)', 'Performance (k6) (21 files)', 'Generic (Tier 3) (3 files)', 'Overall (229 files)']) {
+  for (const title of ['TypeScript/JavaScript (35 files)', 'Python (22 files)', 'Java (23 files)', 'Robot Framework (49 files)', 'Go (17 files)', 'Ruby (23 files)', 'C# (36 files)', 'PHP (23 files)', 'Kotlin (18 files)', 'Gherkin (25 files)', 'Performance (k6) (21 files)', 'Generic (Tier 3) (3 files)', 'Overall (295 files)']) {
     assert.ok(ran.stdout.includes(title), `no table for ${title}`);
   }
   assert.match(ran.stdout, /rule\s+level\s+labelled\s+found\s+tp\s+fp\s+fn\s+hints\s+precision recall/);
@@ -195,8 +197,9 @@ test('the eval run fails on a test file with no label entry and on a label for a
   assert.match(ran.stderr, /python\/pytest\/tests\/test_gone\.py is labelled but was not reviewed/);
 }));
 
-/** The static rules that can apply to a file of the language. QCR-F001 (a focused test) has no form in pytest or JUnit. QCR-K001 is for load scripts. */
-const STATIC_RULES = builtinRules.map((rule) => rule.id).filter((id) => id !== 'QCR-X003' && id !== 'QCR-K001');
+/** The static rules that can apply to a file of the language. QCR-F001 (a focused test) has no form in pytest or JUnit. */
+// QCR-X003 is for files with no static adapter, QCR-G001 for Gherkin steps and QCR-K001 for load scripts: the examples have none of them.
+const STATIC_RULES = builtinRules.map((rule) => rule.id).filter((id) => id !== 'QCR-X003' && id !== 'QCR-G001' && id !== 'QCR-K001');
 const EXPECTED = {
   typescript: STATIC_RULES,
   python: STATIC_RULES.filter((id) => id !== 'QCR-F001'),

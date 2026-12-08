@@ -8,6 +8,9 @@ import { EXAMPLE_METHODS, FILE_MARKERS } from './vocab.js';
 
 const MANIFESTS = ['Gemfile', '*.gemspec'];
 const declares = (...names: string[]): ProjectMarker[] => names.flatMap((contains) => MANIFESTS.map((file) => ({ file, contains })));
+const TEST_FILES = ['**/*_spec.rb', '**/spec/**/*.rb'];
+/** A Cucumber gem: the tests of such a project are feature files, for the Gherkin adapter. */
+const CUCUMBER = /(['"])cucumber(?:-rails)?\1/;
 
 export const rubyProfile: AdapterProfile = {
   id: 'ruby',
@@ -19,10 +22,16 @@ export const rubyProfile: AdapterProfile = {
     { id: 'capybara', role: 'library', displayName: 'Capybara', projectMarkers: declares('capybara'), fileMarkers: ['Capybara', 'feature', 'scenario', 'visit'] },
     { id: 'selenium', role: 'library', displayName: 'Selenium', projectMarkers: declares('selenium-webdriver'), fileMarkers: ['Selenium::WebDriver'] },
   ],
-  defaultInclude: ['**/*_spec.rb', '**/spec/**/*.rb'],
+  defaultInclude: TEST_FILES,
   defaultExclude: [],
   languageOf: () => 'ruby',
-  detectProject: (probe) => detectFromMarkers(probe, rubyProfile, { manifests: MANIFESTS, weakManifests: ['.rspec'] }),
+  detectProject(probe) {
+    const project = detectFromMarkers(probe, rubyProfile, { manifests: MANIFESTS, weakManifests: ['.rspec'] });
+    // A Cucumber project with no RSpec file is a Gherkin project only.
+    const manifests = MANIFESTS.flatMap((name) => (name.includes('*') ? probe.list(name, 20) : probe.hasFile(name) ? [name] : []));
+    const cucumber = manifests.some((file) => CUCUMBER.test(probe.readText(file) ?? ''));
+    return project && cucumber && TEST_FILES.every((glob) => probe.list(glob, 1).length === 0) ? null : project;
+  },
 };
 
 const RUBY_LEXICAL = lexicalSyntaxFor({ line: ['#'] });
