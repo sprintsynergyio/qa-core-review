@@ -226,6 +226,11 @@
     "php/selenium/tests/Ui/CartTest.php": [{ "rule": "QCR-N001", "line": 12 }, { "rule": "QCR-S001", "line": 33 }, { "rule": "QCR-S001", "line": 60 }, { "rule": "QCR-A004", "line": 70 }],
     "php/selenium/tests/Ui/CheckoutTest.php": [{ "rule": "QCR-W001", "line": 20 }, { "rule": "QCR-W001", "line": 62 }, { "rule": "QCR-C001", "line": 69 }],
     "php/selenium/tests/Ui/LoginTest.php": [{ "rule": "QCR-A003", "line": 37 }, { "rule": "QCR-A001", "line": 40 }, { "rule": "QCR-S001", "line": 52 }, { "rule": "QCR-W001", "line": 60 }],
-    "php/selenium/tests/Ui/PantherSearchTest.php": [{ "rule": "QCR-N001", "line": 9 }, { "rule": "QCR-S001", "line": 33 }, { "rule": "QCR-A001", "line": 37 }]
+    "php/selenium/tests/Ui/PantherSearchTest.php": [{ "rule": "QCR-N001", "line": 9 }, { "rule": "QCR-S001", "line": 33 }, { "rule": "QCR-A001", "line": 37 }],
+    "php/laravel/tests/Feature/CartPestTest.php": [],
+    "php/laravel/tests/Feature/OrderHistoryTest.php": [{ "rule": "QCR-C001", "line": 37 }, { "rule": "QCR-A004", "line": 50 }, { "rule": "QCR-A001", "line": 73 }, { "rule": "QCR-C001", "line": 77 }],
+    "php/phpunit/tests/Unit/LegacyDiscountTest.php": [{ "rule": "QCR-A003", "line": 52 }, { "rule": "QCR-E001", "line": 67 }],
+    "php/phpunit/tests/Unit/UserRepositoryTest.php": [{ "rule": "QCR-M001", "line": 47 }, { "rule": "QCR-M001", "line": 51 }, { "rule": "QCR-F002", "line": 62 }],
+    "php/selenium/tests/Ui/ProductDetailTest.php": [{ "rule": "QCR-N001", "line": 14 }, { "rule": "QCR-W001", "line": 34 }, { "rule": "QCR-S001", "line": 48 }, { "rule": "QCR-A003", "line": 56 }]
   }
 }
