@@ -20,16 +20,22 @@ const file = path.resolve(args.includes('--file') ? args[args.indexOf('--file') 
 const START = '<!-- support-matrix:start -->';
 const END = '<!-- support-matrix:end -->';
 const NAMES = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#' };
+/** A column named for its adapter, where the language names would repeat another column: k6 scripts are JavaScript and TypeScript. */
+const TITLES = { perf: 'k6' };
 
 const { builtinAdapters, builtinProfiles, builtinRules } = await import(new URL('../dist/index.js', import.meta.url).href);
 
 function supportMatrix() {
   const columns = builtinProfiles.filter((profile) => profile.tier !== 3).map((profile) => ({
-    title: profile.languages.map((language) => NAMES[language] ?? language).join(', '),
+    title: TITLES[profile.id] ?? profile.languages.map((language) => NAMES[language] ?? language).join(', '),
     capabilities: builtinAdapters.find((adapter) => adapter.id === profile.id)?.capabilities ?? null,
+    profile,
   }));
-  const cell = (rule, capabilities) => (capabilities === null ? 'planned' : rule.requires.every((need) => capabilities.includes(need)) ? 'yes' : 'no');
-  const rows = builtinRules.map((rule) => [`[${rule.id}](#${rule.id.toLowerCase()})`, rule.requires.join(', ') || 'none', ...columns.map((column) => cell(rule, column.capabilities))]);
+  // "n/a" for a rule that is about frameworks or languages the adapter does not read, such as QCR-K001 outside load scripts.
+  const applies = (rule, profile) => (!rule.appliesTo?.frameworks || profile.frameworks.some((framework) => rule.appliesTo.frameworks.includes(framework.id)))
+    && (!rule.appliesTo?.languages || profile.languages.some((language) => rule.appliesTo.languages.includes(language)));
+  const cell = (rule, { capabilities, profile }) => (capabilities === null ? 'planned' : !applies(rule, profile) ? 'n/a' : rule.requires.every((need) => capabilities.includes(need)) ? 'yes' : 'no');
+  const rows = builtinRules.map((rule) => [`[${rule.id}](#${rule.id.toLowerCase()})`, rule.requires.join(', ') || 'none', ...columns.map((column) => cell(rule, column))]);
   const header = ['Rule', 'Needs from the adapter', ...columns.map((column) => column.title)];
   return [header, header.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`).join('\n');
 }

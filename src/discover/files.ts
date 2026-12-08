@@ -70,6 +70,22 @@ export interface Discovery {
 
 /** Larger files are not reviewed: they are generated or data, not tests someone reads. */
 export const MAX_SOURCE_BYTES = 1_000_000;
+/** How much of a file an adapter that claims files by their content gets to see. Imports come first. */
+const HEAD_BYTES = 32 * 1024;
+
+/** The start of a file as text, or '' when it cannot be read. */
+function readHead(absPath: string): string {
+  let fd: number | undefined;
+  try {
+    fd = fs.openSync(absPath, 'r');
+    const buffer = Buffer.alloc(HEAD_BYTES);
+    return buffer.toString('utf8', 0, fs.readSync(fd, buffer, 0, HEAD_BYTES, 0));
+  } catch {
+    return '';
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
+  }
+}
 
 /**
  * Reads a discovered file for its adapter: LF-normalized text, without a byte order mark.
@@ -130,8 +146,16 @@ export function discover(root: string, config: ResolvedConfig, options: Discover
 
     const claimed = staticProfiles.filter((profile) => profile.extensions.some((extension) => lower.endsWith(extension)));
     if (claimed.length > 0) {
-      // A `projects` entry with a language limits its folder to that language.
-      const profile = claimed.find((candidate) => !override?.language || candidate.languages.includes(override.language));
+      // A `projects` entry with a language limits its folder to that language. An adapter that claims files by their
+      // content (k6 scripts among .js files) is asked first, about the files its globs match, and passes the others on.
+      let head: string | null = null;
+      const byContent = (candidate: AdapterProfile): boolean => {
+        if (adapterExcluded.get(candidate.id)!(file) || !(included.get(candidate.id)!(file) || extra)) return false;
+        head ??= readHead(path.join(root, file));
+        return candidate.claimsFile!(file, head);
+      };
+      const profile = [...claimed.filter((candidate) => candidate.claimsFile), ...claimed.filter((candidate) => !candidate.claimsFile)]
+        .find((candidate) => (!override?.language || candidate.languages.includes(override.language)) && (!candidate.claimsFile || byContent(candidate)));
       if (!profile || adapterExcluded.get(profile.id)!(file)) continue;
       if (included.get(profile.id)!(file) || extra) {
         const language = profile.languageOf(file);

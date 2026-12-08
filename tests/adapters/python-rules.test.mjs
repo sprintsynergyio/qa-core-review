@@ -30,7 +30,7 @@ test('Python has fixtures for every rule that applies, per framework where the v
   });
   // QCR-F001 has none: pytest and unittest have no way to focus a test. QCR-X001 is checked on broken files, not on fixtures.
   // QCR-X003 is for files with no static adapter, and Python has one.
-  assert.deepEqual(builtinRules.map((rule) => rule.id).filter((id) => !byRule[id]), ['QCR-F001', 'QCR-X001', 'QCR-X003']);
+  assert.deepEqual(builtinRules.map((rule) => rule.id).filter((id) => !byRule[id]), ['QCR-F001', 'QCR-X001', 'QCR-X003', 'QCR-K001']);
   // Every folder is a project of its own, with a manifest that names the framework.
   for (const { dir, name } of folders) assert.match(fs.readFileSync(path.join(dir, 'requirements.txt'), 'utf8'), name.endsWith('unittest') ? /standard library/ : /pytest==/);
 });
@@ -50,7 +50,7 @@ test('every Python fix text is reached by a bad fixture, and the finding carries
   const python = Object.keys(FIX_TEXT).filter((key) => FIX_TEXT[key].examples.python);
   assert.deepEqual([...seen.keys()].sort(), [...python].sort());
   // The cases with no Python text are the ones a Python file cannot have.
-  assert.deepEqual(Object.keys(FIX_TEXT).filter((key) => !FIX_TEXT[key].examples.python), ['QCR-A003/soft', 'QCR-E001/promise', 'QCR-F001', 'QCR-P001/inline', 'QCR-P001/visual', 'QCR-C001/timers', 'QCR-C001/global']);
+  assert.deepEqual(Object.keys(FIX_TEXT).filter((key) => !FIX_TEXT[key].examples.python), ['QCR-A003/present', 'QCR-A003/soft', 'QCR-E001/promise', 'QCR-F001', 'QCR-P001/inline', 'QCR-P001/visual', 'QCR-C001/timers', 'QCR-C001/global', 'QCR-K001']);
   // A Python example is Python: no semicolon at a line end, no braces around a block, no `await expect` outside the async API.
   for (const key of python) {
     const { bad, good } = FIX_TEXT[key].examples.python;

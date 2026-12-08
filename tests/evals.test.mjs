@@ -23,6 +23,7 @@ const MINIMUM = {
   robot: { robot: 30 },
   go: { 'go-testing': 8, testify: 8 },
   csharp: { nunit: 8, xunit: 8, mstest: 8, 'playwright-dotnet': 8 },
+  perf: { k6: 12 },
 };
 
 const node = (...args) => spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8', windowsHide: true, shell: false });
@@ -103,7 +104,7 @@ test('the labels carry no marker of the tool: corpus files have no "expect:" com
 test('the eval run prints precision and recall per rule and per language, and passes', () => {
   const ran = node('evals/run.mjs');
   assert.equal(ran.status, 0, ran.stderr);
-  for (const title of ['TypeScript/JavaScript (35 files)', 'Python (22 files)', 'Java (23 files)', 'Robot Framework (49 files)', 'Go (17 files)', 'Ruby (23 files)', 'C# (36 files)', 'Generic (Tier 3) (3 files)', 'Overall (208 files)']) {
+  for (const title of ['TypeScript/JavaScript (35 files)', 'Python (22 files)', 'Java (23 files)', 'Robot Framework (49 files)', 'Go (17 files)', 'Ruby (23 files)', 'C# (36 files)', 'Performance (k6) (21 files)', 'Generic (Tier 3) (3 files)', 'Overall (229 files)']) {
     assert.ok(ran.stdout.includes(title), `no table for ${title}`);
   }
   assert.match(ran.stdout, /rule\s+level\s+labelled\s+found\s+tp\s+fp\s+fn\s+hints\s+precision recall/);
@@ -194,8 +195,8 @@ test('the eval run fails on a test file with no label entry and on a label for a
   assert.match(ran.stderr, /python\/pytest\/tests\/test_gone\.py is labelled but was not reviewed/);
 }));
 
-/** The static rules that can apply to a file of the language. QCR-F001 (a focused test) has no form in pytest or JUnit. */
-const STATIC_RULES = builtinRules.map((rule) => rule.id).filter((id) => id !== 'QCR-X003');
+/** The static rules that can apply to a file of the language. QCR-F001 (a focused test) has no form in pytest or JUnit. QCR-K001 is for load scripts. */
+const STATIC_RULES = builtinRules.map((rule) => rule.id).filter((id) => id !== 'QCR-X003' && id !== 'QCR-K001');
 const EXPECTED = {
   typescript: STATIC_RULES,
   python: STATIC_RULES.filter((id) => id !== 'QCR-F001'),

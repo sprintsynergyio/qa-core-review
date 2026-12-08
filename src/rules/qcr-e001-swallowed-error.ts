@@ -37,7 +37,7 @@ export const swallowedError: Rule = {
         const hidden = test.assertions.find((assertion) => !assertion.soft && within(assertion.span, block.span));
         drafts.push({
           message: `This ${termFor(handler.name, file.language)} catches the assertion failure and hides it.`, evidence: hidden?.text ?? block.kind,
-          span: atStart(block.span), testId: test.id, ...fixFor(handler.key, file.language),
+          span: atStart(block.span), testId: test.id, ...fixFor(handler.key, file),
         });
       }
     }

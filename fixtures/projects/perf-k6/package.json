@@ -1,0 +1,12 @@
+{
+  "name": "shop-performance",
+  "private": true,
+  "scripts": {
+    "smoke": "k6 run k6/smoke.js",
+    "load": "k6 run --out json=results.json load/checkout.js",
+    "bundle": "node scripts/bundle.js"
+  },
+  "devDependencies": {
+    "@types/k6": "^0.54.0"
+  }
+}

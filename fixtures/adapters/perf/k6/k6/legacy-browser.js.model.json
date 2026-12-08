@@ -1,0 +1,126 @@
+{
+  "path": "k6/legacy-browser.js",
+  "language": "javascript",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "k6",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "357fce983d20",
+      "title": "default",
+      "fullTitle": "default",
+      "suitePath": [],
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 11,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 4,
+        "startColumn": 34,
+        "endLine": 11,
+        "endColumn": 2
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 17,
+            "endLine": 9,
+            "endColumn": 64
+          },
+          "text": "'login form': (p) => p.locator('#login-button')",
+          "kind": "truthiness",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('#login-button')",
+            "normalized": "p.locator('#login-button')",
+            "kind": "call",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 6,
+      "bodyHash": "07096144afe4d00e2de692b69685cb3fff1afb0e"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 52
+      },
+      "source": "k6/experimental/browser",
+      "names": [
+        "chromium"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 28
+      },
+      "source": "k6",
+      "names": [
+        "check"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

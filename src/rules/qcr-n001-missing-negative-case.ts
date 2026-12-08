@@ -56,7 +56,8 @@ export const missingNegativeCase: Rule = {
   requires: ['tests', 'assertions'],
   description: 'A suite, or a file with no suite, where every test is a happy path.',
   check({ file }) {
-    const byId = new Map(file.tests.map((test) => [test.id, test]));
+    // A load scenario measures how the system holds up under traffic. Error cases belong in functional tests, not in a load script.
+    const byId = new Map(file.tests.filter((test) => test.kind !== 'load-scenario').map((test) => [test.id, test]));
     const inSuites = new Set(suitesOf(file).flatMap((suite) => suite.testIds));
     const drafts: FindingDraft[] = [];
     const group = (title: string, tests: NTest[], span: Span, where: string): void => {
@@ -64,13 +65,13 @@ export const missingNegativeCase: Rule = {
       const cases = suggestionsFor(title).map((suggestion) => `${title} with ${suggestion}`);
       drafts.push({
         message: `All ${tests.length} tests of ${where} are happy paths. Cases to think about: ${cases.join('; ')}.`,
-        evidence: title, span: atStart(span), testId: null, confidence: 'low', ...fixFor('QCR-N001', file.language),
+        evidence: title, span: atStart(span), testId: null, confidence: 'low', ...fixFor('QCR-N001', file),
       });
     };
     const testsOf = (suite: NSuite): NTest[] => suite.testIds.flatMap((id) => byId.get(id) ?? []);
     for (const suite of suitesOf(file)) group(suite.title, testsOf(suite), suite.span, `"${suite.title}"`);
     // Tests outside every suite form one group, named by the file: `checkout.spec.ts` is about "checkout".
-    const loose = file.tests.filter((test) => !inSuites.has(test.id));
+    const loose = file.tests.filter((test) => !inSuites.has(test.id) && byId.has(test.id));
     const subject = wordsOf(file.path.split('/').at(-1)!.split('.')[0]!).filter((word) => !/^(tests?|specs?)$/i.test(word)).join(' ').toLowerCase();
     if (loose.length > 0) group(subject || 'the code', loose, loose[0]!.span, 'this file');
     return drafts;

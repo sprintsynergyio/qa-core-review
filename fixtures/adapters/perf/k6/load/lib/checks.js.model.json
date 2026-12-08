@@ -1,0 +1,44 @@
+{
+  "path": "load/lib/checks.js",
+  "language": "javascript",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "k6",
+  "libraries": [],
+  "role": "support",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 28
+      },
+      "source": "k6",
+      "names": [
+        "check"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

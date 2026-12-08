@@ -1,0 +1,7 @@
+{
+  "name": "k6-fixtures",
+  "private": true,
+  "devDependencies": {
+    "@types/k6": "^0.54.0"
+  }
+}

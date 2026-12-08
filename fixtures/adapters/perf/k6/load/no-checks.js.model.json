@@ -1,0 +1,131 @@
+{
+  "path": "load/no-checks.js",
+  "language": "javascript",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "k6",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "3d7f10ad88c0",
+      "title": "default",
+      "fullTitle": "default",
+      "suitePath": [],
+      "span": {
+        "startLine": 12,
+        "startColumn": 1,
+        "endLine": 15,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 12,
+        "startColumn": 28,
+        "endLine": 15,
+        "endColumn": 2
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 15,
+            "endLine": 9,
+            "endColumn": 31
+          },
+          "text": "thresholds: sharedThresholds",
+          "kind": "other",
+          "library": "k6-threshold",
+          "actual": null,
+          "expected": null,
+          "matcher": "thresholds",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 3,
+            "endLine": 14,
+            "endColumn": 11
+          },
+          "text": "sleep(1)",
+          "kind": "pacing",
+          "ms": 1000
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "c44efbf00d678bb70ee784deda884df1b1325ae4"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 28
+      },
+      "source": "k6/http",
+      "names": [
+        "default"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 45
+      },
+      "source": "k6",
+      "names": [
+        "check",
+        "sleep"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

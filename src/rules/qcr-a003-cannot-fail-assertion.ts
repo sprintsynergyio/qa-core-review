@@ -28,6 +28,11 @@ const SUB_CASES: ReadonlyArray<{ key: string; message: string; matches(assertion
     matches: (a) => a.actual?.isLocator === true && EXISTENCE_KINDS.includes(a.kind),
   },
   {
+    // A value the adapter knows is always there, such as a k6 response or its status, checked for being there.
+    key: 'present', message: 'This checks only that a value is there, and it always is, so the check always passes.',
+    matches: (a) => a.actual?.alwaysPresent === true && ((a.kind === 'truthiness' && !a.negated) || (a.kind === 'nullness' && a.negated)),
+  },
+  {
     // "At least 0", written directly or as "not below 0".
     key: 'count', message: 'A count is never below zero, so this check always passes.',
     matches: (a) => a.actual?.isCount === true && a.expected?.literal?.type === 'number' && Number(a.expected.literal.value) === 0
@@ -56,7 +61,7 @@ export const cannotFailAssertion: Rule = {
     const scan = (assertions: readonly NAssertion[], testId: string | null): void => {
       for (const assertion of assertions) {
         const found = assertion.viaHelper === null ? SUB_CASES.find((subCase) => subCase.matches(assertion)) : undefined;
-        if (found) drafts.push({ message: found.message.replace('no matcher is called', termFor('no matcher is called', file.language)), evidence: assertion.text, span: assertion.span, testId, ...fixFor(`QCR-A003/${found.key}`, file.language) });
+        if (found) drafts.push({ message: found.message.replace('no matcher is called', termFor('no matcher is called', file.language)), evidence: assertion.text, span: assertion.span, testId, ...fixFor(`QCR-A003/${found.key}`, file) });
       }
     };
     for (const test of file.tests) scan(test.assertions, test.id);

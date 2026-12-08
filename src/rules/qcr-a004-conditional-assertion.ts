@@ -16,7 +16,7 @@ export const conditionalAssertion: Rule = {
       .filter((test) => test.assertions.length > 0 && test.assertions.every((assertion) => assertion.guarded) && !test.assertionGuards.expectedCount && !test.assertionGuards.hasAssertions)
       .map((test) => ({
         message: `${test.assertions.length === 1 ? 'The only assertion' : `All ${test.assertions.length} assertions`} of this test ${test.assertions.length === 1 ? 'is' : 'are'} inside a condition, a loop or a callback, so the test can pass with zero checks.`,
-        evidence: test.assertions[0]!.text, span: test.assertions[0]!.span, testId: test.id, ...fixFor('QCR-A004', file.language),
+        evidence: test.assertions[0]!.text, span: test.assertions[0]!.span, testId: test.id, ...fixFor('QCR-A004', file),
       }));
   },
 };

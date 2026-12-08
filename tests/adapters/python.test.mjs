@@ -904,7 +904,8 @@ test('the rules read the Python model: a swallowed failure is QCR-E001, an unawa
     'routes.py:67 C001', 'routes.py:68 C001', 'routes.py:69 C001', 'routes.py:70 C001', 'routes.py:101 C001',
   ]);
   const { report } = await runReview({ root: fixtureRoot('adapters', 'python', 'selenium'), config: resolveConfig({}).config, git: false, rules: builtinRules });
-  assert.deepEqual(report.files.flatMap((entry) => entry.rulesSkipped), []);
+  // Every rule runs on a Python file, but the one for load scripts.
+  assert.deepEqual(report.files.flatMap((entry) => entry.rulesSkipped).filter((rule) => rule.ruleId !== 'QCR-K001'), []);
 });
 
 // What a body does.

@@ -1,0 +1,1531 @@
+{
+  "path": "load/catalog.js",
+  "language": "javascript",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "k6",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "0e27db1256d4",
+      "title": "default",
+      "fullTitle": "default",
+      "suitePath": [],
+      "span": {
+        "startLine": 31,
+        "startColumn": 1,
+        "endLine": 40,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 31,
+        "startColumn": 28,
+        "endLine": 40,
+        "endColumn": 2
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 5,
+            "endLine": 34,
+            "endColumn": 25
+          },
+          "text": "'answered': (r) => r",
+          "kind": "truthiness",
+          "library": "k6-check",
+          "actual": {
+            "text": "r",
+            "normalized": "r",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 5,
+            "endLine": 35,
+            "endColumn": 50
+          },
+          "text": "'has a status': (r) => r.status !== undefined",
+          "kind": "nullness",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.status",
+            "normalized": "r.status",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": {
+            "text": "undefined",
+            "normalized": "undefined",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "null",
+              "value": "undefined"
+            }
+          },
+          "matcher": null,
+          "negated": true,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 38
+          },
+          "text": "'has timings': (r) => !!r.timings",
+          "kind": "truthiness",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.timings",
+            "normalized": "r.timings",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 44
+          },
+          "text": "'has headers': (r) => r.headers != null",
+          "kind": "nullness",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.headers",
+            "normalized": "r.headers",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": {
+            "text": "null",
+            "normalized": "null",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "null",
+              "value": "null"
+            }
+          },
+          "matcher": null,
+          "negated": true,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 5,
+            "endLine": 38,
+            "endColumn": 78
+          },
+          "text": "'fast enough': (r) => r.timings.duration < 300 && r.timings.waiting < 200",
+          "kind": "other",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.timings.duration < 300 && r.timings.waiting < 200",
+            "normalized": "r.timings.duration<300&&r.timings.waiting<200",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "http_req_duration",
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 23,
+            "endLine": 13,
+            "endColumn": 34
+          },
+          "text": "http_req_failed: 'rate<0.01'",
+          "kind": "comparison",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "rate",
+            "normalized": "rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.01",
+            "normalized": "0.01",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.01"
+            }
+          },
+          "matcher": "http_req_failed",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 14,
+            "endLine": 15,
+            "endColumn": 26
+          },
+          "text": "checks: 'rate>=0.99'",
+          "kind": "comparison",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "rate",
+            "normalized": "rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.99",
+            "normalized": "0.99",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.99"
+            }
+          },
+          "matcher": "checks",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 18,
+            "endLine": 16,
+            "endColumn": 30
+          },
+          "text": "iterations: 'count==100'",
+          "kind": "equality",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "count",
+            "normalized": "count",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "100",
+            "normalized": "100",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "100"
+            }
+          },
+          "matcher": "iterations",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "8972b3fe8e36de11cd62fb9f7476f9bf9b241481"
+    },
+    {
+      "id": "d0fc04017a69",
+      "title": "browse",
+      "fullTitle": "browse",
+      "suitePath": [],
+      "span": {
+        "startLine": 42,
+        "startColumn": 1,
+        "endLine": 59,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 42,
+        "startColumn": 26,
+        "endLine": 59,
+        "endColumn": 2
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 7,
+            "endLine": 46,
+            "endColumn": 47
+          },
+          "text": "'status is 200': (r) => r.status === 200",
+          "kind": "status",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.status",
+            "normalized": "r.status",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 47,
+            "startColumn": 7,
+            "endLine": 47,
+            "endColumn": 41
+          },
+          "text": "'not 500': (r) => r.status !== 500",
+          "kind": "status",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.status",
+            "normalized": "r.status",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": {
+            "text": "500",
+            "normalized": "500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "500"
+            }
+          },
+          "matcher": null,
+          "negated": true,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            500
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 48,
+            "startColumn": 7,
+            "endLine": 48,
+            "endColumn": 54
+          },
+          "text": "'has items': (r) => r.json('items').length >= 0",
+          "kind": "comparison",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.json('items').length",
+            "normalized": "r.json('items').length",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": ">=",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 49,
+            "startColumn": 7,
+            "endLine": 49,
+            "endColumn": 61
+          },
+          "text": "'names a backpack': (r) => r.body.includes('backpack')",
+          "kind": "contains",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.body",
+            "normalized": "r.body",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'backpack'",
+            "normalized": "'backpack'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "backpack"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 7,
+            "endLine": 50,
+            "endColumn": 42
+          },
+          "text": "'no error': (r) => !r.json('error')",
+          "kind": "truthiness",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.json('error')",
+            "normalized": "r.json('error')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": true,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 51,
+            "startColumn": 7,
+            "endLine": 51,
+            "endColumn": 48
+          },
+          "text": "'id is set': (r) => r.json('id') === null",
+          "kind": "nullness",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.json('id')",
+            "normalized": "r.json('id')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "null",
+            "normalized": "null",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "null",
+              "value": "null"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 52,
+            "startColumn": 7,
+            "endLine": 52,
+            "endColumn": 27
+          },
+          "text": "'always': () => true",
+          "kind": "truthiness",
+          "library": "k6-check",
+          "actual": {
+            "text": "true",
+            "normalized": "true",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "bool",
+              "value": "true"
+            }
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 7,
+            "endLine": 53,
+            "endColumn": 40
+          },
+          "text": "'assigned': (r) => r.status = 200",
+          "kind": "truthiness",
+          "library": "k6-check",
+          "actual": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 54,
+            "startColumn": 7,
+            "endLine": 54,
+            "endColumn": 146
+          },
+          "text": "'timing parts': (r) => r.timings.blocked + r.timings.connecting + r.timings.sending + r.timings.receiving + r.timings.tls_handshaking < 100",
+          "kind": "comparison",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.timings.blocked + r.timings.connecting + r.timings.sending + r.timings.receiving + r.timings.tls_handshaking",
+            "normalized": "r.timings.blocked+r.timings.connecting+r.timings.sending+r.timings.receiving+r.timings.tls_handshaking",
+            "kind": "other",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "100",
+            "normalized": "100",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "100"
+            }
+          },
+          "matcher": "http_req_blocked",
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": "<",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 55,
+            "startColumn": 7,
+            "endLine": 55,
+            "endColumn": 93
+          },
+          "text": "'block body': function (r) { const items = r.json('items'); return items.length > 2; }",
+          "kind": "comparison",
+          "library": "k6-check",
+          "actual": {
+            "text": "items.length",
+            "normalized": "items.length",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2",
+            "normalized": "2",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "2"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": ">",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 23,
+            "endLine": 13,
+            "endColumn": 34
+          },
+          "text": "http_req_failed: 'rate<0.01'",
+          "kind": "comparison",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "rate",
+            "normalized": "rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.01",
+            "normalized": "0.01",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.01"
+            }
+          },
+          "matcher": "http_req_failed",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 14,
+            "endLine": 15,
+            "endColumn": 26
+          },
+          "text": "checks: 'rate>=0.99'",
+          "kind": "comparison",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "rate",
+            "normalized": "rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.99",
+            "normalized": "0.99",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.99"
+            }
+          },
+          "matcher": "checks",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 18,
+            "endLine": 16,
+            "endColumn": 30
+          },
+          "text": "iterations: 'count==100'",
+          "kind": "equality",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "count",
+            "normalized": "count",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "100",
+            "normalized": "100",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "100"
+            }
+          },
+          "matcher": "iterations",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 58,
+            "startColumn": 3,
+            "endLine": 58,
+            "endColumn": 32
+          },
+          "text": "sleep(randomIntBetween(1, 3))",
+          "kind": "pacing",
+          "ms": null
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "f5783ffc0cfd754f68aee2d54757673ffdc8511c"
+    },
+    {
+      "id": "dd4c5e66d279",
+      "title": "buy",
+      "fullTitle": "buy",
+      "suitePath": [],
+      "span": {
+        "startLine": 61,
+        "startColumn": 1,
+        "endLine": 76,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 61,
+        "startColumn": 23,
+        "endLine": 76,
+        "endColumn": 2
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 63,
+            "startColumn": 25,
+            "endLine": 63,
+            "endColumn": 50
+          },
+          "text": "'cart answered': (r) => r",
+          "kind": "truthiness",
+          "library": "k6-check",
+          "actual": {
+            "text": "r",
+            "normalized": "r",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 64,
+            "startColumn": 3,
+            "endLine": 64,
+            "endColumn": 25
+          },
+          "text": "expectOk(responses[1])",
+          "kind": "other",
+          "library": "k6-check",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": "expectOk",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 65,
+            "startColumn": 3,
+            "endLine": 65,
+            "endColumn": 27
+          },
+          "text": "expectJson(responses[1])",
+          "kind": "other",
+          "library": "k6-check",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": "expectJson",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 67,
+            "startColumn": 5,
+            "endLine": 67,
+            "endColumn": 25
+          },
+          "text": "fail('cart is down')",
+          "kind": "fail-call",
+          "library": "k6",
+          "actual": null,
+          "expected": null,
+          "matcher": "fail",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 70,
+            "startColumn": 19,
+            "endLine": 70,
+            "endColumn": 57
+          },
+          "text": "'item has a price': (i) => i.price > 0",
+          "kind": "comparison",
+          "library": "k6-check",
+          "actual": {
+            "text": "i.price",
+            "normalized": "i.price",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": ">",
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 72,
+            "startColumn": 33,
+            "endLine": 72,
+            "endColumn": 60
+          },
+          "text": "throw new Error('no user');",
+          "kind": "fail-call",
+          "library": "throw",
+          "actual": null,
+          "expected": null,
+          "matcher": "throw",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 75,
+            "startColumn": 25,
+            "endLine": 75,
+            "endColumn": 65
+          },
+          "text": "'never checked': (r) => r.status === 200",
+          "kind": "status",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.status",
+            "normalized": "r.status",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": false
+        },
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 23,
+            "endLine": 13,
+            "endColumn": 34
+          },
+          "text": "http_req_failed: 'rate<0.01'",
+          "kind": "comparison",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "rate",
+            "normalized": "rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.01",
+            "normalized": "0.01",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.01"
+            }
+          },
+          "matcher": "http_req_failed",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 41,
+            "endLine": 14,
+            "endColumn": 52
+          },
+          "text": "http_req_duration{scenario:buy}: 'p(95)<500'",
+          "kind": "comparison",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "p(95)",
+            "normalized": "p(95)",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "500",
+            "normalized": "500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "500"
+            }
+          },
+          "matcher": "http_req_duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 54,
+            "endLine": 14,
+            "endColumn": 98
+          },
+          "text": "http_req_duration{scenario:buy}: { threshold: 'max<2000', abortOnFail: true }",
+          "kind": "comparison",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "max",
+            "normalized": "max",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "2000",
+            "normalized": "2000",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "2000"
+            }
+          },
+          "matcher": "http_req_duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": "<"
+        },
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 14,
+            "endLine": 15,
+            "endColumn": 26
+          },
+          "text": "checks: 'rate>=0.99'",
+          "kind": "comparison",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "rate",
+            "normalized": "rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0.99",
+            "normalized": "0.99",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0.99"
+            }
+          },
+          "matcher": "checks",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null,
+          "operator": ">="
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 18,
+            "endLine": 16,
+            "endColumn": 30
+          },
+          "text": "iterations: 'count==100'",
+          "kind": "equality",
+          "library": "k6-threshold",
+          "actual": {
+            "text": "count",
+            "normalized": "count",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "100",
+            "normalized": "100",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "100"
+            }
+          },
+          "matcher": "iterations",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 73,
+            "startColumn": 3,
+            "endLine": 73,
+            "endColumn": 13
+          },
+          "text": "sleep(0.5)",
+          "kind": "pacing",
+          "ms": 500
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 10,
+      "bodyHash": "f6158028c74733cd920067322c9566b4258adcfb"
+    }
+  ],
+  "fileHooks": [
+    {
+      "span": {
+        "startLine": 24,
+        "startColumn": 1,
+        "endLine": 29,
+        "endColumn": 2
+      },
+      "kind": "beforeAll",
+      "scope": "file",
+      "releases": [],
+      "assertions": [
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 16,
+            "endLine": 26,
+            "endColumn": 50
+          },
+          "text": "'healthy': (r) => r.status === 200",
+          "kind": "status",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.status",
+            "normalized": "r.status",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "waits": [
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 3,
+            "endLine": 27,
+            "endColumn": 11
+          },
+          "text": "sleep(2)",
+          "kind": "pacing",
+          "ms": 2000
+        }
+      ],
+      "selectors": [],
+      "data": []
+    },
+    {
+      "span": {
+        "startLine": 78,
+        "startColumn": 1,
+        "endLine": 80,
+        "endColumn": 2
+      },
+      "kind": "afterAll",
+      "scope": "file",
+      "releases": [],
+      "assertions": [
+        {
+          "span": {
+            "startLine": 79,
+            "startColumn": 17,
+            "endLine": 79,
+            "endColumn": 44
+          },
+          "text": "'ran': (d) => d.started > 0",
+          "kind": "comparison",
+          "library": "k6-check",
+          "actual": {
+            "text": "d.started",
+            "normalized": "d.started",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": ">",
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "waits": [],
+      "selectors": [],
+      "data": []
+    }
+  ],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 28
+      },
+      "source": "k6/http",
+      "names": [
+        "default"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 48
+      },
+      "source": "k6",
+      "names": [
+        "check",
+        "fail",
+        "group",
+        "sleep"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 80
+      },
+      "source": "https://jslib.k6.io/k6-utils/1.4.0/index.js",
+      "names": [
+        "randomIntBetween"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 4,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 44
+      },
+      "source": "./lib/checks.js",
+      "names": [
+        "expectOk"
+      ],
+      "typeOnly": false,
+      "framework": false
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

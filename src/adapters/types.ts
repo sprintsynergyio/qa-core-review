@@ -127,6 +127,11 @@ export interface AdapterProfile {
   /** The language of a file this adapter claims, from its name. */
   languageOf(filePath: string): LanguageId;
   detectProject(probe: ProjectProbe): DetectedProject | null;
+  /**
+   * Set by an adapter that shares its extensions with another one (k6 scripts are .js files). Discovery asks it first, with the
+   * start of each file its include globs match, and gives the file to the next adapter when it answers false.
+   */
+  claimsFile?(filePath: string, head: string): boolean;
 }
 
 export interface LanguageAdapter extends AdapterProfile {

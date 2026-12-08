@@ -194,7 +194,7 @@
             "kind": "call",
             "isLocator": true,
             "isCount": false,
-            "isMock": false, "assignedFrom": "cart.total()"
+            "isMock": false, "assignedFrom": "cart.total()", "alwaysPresent": false
           },
           "expected": {
             "text": "'1'",

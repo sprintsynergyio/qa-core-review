@@ -30,7 +30,7 @@ export const skippedTest: Rule = {
   requires: ['modifiers'],
   description: 'A test or suite that is skipped with no condition, a to-do, or a fixme. An expected failure is reported as info.',
   check({ file }) {
-    const fix = fixFor('QCR-F002', file.language);
+    const fix = fixFor('QCR-F002', file);
     const drafts: FindingDraft[] = [];
     for (const suite of suitesOf(file)) {
       const message = SUITE_MESSAGES.find(([modifier]) => suite.modifiers.includes(modifier))?.[1];
@@ -41,7 +41,7 @@ export const skippedTest: Rule = {
       const common = { evidence: test.title, span: atStart(test.span), testId: test.id };
       if (message) drafts.push({ ...common, message, ...fix });
       else if (test.modifiers.some((modifier) => modifier === 'xfail' || modifier === 'fail')) {
-        drafts.push({ ...common, severity: 'info', message: 'Expected failure: make sure this is tracked.', ...fixFor('QCR-F002/expected-failure', file.language) });
+        drafts.push({ ...common, severity: 'info', message: 'Expected failure: make sure this is tracked.', ...fixFor('QCR-F002/expected-failure', file) });
       }
     }
     return drafts;

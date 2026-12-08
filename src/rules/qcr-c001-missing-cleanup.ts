@@ -40,7 +40,7 @@ export const missingCleanup: Rule = {
         const { key, message } = KINDS[resource.kind];
         // The same thing has another name in some languages: a system property in Java, where others change the environment.
         const worded = LANGUAGE_TERMS.reduce((text, term) => text.replace(term, termFor(term, file.language)), message);
-        drafts.push({ message: worded, evidence: resource.text, span: resource.span, testId, ...fixFor(`QCR-C001/${key}`, file.language) });
+        drafts.push({ message: worded, evidence: resource.text, span: resource.span, testId, ...fixFor(`QCR-C001/${key}`, file) });
       }
     };
     scan(file.fileResources, null);
@@ -52,7 +52,7 @@ export const missingCleanup: Rule = {
       if (created && !deleted) {
         drafts.push({
           message: 'This test creates data over HTTP and never deletes it.', evidence: created.text, span: created.span, testId: test.id,
-          severity: 'info', confidence: 'low', ...fixFor('QCR-C001/data', file.language),
+          severity: 'info', confidence: 'low', ...fixFor('QCR-C001/data', file),
         });
       }
     }

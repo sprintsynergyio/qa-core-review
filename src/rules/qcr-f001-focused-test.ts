@@ -12,7 +12,7 @@ export const focusedTest: Rule = {
   requires: ['modifiers'],
   description: 'A focused test or suite (.only, fit, fdescribe): the runner skips every other test.',
   check({ file }) {
-    const fix = fixFor('QCR-F001', file.language);
+    const fix = fixFor('QCR-F001', file);
     return [
       ...suitesOf(file).filter((suite) => suite.modifiers.includes('only')).map((suite) => ({
         message: 'This suite is focused, so the runner skips every test outside it.', evidence: suite.title, span: atStart(suite.span), testId: null, ...fix,
