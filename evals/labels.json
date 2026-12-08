@@ -224,6 +224,11 @@
     "perf/k6/load/soak-no-checks.js": [{ "rule": "QCR-A001", "line": 11 }, { "rule": "QCR-K001", "line": 11 }],
     "perf/k6/load/spike-api.js": [],
     "perf/k6/load/storefront-mix.js": [{ "rule": "QCR-A003", "line": 39 }, { "rule": "QCR-A003", "line": 77 }],
-    "perf/k6/load/stress-orders.js": [{ "rule": "QCR-K001", "line": 17 }]
+    "perf/k6/load/stress-orders.js": [{ "rule": "QCR-K001", "line": 17 }],
+    "perf/k6/load/admin-reports.js": [{ "rule": "QCR-A004", "line": 39 }],
+    "perf/k6/load/browser/inventory-browser.js": [{ "rule": "QCR-W001", "line": 28 }, { "rule": "QCR-S001", "line": 32 }],
+    "perf/k6/load/payments-api.js": [{ "rule": "QCR-A003", "line": 38 }],
+    "perf/k6/load/search-soak.ts": [{ "rule": "QCR-K001", "line": 16 }, { "rule": "QCR-A003", "line": 21 }],
+    "perf/k6/load/websocket-chat.js": []
   }
 }
