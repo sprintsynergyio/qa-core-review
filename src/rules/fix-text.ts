@@ -1,12 +1,12 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
 // rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
-// each for Python, Java, Robot Framework, Go, Ruby, C# and PHP. A file in any other language gets the
+// each for Python, Java, Robot Framework, Go, Ruby, C#, PHP, Kotlin and Gherkin. A file in any other language gets the
 // general fix and no example.
 import type { LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'php' | 'kotlin';
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', php: 'php', kotlin: 'kotlin' };
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'php' | 'kotlin' | 'gherkin';
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', php: 'php', kotlin: 'kotlin', gherkin: 'gherkin' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -319,6 +319,11 @@ const BASE: Readonly<Record<string, Entry>> = {
       bad: "await page.route('**/*', (route) => route.fulfill({ json: { items: [] } }));\nawait page.goto('https://www.saucedemo.com/cart.html');\nawait expect(page.getByTestId('cart-list')).toBeVisible();",
       good: "await page.route('**/api/cart', (route) => route.fulfill({ json: { items: [] } }));\nawait page.goto('https://www.saucedemo.com/cart.html');\nawait expect(page.getByTestId('cart-list')).toBeVisible();",
     } },
+  },
+  'QCR-G001': {
+    title: 'A Gherkin step with no step definition',
+    fix: 'Write a step definition for this step, or change the step text to match one that exists. Look for a typo, a changed word, or a parameter type that does not fit, such as {int} for a value in quotes.',
+    examples: {},
   },
   'QCR-X002': {
     title: 'A suppression with no reason',
@@ -1302,11 +1307,55 @@ const KOTLIN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+/** Gherkin wording: the checks are in the step definitions, and the tags switch scenarios on and off. */
+const GHERKIN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    fix: 'End the scenario with a Then step whose step definition checks the outcome, such as the page the user lands on or the text shown. A step definition that only clicks, reads a value or logs checks nothing.',
+    bad: 'Scenario: User logs out\n  When I log in as the standard user\n  And I log out',
+    good: 'Scenario: User logs out\n  When I log in as the standard user\n  And I log out\n  Then I see the login page',
+  },
+  'QCR-F001': {
+    fix: 'Remove the @only or @focus tag before you merge, so that every scenario runs.',
+    bad: '@only\nScenario: Standard user logs in',
+    good: 'Scenario: Standard user logs in',
+  },
+  'QCR-F002': {
+    fix: 'Remove the @skip, @ignore, @wip or @fixme tag, or delete the scenario. For a pending step, write the step definition. Keep switched-off scenarios in a tracked list, not in the suite.',
+    bad: '@skip\nScenario: Pay with a saved card',
+    good: 'Scenario: Pay with a saved card',
+  },
+  'QCR-F002/expected-failure': {
+    bad: '@fail\nScenario: Problem user sees the right images',
+    good: '@fail @issue-142\nScenario: Problem user sees the right images',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or make it test another case. For the same steps with other data, use a Scenario Outline with Examples.',
+    bad: 'Scenario: Add the backpack\n  When I add "Sauce Labs Backpack" to the cart\n  Then the cart badge shows 1\n\nScenario: Add one product\n  When I add "Sauce Labs Backpack" to the cart\n  Then the cart badge shows 1',
+    good: 'Scenario Outline: Add one product\n  When I add "<product>" to the cart\n  Then the cart badge shows 1\n\n  Examples:\n    | product               |\n    | Sauce Labs Backpack   |\n    | Sauce Labs Bike Light |',
+  },
+  'QCR-D001/title': {
+    bad: 'Scenario: Add to cart\n  ...\nScenario: Add to cart\n  ...',
+    good: 'Scenario: Add one product to the cart\n  ...\nScenario: Add two products to the cart\n  ...',
+  },
+  'QCR-N001': {
+    bad: 'Scenario: Standard user logs in\n  When I log in as "standard_user"\n  Then I see the products page',
+    good: 'Scenario: Standard user logs in\n  When I log in as "standard_user"\n  Then I see the products page\n\nScenario: Locked user is rejected\n  When I log in as "locked_out_user"\n  Then I see the error "Sorry, this user has been locked out."',
+  },
+  'QCR-G001': {
+    bad: 'Then I should see the inventory',
+    good: 'Then the inventory page is shown',
+  },
+  'QCR-X002': {
+    bad: '# qa-core-review-disable-next-line QCR-G001\nThen the order is paid',
+    good: '# qa-core-review-disable-next-line QCR-G001 -- the payment steps are in the payments repository\nThen the order is paid',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['php', PHP], ['kotlin', KOTLIN]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['php', PHP], ['kotlin', KOTLIN], ['gherkin', GHERKIN]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;

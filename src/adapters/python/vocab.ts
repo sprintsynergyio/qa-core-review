@@ -436,3 +436,16 @@ export const PYTHON_VOCAB_SURFACE: readonly string[] = [...new Set([
   ...RELEASE_METHODS.map((name) => `.${name}(`), 'patch.stopall(', 'mocker.stopall(', ...CLEANUP_REGISTRARS, `${ENVIRONMENT}[`, ...MONKEYPATCH_ENV,
   ...Object.keys(AUTO_FIXTURES),
 ])];
+
+// ---- Cucumber step definitions (SPEC.md Section 9.4, gherkin): behave and pytest-bdd ----
+/** Step decorators, with the keyword each one is limited to. behave and pytest-bdd match by keyword; `@step` takes any. */
+export const STEP_DECORATORS: Readonly<Record<string, 'given' | 'when' | 'then' | null>> = { given: 'given', when: 'when', then: 'then', step: null };
+/** The modules the decorators come from. pytest-bdd reads a plain string as exact text; behave as a `parse` format. */
+export const STEP_MODULES = { behave: 'behave', pytestBdd: 'pytest_bdd' } as const;
+/** Step parsers, `parsers.parse('...')`, and the matchers of behave's `use_step_matcher('re')`. */
+export const STEP_PARSERS: Readonly<Record<string, 'parse' | 'regex' | 'exact'>> = { parse: 'parse', cfparse: 'parse', re: 'regex', string: 'exact' };
+export const STEP_MATCHER_CALLS = ['use_step_matcher', 'step_matcher'] as const;
+/** What a step body raises to say it is not written yet: behave writes this for an undefined step. */
+export const STEP_PENDING_ERROR = 'NotImplementedError';
+/** A file that may define steps, or hold the behave hooks (`environment.py`) that set up what they use. */
+export const STEP_CODE_HINT = /^\s*@(?:\w+\.)*(?:given|when|then|step)\s*\(|^\s*def\s+(?:before|after)_(?:all|feature|scenario|step|tag)\s*\(/im;

@@ -23,38 +23,40 @@ This page covers every rule that is built. Each case is shown in TypeScript firs
 | [QCR-X001](#qcr-x001) | parse-error | info | universal | A file that cannot be parsed, or a test file with no test in it. | none |
 | [QCR-X002](#qcr-x002) | suppression-without-reason | info | universal | A suppression comment that does not say why. | none |
 | [QCR-X003](#qcr-x003) | no-static-adapter | info | generic adapter | A test file in a language with no static rules yet. | none |
+| [QCR-G001](#qcr-g001) | unmatched-step | warn | Gherkin | A Gherkin step that no step definition of the project matches. | none |
 | [QCR-L000](#qcr-l000) | llm-unavailable | info | LLM mode | The LLM review of a file did not run or gave no usable reply. | none |
 | [QCR-L001](#qcr-l001) | llm-finding | warn | LLM mode | A problem that the LLM review found in a test. | none |
 | [QCR-L002](#qcr-l002) | llm-missing-case | info | LLM mode | A case that the LLM review says is not tested. | none |
 
 The last column names the check in qa-core-verify that looks for the same problem in a Playwright suite. The column was checked against [the rules of qa-core-verify](https://github.com/sprintsynergyio/qa-core-verify/blob/main/docs/rules.md) on 2026-11-30. Two differences in scope: QCV-W010 reports a hard wait only when no assertion follows it, and QCV-L004 reads `locator()` strings only.
 
-Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf-no-thresholds (k6, JMeter).
+Not built yet, for v0.2: `QCR-K001` perf-no-thresholds (k6, JMeter).
 
 ## Which rules run on which language
 
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | PHP | Kotlin |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | yes | yes |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | PHP | Kotlin | Gherkin |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes | yes | no |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes | yes | no |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | yes | yes | no |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes | yes | no |
+| [QCR-G001](#qcr-g001) | linked-steps | no | no | no | no | no | no | no | no | no | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -2373,6 +2375,39 @@ It never changes the exit code unless you run with `--fail-on info`.
 
 Turn it off: `"rules": { "QCR-X003": "off" }` in the config, or `--disable QCR-X003` on the command line.
 
+<a id="qcr-g001"></a>
+## QCR-G001 `unmatched-step` (warn)
+
+A step in a `.feature` file that no step definition of the project matches. Cucumber reports the step as undefined and stops the scenario there, so what the scenario says it checks is never run. Often it is a typo, a word changed in one place only, or a value that does not fit the parameter type, such as `many` for `{int}`.
+
+Bad:
+
+```gherkin
+Then I should see the inventory
+```
+
+Good:
+
+```gherkin
+Then the inventory page is shown
+```
+
+Fix: Write a step definition for this step, or change the step text to match one that exists. Look for a typo, a changed word, or a parameter type that does not fit, such as {int} for a value in quotes.
+
+How a step is matched: the text after the keyword is matched against every step definition of the project the feature file belongs to (see [Gherkin and Cucumber](adapters.md#gherkin-and-cucumber)), the way the runner of the step definitions matches it. Cucumber expressions and regular expressions in Cucumber.js, playwright-bdd and Cucumber-JVM match a step of any keyword. behave and pytest-bdd match only the keyword of the definition (`@given` matches `Given` and the `And` and `But` steps after it; `@step` matches any). A step of a Scenario Outline is matched once per row of its Examples, and is reported when any row matches nothing.
+
+Reported once per step: a Background step is reported on its own line, once for the file.
+
+Not reported:
+
+- Steps of a scenario that is switched off (`@skip`, `@ignore`, `@wip`, `@fixme`, or a skipped feature or rule).
+- Any step in a project where no step definition was found at all, as in a repository of feature files whose steps live elsewhere. The rule is then listed as skipped for the file, and so is `QCR-A001`, since nothing is known about what the steps check.
+- Any step in a project with a pattern the tool cannot read, since that pattern might match it.
+
+A scenario with a step reported here is not also reported by `QCR-A001`: the missing step may be the one that checks.
+
+Turn it off: `"rules": { "QCR-G001": "off" }` in the config, or `--disable QCR-G001` on the command line.
+
 <a id="qcr-l000"></a>
 ## QCR-L000 `llm-unavailable` (info)
 
@@ -4330,4 +4365,130 @@ Thread.sleep(500)
 ```kotlin
 // qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
 Thread.sleep(500)
+```
+
+## Gherkin examples
+
+The rules that run on `.feature` files, in Gherkin. A scenario is a test, and what it checks is what the step definitions of its steps check, in JavaScript or TypeScript (Cucumber.js, playwright-bdd), Python (behave, pytest-bdd) or Java (Cucumber-JVM). The checks are those the adapter of that language knows, helpers included. `@only` and `@focus` focus; `@skip`, `@ignore`, `@wip` and `@fixme` switch a scenario, a rule or a feature off; `@fail` is an expected failure. A scenario that uses a pending step (`return 'pending'`, `raise NotImplementedError`, `throw new PendingException()`) is reported as skipped, with the step as the reason, and not as a scenario with no check.
+
+Only these rules run on a feature file: `QCR-A001`, `QCR-F001`, `QCR-F002`, `QCR-D001`, `QCR-N001`, `QCR-G001`, `QCR-X001` and `QCR-X002`. The others are about code, which is in the step definition files.
+
+Each case shows the bad version first and the better one after it.
+
+A test with no assertion (`QCR-A001`). End the scenario with a Then step whose step definition checks the outcome, such as the page the user lands on or the text shown. A step definition that only clicks, reads a value or logs checks nothing.
+
+```gherkin
+Scenario: User logs out
+  When I log in as the standard user
+  And I log out
+```
+
+```gherkin
+Scenario: User logs out
+  When I log in as the standard user
+  And I log out
+  Then I see the login page
+```
+
+A focused test or suite (`QCR-F001`). Remove the @only or @focus tag before you merge, so that every scenario runs.
+
+```gherkin
+@only
+Scenario: Standard user logs in
+```
+
+```gherkin
+Scenario: Standard user logs in
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Remove the @skip, @ignore, @wip or @fixme tag, or delete the scenario. For a pending step, write the step definition. Keep switched-off scenarios in a tracked list, not in the suite.
+
+```gherkin
+@skip
+Scenario: Pay with a saved card
+```
+
+```gherkin
+Scenario: Pay with a saved card
+```
+
+An expected failure (info) (`QCR-F002/expected-failure`). Say which bug makes the test fail and where it is tracked, and remove the mark when the bug is fixed.
+
+```gherkin
+@fail
+Scenario: Problem user sees the right images
+```
+
+```gherkin
+@fail @issue-142
+Scenario: Problem user sees the right images
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or make it test another case. For the same steps with other data, use a Scenario Outline with Examples.
+
+```gherkin
+Scenario: Add the backpack
+  When I add "Sauce Labs Backpack" to the cart
+  Then the cart badge shows 1
+
+Scenario: Add one product
+  When I add "Sauce Labs Backpack" to the cart
+  Then the cart badge shows 1
+```
+
+```gherkin
+Scenario Outline: Add one product
+  When I add "<product>" to the cart
+  Then the cart badge shows 1
+
+  Examples:
+    | product               |
+    | Sauce Labs Backpack   |
+    | Sauce Labs Bike Light |
+```
+
+Two tests with the same title in one file (`QCR-D001/title`). Give each test a title that says what it checks, so that a failure report points to one test.
+
+```gherkin
+Scenario: Add to cart
+  ...
+Scenario: Add to cart
+  ...
+```
+
+```gherkin
+Scenario: Add one product to the cart
+  ...
+Scenario: Add two products to the cart
+  ...
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```gherkin
+Scenario: Standard user logs in
+  When I log in as "standard_user"
+  Then I see the products page
+```
+
+```gherkin
+Scenario: Standard user logs in
+  When I log in as "standard_user"
+  Then I see the products page
+
+Scenario: Locked user is rejected
+  When I log in as "locked_out_user"
+  Then I see the error "Sorry, this user has been locked out."
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```gherkin
+# qa-core-review-disable-next-line QCR-G001
+Then the order is paid
+```
+
+```gherkin
+# qa-core-review-disable-next-line QCR-G001 -- the payment steps are in the payments repository
+Then the order is paid
 ```

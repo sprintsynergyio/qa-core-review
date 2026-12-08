@@ -15,7 +15,8 @@ export const noAssertion: Rule = {
   check({ file }) {
     return file.tests
       // A test that expects an error has its check in that expectation. A test that is not run, or is empty, is for other rules.
-      .filter((test) => test.assertions.length === 0 && !test.expectsException && test.statementCount >= 1 && !isNotRun(file, test))
+      // So is a test with a step whose code was not found (QCR-G001): that code may hold the check, and the runner stops there.
+      .filter((test) => test.assertions.length === 0 && !test.expectsException && test.statementCount >= 1 && !isNotRun(file, test) && !test.steps.some((step) => step.matches === 0))
       .map((test) => ({
         message: 'This test has no assertion, so it passes whatever the code does.', evidence: test.title, span: atStart(test.span), testId: test.id,
         ...fixFor('QCR-A001', file.language),

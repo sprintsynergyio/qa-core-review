@@ -1,0 +1,449 @@
+{
+  "path": "src/test/resources/features/orders.feature",
+  "language": "gherkin",
+  "languageHint": null,
+  "adapter": "gherkin",
+  "tier": 2,
+  "runner": "cucumber",
+  "libraries": [
+    "restassured"
+  ],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "suites",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "body-hash",
+    "linked-steps"
+  ],
+  "suites": [
+    {
+      "title": "Orders with Cucumber-JVM",
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 18,
+        "endColumn": 26
+      },
+      "modifiers": [],
+      "hooks": [],
+      "testIds": [
+        "afec61bde416",
+        "379843d8e66c",
+        "b9baf212cafd",
+        "584ca06ab19d"
+      ],
+      "suites": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "afec61bde416",
+      "title": "Paying an order",
+      "fullTitle": "Orders with Cucumber-JVM > Paying an order",
+      "suitePath": [
+        "Orders with Cucumber-JVM"
+      ],
+      "span": {
+        "startLine": 3,
+        "startColumn": 3,
+        "endLine": 7,
+        "endColumn": 28
+      },
+      "bodySpan": {
+        "startLine": 4,
+        "startColumn": 3,
+        "endLine": 7,
+        "endColumn": 28
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 6,
+            "startColumn": 5,
+            "endLine": 6,
+            "endColumn": 34
+          },
+          "text": "assertEquals(total, orders.total())",
+          "kind": "equality",
+          "library": "junit",
+          "actual": {
+            "text": "orders.total()",
+            "normalized": "orders.total()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "total",
+            "normalized": "total",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "matcher": "assertEquals",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        },
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 5,
+            "endLine": 7,
+            "endColumn": 28
+          },
+          "text": "orders.checkReceipt()",
+          "kind": "other",
+          "library": "helper",
+          "actual": null,
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": "checkReceipt"
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 4,
+            "startColumn": 5,
+            "endLine": 4,
+            "endColumn": 40
+          },
+          "text": "Given an order of 1 x 2 x 3 x 4 x 5",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 5,
+            "startColumn": 5,
+            "endLine": 5,
+            "endColumn": 24
+          },
+          "text": "When I pay 10 euros",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 6,
+            "startColumn": 5,
+            "endLine": 6,
+            "endColumn": 34
+          },
+          "text": "Then the total is 2.5 or 2.50",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 7,
+            "startColumn": 5,
+            "endLine": 7,
+            "endColumn": 28
+          },
+          "text": "And the receipt is sent",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 4,
+      "bodyHash": "98b7168712f0c2f52271cd2eea32594bd68feda1",
+      "linkedSteps": [
+        {
+          "file": "src/test/java/shop/OrderSteps.java",
+          "span": {
+            "startLine": 17,
+            "startColumn": 5,
+            "endLine": 17,
+            "endColumn": 75
+          }
+        },
+        {
+          "file": "src/test/java/shop/OrderSteps.java",
+          "span": {
+            "startLine": 22,
+            "startColumn": 5,
+            "endLine": 22,
+            "endColumn": 34
+          }
+        },
+        {
+          "file": "src/test/java/shop/OrderSteps.java",
+          "span": {
+            "startLine": 27,
+            "startColumn": 5,
+            "endLine": 27,
+            "endColumn": 51
+          }
+        },
+        {
+          "file": "src/test/java/shop/OrderSteps.java",
+          "span": {
+            "startLine": 32,
+            "startColumn": 5,
+            "endLine": 32,
+            "endColumn": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "379843d8e66c",
+      "title": "A regex is matched whole",
+      "fullTitle": "Orders with Cucumber-JVM > A regex is matched whole",
+      "suitePath": [
+        "Orders with Cucumber-JVM"
+      ],
+      "span": {
+        "startLine": 9,
+        "startColumn": 3,
+        "endLine": 10,
+        "endColumn": 28
+      },
+      "bodySpan": {
+        "startLine": 10,
+        "startColumn": 3,
+        "endLine": 10,
+        "endColumn": 28
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 10,
+            "startColumn": 5,
+            "endLine": 10,
+            "endColumn": 28
+          },
+          "text": "When I pay 10 euros now",
+          "kind": "call",
+          "matches": 0
+        }
+      ],
+      "statementCount": 1,
+      "bodyHash": "33454efa69013a5e1547c46e61c95afe0347a234",
+      "linkedSteps": []
+    },
+    {
+      "id": "b9baf212cafd",
+      "title": "Lambdas check nothing",
+      "fullTitle": "Orders with Cucumber-JVM > Lambdas check nothing",
+      "suitePath": [
+        "Orders with Cucumber-JVM"
+      ],
+      "span": {
+        "startLine": 12,
+        "startColumn": 3,
+        "endLine": 14,
+        "endColumn": 26
+      },
+      "bodySpan": {
+        "startLine": 13,
+        "startColumn": 3,
+        "endLine": 14,
+        "endColumn": 26
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 13,
+            "endColumn": 27
+          },
+          "text": "Given the shop is open",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 14,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 26
+          },
+          "text": "When I wait 1 seconds",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "a6489ad01449380972015f7d92a82e36b1844a40",
+      "linkedSteps": [
+        {
+          "file": "src/test/java/shop/LambdaSteps.java",
+          "span": {
+            "startLine": 7,
+            "startColumn": 9,
+            "endLine": 9,
+            "endColumn": 11
+          }
+        },
+        {
+          "file": "src/test/java/shop/LambdaSteps.java",
+          "span": {
+            "startLine": 10,
+            "startColumn": 9,
+            "endLine": 12,
+            "endColumn": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "584ca06ab19d",
+      "title": "Refunds are pending",
+      "fullTitle": "Orders with Cucumber-JVM > Refunds are pending",
+      "suitePath": [
+        "Orders with Cucumber-JVM"
+      ],
+      "span": {
+        "startLine": 16,
+        "startColumn": 3,
+        "endLine": 18,
+        "endColumn": 26
+      },
+      "bodySpan": {
+        "startLine": 17,
+        "startColumn": 3,
+        "endLine": 18,
+        "endColumn": 26
+      },
+      "kind": "scenario",
+      "modifiers": [],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "the step \"no refund is made\" is pending"
+      },
+      "parameterized": null,
+      "assertions": [],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 5,
+            "endLine": 17,
+            "endColumn": 27
+          },
+          "text": "Given the shop is open",
+          "kind": "call",
+          "matches": 1
+        },
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 5,
+            "endLine": 18,
+            "endColumn": 26
+          },
+          "text": "But no refund is made",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
+      "statementCount": 2,
+      "bodyHash": "9fcd8cc89ee56f87aa536c548cf91e2b979c83a7",
+      "linkedSteps": [
+        {
+          "file": "src/test/java/shop/LambdaSteps.java",
+          "span": {
+            "startLine": 7,
+            "startColumn": 9,
+            "endLine": 9,
+            "endColumn": 11
+          }
+        },
+        {
+          "file": "src/test/java/shop/OrderSteps.java",
+          "span": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

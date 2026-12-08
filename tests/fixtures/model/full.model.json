@@ -28,7 +28,8 @@
     "resources",
     "body-hash",
     "helpers",
-    "reachability"
+    "reachability",
+    "linked-steps"
   ],
   "suites": [
     {
@@ -491,7 +492,19 @@
       "mocks": [],
       "resources": [],
       "data": [],
-      "steps": [],
+      "steps": [
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 5,
+            "endLine": 33,
+            "endColumn": 38
+          },
+          "text": "When I apply the code \"NOPE\"",
+          "kind": "call",
+          "matches": 1
+        }
+      ],
       "statementCount": 6,
       "bodyHash": null,
       "linkedSteps": [

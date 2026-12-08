@@ -15,7 +15,7 @@ export const GENERIC_LANGUAGES: Readonly<Record<string, string>> = {
   // `.php` for PHP specs outside test folders, such as phpspec `spec/*Spec.php`, and `.kts` for
   // Kotlin scripts: the Kotlin adapter reads `.kt` files only.
   '.rb': 'ruby', '.kts': 'kotlin', '.php': 'php',
-  '.feature': 'gherkin', '.jmx': 'jmeter', '.postman_collection.json': 'postman',
+  '.jmx': 'jmeter', '.postman_collection.json': 'postman',
 };
 
 /** The language hint for a file, from its extension, or null when the extension is not known. */
@@ -54,7 +54,6 @@ export const GENERIC_SYNTAX: Readonly<Record<string, LexicalSyntax>> = {
   ruby: { line: ['#'], strings: [DOUBLE, SINGLE] },
   kotlin: { ...SLASH, strings: [TRIPLE, DOUBLE, SINGLE] },
   php: { ...SLASH, strings: [DOUBLE, SINGLE] },
-  gherkin: { line: ['#'], strings: [DOUBLE] },
   jmeter: { line: [], block: [['<!--', '-->']], strings: [DOUBLE] },
   postman: { line: [], strings: [DOUBLE] },
 };

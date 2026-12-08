@@ -78,6 +78,7 @@ const FILLED = {
   'body-hash': (model) => everyTest(model).some((test) => test.bodyHash !== null),
   helpers: (model) => everyTest(model).some((test) => test.assertions.some((assertion) => assertion.viaHelper !== null)),
   reachability: (model) => everyTest(model).some((test) => test.assertions.some((assertion) => !assertion.reachable)),
+  'linked-steps': (model) => everyTest(model).some((test) => (test.linkedSteps ?? []).length > 0),
 };
 
 export function capabilityFilled(capability, model) {

@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ConfigError, FIX_TEXT, builtinRules, dotnetAdapter, examplesFor, goAdapter, javaAdapter, kotlinAdapter, phpAdapter, pythonAdapter, resolveConfig, robotAdapter, rubyAdapter } from '../dist/index.js';
+import { ConfigError, FIX_TEXT, builtinRules, dotnetAdapter, examplesFor, gherkinAdapter, goAdapter, javaAdapter, jsAdapter, kotlinAdapter, phpAdapter, pythonAdapter, resolveConfig, robotAdapter, rubyAdapter } from '../dist/index.js';
 import { reviewFiles } from './helpers/temp-project.mjs';
 
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -246,9 +246,11 @@ test('the support matrix in docs/rules.md is made from the code and checked by l
   const docs = fs.readFileSync(path.join(repo, 'docs/rules.md'), 'utf8');
   const matrix = docs.slice(docs.indexOf('<!-- support-matrix:start -->'), docs.indexOf('<!-- support-matrix:end -->')).split('\n').filter((line) => line.startsWith('| [QCR-'));
   assert.deepEqual(matrix.map((line) => line.slice(3, 11)), builtinRules.map((rule) => rule.id));
-  // JS/TS fills every capability. Python, Java, Robot, Go, Ruby, C#, PHP and Kotlin say yes where their adapter fills what the rule needs.
-  const filled = (adapter, rule) => (rule.requires.every((need) => adapter.capabilities.includes(need)) ? 'yes' : 'no');
-  assert.deepEqual(matrix.map((line) => line.split(' | ').slice(-9).join(' | ')), builtinRules.map((rule) => `yes | ${filled(pythonAdapter, rule)} | ${filled(javaAdapter, rule)} | ${filled(robotAdapter, rule)} | ${filled(goAdapter, rule)} | ${filled(rubyAdapter, rule)} | ${filled(dotnetAdapter, rule)} | ${filled(phpAdapter, rule)} | ${filled(kotlinAdapter, rule)} |`));
+  // JS/TS fills every capability but the Gherkin one. Python, Java, Robot, Go, Ruby, C#, PHP, Kotlin and Gherkin say yes where their adapter fills what
+  // the rule needs, the rule applies to the language, and the adapter runs the rule (Gherkin runs only the rules about a whole scenario).
+  const filled = (adapter, rule) => ((!adapter.onlyRules || adapter.onlyRules.includes(rule.id)) && (!rule.appliesTo?.languages || rule.appliesTo.languages.some((language) => adapter.languages.includes(language)))
+    && rule.requires.every((need) => adapter.capabilities.includes(need)) ? 'yes' : 'no');
+  assert.deepEqual(matrix.map((line) => line.split(' | ').slice(-10).join(' | ')), builtinRules.map((rule) => [jsAdapter, pythonAdapter, javaAdapter, robotAdapter, goAdapter, rubyAdapter, dotnetAdapter, phpAdapter, kotlinAdapter, gherkinAdapter].map((adapter) => filled(adapter, rule)).join(' | ') + ' |'));
   // The top table has every rule too, with the qa-core-verify column.
   for (const rule of builtinRules) assert.match(docs, new RegExp(`\\| \\[${rule.id}\\]\\(#${rule.id.toLowerCase()}\\) \\| ${rule.name} \\| .* \\| (QCV-[A-Z]\\d{3}.*|none) \\|`));
 
