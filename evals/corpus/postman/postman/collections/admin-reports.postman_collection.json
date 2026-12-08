@@ -1,0 +1,231 @@
+{
+	"info": {
+		"_postman_id": "676d7088-d2b3-4050-a2eb-689d6a03be18",
+		"name": "Admin Reports",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28197634"
+	},
+	"item": [
+		{
+			"name": "Reports",
+			"item": [
+				{
+					"name": "Daily sales",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/reports/sales?period=day",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"reports",
+								"sales"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "day"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Report as CSV",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"CSV is returned\", () => {",
+									"    pm.response.to.have.header(\"Content-Type\", \"text/csv\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/reports/sales?period=day&format=csv",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"reports",
+								"sales"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "day"
+								},
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Report for a future date",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Future dates are refused\", () => {",
+									"    pm.response.to.have.status(422);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/reports/sales?date=2999-01-01",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"reports",
+								"sales"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2999-01-01"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate report",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Report is ready\", function (done) {",
+									"    setTimeout(() => {",
+									"        pm.sendRequest(pm.collectionVariables.get(\"baseUrl\") + \"/admin/reports/\" + pm.response.json().id, (err, res) => {",
+									"            pm.expect(res.json().state).to.eql(\"READY\");",
+									"            done();",
+									"        });",
+									"    }, 1500);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/reports",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"reports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Top products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const rows = pm.response.json().rows;",
+									"pm.test(\"Five rows, best first\", function () {",
+									"    pm.expect(rows).to.have.lengthOf(5);",
+									"    pm.expect(rows[0].units).to.be.at.least(rows[4].units);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/reports/top-products?limit=5",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"reports",
+								"top-products"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{adminToken}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Admin endpoints answer\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201, 202, 422]);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.example.test",
+			"type": "string"
+		}
+	]
+}

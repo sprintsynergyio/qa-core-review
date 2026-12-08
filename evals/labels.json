@@ -222,6 +222,11 @@
     "postman/postman/collections/users.postman_collection.json": [{ "rule": "QCR-A003", "line": 19 }, { "rule": "QCR-A003", "line": 71 }, { "rule": "QCR-A003", "line": 104 }, { "rule": "QCR-A003", "line": 144 }, { "rule": "QCR-A001", "line": 184 }, { "rule": "QCR-E001", "line": 208 }, { "rule": "QCR-E001", "line": 243 }, { "rule": "QCR-W001", "line": 302 }],
     "postman/postman/postman/notifications.postman_collection.json": [{ "rule": "QCR-A004", "line": 129 }],
     "postman/postman/postman/orders-api.json": [{ "rule": "QCR-N001", "line": 171 }],
-    "postman/postman/shipping/shipping.collection.json": [{ "rule": "QCR-A003", "line": 324 }]
+    "postman/postman/shipping/shipping.collection.json": [{ "rule": "QCR-A003", "line": 324 }],
+    "postman/postman/collections/admin-reports.postman_collection.json": [{ "rule": "QCR-W001", "line": 127 }],
+    "postman/postman/collections/auth-flows.postman_collection.json": [{ "rule": "QCR-A001", "line": 210 }, { "rule": "QCR-A001", "line": 258 }],
+    "postman/postman/collections/cart-v2.postman_collection.json": [{ "rule": "QCR-A004", "line": 122 }, { "rule": "QCR-N001", "line": 198 }, { "rule": "QCR-A001", "line": 268 }],
+    "postman/postman/collections/catalog-search.postman_collection.json": [{ "rule": "QCR-A003", "line": 165 }, { "rule": "QCR-A002", "line": 203 }],
+    "postman/postman/postman/legacy-mixed.json": [{ "rule": "QCR-A003", "line": 81 }, { "rule": "QCR-A001", "line": 104 }]
   }
 }
