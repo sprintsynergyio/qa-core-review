@@ -30,7 +30,9 @@ export function jsStepDefinitions(parsed: ParsedFile, ctx: AdapterContext): Step
     let fn = call?.parent?.type === 'decorator' ? call.parent.nextNamedSibling : args.length > 1 ? args.at(-1) : undefined;
     while (fn?.type === 'decorator') fn = fn.nextNamedSibling;
     const usable = isFunction(fn) || (fn?.type === 'method_definition' && call?.parent?.type === 'decorator');
-    return call && callee?.type === 'identifier' && (STEP_DEFINERS as readonly string[]).includes(callee.text) && pattern && usable ? [{ call, pattern, fn: fn! }] : [];
+    // A pattern that is not written out (a constant, a template with `${...}`) is kept as unknown: it might match any step.
+    return call && callee?.type === 'identifier' && (STEP_DEFINERS as readonly string[]).includes(callee.text) && args[0] && usable
+      ? [{ call, pattern: pattern ?? { pattern: args[0].text, kind: 'unknown' as const, flags: '' }, fn: fn! }] : [];
   });
   if (calls.length === 0) return [];
   const shared = fileContext(root, detectJsFrameworks(parsed.file), readImports(root).imports, new Set(calls.map(({ fn }) => fn.id)));

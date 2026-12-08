@@ -161,3 +161,15 @@ export const FILE_MARKERS: Readonly<Record<'capybara' | 'selenium', RegExp>> = {
   capybara: /\b(?:Capybara|feature|scenario|visit|page\.|have_content|have_css|click_on|click_button|fill_in)\b/,
   selenium: /\bSelenium::WebDriver\b|\bfind_elements?\b/,
 };
+
+// ---- Cucumber step definitions (SPEC.md Section 9.4, gherkin): Cucumber-Ruby ----
+/** Methods that define a step: `Given('...') do ... end`, `When(/.../) do |x| ... end`. They match a step of any keyword. */
+export const STEP_DEFINERS = ['Given', 'When', 'Then', 'And', 'But', 'Step'] as const;
+/** `pending` in a step body: the step is not written yet. */
+export const STEP_PENDING = 'pending';
+/** Minitest assertions, which Cucumber-Ruby steps use with `World(Minitest::Assertions)`: `assert`, `assert_equal`, `refute_nil`. */
+export const STEP_ASSERTIONS = /^(?:assert|refute)(?:_[a-z_]+)?$/;
+/** Cucumber-Ruby loads every Ruby file under `features/`: steps, `support/env.rb`, hooks and page objects. */
+export const STEP_FOLDER = 'features';
+/** Outside `features/`, a file that may define steps or hold their hooks and world. */
+export const STEP_CODE_HINT = /^\s*(?:(?:Given|When|Then|And|But|Step)\s*[(/'"]|World\s*\(|(?:Before|After|Around)\b)/m;

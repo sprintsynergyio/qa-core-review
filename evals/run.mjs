@@ -49,7 +49,7 @@ const MINIMUM_FILES = {
   php: { phpunit: 8, laravel: 4, selenium: 4 },
   kotlin: { junit5: 8, kotest: 8 },
   // Gherkin counts feature files, 12 in all: Section 17.5 asks for 8 per Tier 2 adapter, and the brief for 12 over the step definition languages.
-  gherkin: { 'cucumber-js': 5, 'playwright-bdd': 2, behave: 3, 'pytest-bdd': 2, 'cucumber-jvm': 3 },
+  gherkin: { 'cucumber-js': 5, 'playwright-bdd': 2, behave: 3, 'pytest-bdd': 2, 'cucumber-jvm': 3, 'cucumber-ruby': 4, reqnroll: 3, specflow: 2, mixed: 1 },
   postman: { postman: 12 },
   generic: { scala: 1, rust: 1, swift: 1 },
 };

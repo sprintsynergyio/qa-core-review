@@ -40,8 +40,10 @@ export function pythonStepDefinitions(parsed: ParsedFile, ctx: AdapterContext): 
       // `parsers.parse('...')`: the parser says how to read the text.
       const parser = argument?.type === 'call' ? STEP_PARSERS[lastPart(dottedName(argument.childForFieldName('function')))] : undefined;
       const pattern = stringValue(argument?.type === 'call' ? argumentsOf(argument).positional[0] : argument);
-      if (pattern === null || (argument?.type === 'call' && !parser)) continue;
-      found.push({ decorator, definition, pattern, kind: parser ?? matcher, keyword: STEP_DECORATORS[name]! });
+      if (!argument) continue;
+      // A pattern that is not written out (a constant), or read by a parser of its own, is kept as unknown: it might match any step.
+      const unknown = pattern === null || (argument.type === 'call' && !parser);
+      found.push({ decorator, definition, pattern: unknown ? argument.text : pattern, kind: unknown ? 'unknown' : parser ?? matcher, keyword: STEP_DECORATORS[name]! });
     }
   }
   if (found.length === 0) return [];
