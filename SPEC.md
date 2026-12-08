@@ -2079,7 +2079,7 @@ NUnit, xUnit, MSTest, Playwright for .NET; FluentAssertions, Moq, NSubstitute vo
 ### Milestone 29: Ruby adapter (`feat/adapter-ruby`)
 RSpec and Capybara; `fit`/`focus: true` for F001; rspec-mocks; `rescue` for E001.
 
-### Milestone 30: Kotlin and PHP adapters (`feat/adapter-kotlin-php`)
+### Milestone 30: Kotlin and PHP adapters (`feat/adapter-kotlin-php`) (built as M30a Kotlin and M30b PHP)
 Kotlin with JUnit 5, Kotest and MockK; PHP with PHPUnit. Shares Java vocab where possible.
 
 ### Milestone 31: Gherkin and Cucumber (`feat/adapter-gherkin`)

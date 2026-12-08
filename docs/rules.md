@@ -36,25 +36,25 @@ Not built yet, for v0.2: `QCR-G001` unmatched-step (Gherkin) and `QCR-K001` perf
 A rule runs on a file when the adapter of its language fills in everything the rule needs. This table is made from the code by `scripts/gen-support-matrix.mjs`.
 
 <!-- support-matrix:start -->
-| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes |
-| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes |
-| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes |
-| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes |
-| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes |
+| Rule | Needs from the adapter | JavaScript, TypeScript | Python | Java | Robot Framework | Go | Ruby | C# | Kotlin |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [QCR-A001](#qcr-a001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A002](#qcr-a002) | assertions, assertion-operands | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A003](#qcr-a003) | assertions, assertion-operands, reachability | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-A004](#qcr-a004) | assertions | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-W001](#qcr-w001) | waits | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-S001](#qcr-s001) | selectors | yes | yes | yes | yes | no | yes | yes | yes |
+| [QCR-E001](#qcr-e001) | try-blocks | yes | yes | yes | yes | no | yes | yes | yes |
+| [QCR-F001](#qcr-f001) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-F002](#qcr-f002) | modifiers | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-D001](#qcr-d001) | body-hash | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-N001](#qcr-n001) | tests, assertions | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-M001](#qcr-m001) | mocks, assertions, assertion-operands | yes | yes | yes | no | yes | yes | yes | yes |
+| [QCR-P001](#qcr-p001) | assertions | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-C001](#qcr-c001) | resources, hooks | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X001](#qcr-x001) | none | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X002](#qcr-x002) | none | yes | yes | yes | yes | yes | yes | yes | yes |
+| [QCR-X003](#qcr-x003) | none | yes | yes | yes | yes | yes | yes | yes | yes |
 <!-- support-matrix:end -->
 
 The three LLM rules (`QCR-L000` to `QCR-L002`) are not in this table: they need nothing from an adapter. They can show up for every file that is sent in LLM mode, also for a file in a language with no static rules.
@@ -3559,4 +3559,397 @@ Thread.Sleep(500);
 ```csharp
 // qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
 Thread.Sleep(500);
+```
+
+## Kotlin examples
+
+The same rules, in Kotlin with JUnit 5 (JUnit 4 and TestNG too, through the Java vocabulary), kotlin.test and Kotest, with MockK, AssertJ, Selenium and REST Assured. A check is a JUnit or kotlin.test `assert...` call, a Kotest matcher (`total shouldBe 3`, `items.shouldBeEmpty()`, `shouldThrow<X> { }`), an AssertJ, AssertK, Truth or Strikt chain, a REST Assured check after `then()`, a MockK `verify { }` or `confirmVerified(...)`, or an Espresso `check(matches(...))`. A failed assertion is an `Error`, so `catch (e: Exception)` does not hide it, but `catch (e: Throwable)`, `catch (e: AssertionError)` and `runCatching { }` do. `@Disabled`, `@Ignore`, `xtest`, `xit`, a name that starts with `!` and `.config(enabled = false)` turn a test off; `fit`, `ftest`, `fdescribe` and a name that starts with `f:` focus it. `delay(...)` is a hard wait, except inside `runTest { }`, whose clock is virtual.
+
+A test with no assertion (`QCR-A001`). Add an assertion that checks the value the code returns or the state it changes, for example a return value, a field, a response body or a visible element.
+
+```kotlin
+@Test
+fun `user can log in`() {
+    driver.get("https://www.saucedemo.com")
+    driver.findElement(By.id("login-button")).click()
+}
+```
+
+```kotlin
+@Test
+fun `user can log in`() {
+    driver.get("https://www.saucedemo.com")
+    driver.findElement(By.id("login-button")).click()
+    assertEquals("Products", driver.findElement(By.className("title")).text)
+}
+```
+
+An assertion whose result is fixed by the code itself (`QCR-A002`). Check a value that the code under test produced, against the value you expect.
+
+```kotlin
+assertTrue(true)
+cart.total shouldBe cart.total
+```
+
+```kotlin
+cart.items shouldContain item
+cart.total shouldBe 29.99
+```
+
+An assertion that is started and never finished (`QCR-A003/incomplete`). Finish the assertion: call a check on assertThat(...), such as isEqualTo(...), or use a Kotest matcher such as shouldBe.
+
+```kotlin
+assertThat(cart.total)
+```
+
+```kotlin
+assertThat(cart.total).isEqualTo(29.99)
+```
+
+An assertion after a return or a throw (`QCR-A003/unreachable`). Take out the return, throw or fail(...) before the assertion, such as a fail(...) left over from a test that was not written yet.
+
+```kotlin
+cart.add("apple")
+fail("not written yet")
+cart.items shouldHaveSize 1
+```
+
+```kotlin
+cart.add("apple")
+cart.items shouldHaveSize 1
+```
+
+A check that a locator object exists (`QCR-A003/locator`). Check what the element shows or does, for example isDisplayed or its text. findElement never gives null: it throws when the element is missing.
+
+```kotlin
+assertNotNull(driver.findElement(By.id("checkout")))
+```
+
+```kotlin
+driver.findElement(By.id("checkout")).isDisplayed shouldBe true
+```
+
+A count compared with zero in a way that is always true (`QCR-A003/count`). Compare the count with the number you expect, or check that it is greater than zero.
+
+```kotlin
+rows.size shouldBeGreaterThanOrEqual 0
+assertTrue(rows.size >= 0)
+```
+
+```kotlin
+rows shouldHaveSize 3
+```
+
+A check on a mock that does not exist or is never called (`QCR-A003/mock`). Name the call you expect inside verify { }, or after verify(mock) with Mockito: verify { mailer.send(any()) }.
+
+```kotlin
+verify(mailer)
+```
+
+```kotlin
+verify { mailer.send("ana", "receipt") }
+```
+
+Every assertion is inside a condition, a loop or a callback (`QCR-A004`). Assert without the condition, or first check that there is something to check: for example the length of the list before the loop.
+
+```kotlin
+api.items().forEach { item ->
+    item.price shouldBeGreaterThan 0.0
+}
+```
+
+```kotlin
+val items = api.items()
+items.shouldNotBeEmpty()
+items.forEach { item -> item.price shouldBeGreaterThan 0.0 }
+```
+
+A fixed sleep (`QCR-W001`). Wait for a condition instead: WebDriverWait(driver, timeout).until(...) in Selenium, eventually { } in Kotest, or a suspend call that returns when the work is done. In runTest { }, delay(...) uses virtual time and does not wait. For timing failures that come and go, see qa-core-flaky.
+
+```kotlin
+driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click()
+Thread.sleep(3000)
+driver.findElement(By.className("shopping_cart_badge")).text shouldBe "1"
+```
+
+```kotlin
+driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click()
+WebDriverWait(driver, Duration.ofSeconds(10))
+    .until(ExpectedConditions.textToBe(By.className("shopping_cart_badge"), "1"))
+```
+
+A long implicit wait (info) (`QCR-W001/implicit`). Keep the implicit wait at 0 or short, and wait for each condition where the test needs it.
+
+```kotlin
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30))
+```
+
+```kotlin
+WebDriverWait(driver, Duration.ofSeconds(10))
+    .until(ExpectedConditions.visibilityOfElementLocated(By.className("shopping_cart_badge")))
+```
+
+An XPath that depends on layout (`QCR-S001/xpath`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```kotlin
+driver.findElement(By.xpath("//div[2]/div[1]/div/form/input[3]")).click()
+```
+
+```kotlin
+driver.findElement(By.id("login-button")).click()
+```
+
+A selector that picks by position (`QCR-S001/position`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```kotlin
+driver.findElement(By.cssSelector("ul.inventory_list > li:nth-child(3) button")).click()
+```
+
+```kotlin
+driver.findElement(By.cssSelector("[data-test='add-to-cart-sauce-labs-bolt-t-shirt']")).click()
+```
+
+A generated class or id (`QCR-S001/generated`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```kotlin
+driver.findElement(By.cssSelector(".css-1x2y3z4")).click()
+```
+
+```kotlin
+driver.findElement(By.cssSelector("[data-test='checkout']")).click()
+```
+
+A selector that follows the page structure through 4 or more levels (`QCR-S001/deep`). Prefer role, label or test id selectors. For Playwright suites, qa-core-heal can repair many broken locators at once.
+
+```kotlin
+driver.findElement(By.cssSelector("#root > div > div > main > section > button")).click()
+```
+
+```kotlin
+driver.findElement(By.id("checkout")).click()
+```
+
+A pick by position in a list (info) (`QCR-S001/pick`). Pick the element by something it shows, such as its text, a role with a name or a test id, not by its place in a list.
+
+```kotlin
+driver.findElements(By.className("inventory_item"))[2].click()
+```
+
+```kotlin
+driver.findElement(By.cssSelector("[data-test='add-to-cart-sauce-labs-bolt-t-shirt']")).click()
+```
+
+A catch block that hides a failed assertion (`QCR-E001`). Take the assertion out of the try block or runCatching { }, or throw the error again. catch (e: Exception) does not catch a failed assertion (it is an Error), but Throwable, Error and runCatching do. To go on after a failed check, use assertSoftly { } or assertAll(...).
+
+```kotlin
+runCatching {
+    cart.total shouldBe 32.39
+}
+```
+
+```kotlin
+cart.total shouldBe 32.39
+```
+
+A focused test or suite (`QCR-F001`). Take the focus off before you commit: fit, ftest and fdescribe are it, test and describe again, and a name loses its f: prefix.
+
+```kotlin
+fit("adds an item") {
+    cart.add("apple")
+    cart.items shouldHaveSize 1
+}
+```
+
+```kotlin
+it("adds an item") {
+    cart.add("apple")
+    cart.items shouldHaveSize 1
+}
+```
+
+A skipped test or suite, a to-do, or a fixme (`QCR-F002`). Turn the test back on, or delete it. If it has to wait, say why, with the ticket that tracks it: @Disabled("SHOP-123: the coupon service is down"), or .config(enabledIf = { ... }) for a condition.
+
+```kotlin
+@Disabled
+@Test
+fun `applies a coupon`() {
+    assertEquals(9.0, cart.apply("SAVE10"), 0.001)
+}
+```
+
+```kotlin
+@Test
+fun `applies a coupon`() {
+    assertEquals(9.0, cart.apply("SAVE10"), 0.001)
+}
+```
+
+A test with the same body as another test (`QCR-D001`). Delete the copy, or change it so that it checks another case. For the same steps with other data, write one @ParameterizedTest, or use withData in Kotest.
+
+```kotlin
+test("adds an apple") {
+    cart.add("apple")
+    cart.items shouldHaveSize 1
+}
+
+test("adds a pear") {
+    cart.add("apple")
+    cart.items shouldHaveSize 1
+}
+```
+
+```kotlin
+context("adds an item") {
+    withData("apple", "pear") { name ->
+        cart.add(name)
+        cart.items shouldHaveSize 1
+    }
+}
+```
+
+Two tests with the same title in one file (`QCR-D001/title`). Give each test a title that says what it checks, so that a failure report points to one test.
+
+```kotlin
+test("adds an item") { ... }
+test("adds an item") { ... }
+```
+
+```kotlin
+test("adds an apple") { ... }
+test("adds a pear") { ... }
+```
+
+A spy or stub that is never restored (`QCR-C001/spy`). Undo the static or object mock after the test: unmockkStatic(...) or unmockkAll() in an @AfterEach method or an afterTest { } hook.
+
+```kotlin
+mockkStatic(Clock::class)
+every { Clock.now() } returns NOON
+```
+
+```kotlin
+@AfterEach
+fun undoMocks() {
+    unmockkAll()
+}
+```
+
+An environment variable that is never set back (`QCR-C001/env`). Clear the property, or set it back to its old value, in an @AfterEach method or an afterTest { } hook. Those also run when the test fails.
+
+```kotlin
+test("uses euros") {
+    System.setProperty("shop.currency", "EUR")
+    Prices.currency() shouldBe "EUR"
+}
+```
+
+```kotlin
+afterTest {
+    System.clearProperty("shop.currency")
+}
+
+test("uses euros") {
+    System.setProperty("shop.currency", "EUR")
+    Prices.currency() shouldBe "EUR"
+}
+```
+
+A browser, context, page or client that is never closed (`QCR-C001/handle`). Quit or close it in an @AfterEach method or an afterTest { } or afterSpec { } hook, or use it inside .use { }, so that it is closed when the test fails too.
+
+```kotlin
+@Test
+fun `shows the login page`() {
+    val driver = ChromeDriver()
+    driver.get("https://www.saucedemo.com")
+    assertEquals("Swag Labs", driver.title)
+}
+```
+
+```kotlin
+private lateinit var driver: WebDriver
+
+@BeforeEach
+fun start() {
+    driver = ChromeDriver()
+}
+
+@AfterEach
+fun stop() {
+    driver.quit()
+}
+```
+
+Test data that is never deleted (info) (`QCR-C001/data`). Delete what the test creates, in the test or in an after hook, so that the next run starts from the same data.
+
+```kotlin
+given().body(order).post("/orders").then().statusCode(201)
+```
+
+```kotlin
+val id: String = given().body(order).post("/orders").then().statusCode(201).extract().path("id")
+given().delete("/orders/$id").then().statusCode(204)
+```
+
+A group of tests with happy paths only (`QCR-N001`). Add at least one test for what must not work: bad input, a missing value, or a failure of something the code depends on.
+
+```kotlin
+test("adds an item") { ... }
+test("totals the cart") { ... }
+```
+
+```kotlin
+test("adds an item") { ... }
+test("rejects a negative quantity") {
+    shouldThrow<IllegalArgumentException> { cart.add("apple", -1) }
+}
+```
+
+The code under test is mocked (`QCR-M001/subject`). Mock what the class under test depends on, not the class itself. Make the real object with its constructor, or with @InjectMockKs.
+
+```kotlin
+val prices = mockk<Prices>()
+every { prices.of("apple") } returns 99
+prices.of("apple") shouldBe 99
+```
+
+```kotlin
+val table = mockk<PriceTable>()
+every { table.lookup("apple") } returns 99
+Prices(table).of("apple") shouldBe 99
+```
+
+A stubbed function is called and checked (`QCR-M001/stubbed`). Call the real code and check what it returns. Give fixed replies only to the things it depends on.
+
+```kotlin
+every { gateway.fee("4111") } returns 30
+gateway.fee("4111") shouldBe 30
+```
+
+```kotlin
+every { gateway.fee("4111") } returns 30
+checkout.total(cart, "4111") shouldBe 1030
+```
+
+A test that checks only calls on mocks (warn) (`QCR-M001/calls-only`). Also check a result: what the code returns, what it saves, or what the user sees.
+
+```kotlin
+checkout.pay(cart, "4111")
+verify { mailer.send("ana", "receipt") }
+```
+
+```kotlin
+val receipt = checkout.pay(cart, "4111")
+receipt.status shouldBe "paid"
+verify { mailer.send("ana", "receipt") }
+```
+
+A suppression with no reason (`QCR-X002`). Say why the rule does not apply here, after two dashes. A suppression with a reason is one that a reviewer can agree or disagree with.
+
+```kotlin
+// qa-core-review-disable-next-line QCR-W001
+Thread.sleep(500)
+```
+
+```kotlin
+// qa-core-review-disable-next-line QCR-W001 -- the animation has no event to wait for
+Thread.sleep(500)
 ```
