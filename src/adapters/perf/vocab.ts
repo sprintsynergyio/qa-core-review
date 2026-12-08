@@ -82,3 +82,93 @@ export const SELECTOR_CALLS = ['locator', '$', '$$', 'waitForSelector'] as const
 export const PAGE_ACTIONS = ['click', 'fill', 'type', 'check', 'hover', 'textContent', 'isVisible'] as const;
 /** Browser methods that return a promise. A check predicate that returns one unawaited always passes. */
 export const ASYNC_METHODS = ['isVisible', 'isHidden', 'isChecked', 'isEnabled', 'textContent', 'innerText', 'inputValue', 'getAttribute', 'title'] as const;
+
+// JMeter test plans (`.jmx`), read with the small XML reader in ./xml.ts.
+
+/** The JMeter runner, for project detection: a folder of test plans, or the JMeter Maven plugin. */
+export const JMETER_FRAMEWORK: FrameworkDescriptor = {
+  id: 'jmeter',
+  role: 'runner',
+  displayName: 'JMeter',
+  projectMarkers: [{ file: '*.jmx' }, { file: 'pom.xml', contains: 'jmeter-maven-plugin' }],
+  fileMarkers: ['<jmeterTestPlan'],
+};
+export const JMX_EXTENSION = '.jmx';
+/** Element names of the plan structure. Each element is followed by a `hashTree` that holds its children. */
+export const JMX_ROOT = 'jmeterTestPlan';
+export const HASH_TREE = 'hashTree';
+export const TEST_PLAN = 'TestPlan';
+/** Attributes: the name shown in JMeter, and `enabled="false"` for an element that is switched off. */
+export const TEST_NAME = 'testname';
+export const ENABLED = 'enabled';
+/** The comment of an element, shown as the reason of a disabled thread group. */
+export const COMMENTS = 'TestPlan.comments';
+
+/** Thread groups: each one is a load scenario. The plugin ones are named by class. */
+export const THREAD_GROUPS = [
+  'ThreadGroup', 'kg.apc.jmeter.threads.UltimateThreadGroup', 'com.blazemeter.jmeter.threads.concurrency.ConcurrencyThreadGroup',
+  'com.blazemeter.jmeter.threads.arrivals.ArrivalsThreadGroup',
+] as const;
+/** Thread groups that run before and after the others. */
+export const HOOK_THREAD_GROUPS: Readonly<Record<string, 'beforeAll' | 'afterAll'>> = { SetupThreadGroup: 'beforeAll', PostThreadGroup: 'afterAll' };
+/** A sampler sends a request: its element name ends like this (HTTPSamplerProxy, JSR223Sampler, JDBCSampler...). */
+export const SAMPLER = /Sampler(Proxy)?$/;
+
+/** Assertions, and what each one checks. */
+export const ASSERTIONS = [
+  'ResponseAssertion', 'JSONPathAssertion', 'JMESPathAssertion', 'DurationAssertion', 'SizeAssertion', 'JSR223Assertion', 'BeanShellAssertion',
+  'XPathAssertion', 'XPath2Assertion', 'MD5HexAssertion', 'com.atlantbh.jmeter.plugins.jsonutils.jsonpathassertion.JSONPathAssertion',
+] as const;
+/** The JSON Path Assertion of the old JMeter plugins, read like the built-in one. */
+export const PLUGIN_JSON_ASSERTION = 'com.atlantbh.jmeter.plugins.jsonutils.jsonpathassertion.JSONPathAssertion';
+/** Response Assertion: the misspelled list of patterns JMeter writes, the field it reads, and its match bits. */
+export const RESPONSE_PATTERNS = 'Asserion.test_strings';
+export const RESPONSE_FIELD = 'Assertion.test_field';
+export const RESPONSE_CODE_FIELD = 'Assertion.response_code';
+export const RESPONSE_TYPE = 'Assertion.test_type';
+export const MATCH_BITS = { matches: 1, contains: 2, not: 4, equals: 8, substring: 16 } as const;
+/** JSON Assertion settings. */
+export const JSON_PATH = 'JSON_PATH';
+export const JSON_EXPECTED = 'EXPECTED_VALUE';
+export const JSON_VALIDATE = 'JSONVALIDATION';
+export const JSON_NULL = 'EXPECT_NULL';
+export const JSON_INVERT = 'INVERT';
+/** Duration Assertion: the most milliseconds a sample may take. */
+export const DURATION_LIMIT = 'DurationAssertion.duration';
+/** Size Assertion: the size, and its operator by number. */
+export const SIZE_LIMIT = 'SizeAssertion.size';
+export const SIZE_OPERATOR = 'SizeAssertion.operator';
+export const SIZE_OPERATORS: Readonly<Record<string, '=' | '!=' | '>' | '<' | '>=' | '<='>> = { 1: '=', 2: '!=', 3: '>', 4: '<', 5: '>=', 6: '<=' };
+/**
+ * A script assertion checks something only when it can mark a failure: `AssertionResult.setFailure(true)`, a throw, a Groovy
+ * `assert`, or the `Failure = true` of BeanShell. One that reads the elapsed time checks a duration.
+ */
+export const SCRIPT = 'script';
+export const BEANSHELL_SCRIPT = 'BeanShellAssertion.query';
+export const SCRIPT_FAILS = /\b(setFailure|setError)\s*\(|\bthrow\s+new\b|^\s*assert\s|\bFailure\s*=\s*true\b/m;
+export const SCRIPT_ELAPSED = /\b(getTime|getLatency|getConnectTime)\s*\(\s*\)/;
+
+/** The jp@gc AutoStop listener ends the run on an error rate or a response time: a run-level criterion, like a k6 threshold. */
+export const AUTOSTOP = 'kg.apc.jmeter.listener.AutoStop';
+export const AUTOSTOP_ERROR_RATE = 'error_rate';
+export const AUTOSTOP_RESPONSE_TIME = 'avg_response_time';
+export const AUTOSTOP_LIBRARY = 'jmeter-autostop';
+export const JMETER_LIBRARY = 'jmeter';
+/** What a Duration Assertion, a script on the elapsed time, or an AutoStop rule is about (QCR-K001). */
+export const DURATION_CRITERION = 'duration';
+export const ERROR_RATE_CRITERION = 'error-rate';
+
+/** Timers: think time, so pacing. `ConstantTimer.delay` is the fixed part in milliseconds. */
+export const TIMERS = ['ConstantTimer', 'UniformRandomTimer', 'GaussianRandomTimer', 'PoissonRandomTimer', 'ConstantThroughputTimer'] as const;
+export const TIMER_DELAY = 'ConstantTimer.delay';
+/** Flow Control Action: pause is pacing; stop, stop now, restart the loop, next iteration and break end the flow, so what follows does not run. */
+export const FLOW_CONTROL = 'TestAction';
+export const FLOW_ACTION = 'ActionProcessor.action';
+export const FLOW_DURATION = 'ActionProcessor.duration';
+export const FLOW_PAUSE = '1';
+export const FLOW_STOPS = ['0', '2', '3', '4', '5'] as const;
+
+/** Controllers whose children may not run: what they check is conditional. */
+export const CONDITIONAL_CONTROLLERS = ['IfController', 'WhileController', 'ForeachController', 'SwitchController', 'RandomController', 'ThroughputController', 'InterleaveControl'] as const;
+/** Rows from a CSV file feed the samplers: the scenario is data-driven. */
+export const CSV_DATA_SET = 'CSVDataSet';

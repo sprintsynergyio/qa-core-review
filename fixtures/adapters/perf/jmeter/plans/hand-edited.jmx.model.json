@@ -1,0 +1,130 @@
+{
+  "path": "plans/hand-edited.jmx",
+  "language": "jmeter",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "jmeter",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "body-hash",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "1e691c34dccd",
+      "title": "Bestellübersicht → Kasse",
+      "fullTitle": "Bestellübersicht → Kasse",
+      "suitePath": [],
+      "span": {
+        "startLine": 7,
+        "startColumn": 7,
+        "endLine": 26,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 10,
+        "startColumn": 7,
+        "endLine": 26,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 11,
+            "endLine": 19,
+            "endColumn": 29
+          },
+          "text": "JSR223Assertion \"Größe < 1 MB\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "JSR223Assertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 23,
+            "endColumn": 31
+          },
+          "text": "DurationAssertion \"Unter 1 s\"",
+          "kind": "comparison",
+          "library": "jmeter",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1000",
+            "normalized": "1000",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1000"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": "<=",
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "718d160ad473dd92ad4133a5742240f4f6c696ea"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

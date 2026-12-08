@@ -1,16 +1,16 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
 // rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
-// each for Python, Java, Robot Framework, Go, Ruby and C#, and one for k6 scripts, which are
-// JavaScript with idioms of their own. A file in any other language gets the general fix and no example.
+// each for Python, Java, Robot Framework, Go, Ruby and C#, one for k6 scripts, which are
+// JavaScript with idioms of their own, and one for JMeter test plans. A file in any other language gets the general fix and no example.
 import type { FrameworkId, LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'k6';
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'k6' | 'jmeter';
 /** A language, or a file: the runner of a file picks texts that differ from those of its language (k6 is JavaScript). */
 type Where = LanguageId | { language: LanguageId; runner: FrameworkId };
 const RUNNER_FAMILY: Partial<Record<FrameworkId, Family>> = { k6: 'k6' };
 const familyOf = (where: Where): Family => (typeof where === 'string' ? FAMILY[where] : RUNNER_FAMILY[where.runner] ?? FAMILY[where.language]) ?? ('none' as Family);
-const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp' };
+const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', jmeter: 'jmeter' };
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -1111,11 +1111,55 @@ const K6: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+const RA = (name: string, pattern: string): string => `<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="${name}">\n  <collectionProp name="Asserion.test_strings">\n    <stringProp name="49586">${pattern}</stringProp>\n  </collectionProp>\n  <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>\n  <intProp name="Assertion.test_type">8</intProp>\n</ResponseAssertion>`;
+const JMETER: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    fix: 'Add a Response Assertion on the status code, and a JSON or Response Assertion on the body, under the sampler or the thread group. A disabled assertion checks nothing.',
+    bad: '<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /products">\n  <stringProp name="HTTPSampler.path">/products</stringProp>\n</HTTPSamplerProxy>\n<hashTree/>',
+    good: `<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /products">\n  <stringProp name="HTTPSampler.path">/products</stringProp>\n</HTTPSamplerProxy>\n<hashTree>\n  ${RA('Status is 200', '200').split('\n').join('\n  ')}\n  <hashTree/>\n</hashTree>`,
+  },
+  'QCR-A003/incomplete': {
+    fix: 'Give the Response Assertion a pattern, and make a JSR223 or BeanShell assertion mark the failure: AssertionResult.setFailure(true) in JSR223, Failure = true in BeanShell.',
+    bad: '<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Log the capture">\n  <stringProp name="script">log.info(\'capture answered \' + prev.getResponseCode())</stringProp>\n</JSR223Assertion>',
+    good: '<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Capture is 201">\n  <stringProp name="script">if (prev.getResponseCode() != \'201\') {\n    AssertionResult.setFailure(true)\n    AssertionResult.setFailureMessage(\'capture answered \' + prev.getResponseCode())\n}</stringProp>\n</JSR223Assertion>',
+  },
+  'QCR-A003/unreachable': {
+    fix: 'Move the check before the Flow Control Action that stops the thread, or put the action under an If Controller.',
+    bad: '<TestAction guiclass="TestActionGui" testclass="TestAction" testname="Stop this thread">\n  <intProp name="ActionProcessor.action">0</intProp>\n</TestAction>\n<hashTree/>\n<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /orders/{id}">',
+    good: '<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /orders/{id}">\n...\n<TestAction guiclass="TestActionGui" testclass="TestAction" testname="Stop this thread">\n  <intProp name="ActionProcessor.action">0</intProp>\n</TestAction>',
+  },
+  'QCR-A003/count': {
+    fix: 'A size is never below zero. Compare it with a size the body must have, such as greater than 100 bytes.',
+    bad: '<stringProp name="SizeAssertion.size">0</stringProp>\n<intProp name="SizeAssertion.operator">5</intProp>',
+    good: '<stringProp name="SizeAssertion.size">100</stringProp>\n<intProp name="SizeAssertion.operator">3</intProp>',
+  },
+  'QCR-A004': {
+    fix: 'Put an assertion where it always runs: under the sampler before the If, While or ForEach Controller, or under the thread group.',
+    bad: '<IfController guiclass="IfControllerPanel" testclass="IfController" testname="Only on the report run">\n  <stringProp name="IfController.condition">${__P(report,false)}</stringProp>\n</IfController>',
+    good: '<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /warehouses/report">\n  <stringProp name="HTTPSampler.path">/warehouses/report</stringProp>\n</HTTPSamplerProxy>',
+  },
+  'QCR-F002': {
+    fix: 'Enable the thread group again, or delete it. If it must stay off for a while, say why in its Comments field.',
+    bad: '<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Monthly report" enabled="false">',
+    good: '<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Monthly report">',
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or keep one thread group and change its number of threads. Two groups with the same samplers and settings measure the same thing twice.',
+    bad: '<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Browse catalog">\n<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Browse catalog - copy">',
+    good: '<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Browse catalog">\n  <intProp name="ThreadGroup.num_threads">50</intProp>',
+  },
+  'QCR-K001': {
+    fix: 'Add a Duration Assertion with the response time the system must meet, or an AutoStop listener with an error rate, so that a slow or failing run fails.',
+    bad: '<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Log in">\n  <intProp name="ThreadGroup.num_threads">200</intProp>\n</ThreadGroup>',
+    good: '<DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Login under 800 ms">\n  <stringProp name="DurationAssertion.duration">800</stringProp>\n</DurationAssertion>',
+  },
+};
+
 /** Every key with its texts in every language that has them. */
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['k6', K6]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['k6', K6], ['jmeter', JMETER]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
@@ -1127,7 +1171,7 @@ export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Obje
 const TERMS: Readonly<Record<string, Partial<Record<Family, string>>>> = {
   'catch block': { python: 'except block', robot: 'error handling' },
   // A Robot check is a keyword with arguments: one that is not finished lacks its expected value.
-  'no matcher is called': { robot: 'the keyword has no expected value' },
+  'no matcher is called': { robot: 'the keyword has no expected value', jmeter: 'it has no pattern and nothing marks a failure' },
   // `System.setProperty` changes a system property, which is what a Java test uses where others use the environment.
   'environment variable': { java: 'system property' },
   // `mockStatic(Clock.class)` is what stays in place in Java, where Python has a patch.

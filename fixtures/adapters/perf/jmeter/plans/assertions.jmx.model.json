@@ -1,0 +1,2148 @@
+{
+  "path": "plans/assertions.jmx",
+  "language": "jmeter",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "jmeter",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "body-hash",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "765ff8316297",
+      "title": "Responses",
+      "fullTitle": "Responses",
+      "suitePath": [],
+      "span": {
+        "startLine": 92,
+        "startColumn": 7,
+        "endLine": 187,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 105,
+        "startColumn": 7,
+        "endLine": 187,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 118,
+            "startColumn": 11,
+            "endLine": 126,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Code is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 128,
+            "startColumn": 11,
+            "endLine": 136,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Body matches\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_data",
+            "normalized": "response_data",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Sauce.*",
+            "normalized": "Sauce.*",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Sauce.*"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 138,
+            "startColumn": 11,
+            "endLine": 146,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Body contains\"",
+          "kind": "contains",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_data",
+            "normalized": "response_data",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Backpack",
+            "normalized": "Backpack",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Backpack"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 148,
+            "startColumn": 11,
+            "endLine": 156,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"No error text\"",
+          "kind": "contains",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_data",
+            "normalized": "response_data",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "error",
+            "normalized": "error",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "error"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 158,
+            "startColumn": 11,
+            "endLine": 166,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Exact message\"",
+          "kind": "equality",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_message",
+            "normalized": "response_message",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "OK",
+            "normalized": "OK",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "OK"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 168,
+            "startColumn": 11,
+            "endLine": 176,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Substring header\"",
+          "kind": "contains",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_headers",
+            "normalized": "response_headers",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "json",
+            "normalized": "json",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "json"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 178,
+            "startColumn": 11,
+            "endLine": 184,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Empty patterns\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop on errors\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "error-rate",
+            "normalized": "error-rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "error-rate",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "1a9315066b555151ad5efa6431405b4ddd4696ee"
+    },
+    {
+      "id": "bc0d3b494199",
+      "title": "Bodies",
+      "fullTitle": "Bodies",
+      "suitePath": [],
+      "span": {
+        "startLine": 188,
+        "startColumn": 7,
+        "endLine": 292,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 201,
+        "startColumn": 7,
+        "endLine": 292,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 214,
+            "startColumn": 11,
+            "endLine": 221,
+            "endColumn": 31
+          },
+          "text": "JSONPathAssertion \"Name is set\"",
+          "kind": "truthiness",
+          "library": "jmeter",
+          "actual": {
+            "text": "$.name",
+            "normalized": "$.name",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "JSONPathAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 223,
+            "startColumn": 11,
+            "endLine": 230,
+            "endColumn": 31
+          },
+          "text": "JSONPathAssertion \"Name is Ada\"",
+          "kind": "equality",
+          "library": "jmeter",
+          "actual": {
+            "text": "$.name",
+            "normalized": "$.name",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Ada",
+            "normalized": "Ada",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Ada"
+            }
+          },
+          "matcher": "JSONPathAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 232,
+            "startColumn": 11,
+            "endLine": 239,
+            "endColumn": 31
+          },
+          "text": "JSONPathAssertion \"Not Bob\"",
+          "kind": "equality",
+          "library": "jmeter",
+          "actual": {
+            "text": "$.name",
+            "normalized": "$.name",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Bob",
+            "normalized": "Bob",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Bob"
+            }
+          },
+          "matcher": "JSONPathAssertion",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 241,
+            "startColumn": 11,
+            "endLine": 247,
+            "endColumn": 31
+          },
+          "text": "JSONPathAssertion \"No error\"",
+          "kind": "nullness",
+          "library": "jmeter",
+          "actual": {
+            "text": "$.error",
+            "normalized": "$.error",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": "JSONPathAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 249,
+            "startColumn": 11,
+            "endLine": 256,
+            "endColumn": 31
+          },
+          "text": "JSONPathAssertion \"No path\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "JSONPathAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 258,
+            "startColumn": 11,
+            "endLine": 265,
+            "endColumn": 31
+          },
+          "text": "JMESPathAssertion \"Two roles\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "JMESPathAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 267,
+            "startColumn": 11,
+            "endLine": 273,
+            "endColumn": 87
+          },
+          "text": "com.atlantbh.jmeter.plugins.jsonutils.jsonpathassertion.JSONPathAssertion \"Plugin name\"",
+          "kind": "equality",
+          "library": "jmeter",
+          "actual": {
+            "text": "$.name",
+            "normalized": "$.name",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "Ada",
+            "normalized": "Ada",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Ada"
+            }
+          },
+          "matcher": "com.atlantbh.jmeter.plugins.jsonutils.jsonpathassertion.JSONPathAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 275,
+            "startColumn": 11,
+            "endLine": 279,
+            "endColumn": 28
+          },
+          "text": "XPathAssertion \"Stores listed\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "XPathAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 281,
+            "startColumn": 11,
+            "endLine": 285,
+            "endColumn": 29
+          },
+          "text": "XPath2Assertion \"Store one\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "XPath2Assertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 287,
+            "startColumn": 11,
+            "endLine": 289,
+            "endColumn": 29
+          },
+          "text": "MD5HexAssertion \"Same body\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "MD5HexAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop on errors\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "error-rate",
+            "normalized": "error-rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "error-rate",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "8c37334a1103896c3c0b3bc2f6a676a4dc91a40b"
+    },
+    {
+      "id": "7ee4fa6a8457",
+      "title": "Sizes and durations",
+      "fullTitle": "Sizes and durations",
+      "suitePath": [],
+      "span": {
+        "startLine": 293,
+        "startColumn": 7,
+        "endLine": 370,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 306,
+        "startColumn": 7,
+        "endLine": 370,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 319,
+            "startColumn": 11,
+            "endLine": 323,
+            "endColumn": 27
+          },
+          "text": "SizeAssertion \"Equal\"",
+          "kind": "equality",
+          "library": "jmeter",
+          "actual": {
+            "text": "size",
+            "normalized": "size",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "10",
+            "normalized": "10",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "10"
+            }
+          },
+          "matcher": "SizeAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 325,
+            "startColumn": 11,
+            "endLine": 329,
+            "endColumn": 27
+          },
+          "text": "SizeAssertion \"Not equal\"",
+          "kind": "equality",
+          "library": "jmeter",
+          "actual": {
+            "text": "size",
+            "normalized": "size",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "10",
+            "normalized": "10",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "10"
+            }
+          },
+          "matcher": "SizeAssertion",
+          "negated": true,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 331,
+            "startColumn": 11,
+            "endLine": 335,
+            "endColumn": 27
+          },
+          "text": "SizeAssertion \"Greater\"",
+          "kind": "comparison",
+          "library": "jmeter",
+          "actual": {
+            "text": "size",
+            "normalized": "size",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "10",
+            "normalized": "10",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "10"
+            }
+          },
+          "matcher": "SizeAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": ">",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 337,
+            "startColumn": 11,
+            "endLine": 341,
+            "endColumn": 27
+          },
+          "text": "SizeAssertion \"Less\"",
+          "kind": "comparison",
+          "library": "jmeter",
+          "actual": {
+            "text": "size",
+            "normalized": "size",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "9000",
+            "normalized": "9000",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "9000"
+            }
+          },
+          "matcher": "SizeAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": "<",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 343,
+            "startColumn": 11,
+            "endLine": 347,
+            "endColumn": 27
+          },
+          "text": "SizeAssertion \"At least zero\"",
+          "kind": "comparison",
+          "library": "jmeter",
+          "actual": {
+            "text": "size",
+            "normalized": "size",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "0",
+            "normalized": "0",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "0"
+            }
+          },
+          "matcher": "SizeAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": ">=",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 349,
+            "startColumn": 11,
+            "endLine": 353,
+            "endColumn": 27
+          },
+          "text": "SizeAssertion \"At most\"",
+          "kind": "comparison",
+          "library": "jmeter",
+          "actual": {
+            "text": "size",
+            "normalized": "size",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "9000",
+            "normalized": "9000",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "9000"
+            }
+          },
+          "matcher": "SizeAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": "<=",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 355,
+            "startColumn": 11,
+            "endLine": 359,
+            "endColumn": 27
+          },
+          "text": "SizeAssertion \"No size\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "SizeAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 361,
+            "startColumn": 11,
+            "endLine": 363,
+            "endColumn": 31
+          },
+          "text": "DurationAssertion \"Under 800 ms\"",
+          "kind": "comparison",
+          "library": "jmeter",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "800",
+            "normalized": "800",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "800"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "operator": "<=",
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 365,
+            "startColumn": 11,
+            "endLine": 367,
+            "endColumn": 31
+          },
+          "text": "DurationAssertion \"Variable limit\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop on errors\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "error-rate",
+            "normalized": "error-rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "error-rate",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "52bbfdd4c215c2576b578f06ed58b8ce242eaad0"
+    },
+    {
+      "id": "701863425373",
+      "title": "Scripts",
+      "fullTitle": "Scripts",
+      "suitePath": [],
+      "span": {
+        "startLine": 371,
+        "startColumn": 7,
+        "endLine": 462,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 384,
+        "startColumn": 7,
+        "endLine": 462,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 397,
+            "startColumn": 11,
+            "endLine": 405,
+            "endColumn": 29
+          },
+          "text": "JSR223Assertion \"Fails on status\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "JSR223Assertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 407,
+            "startColumn": 11,
+            "endLine": 413,
+            "endColumn": 29
+          },
+          "text": "JSR223Assertion \"Groovy assert\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "JSR223Assertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 415,
+            "startColumn": 11,
+            "endLine": 423,
+            "endColumn": 29
+          },
+          "text": "JSR223Assertion \"Throws\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "JSR223Assertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 425,
+            "startColumn": 11,
+            "endLine": 433,
+            "endColumn": 29
+          },
+          "text": "JSR223Assertion \"Fast\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 435,
+            "startColumn": 11,
+            "endLine": 441,
+            "endColumn": 29
+          },
+          "text": "JSR223Assertion \"Only logs\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "JSR223Assertion",
+          "negated": false,
+          "soft": false,
+          "complete": false,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 443,
+            "startColumn": 11,
+            "endLine": 450,
+            "endColumn": 32
+          },
+          "text": "BeanShellAssertion \"BeanShell check\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "BeanShellAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 452,
+            "startColumn": 11,
+            "endLine": 459,
+            "endColumn": 32
+          },
+          "text": "BeanShellAssertion \"BeanShell setError\"",
+          "kind": "other",
+          "library": "jmeter",
+          "actual": null,
+          "expected": null,
+          "matcher": "BeanShellAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop on errors\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "error-rate",
+            "normalized": "error-rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "error-rate",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "77e477bf6a11340fd72cfac8b1048a3e6a3335f4"
+    },
+    {
+      "id": "6dac9840ed7a",
+      "title": "Concurrency",
+      "fullTitle": "Concurrency",
+      "suitePath": [],
+      "span": {
+        "startLine": 463,
+        "startColumn": 7,
+        "endLine": 504,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 475,
+        "startColumn": 7,
+        "endLine": 504,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 488,
+            "startColumn": 11,
+            "endLine": 496,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Status is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop on errors\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "error-rate",
+            "normalized": "error-rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "error-rate",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 499,
+            "startColumn": 9,
+            "endLine": 502,
+            "endColumn": 30
+          },
+          "text": "UniformRandomTimer \"Random think time\"",
+          "kind": "pacing",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "554fa1b7f5f270a40e2fac5196029ac59dca93aa"
+    },
+    {
+      "id": "efed326e43e3",
+      "title": "Ultimate",
+      "fullTitle": "Ultimate",
+      "suitePath": [],
+      "span": {
+        "startLine": 505,
+        "startColumn": 7,
+        "endLine": 557,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 528,
+        "startColumn": 7,
+        "endLine": 557,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 541,
+            "startColumn": 11,
+            "endLine": 549,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Status is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop on errors\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "error-rate",
+            "normalized": "error-rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "error-rate",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 552,
+            "startColumn": 9,
+            "endLine": 555,
+            "endColumn": 31
+          },
+          "text": "GaussianRandomTimer \"Gaussian think time\"",
+          "kind": "pacing",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "d66e00650b79bced113f2c31119dbab0e79fe0a3"
+    },
+    {
+      "id": "f3c079d916e3",
+      "title": "Arrivals",
+      "fullTitle": "Arrivals",
+      "suitePath": [],
+      "span": {
+        "startLine": 558,
+        "startColumn": 7,
+        "endLine": 609,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 571,
+        "startColumn": 7,
+        "endLine": 609,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 584,
+            "startColumn": 11,
+            "endLine": 592,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Status is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop on errors\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "error-rate",
+            "normalized": "error-rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "error-rate",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 595,
+            "startColumn": 9,
+            "endLine": 598,
+            "endColumn": 30
+          },
+          "text": "PoissonRandomTimer \"Poisson think time\"",
+          "kind": "pacing",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 600,
+            "startColumn": 9,
+            "endLine": 607,
+            "endColumn": 35
+          },
+          "text": "ConstantThroughputTimer \"Pace to target\"",
+          "kind": "pacing",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "e9c8e04c914d8f7b3b2403b5ef0ab1ad717668d9"
+    },
+    {
+      "id": "43e9f7770193",
+      "title": "Switched off",
+      "fullTitle": "Switched off",
+      "suitePath": [],
+      "span": {
+        "startLine": 610,
+        "startColumn": 7,
+        "endLine": 648,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 624,
+        "startColumn": 7,
+        "endLine": 648,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [
+        "skip"
+      ],
+      "skip": {
+        "unconditional": true,
+        "conditional": false,
+        "reason": "flaky until the cache is fixed"
+      },
+      "parameterized": {
+        "source": "table",
+        "cases": null
+      },
+      "assertions": [
+        {
+          "span": {
+            "startLine": 637,
+            "startColumn": 11,
+            "endLine": 645,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Status is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 45,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop on errors\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "error-rate",
+            "normalized": "error-rate",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "5",
+            "normalized": "5",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "5"
+            }
+          },
+          "matcher": "error-rate",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "c146545931c838c66cbeb18267f76ff5f68cbb7b"
+    }
+  ],
+  "fileHooks": [
+    {
+      "span": {
+        "startLine": 47,
+        "startColumn": 7,
+        "endLine": 91,
+        "endColumn": 18
+      },
+      "kind": "beforeAll",
+      "scope": "file",
+      "releases": [],
+      "assertions": [
+        {
+          "span": {
+            "startLine": 76,
+            "startColumn": 11,
+            "endLine": 84,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Created\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "201",
+            "normalized": "201",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "201"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            201
+          ],
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "waits": [
+        {
+          "span": {
+            "startLine": 87,
+            "startColumn": 9,
+            "endLine": 89,
+            "endColumn": 25
+          },
+          "text": "ConstantTimer \"Think time\"",
+          "kind": "pacing",
+          "ms": 100
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "data": []
+    },
+    {
+      "span": {
+        "startLine": 649,
+        "startColumn": 7,
+        "endLine": 682,
+        "endColumn": 18
+      },
+      "kind": "afterAll",
+      "scope": "file",
+      "releases": [],
+      "assertions": [
+        {
+          "span": {
+            "startLine": 671,
+            "startColumn": 11,
+            "endLine": 679,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Deleted\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "204",
+            "normalized": "204",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "204"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            204
+          ],
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "waits": [
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 23
+          },
+          "text": "ConstantTimer \"Plan think time\"",
+          "kind": "pacing",
+          "ms": 250
+        }
+      ],
+      "selectors": [],
+      "data": []
+    }
+  ],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}
