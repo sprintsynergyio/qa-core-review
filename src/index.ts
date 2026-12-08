@@ -26,6 +26,7 @@ export { JAVA_VOCAB_SURFACE } from './adapters/java/vocab.js';
 export { pythonAdapter } from './adapters/python/adapter.js';
 export { robotAdapter } from './adapters/robot/adapter.js';
 export { dotnetAdapter } from './adapters/dotnet/adapter.js';
+export { kotlinAdapter } from './adapters/kotlin/adapter.js';
 export { goAdapter } from './adapters/go/adapter.js';
 export { rubyAdapter } from './adapters/ruby/adapter.js';
 export { phpAdapter } from './adapters/php/adapter.js';

@@ -10,7 +10,7 @@ import { readJson, repoRoot } from './helpers/schema.mjs';
 
 const manifest = readJson('grammars', 'manifest.json');
 const grammarsDir = path.join(repoRoot, 'grammars');
-const GRAMMARS = ['javascript', 'typescript', 'tsx', 'python', 'java', 'go', 'ruby', 'csharp', 'php'];
+const GRAMMARS = ['javascript', 'typescript', 'tsx', 'python', 'java', 'go', 'ruby', 'csharp', 'php', 'kotlin'];
 const ALLOWED_LICENSES = ['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause'];
 
 const SAMPLES = {
@@ -23,6 +23,7 @@ const SAMPLES = {
   ruby: "RSpec.describe Cart do\n  it 'adds' do\n    expect(cart.size).to eq(1)\n  end\nend\n",
   csharp: 'public class CartTests\n{\n    [Test]\n    public async Task Adds() => await Expect(page).ToHaveURLAsync("x");\n}\n',
   php: "<?php\n\nfinal class CartTest extends TestCase\n{\n    #[Test]\n    public function adds(): void\n    {\n        $this->assertSame(1, $cart->count());\n    }\n}\n",
+  kotlin: 'class CartTest {\n    @Test\n    fun `adds an item`() {\n        cart.total shouldBe 29.99\n    }\n}\n',
 };
 
 test('the manifest lists the Tier 1 grammars and the Tier 2 grammars with unique ids', () => {
@@ -80,7 +81,8 @@ test('every grammar has an allowed license, and LICENSES.md carries its text', (
   const licenses = fs.readFileSync(path.join(grammarsDir, 'LICENSES.md'), 'utf8');
   for (const grammar of manifest.grammars) {
     assert.ok(ALLOWED_LICENSES.includes(grammar.license), `${grammar.id} is licensed ${grammar.license}`);
-    assert.match(grammar.repo, /^https:\/\/github\.com\/tree-sitter\//);
+    // The official grammars live in the tree-sitter org, and the ones the project hands over to the community in tree-sitter-grammars.
+    assert.match(grammar.repo, /^https:\/\/github\.com\/tree-sitter(-grammars)?\//);
     assert.ok(licenses.includes(`| \`${grammar.file}\` | \`${grammar.package}\` | ${grammar.version} | ${grammar.license} |`), `${grammar.file} row`);
     assert.ok(licenses.includes(`## ${grammar.package}@${grammar.version}`), `${grammar.package} license text`);
   }
