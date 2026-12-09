@@ -314,6 +314,20 @@
     "perf/k6/load/browser/inventory-browser.js": [{ "rule": "QCR-W001", "line": 28 }, { "rule": "QCR-S001", "line": 32 }],
     "perf/k6/load/payments-api.js": [{ "rule": "QCR-A003", "line": 38 }],
     "perf/k6/load/search-soak.ts": [{ "rule": "QCR-K001", "line": 16 }, { "rule": "QCR-A003", "line": 21 }],
-    "perf/k6/load/websocket-chat.js": []
+    "perf/k6/load/websocket-chat.js": [],
+    "perf/jmeter/catalog-mix.jmx": [{ "rule": "QCR-D001", "line": 152 }],
+    "perf/jmeter/inventory-sync.jmx": [{ "rule": "QCR-A004", "line": 101 }, { "rule": "QCR-A004", "line": 238 }],
+    "perf/jmeter/login-stress.jmx": [{ "rule": "QCR-K001", "line": 53 }],
+    "perf/jmeter/orders-lifecycle.jmx": [{ "rule": "QCR-A003", "line": 236 }],
+    "perf/jmeter/payments-scripted.jmx": [{ "rule": "QCR-A003", "line": 132 }, { "rule": "QCR-A003", "line": 186 }],
+    "perf/jmeter/reports-admin.jmx": [{ "rule": "QCR-F002", "line": 88 }, { "rule": "QCR-A001", "line": 133 }],
+    "perf/jmeter/shop-api-load.jmx": [],
+    "perf/jmeter/soak-home.jmx": [{ "rule": "QCR-A001", "line": 28 }, { "rule": "QCR-K001", "line": 28 }],
+    "perf/jmeter/spike-plugins.jmx": [{ "rule": "QCR-A003", "line": 119 }],
+    "perf/jmeter/storefront-timers.jmx": [],
+    "perf/jmeter/arrivals-open.jmx": [{ "rule": "QCR-K001", "line": 28 }, { "rule": "QCR-A001", "line": 66 }],
+    "perf/jmeter/graphql-gateway.jmx": [],
+    "perf/jmeter/legacy-plugins.jmx": [{ "rule": "QCR-K001", "line": 28 }],
+    "perf/jmeter/regression-mix.jmx": [{ "rule": "QCR-F002", "line": 176 }, { "rule": "QCR-A004", "line": 279 }]
   }
 }

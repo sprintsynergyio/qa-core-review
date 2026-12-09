@@ -124,7 +124,7 @@ Rules never look at syntax trees. They only read the normalized model. This is w
 **Choice:** `web-tree-sitter` (the official WASM build of tree-sitter) plus one vendored `.wasm` grammar per language, queried with tree-sitter query files (`.scm`) per adapter.
 
 **Why:**
-- One parser API for every language. Mature grammars exist for all Tier 1 and Tier 2 languages (JavaScript, TypeScript, TSX, Python, Java, C#, Go, Ruby, Kotlin, PHP, XML for JMeter).
+- One parser API for every language. Mature grammars exist for all Tier 1 and Tier 2 languages (JavaScript, TypeScript, TSX, Python, Java, C#, Go, Ruby, Kotlin, PHP). JMeter `.jmx` plans are read by a small hand-written XML reader (Section 7.6), because the XML grammar has no prebuilt `.wasm` on npm.
 - WASM means no native addon and no `node-gyp`. It installs and runs the same on Windows, macOS and Linux, inside `npx`, inside a Node SEA binary and inside Docker.
 - Error tolerant: a file with a syntax error still gives a tree with `ERROR` nodes, so we can review most of a half-written file and report `QCR-X001` only when it is badly broken.
 - Fast enough for the 2-second post-edit hook (parse of a 1,000-line file is a few milliseconds; grammar load is lazy and cached per process).
@@ -274,7 +274,7 @@ Runtime:
 - `web-tree-sitter` (WASM parser runtime, no native code).
 - `yaml` (YAML config parsing; pure JS, no dependencies; parse only, never with custom tags that run code).
 
-Everything else uses Node built-ins: `node:http` for the UI server, `node:child_process` for git, `node:crypto` for hashes, global `fetch` for LLM and GitHub calls, `node:util` `parseArgs` for flags, `node:sea` for binary assets. Glob matching: a small glob-to-RegExp helper in `src/util/glob.ts` (support `**`, `*`, `?`, `{a,b}`), because `fs.glob` is not stable on Node 22.6. Gherkin, Robot, Postman JSON and the generic lexical scanner are small hand-written parsers. No UI framework: the review page is plain HTML, CSS and vanilla JS in `ui/`.
+Everything else uses Node built-ins: `node:http` for the UI server, `node:child_process` for git, `node:crypto` for hashes, global `fetch` for LLM and GitHub calls, `node:util` `parseArgs` for flags, `node:sea` for binary assets. Glob matching: a small glob-to-RegExp helper in `src/util/glob.ts` (support `**`, `*`, `?`, `{a,b}`), because `fs.glob` is not stable on Node 22.6. Gherkin, Robot, Postman JSON, the JMeter `.jmx` XML reader and the generic lexical scanner are small hand-written parsers. The JMX reader reads elements, attributes, text, CDATA, comments, the XML declaration and entities, with the line and column of every element; a plan that is not well formed XML gets `QCR-X001`. No UI framework: the review page is plain HTML, CSS and vanilla JS in `ui/`.
 
 Dev: `typescript`, `@types/node`, `c8` (coverage), `ajv` and `ajv-formats` (schema tests), `esbuild` (bundle for the SEA binary), `postject` (inject the SEA blob), `tree-sitter-cli` (only used by `scripts/build-grammars.mjs`, run by hand, never in `npm ci` lifecycle scripts).
 
@@ -709,7 +709,7 @@ Each Tier 2 adapter follows the same interface, vocabulary-table approach, fixtu
 | `php` | `*Test.php`, and every `.php` file in a `tests`, `Tests` or `test` folder (base test cases, traits and page objects there give no tests); `vendor/` excluded; PHPUnit `test*` methods, `#[Test]`, `@test`. Pest and Codeception Cest files are listed for LLM review (not in SPEC scope) | `$this->assert*`, `$this->expectException`; `sleep`, `usleep`; `markTestSkipped`; `createMock` + `willReturn`. |
 | `robot` | `*.robot` (line-based parser, no grammar) | Test cases section; assertions are keywords starting with `Should`, `Element Should`, `Page Should`, `Wait Until ... Contains`, `Get Text` + `Should Be Equal`; `Sleep` is a fixed wait; `[Tags] robot:skip` and `Skip` keyword; XPath and CSS locators in `xpath=`/`css=` arguments; user keywords in resource files are helpers. |
 | `gherkin` | `*.feature` (line-based parser) plus step definitions parsed by the JS, Python, Java, Ruby or C# adapter | Each scenario is an `NTest` (kind `scenario`); its assertions are those of the step definitions its steps match (Cucumber expressions and regex). Scenario outlines are parameterized (`examples`). `@skip`/`@ignore`/`@wip` tags are skip modifiers; `@only`/`@focus` are focus. Framework rule `QCR-G001 unmatched-step` (warn): a step with no matching step definition in the project. |
-| `perf` | k6 scripts (JS adapter grammar, `import http from 'k6/http'`), JMeter `*.jmx` (XML grammar) | A k6 default function or scenario is a `load-scenario` test; `check()` is an assertion; `sleep()` is `pacing`, not a hard wait, so W001 does not fire for k6. JMeter thread groups are tests; Response/JSON/Duration Assertions are assertions; Constant Timers are `pacing`. Framework rule `QCR-K001 perf-no-thresholds` (warn): a load script with no thresholds (k6 `options.thresholds`) and no duration or error-rate assertion. |
+| `perf` | k6 scripts (JS adapter grammar, `import http from 'k6/http'`), JMeter `*.jmx` (hand-written XML reader, Section 7.6) | A k6 default function or scenario is a `load-scenario` test; `check()` is an assertion; `sleep()` is `pacing`, not a hard wait, so W001 does not fire for k6. JMeter thread groups are tests; Response/JSON/Duration Assertions are assertions; Constant Timers are `pacing`. Framework rule `QCR-K001 perf-no-thresholds` (warn): a load script with no thresholds (k6 `options.thresholds`) and no duration or error-rate assertion. |
 | `postman` | `*.postman_collection.json` (JSON, scripts in `event[].script.exec` parsed with the JS grammar and line-mapped back to the JSON) | Each request with a test script is a `request` test; `pm.test` blocks with `pm.expect` / `pm.response.to.have.status` are assertions; a request with no test script gets A001. Suppression is config-only (JSON has no comments). |
 
 ### 9.5 Generic adapter (`generic`, Tier 3)
@@ -2089,7 +2089,7 @@ Line-based `.feature` parser, step-to-definition linking across the JS, Python, 
 Line-based `.robot` parser, user keywords from resource files as helpers, SeleniumLibrary and Browser library vocab.
 
 ### Milestone 33: Performance scripts, k6 and JMeter (`feat/adapter-perf`)
-k6 through the JS grammar with the `pacing` wait kind; JMeter `.jmx` through the XML grammar; new rule `QCR-K001 perf-no-thresholds`.
+k6 through the JS grammar with the `pacing` wait kind; JMeter `.jmx` through a small hand-written XML reader (no XML grammar: the npm package ships no prebuilt `.wasm`); new rule `QCR-K001 perf-no-thresholds`.
 
 ### Milestone 34: Postman and Newman collections (`feat/adapter-postman`)
 JSON collection parsing, test scripts parsed with the JS grammar and mapped back to JSON line numbers, config-only suppression, sidecar fixture markers.

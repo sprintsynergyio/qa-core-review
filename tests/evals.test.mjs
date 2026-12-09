@@ -26,7 +26,7 @@ const MINIMUM = {
   php: { phpunit: 8, laravel: 4, selenium: 4 },
   kotlin: { junit5: 8, kotest: 8 },
   postman: { postman: 12 },
-  perf: { k6: 12 },
+  perf: { k6: 12, jmeter: 8 },
 };
 
 const node = (...args) => spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8', windowsHide: true, shell: false });
@@ -107,7 +107,7 @@ test('the labels carry no marker of the tool: corpus files have no "expect:" com
 test('the eval run prints precision and recall per rule and per language, and passes', () => {
   const ran = node('evals/run.mjs');
   assert.equal(ran.status, 0, ran.stderr);
-  for (const title of ['TypeScript/JavaScript (35 files)', 'Python (22 files)', 'Java (23 files)', 'Robot Framework (49 files)', 'Go (17 files)', 'Ruby (23 files)', 'C# (36 files)', 'PHP (23 files)', 'Kotlin (18 files)', 'Gherkin (25 files)', 'Postman (19 files)', 'Performance (k6) (21 files)', 'Generic (Tier 3) (3 files)', 'Overall (314 files)']) {
+  for (const title of ['TypeScript/JavaScript (35 files)', 'Python (22 files)', 'Java (23 files)', 'Robot Framework (49 files)', 'Go (17 files)', 'Ruby (23 files)', 'C# (36 files)', 'PHP (23 files)', 'Kotlin (18 files)', 'Gherkin (25 files)', 'Postman (19 files)', 'Performance (k6, JMeter) (35 files)', 'Generic (Tier 3) (3 files)', 'Overall (328 files)']) {
     assert.ok(ran.stdout.includes(title), `no table for ${title}`);
   }
   assert.match(ran.stdout, /rule\s+level\s+labelled\s+found\s+tp\s+fp\s+fn\s+hints\s+precision recall/);

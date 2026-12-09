@@ -1,0 +1,1303 @@
+{
+  "path": "plans/flow.jmx",
+  "language": "jmeter",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "jmeter",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "modifiers",
+    "parameterized",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "body-hash",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "9f059843d759",
+      "title": "Guards",
+      "fullTitle": "Guards",
+      "suitePath": [],
+      "span": {
+        "startLine": 21,
+        "startColumn": 7,
+        "endLine": 299,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 34,
+        "startColumn": 7,
+        "endLine": 299,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 53,
+            "startColumn": 13,
+            "endLine": 61,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"In if\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 81,
+            "startColumn": 13,
+            "endLine": 89,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"In while\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 111,
+            "startColumn": 13,
+            "endLine": 119,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"In foreach\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 139,
+            "startColumn": 13,
+            "endLine": 147,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"In switch\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 167,
+            "startColumn": 13,
+            "endLine": 175,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"In random\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 198,
+            "startColumn": 13,
+            "endLine": 206,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"In throughput\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 226,
+            "startColumn": 13,
+            "endLine": 234,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"In interleave\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": true,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 255,
+            "startColumn": 13,
+            "endLine": 263,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"In transaction\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 286,
+            "startColumn": 15,
+            "endLine": 294,
+            "endColumn": 35
+          },
+          "text": "ResponseAssertion \"In loop\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop when slow\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1500",
+            "normalized": "1500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1500"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 9,
+      "bodyHash": "4b306e21c5a51b18a4d602da5095bb871c906ffe"
+    },
+    {
+      "id": "d40713f516a8",
+      "title": "Disabled parts",
+      "fullTitle": "Disabled parts",
+      "suitePath": [],
+      "span": {
+        "startLine": 300,
+        "startColumn": 7,
+        "endLine": 393,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 313,
+        "startColumn": 7,
+        "endLine": 393,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 326,
+            "startColumn": 11,
+            "endLine": 334,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Status is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop when slow\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1500",
+            "normalized": "1500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1500"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "37615c339b0eb24eb850d0d328564fba688a677f"
+    },
+    {
+      "id": "878e7237961b",
+      "title": "Flow",
+      "fullTitle": "Flow",
+      "suitePath": [],
+      "span": {
+        "startLine": 394,
+        "startColumn": 7,
+        "endLine": 539,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 407,
+        "startColumn": 7,
+        "endLine": 539,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 420,
+            "startColumn": 11,
+            "endLine": 428,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Before the stop\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 451,
+            "startColumn": 13,
+            "endLine": 459,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"Inner before\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 480,
+            "startColumn": 13,
+            "endLine": 488,
+            "endColumn": 33
+          },
+          "text": "ResponseAssertion \"After restart\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": false
+        },
+        {
+          "span": {
+            "startLine": 510,
+            "startColumn": 11,
+            "endLine": 518,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Never reached\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": false
+        },
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop when slow\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1500",
+            "normalized": "1500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1500"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 431,
+            "startColumn": 9,
+            "endLine": 435,
+            "endColumn": 22
+          },
+          "text": "TestAction \"Pause\"",
+          "kind": "pacing",
+          "ms": 2000
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 2,
+      "bodyHash": "9ea12e3fb8970878a5101bd72c9fefdf70bba206"
+    },
+    {
+      "id": "71f3c78ed24e",
+      "title": "Copy one",
+      "fullTitle": "Copy one",
+      "suitePath": [],
+      "span": {
+        "startLine": 540,
+        "startColumn": 7,
+        "endLine": 577,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 553,
+        "startColumn": 7,
+        "endLine": 577,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 566,
+            "startColumn": 11,
+            "endLine": 574,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Status is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop when slow\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1500",
+            "normalized": "1500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1500"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "3bbdb8c5d2fd09fdbba6273fd20cceb9fd6a7aaf"
+    },
+    {
+      "id": "2bc092abf286",
+      "title": "Copy two",
+      "fullTitle": "Copy two",
+      "suitePath": [],
+      "span": {
+        "startLine": 578,
+        "startColumn": 7,
+        "endLine": 615,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 591,
+        "startColumn": 7,
+        "endLine": 615,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 604,
+            "startColumn": 11,
+            "endLine": 612,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Status is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop when slow\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1500",
+            "normalized": "1500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1500"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "3bbdb8c5d2fd09fdbba6273fd20cceb9fd6a7aaf"
+    },
+    {
+      "id": "e390395cbe64",
+      "title": "Copy two",
+      "fullTitle": "Copy two",
+      "suitePath": [],
+      "span": {
+        "startLine": 616,
+        "startColumn": 7,
+        "endLine": 653,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 629,
+        "startColumn": 7,
+        "endLine": 653,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 642,
+            "startColumn": 11,
+            "endLine": 650,
+            "endColumn": 31
+          },
+          "text": "ResponseAssertion \"Status is 200\"",
+          "kind": "status",
+          "library": "jmeter",
+          "actual": {
+            "text": "response_code",
+            "normalized": "response_code",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": "ResponseAssertion",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop when slow\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1500",
+            "normalized": "1500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1500"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 1,
+      "bodyHash": "3bbdb8c5d2fd09fdbba6273fd20cceb9fd6a7aaf"
+    },
+    {
+      "id": "1b36c6d6478c",
+      "title": "Empty group",
+      "fullTitle": "Empty group",
+      "suitePath": [],
+      "span": {
+        "startLine": 654,
+        "startColumn": 7,
+        "endLine": 667,
+        "endColumn": 18
+      },
+      "bodySpan": {
+        "startLine": 667,
+        "startColumn": 7,
+        "endLine": 667,
+        "endColumn": 18
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 41
+          },
+          "text": "kg.apc.jmeter.listener.AutoStop \"Stop when slow\"",
+          "kind": "comparison",
+          "operator": "<",
+          "library": "jmeter-autostop",
+          "actual": {
+            "text": "duration",
+            "normalized": "duration",
+            "kind": "identifier",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "1500",
+            "normalized": "1500",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "1500"
+            }
+          },
+          "matcher": "duration",
+          "negated": false,
+          "soft": false,
+          "complete": true,
+          "awaited": "not-needed",
+          "guarded": false,
+          "reachable": true,
+          "viaHelper": null
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 0,
+      "bodyHash": "ff142423020218f88c91bcb75a331e29a9c38fc3"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [],
+  "subject": null,
+  "suppressions": []
+}

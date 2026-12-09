@@ -55,7 +55,9 @@ test('the golden fixtures match their models and the schema, and together fill e
     assert.deepEqual([normalized.adapter, normalized.tier, normalized.runner, normalized.parseStatus], ['perf', 2, 'k6', 'ok'], file);
     assert.ok(normalized.tests.every((one) => one.kind === 'load-scenario'), file);
   }
-  for (const capability of perfAdapter.capabilities) assert.ok(results.some((entry) => capabilityFilled(capability, entry.model)), capability);
+  // The capabilities of a k6 script; those of JMeter plans are proved in tests/adapters/perf-jmeter.test.mjs.
+  for (const capability of new Set(results.flatMap((entry) => entry.model.capabilities))) assert.ok(results.some((entry) => capabilityFilled(capability, entry.model)), capability);
+  assert.deepEqual(perfAdapter.capabilities.filter((capability) => !results.some((entry) => entry.model.capabilities.includes(capability))), ['modifiers', 'parameterized']);
   // Selectors are a fact of browser scripts only. Options from another module hide the thresholds, so the assertion facts are left out.
   const capabilities = Object.fromEntries(results.map((entry) => [entry.file, entry.model.capabilities]));
   assert.ok(capabilities['k6/shop-browser.ts'].includes('selectors') && !capabilities['load/catalog.js'].includes('selectors'));

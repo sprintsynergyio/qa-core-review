@@ -36,7 +36,7 @@ const corpus = path.join(here, 'corpus');
 const details = process.argv.includes('--details');
 const option = (name, fallback) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : path.join(here, fallback));
 
-const LANGUAGES = { typescript: 'TypeScript/JavaScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#', php: 'PHP', kotlin: 'Kotlin', gherkin: 'Gherkin', postman: 'Postman', perf: 'Performance (k6)' };
+const LANGUAGES = { typescript: 'TypeScript/JavaScript', python: 'Python', java: 'Java', robot: 'Robot Framework', go: 'Go', ruby: 'Ruby', csharp: 'C#', php: 'PHP', kotlin: 'Kotlin', gherkin: 'Gherkin', postman: 'Postman', perf: 'Performance (k6, JMeter)' };
 /** The smallest number of test files per folder (Section 17.5). */
 const MINIMUM_FILES = {
   typescript: { playwright: 10, cypress: 5, jest: 6, vitest: 6, mocha: 4, webdriverio: 4 },
@@ -52,7 +52,7 @@ const MINIMUM_FILES = {
   gherkin: { 'cucumber-js': 5, 'playwright-bdd': 2, behave: 3, 'pytest-bdd': 2, 'cucumber-jvm': 3, 'cucumber-ruby': 4, reqnroll: 3, specflow: 2, mixed: 1 },
   postman: { postman: 12 },
   generic: { scala: 1, rust: 1, swift: 1 },
-  perf: { k6: 12 },
+  perf: { k6: 12, jmeter: 8 },
 };
 const THRESHOLDS = { error: { precision: 0.95, recall: 0.85 }, warn: { precision: 0.85, recall: null }, info: { precision: null, recall: null } };
 

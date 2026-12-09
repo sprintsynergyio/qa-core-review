@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Saved by hand: JMeter drops comments when it saves -->
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Bestellung &amp; Kasse"/>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Bestellübersicht &#x2192; Kasse">
+        <intProp name="ThreadGroup.num_threads">2</intProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET /bestellungen?a=1&amp;b=2">
+          <stringProp name="HTTPSampler.path">/bestellungen</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Größe &lt; 1 MB">
+            <stringProp name="script"><![CDATA[if (prev.getBytes() > 1048576 && prev.getResponseCode() != "200") {
+    AssertionResult.setFailure(true)
+}]]></stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+          <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Unter 1 s">
+            <stringProp name='DurationAssertion.duration'>1000</stringProp>
+          </DurationAssertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
