@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { parse } from 'yaml';
 import { repoRoot } from './helpers/schema.mjs';
@@ -72,10 +73,28 @@ test('the Dockerfile pins its base by digest, installs git, trusts /src only and
   assert.deepEqual(ignore.filter((line) => /env|node_modules|\.git$/.test(line)), []);
 });
 
+test('the tag check of release.yml passes for the tag of the package version and stops any other tag', (t) => {
+  const { version } = JSON.parse(read('package.json'));
+  const check = release.jobs.binaries.steps.find((step) => step.name === 'Check that the tag matches package.json');
+  assert.equal(check.shell, 'bash');
+  assert.equal(check.env.TAG, '${{ github.ref_name }}');
+  assert.match(check.run, /if \[ "\$TAG" != "v\$version" \]; then .*exit 1; fi/);
+  // On Windows, `bash` on PATH can be the WSL launcher, so the script itself is run on Linux and macOS only.
+  if (process.platform === 'win32') return t.diagnostic('the step script is not run on Windows');
+  const run = (tag) => spawnSync('bash', ['-c', check.run], { cwd: repoRoot, env: { ...process.env, TAG: tag }, encoding: 'utf8' });
+  const good = run(`v${version}`);
+  assert.equal(good.status, 0, good.stdout + good.stderr);
+  for (const tag of ['v0.1.0', `${version}`, `v${version}-rc.1`, 'v9.9.9']) {
+    const bad = run(tag);
+    assert.equal(bad.status, 1, tag);
+    assert.equal(bad.stdout.trim(), `Tag ${tag} does not match package.json version ${version}`);
+  }
+});
+
 test('package metadata names sprintsynergyio and the sardar-usman account', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.name, 'qa-core-review');
-  assert.equal(pkg.version, '0.1.0');
+  assert.equal(pkg.version, '0.2.0');
   assert.equal(pkg.license, 'MIT');
   assert.deepEqual(pkg.author, { name: 'SprintSynergy', url: 'https://sprintsynergy.com' });
   assert.deepEqual(pkg.contributors, [{ name: 'Muhammad Usman', url: 'https://github.com/sardar-usman' }]);

@@ -2,7 +2,7 @@
 
 A language adapter turns a test file into the normalized test model. Rules read only that model, so a rule written once works for every language. This page describes how detection, parsing and the adapters work, and ends with the steps to [add a language adapter](#adding-a-language-adapter).
 
-Four adapters ship today: `js` (JavaScript and TypeScript), `python` and `java` at Tier 1, and `generic` at Tier 3 for every other language. `qa-core-review adapters` lists them with their frameworks, extensions and capabilities.
+Thirteen adapters ship in v0.2.0: `js` (JavaScript and TypeScript), `python` and `java` at Tier 1; `dotnet` (C#), `go`, `ruby`, `kotlin`, `php`, `robot` (Robot Framework), `gherkin` (Cucumber feature files), `postman` (Postman and Newman collections) and `perf` (k6 and JMeter) at Tier 2; and `generic` at Tier 3 for every other language. `qa-core-review adapters` lists them with their frameworks, extensions and capabilities.
 
 ## Project detection and file discovery
 
@@ -36,7 +36,7 @@ A file belongs to the nearest project above it for its own adapter. A Java servi
 
 Each adapter has default include globs (for example `**/*.{spec,test,cy}.*` and `**/tests/**` for `js`, `**/test_*.py` for `python`, `**/src/test/java/**/*.java` for `java`). A config `include` list replaces the defaults of every adapter. Type declarations and runner config files are never test files.
 
-A file in a language with no static adapter yet goes to the `generic` adapter when it has a known source extension (`.scala`, `.rs`, `.swift`, `.kt`, `.php` and others, see `src/adapters/generic/languages.ts`) and a common test name (`*Test.*`, `*Spec.*`, `*_test.*`, `test_*.*`, or a `test`, `tests`, `spec` or `specs` folder), or when a config `generic` entry matches it. These files are listed, each with the info finding `QCR-X003`, and reviewed only in LLM mode. With line patterns in the `generic` entry, four rules run on them at low confidence. See [Languages](languages.md).
+A file in a language with no static adapter yet goes to the `generic` adapter when it has a known source extension (`.scala`, `.rs`, `.swift` and others, see `src/adapters/generic/languages.ts`; also `.rb`, `.kts` and `.php` files that the Ruby, Kotlin and PHP adapters do not read) and a common test name (`*Test.*`, `*Spec.*`, `*_test.*`, `test_*.*`, or a `test`, `tests`, `spec` or `specs` folder), or when a config `generic` entry matches it. These files are listed, each with the info finding `QCR-X003`, and reviewed only in LLM mode. With line patterns in the `generic` entry, four rules run on them at low confidence. See [Languages](languages.md).
 
 ### Config overrides
 

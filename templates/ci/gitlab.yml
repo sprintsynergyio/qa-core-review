@@ -12,7 +12,7 @@ qa-core-review:
     # The whole history, so that the tool can compare the branch with its base.
     GIT_DEPTH: "0"
   script:
-    - npx --yes qa-core-review@0.1.0 review --diff "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --format pretty,json,sarif,markdown,junit --fail-on error
+    - npx --yes qa-core-review@0.2.0 review --diff "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --format pretty,json,sarif,markdown,junit --fail-on error
   artifacts:
     when: always
     paths:

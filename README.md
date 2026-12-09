@@ -21,11 +21,11 @@
 
 ---
 
-Works with Claude Code (Cursor and Codex setup in beta). Static rules for JS/TS, Python and Java (Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO, pytest, unittest, Selenium, JUnit, TestNG, RestAssured), LLM review for any other language. No LLM or API key needed for static review.
+Works with Claude Code (Cursor and Codex setup in beta). Static rules for JS/TS, Python and Java (Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO, pytest, unittest, Selenium, JUnit, TestNG, RestAssured), and since v0.2.0 for C#/.NET, Go, Ruby, Kotlin, PHP, Robot Framework, Gherkin/Cucumber, k6, JMeter and Postman/Newman collections. LLM review for any other language. No LLM or API key needed for static review.
 
 AI coding agents write a large share of test code now, and many of those tests pass while proving nothing: `expect(true).toBe(true)`, `assert badge` on an element that always exists, a `time.sleep(2)` in place of a wait, an assertion inside a `try` block that swallows the failure, a mock of the very code under test. qa-core-review reads the tests, without running them, and flags these before they are merged. You then approve or reject each test on a local review page, and your decisions go back to the agent as a prompt it can act on.
 
-- **Any language.** Language adapters turn test files into one shared model, and the rules run on that model. JS/TS, Python and Java get full static rules today. Any other test file is still listed, and gets an LLM review when you turn it on.
+- **Any language.** Language adapters turn test files into one shared model, and the rules run on that model. JS/TS, Python and Java (Tier 1) and C#/.NET, Go, Ruby, Kotlin, PHP, Robot Framework, Gherkin/Cucumber, k6, JMeter and Postman collections (Tier 2) get full static rules. Any other test file is still listed, and gets an LLM review when you turn it on.
 - **Nothing to install for the language.** Parsing is done in process with tree-sitter grammars compiled to WebAssembly. It never runs Python, a JDK or your build.
 - **Offline and deterministic by default.** Static review sends nothing anywhere. The same input gives the same output.
 - **A human in the loop.** The review page shows each test with its findings inline. Approve, reject or comment, then copy the feedback prompt into your agent.
@@ -44,7 +44,7 @@ npx qa-core-review ui     # review, then open the review page in your browser
 No Node on the machine? Use the standalone binary or the Docker image. Both run the same code and write the same `report.json`. They are published with each release, starting with 0.1.0:
 
 - Binary for Linux, macOS and Windows, from [GitHub Releases](https://github.com/sprintsynergyio/qa-core-review/releases). Install steps with checksum checks: [docs/binary.md](docs/binary.md).
-- Docker: `docker run --rm -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.1.0`. Details: [docs/docker.md](docs/docker.md).
+- Docker: `docker run --rm -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.2.0`. Details: [docs/docker.md](docs/docker.md).
 
 ## Example output
 
@@ -53,7 +53,7 @@ From the [example projects](example-project/README.md) in this repo, which hold 
 ```text
 $ cd example-project
 $ npx qa-core-review saucedemo-ts/tests/ai-written.spec.ts python/tests/test_checkout.py java/src/test/java/shop/CheckoutIT.java
-qa-core-review 0.1.0 · 3 files · 11 tests · static rules · Java, Python, TypeScript
+qa-core-review 0.2.0 · 3 files · 11 tests · static rules · Java, Python, TypeScript
 
 fail  java/src/test/java/shop/CheckoutIT.java:27  CheckoutIT > checkoutShowsTheTotal
   QCR-W001  warn   32:9  Hard wait of 2000 ms.
@@ -102,7 +102,7 @@ By language: Java 4 tests, Python 5 tests, TypeScript 2 tests.
 Reports: .qa-core/review/report.json
 ```
 
-Copied from a real run on 2026-11-30, in a copy of `example-project`, with the npm package 0.1.0 packed from this repo before its release. The two `...` lines each stand for test blocks left out to keep this short; the summary is that of the whole run. Exit code was 1, because there are error findings.
+Copied from a real run on 2026-12-09, in a copy of `example-project`, with the npm package 0.2.0 packed from this repo before its release. The two `...` lines each stand for test blocks left out to keep this short; the summary is that of the whole run. Exit code was 1, because there are error findings.
 
 Each test gets a verdict: **fail** (at least one error finding), **review** (warnings only) or **pass**. Findings about a whole file, such as a browser that is never closed, are listed after the tests. Every run writes `.qa-core/review/report.json`; `--format sarif,markdown,junit` adds the other formats.
 
@@ -110,7 +110,7 @@ A Python example with `--diff`: after a commit, an AI assistant appends a test t
 
 ```text
 $ npx qa-core-review --diff HEAD
-qa-core-review 0.1.0 · changes since HEAD · 1 file · 1 test · static rules · Python
+qa-core-review 0.2.0 · changes since HEAD · 1 file · 1 test · static rules · Python
 
 fail  tests/test_cart.py:54  test_clear_cart
   QCR-A002  error  58:5  This assertion checks a fixed value, so it gives the same result whatever the code does.
@@ -122,13 +122,13 @@ By language: Python 1 test.
 Reports: .qa-core/review/report.json
 ```
 
-Copied from a real run of version 0.1.0 on 2026-11-30, in a git copy of `example-project/python` with one new test. Exit code was 1.
+Copied from a real run of version 0.2.0 on 2026-12-09, in a git copy of `example-project/python` with one new test. Exit code was 1.
 
 When no test file changed, the output says so and what to run instead:
 
 ```text
 $ npx qa-core-review --diff HEAD
-qa-core-review 0.1.0 · changes since HEAD · 0 files · 0 tests · static rules
+qa-core-review 0.2.0 · changes since HEAD · 0 files · 0 tests · static rules
 
 No test files changed since HEAD. Run qa-core-review without --diff to review all test files, or --diff HEAD~1 to include the last commit.
 
@@ -136,17 +136,17 @@ Summary: 0 pass, 0 review, 0 fail. 0 errors, 0 warnings, 0 info. 0 suppressed.
 Reports: .qa-core/review/report.json
 ```
 
-Copied from a real run on 2026-12-04, in a git copy of `example-project/python` with nothing changed since the commit. Exit code was 0.
+Copied from a real run of version 0.2.0 on 2026-12-09, in a git copy of `example-project/python` with nothing changed since the commit. Exit code was 0.
 
 ## Supported languages
 
-| Tier | Ships in | Languages and frameworks | Review type |
-| --- | --- | --- | --- |
-| 1 | v0.1.0 | JS/TS: Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO. Python: pytest, unittest, Playwright for Python, Selenium. Java: JUnit 4, JUnit 5, TestNG, Selenium, RestAssured | Full static rules + optional LLM |
-| 2 | v0.2.0 | C#/.NET: NUnit, xUnit, MSTest, Playwright for .NET. Go: `testing`, testify. Ruby: RSpec, Capybara. Robot Framework. Gherkin/Cucumber feature files plus step definitions. k6 and JMeter. Postman/Newman collections. Kotlin. PHP: PHPUnit | Full static rules + optional LLM |
-| 3 | v0.1.0 | Anything else (Scala, Swift, Rust, Dart, Elixir, C++, shell test suites, Tier 2 before v0.2.0, and so on) through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks |
+| Tier | Status | Ships in | Languages and frameworks | Review type |
+| --- | --- | --- | --- | --- |
+| 1 | Supported | v0.1.0 | JS/TS: Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO. Python: pytest, unittest, Playwright for Python, Selenium. Java: JUnit 4, JUnit 5, TestNG, Selenium, RestAssured | Full static rules + optional LLM |
+| 2 | Supported | v0.2.0 | C#/.NET: NUnit, xUnit, MSTest, Playwright for .NET. Go: `testing`, testify. Ruby: RSpec, Capybara. Robot Framework. Gherkin/Cucumber feature files plus step definitions. k6 and JMeter. Postman/Newman collections. Kotlin: JUnit 5, Kotest. PHP: PHPUnit | Full static rules + optional LLM |
+| 3 | Listed | v0.1.0 | Anything else (Scala, Swift, Rust, Dart, Elixir, C++, shell test suites, and so on) through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks |
 
-Every static rule runs on all three Tier 1 languages. Of Tier 2, Robot Framework, Go, Ruby, C#/.NET, PHP, Kotlin, Gherkin/Cucumber (step definitions in JS/TS, Python, Java, Ruby and C#), Postman/Newman collections, k6 scripts and JMeter test plans have their static adapters already; the other Tier 2 languages are still Tier 3 until their adapters land. The [support matrix](docs/rules.md#which-rules-run-on-which-language) is made from the code, and CI checks that it is current. How Tier 3 files are found, and how to give a Tier 3 language a few static checks with line patterns, is in [docs/languages.md](docs/languages.md).
+Every static rule runs on all three Tier 1 languages. Each Tier 2 language has its own static adapter, which runs the rules its language can express: Go has no selector vocabulary yet, Gherkin feature files take their checks from the step definitions they match (in JS/TS, Python, Java, Ruby or C#), and k6 and JMeter scripts get `QCR-K001`. Files of a Tier 2 language that its adapter does not read are handled as Tier 3: Ruby Minitest files, PHP specs outside the test folders (phpspec), and Kotlin scripts (`.kts`); Pest files and Codeception Cest classes are listed for the LLM review in the same way. The [support matrix](docs/rules.md#which-rules-run-on-which-language) is made from the code, and CI checks that it is current. How Tier 3 files are found, and how to give a Tier 3 language a few static checks with line patterns, is in [docs/languages.md](docs/languages.md).
 
 ## What it checks
 
@@ -169,12 +169,12 @@ Every static rule runs on all three Tier 1 languages. Of Tier 2, Robot Framework
 | [QCR-X001](docs/rules.md#qcr-x001) | parse-error | info | universal |
 | [QCR-X002](docs/rules.md#qcr-x002) | suppression-without-reason | info | universal |
 | [QCR-X003](docs/rules.md#qcr-x003) | no-static-adapter | info | generic adapter |
-| QCR-G001 | unmatched-step (v0.2) | warn | Gherkin |
-| QCR-K001 | perf-no-thresholds (v0.2) | warn | k6, JMeter |
+| [QCR-G001](docs/rules.md#qcr-g001) | unmatched-step | warn | Gherkin |
+| [QCR-K001](docs/rules.md#qcr-k001) | perf-no-thresholds | warn | k6, JMeter |
 
 With LLM mode on, three more ids can appear: [QCR-L000](docs/rules.md#qcr-l000) (the LLM review of a file did not run), [QCR-L001](docs/rules.md#qcr-l001) (a problem the model found) and [QCR-L002](docs/rules.md#qcr-l002) (a case that is not tested).
 
-[docs/rules.md](docs/rules.md) has every rule with bad and good examples in TypeScript, Python and Java, its options, and how to suppress a finding with a reason. `qa-core-review explain <ruleId>` prints the same in your terminal, in the language of your project:
+[docs/rules.md](docs/rules.md) has every rule with its options, bad and good examples (in TypeScript, Python and Java, and in most Tier 2 languages), and how to suppress a finding with a reason. `qa-core-review explain <ruleId>` prints the same in your terminal, in the language of your project:
 
 ```text
 $ npx qa-core-review explain QCR-E001 --language java
@@ -206,15 +206,17 @@ A .catch() handler that hides a failed assertion
   No example for Java yet.
 ```
 
-Copied from a real run on 2026-11-30, in a copy of `example-project/java`.
+Copied from a real run of version 0.2.0 on 2026-12-09, in a copy of `example-project/java`.
 
 Several rules look for the same problems as checks of [qa-core-verify](https://github.com/sprintsynergyio/qa-core-verify), which audits Playwright suites. The table in [docs/rules.md](docs/rules.md) names the matching qa-core-verify check for each rule.
 
 ### How well the rules work
 
-The rules are measured on an eval corpus of 83 test files written for this repo (35 JS/TS, 22 Python, 23 Java and 3 Tier 3 files), each labelled by hand with the findings a careful reviewer would report, before the tool was run on it. About half of the tests in each language need no finding, and many of them look like a problem and are not one.
+The rules are measured on an eval corpus of 328 test files written for this repo, each labelled by hand with the findings a careful reviewer would report, before the tool was run on it. Many tests in each language need no finding (about half in the Tier 1 languages), and many of those look like a problem and are not one.
 
-On its first run against that corpus, the tool had a precision of 0.92 and a recall of 0.93 over all labels. The corpus was then used to tune the rules, so the numbers that `npm run eval` prints today are higher and say less about code the tool has not seen. The corpus, the labels and the thresholds CI holds the rules to are in [evals/README.md](evals/README.md).
+There are 80 files for the Tier 1 languages (35 JS/TS, 22 Python, 23 Java), 245 for Tier 2 (49 Robot Framework, 36 C#, 35 k6 and JMeter, 25 Gherkin, 23 Ruby, 23 PHP, 19 Postman, 18 Kotlin, 17 Go) and 3 Tier 3 files.
+
+On its first run against the Tier 1 part of the corpus, before 0.1.0, the tool had a precision of 0.92 and a recall of 0.93 over all labels. The corpus was then used to tune the rules and the adapters, so the numbers that `npm run eval` prints today (precision 1.00 and recall 0.98 over all 740 labels, on 2026-12-09) are higher and say less about code the tool has not seen. The corpus, the labels and the thresholds CI holds the rules to are in [evals/README.md](evals/README.md).
 
 ## The review page
 
@@ -224,11 +226,11 @@ On its first run against that corpus, the tool had a precision of 0.92 and a rec
 $ npx qa-core-review ui --no-open
 Summary: 12 pass, 16 review, 17 fail. 21 errors, 27 warnings, 14 info. 0 suppressed.
 Reports: .qa-core/review/report.json
-Review page: http://127.0.0.1:43461/?t=...
+Review page: http://127.0.0.1:34739/?t=...
 Decide on each test there, then click Finish. Press Ctrl+C to stop.
 ```
 
-Copied from a real run on 2026-11-30 in a copy of `example-project`. `--no-open` prints the address instead of opening a browser; that machine had no desktop. The token at the end of the address is shortened to `...` here; it is a new random value on every run, and the page refuses requests without it.
+Copied from a real run of version 0.2.0 on 2026-12-09 in a copy of `example-project`. `--no-open` prints the address instead of opening a browser; that machine had no desktop. The token at the end of the address is shortened to `...` here; it is a new random value on every run, and the page refuses requests without it.
 
 ![The review page with a Python test open: the source with line numbers, and each finding in a box under its line with a Dismiss button and a comment field.](docs/images/review-ui-mixed.png)
 
@@ -237,7 +239,7 @@ Copied from a real run on 2026-11-30 in a copy of `example-project`. `--no-open`
 - Decide per test: **Approve** (key A), **Reject** (key R) or **Comment only** (key C). J and K move to the next and the previous test. **Approve all passing** approves every undecided test that has a pass verdict.
 - **Finish** shows the outcome and the feedback prompt, with a **Copy prompt** button, and saves the prompt to `.qa-core/review/feedback.md`. The outcome is "changes requested" when you rejected a test, or when a test you did not approve still has an error finding you did not dismiss.
 
-Paste the prompt into your agent. This is part of the prompt from a real session on 2026-12-03, made through the page's API on two of the example files: the TypeScript test was rejected with a comment, and two passing tests were approved.
+Paste the prompt into your agent. This is part of the prompt from a real session of version 0.2.0 on 2026-12-09, made through the page's API on two of the example files: the TypeScript test was rejected with a comment, and two passing tests were approved.
 
 ```markdown
 # Test review feedback from qa-core-review
@@ -284,7 +286,7 @@ Wrote .claude/commands/qa-review.md
 Wrote .claude/skills/qa-core-review/SKILL.md
 ```
 
-Copied from a real run on 2026-12-04, in a copy of `example-project/saucedemo-ts` with qa-core-review listed as a dev dependency. The `/qa-review` command runs the tool the same way as the hooks: `qa-core-review` instead of `npx --no-install qa-core-review` in a project that uses the binary.
+Copied from a real run of version 0.2.0 on 2026-12-09, in a copy of `example-project/saucedemo-ts` with qa-core-review listed as a dev dependency. The `/qa-review` command runs the tool the same way as the hooks: `qa-core-review` instead of `npx --no-install qa-core-review` in a project that uses the binary.
 
 - **Post-edit hook.** After Claude writes or edits a test file, the hook reviews that one file. When it finds an error, it shows Claude the findings and Claude fixes the test before it goes on. It takes well under 2 seconds for a 1,000-line file.
 - **Stop hook.** When Claude finishes a turn, the hook reviews every test file that changed since the last commit, in every language, and sends the errors back to Claude as a feedback prompt. With `"claude": { "stopGate": "ui" }` in the config it opens the review page and waits for your decisions instead. If no browser opens, open the address in `.qa-core/review/gate-url.txt`.
@@ -304,7 +306,7 @@ QCR-A003 line 20 "SauceDemo shopping flow > user can add a product to the cart":
 Fix these test problems before you continue. Do not delete tests or weaken assertions to silence them.
 ```
 
-Copied from a real run on 2026-11-30: the hook input of a `Write` was piped into `npx --no-install qa-core-review hook claude-post-edit` in the same folder. Warnings do not block here; the Stop hook and the review page show them.
+Copied from a real run of version 0.2.0 on 2026-12-09: the hook input of a `Write` was piped into `npx --no-install qa-core-review hook claude-post-edit` in the same folder. Warnings do not block here; the Stop hook and the review page show them.
 
 ### Cursor and Codex (beta)
 
@@ -326,7 +328,7 @@ The AGENTS.md section runs `npx --no-install qa-core-review`: package.json lists
 Wrote AGENTS.md
 ```
 
-Copied from a real run on 2026-12-04, in the same folder as for Claude Code. Running any `init` again is safe: it adds nothing that is already there. Every step, and what each hook does, is in [docs/integrations.md](docs/integrations.md).
+Copied from a real run of version 0.2.0 on 2026-12-09, in the same folder as for Claude Code. Running any `init` again is safe: it adds nothing that is already there. Every step, and what each hook does, is in [docs/integrations.md](docs/integrations.md).
 
 ## CI
 
@@ -347,7 +349,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: sprintsynergyio/qa-core-review@v0.1.0
+      - uses: sprintsynergyio/qa-core-review@v0.2.0
         with:
           fail-on: error
 ```
@@ -365,7 +367,7 @@ $ npx qa-core-review init --pre-commit
 Wrote .pre-commit-config.yaml
 ```
 
-Copied from a real run on 2026-11-30, in the same folder as above. The providers are `github`, `gitlab`, `azure`, `jenkins` and `bitbucket`. Each template reviews the tests the pull request changes and shows the findings where that CI system shows test results. For Husky and Lefthook, use `npx qa-core-review --staged --fail-on error`. Every provider step by step: [docs/ci.md](docs/ci.md).
+Copied from a real run of version 0.2.0 on 2026-12-09, in the same folder as above. The providers are `github`, `gitlab`, `azure`, `jenkins` and `bitbucket`. Each template reviews the tests the pull request changes and shows the findings where that CI system shows test results. For Husky and Lefthook, use `npx qa-core-review --staged --fail-on error`. Every provider step by step: [docs/ci.md](docs/ci.md).
 
 ## Config
 
@@ -419,7 +421,7 @@ Then a new test with no assertion is added to `tests/test_cart.py`:
 
 ```text
 $ qa-core-review tests/test_cart.py
-qa-core-review 0.1.0 · 1 file · 8 tests · static rules · Python
+qa-core-review 0.2.0 · 1 file · 8 tests · static rules · Python
 
 fail  tests/test_cart.py:54  test_clear
   QCR-A001  error  54:1  This test has no assertion, so it passes whatever the code does.
@@ -446,7 +448,7 @@ By language: Python 8 tests.
 Reports: .qa-core/review/report.json
 ```
 
-Copied from a real run on 2026-12-07, in a git copy of `example-project/python`. The tool uses `qa-core-review.baseline.json` in the project root by itself; `--no-baseline` turns it off. Run `qa-core-review baseline prune` after fixing old findings to drop their entries. A finding stays accepted when lines move, and is new again when its file or test is renamed. Details: [docs/config.md](docs/config.md#accepting-findings-that-are-already-there).
+Copied from a real run of version 0.2.0 on 2026-12-09, in a git copy of `example-project/python`. The tool uses `qa-core-review.baseline.json` in the project root by itself; `--no-baseline` turns it off. Run `qa-core-review baseline prune` after fixing old findings to drop their entries. A finding stays accepted when lines move, and is new again when its file or test is renamed. Details: [docs/config.md](docs/config.md#accepting-findings-that-are-already-there).
 
 ## LLM deep review and privacy
 
@@ -465,7 +467,7 @@ qa-core-review: the prompt for the deep review is in .qa-core/review/llm-prompt.
 Summary: 12 pass, 16 review, 17 fail. 21 errors, 27 warnings, 14 info. 0 suppressed.
 ```
 
-Copied from a real run on 2026-11-30, in a copy of `example-project`.
+Copied from a real run of version 0.2.0 on 2026-12-09, in a copy of `example-project`.
 
 The privacy rules:
 
@@ -503,9 +505,7 @@ A file that cannot be parsed is not exit code 2: it is a `QCR-X001` finding. A f
 
 ## Roadmap
 
-v0.2.0 adds Tier 2 static adapters: C#/.NET, Go, Ruby, Kotlin, PHP, Robot Framework, Gherkin/Cucumber with step definitions (and `QCR-G001`), k6 and JMeter (and `QCR-K001`), and Postman/Newman collections.
-
-After v0.2.0:
+Planned after v0.2.0:
 
 - Static adapters for more Tier 3 languages, in order of demand: Scala (ScalaTest), Swift (XCTest), Rust, Dart (Flutter tests), Elixir (ExUnit).
 - Fix suggestions as code patches in the review page.

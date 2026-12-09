@@ -47,7 +47,7 @@ Where a finding belongs on a line:
 
 ## The thresholds
 
-For each Tier 1 language:
+For each Tier 1 and Tier 2 language:
 
 - findings that are errors: precision of at least 0.95 per rule,
 - findings that are warnings: precision of at least 0.85 per rule,

@@ -167,6 +167,6 @@ pre-commit:
 
 ## Versions in the templates
 
-Every template names one version of the tool: `qa-core-review@<version>` for npx, `:<version>` for the Docker image, and `@v<version>` or `rev: v<version>` for the action and the hook. It is always the version of the package the template came from, so `init` from version 0.1.0 writes files that run 0.1.0. To move to a newer version later, change that number, or run `init` again from the newer version in a folder where the file does not exist yet.
+Every template names one version of the tool: `qa-core-review@<version>` for npx, `:<version>` for the Docker image, and `@v<version>` or `rev: v<version>` for the action and the hook. It is always the version of the package the template came from, so `init` from version 0.2.0 writes files that run 0.2.0. To move to a newer version later, change that number, or run `init` again from the newer version in a folder where the file does not exist yet.
 
 The facts about each CI system on this page were checked against its docs on 2026-11-28.

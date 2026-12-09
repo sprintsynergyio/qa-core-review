@@ -2,7 +2,7 @@
 
 `ghcr.io/sprintsynergyio/qa-core-review` runs the tool with no Node or other toolchain on your
 machine or CI runner. It has Node 22, git (for `--diff`) and the npm package, and it runs as the
-`node` user (uid 1000), not as root. Tags: the version (`0.1.0`) and `latest`, for `linux/amd64`
+`node` user (uid 1000), not as root. Tags: the version (`0.2.0`) and `latest`, for `linux/amd64`
 and `linux/arm64`.
 
 ## Review a project
@@ -10,9 +10,9 @@ and `linux/arm64`.
 Mount the project at `/src`. With no arguments the image runs `review`:
 
 ```bash
-docker run --rm -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.1.0
-docker run --rm -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.1.0 review --diff origin/main
-docker run --rm ghcr.io/sprintsynergyio/qa-core-review:0.1.0 --version
+docker run --rm -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.2.0
+docker run --rm -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.2.0 review --diff origin/main
+docker run --rm ghcr.io/sprintsynergyio/qa-core-review:0.2.0 --version
 ```
 
 The image's entry point is `qa-core-review`, so everything after the image name is a command
@@ -27,7 +27,7 @@ On most Linux desktops your own uid is 1000, so this just works. Otherwise (CI r
 uids), run the container as yourself, which also keeps the report files owned by you:
 
 ```bash
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.1.0
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.2.0
 ```
 
 With Docker Desktop on macOS and Windows, file owners are mapped for you and `--user` is not needed.
@@ -50,7 +50,7 @@ the clone, for example `git fetch origin main` before `--diff origin/main` in CI
 - uses: actions/checkout@v7
   with:
     fetch-depth: 0
-- run: docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.1.0 review --diff "origin/$GITHUB_BASE_REF" --format json,sarif,markdown
+- run: docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/src" ghcr.io/sprintsynergyio/qa-core-review:0.2.0 review --diff "origin/$GITHUB_BASE_REF" --format json,sarif,markdown
 ```
 
 ## Build it yourself

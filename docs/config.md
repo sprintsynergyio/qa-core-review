@@ -122,7 +122,7 @@ This is the file `qa-core-review init --config json` wrote on 2026-11-30:
 | --- | --- | --- |
 | `include` | `null` | Globs of the test files to review. `null` means the default globs of every detected adapter (see [adapters.md](adapters.md#which-files-are-test-files)). A list replaces the defaults of every adapter. |
 | `exclude` | the list above | Globs of files that are never reviewed. A list in your config replaces the default list, so keep the entries you still need. |
-| `languages` | `"auto"` | `"auto"`, or a list of languages to review, such as `["typescript", "python"]`. Files in other languages are left out. The values are `javascript`, `typescript`, `python`, `java` and `generic`, plus the Tier 2 ids that v0.2.0 adds. Same as `--language`. |
+| `languages` | `"auto"` | `"auto"`, or a list of languages to review, such as `["typescript", "python"]`. Files in other languages are left out. The values are `javascript`, `typescript`, `python`, `java`, `csharp`, `go`, `ruby`, `kotlin`, `php`, `robot`, `gherkin`, `jmeter`, `postman` and `generic`. k6 scripts are `javascript` or `typescript`. Same as `--language`. |
 | `framework` | `"auto"` | `"auto"`, or one runner to use for every reviewed file, such as `"pytest"` or `"junit5"`. For a repo with one framework and an odd layout. Same as `--framework`. |
 | `projects` | `[]` | Entries `{ path, language?, runner?, libraries?, include?, exclude? }` that override detection for the files under `path`. See [adapters.md](adapters.md#config-overrides). |
 | `generic` | `[]` | Entries `{ glob, language, framework?, patterns? }` for Tier 3 files, with optional line patterns that switch on four rules. See [languages.md](languages.md#line-patterns-a-few-static-checks-for-a-tier-3-language). |
