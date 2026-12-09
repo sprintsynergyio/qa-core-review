@@ -16,7 +16,7 @@ jobs:
           # The whole history, so that the tool can compare the branch with its base.
           fetch-depth: 0
       # The action reviews the tests that the pull request changes, comments and uploads the report files.
-      - uses: sprintsynergyio/qa-core-review@v0.1.0
+      - uses: sprintsynergyio/qa-core-review@v0.2.0
         with:
           fail-on: error
           # To send the findings to code scanning as well, set this to true and

@@ -72,7 +72,7 @@ Reviewers do not have time to read every AI-written test line by line, and linte
 
 ### 4.2 v0.2.0
 
-Tier 2 static adapters: C#/.NET (NUnit, xUnit, MSTest, Playwright for .NET), Go (`testing`, testify), Ruby (RSpec, Capybara), Kotlin (JUnit 5, Kotest), PHP (PHPUnit), Robot Framework, Gherkin/Cucumber feature files with their step definitions, k6 and JMeter performance scripts, and Postman/Newman collections. Until v0.2.0 these languages are covered by Tier 3.
+Tier 2 static adapters: C#/.NET (NUnit, xUnit, MSTest, Playwright for .NET), Go (`testing`, testify), Ruby (RSpec, Capybara), Kotlin (JUnit 5, Kotest), PHP (PHPUnit), Robot Framework, Gherkin/Cucumber feature files with their step definitions, k6 and JMeter performance scripts, and Postman/Newman collections. Before v0.2.0 these languages were covered by Tier 3; from v0.2.0 they are supported at Tier 2.
 
 ## 5. Non-goals
 
@@ -264,7 +264,7 @@ Monorepo rules:
 | --- | --- | --- | --- |
 | 1 | v0.1.0 | JS/TS: Playwright, Cypress, Jest, Vitest, Mocha, WebdriverIO. Python: pytest, unittest, Playwright for Python, Selenium. Java: JUnit 4, JUnit 5, TestNG, Selenium, RestAssured | Full static rules + optional LLM |
 | 2 | v0.2.0 | C#/.NET: NUnit, xUnit, MSTest, Playwright for .NET. Go: `testing`, testify. Ruby: RSpec, Capybara. Robot Framework. Gherkin/Cucumber feature files plus step definitions. k6 and JMeter. Postman/Newman collections. Kotlin. PHP: PHPUnit | Full static rules + optional LLM |
-| 3 | v0.1.0 | Anything else (Scala, Swift, Rust, Dart, Elixir, C++, shell test suites, Tier 2 before v0.2.0, and so on) through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks (Section 9.5) |
+| 3 | v0.1.0 | Anything else (Scala, Swift, Rust, Dart, Elixir, C++, shell test suites, Tier 2 files before v0.2.0 and the Tier 2 files their adapter does not read, and so on) through the generic adapter: file glob plus language hint | Listed in the report; LLM-only review when LLM mode is on; optional user-supplied line patterns for a few low-confidence static checks (Section 9.5) |
 
 The README and `docs/languages.md` show this table, plus a per-rule support matrix generated from the adapters' capability lists (`scripts/gen-support-matrix.mjs`, checked in CI so it never goes stale).
 
@@ -716,7 +716,7 @@ Each Tier 2 adapter follows the same interface, vocabulary-table approach, fixtu
 
 The fallback that makes every project reviewable.
 
-- **Which files:** any file matched by a config `generic` entry, plus files matching common test naming patterns in a language no other adapter handles: `**/*{Test,Tests,Spec,_test,_spec,.test,.spec}.*`, `**/test_*.*`, `**/{test,tests,spec,specs}/**/*.*`, filtered to text files under 1 MB with a known source extension (`.scala .swift .rs .dart .ex .exs .cpp .cc .c .m .lua .r .jl .clj .sh .bats .ps1` and Tier 2 extensions before v0.2.0). The language hint comes from the extension table in `src/adapters/generic/languages.ts` or the config entry.
+- **Which files:** any file matched by a config `generic` entry, plus files matching common test naming patterns in a language no other adapter handles: `**/*{Test,Tests,Spec,_test,_spec,.test,.spec}.*`, `**/test_*.*`, `**/{test,tests,spec,specs}/**/*.*`, filtered to text files under 1 MB with a known source extension (`.scala .swift .rs .dart .ex .exs .cpp .cc .c .m .lua .r .jl .clj .sh .bats .ps1`, the Tier 2 extensions before v0.2.0, and from v0.2.0 `.rb .kts .php` for the files their Tier 2 adapters do not read). The language hint comes from the extension table in `src/adapters/generic/languages.ts` or the config entry.
 - **Static part:** none by default. Each file gets one info finding `QCR-X003 no-static-adapter`: "No static rules for <language> yet. Run with --llm to review this file." (shown once per language in pretty output, every file in JSON). The file appears in the report with `parseStatus: 'llm-only'`.
 - **Optional user patterns:** a `generic` config entry can give regexes (`testPattern`, `assertionPattern`, `sleepPattern`, `skipPattern`, `focusPattern`). With these, the lexical scanner splits the file into tests (from a test match to the next one at the same or lower indent, or a matching closing brace) and enables A001, W001, F001 and F002 with `confidence: low`. Document this with a Scala and a Rust example in `docs/languages.md`.
 - **LLM part:** in LLM mode, these files are sent with the language hint and the raw numbered source; the model also returns the test boundaries it sees (Section 16.3), which become `NTest` entries so the UI can show them one by one.
@@ -2151,7 +2151,7 @@ Launch, same day (the team writes the posts; Amna posts on social media):
 - Add the tool to the open-source section of the SprintSynergy website (goes live only after Muhammad approves).
 - Cross-link from the qa-core-verify and qa-core-prcheck READMEs, in separate PRs in those repos.
 
-v0.2.0 follows the same steps after Milestone 35.
+v0.2.0 follows the same steps after Milestone 35, with `v0.2.0` and `0.2.0` in place of `v0.1.0` and `0.1.0`. The repo is already public since 0.1.0; make the GHCR package public only if it is still private.
 
 ---
 

@@ -6,7 +6,7 @@
 // the rule and the line are the same.
 //
 // Output: precision and recall per rule and per language, and overall. The run fails when, in a
-// Tier 1 language,
+// Tier 1 or Tier 2 language,
 //   - the findings of a rule that are errors have precision below 0.95,
 //   - the findings of a rule that are warnings have precision below 0.85,
 //   - a rule whose default level is error has recall below 0.85,
@@ -172,4 +172,4 @@ if (problems.length > 0) {
 }
 console.log(gapNotes.length > 0
   ? `\nEval ok, with ${gapNotes.length} known ${gapNotes.length === 1 ? 'gap' : 'gaps'}. Every other check meets its threshold: error findings 0.95 precision, warn findings 0.85 precision, error rules 0.85 recall.`
-  : '\nEval ok: error findings have precision of at least 0.95, warn findings of at least 0.85, and every error rule has recall of at least 0.85, in each Tier 1 language.');
+  : '\nEval ok: error findings have precision of at least 0.95, warn findings of at least 0.85, and every error rule has recall of at least 0.85, in each Tier 1 and Tier 2 language.');

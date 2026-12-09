@@ -2,7 +2,7 @@
 
 The action reviews the tests a pull request changes and keeps one comment on the pull request up to date with the result. It works in a repo of any language: it sets up Node itself when the runner has none that is new enough, and it never runs your build or your tests.
 
-The action runs the npm package of its own version: `@v0.1.0` runs `qa-core-review@0.1.0`. This repo runs it from the checkout instead (see "How this repo uses it").
+The action runs the npm package of its own version: `@v0.2.0` runs `qa-core-review@0.2.0`. This repo runs it from the checkout instead (see "How this repo uses it").
 
 ## Use it
 
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: sprintsynergyio/qa-core-review@v0.1.0
+      - uses: sprintsynergyio/qa-core-review@v0.2.0
         with:
           fail-on: error
 ```
@@ -58,7 +58,7 @@ Only the tests whose lines changed in the pull request are reviewed. A focused t
 | `sarif` | `false` | Also write `report.sarif` and upload it to code scanning. |
 | `baseline` | empty | The baseline file of accepted findings. Empty means `qa-core-review.baseline.json` in the root of the repo when it is there. `false` uses none (`--no-baseline`). Anything else is passed as `--baseline`. See [config.md](config.md#accepting-findings-that-are-already-there). |
 | `junit` | `false` | Also write `report.junit.xml` into the artifact. |
-| `version` | empty | The npm version of `qa-core-review` to run. Empty means the version of the action you use: `@v0.1.0` runs `qa-core-review@0.1.0`. |
+| `version` | empty | The npm version of `qa-core-review` to run. Empty means the version of the action you use: `@v0.2.0` runs `qa-core-review@0.2.0`. |
 | `node-version` | `22` | The Node version to set up when the runner has no Node 22.6 or later. |
 | `cli` | empty | Path to a built `cli.js` to run with `node` in place of the npm package. It is for testing the action from a checkout of this repo. |
 
@@ -133,7 +133,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: sprintsynergyio/qa-core-review@v0.1.0
+      - uses: sprintsynergyio/qa-core-review@v0.2.0
         with:
           sarif: true
 ```
@@ -152,7 +152,7 @@ steps:
     with:
       fetch-depth: 0
   - uses: sprintsynergyio/qa-core-prcheck@<version>
-  - uses: sprintsynergyio/qa-core-review@v0.1.0
+  - uses: sprintsynergyio/qa-core-review@v0.2.0
 ```
 
 Replace `<version>` with the version of qa-core-prcheck you use, as its README shows it.

@@ -18,16 +18,16 @@ Each release on GitHub (https://github.com/sprintsynergyio/qa-core-review/releas
 | `qa-core-review-<version>-win-x64.exe` | Windows |
 | `SHA256SUMS` | The checksum of every file above |
 
-The macOS binaries are signed ad hoc (`codesign --sign -`). The Windows binary is not signed in
-v0.1, so Windows SmartScreen may ask before the first run.
+The macOS binaries are signed ad hoc (`codesign --sign -`). The Windows binary is not signed
+yet, so Windows SmartScreen may ask before the first run.
 
 ## Install on Linux or macOS
 
 Download the binary and the checksums, check the binary, then put it on your `PATH`. Set
-`VERSION` and `TARGET` first (for example `0.1.0` and `linux-x64`).
+`VERSION` and `TARGET` first (for example `0.2.0` and `linux-x64`).
 
 ```bash
-VERSION=0.1.0 TARGET=linux-x64
+VERSION=0.2.0 TARGET=linux-x64
 BASE=https://github.com/sprintsynergyio/qa-core-review/releases/download/v$VERSION
 FILE=qa-core-review-$VERSION-$TARGET
 curl -fLO "$BASE/$FILE" && curl -fLO "$BASE/SHA256SUMS"
@@ -44,7 +44,7 @@ with `xattr -d com.apple.quarantine ~/.local/bin/qa-core-review`.
 ## Install on Windows (PowerShell)
 
 ```powershell
-$Version = '0.1.0'
+$Version = '0.2.0'
 $Base = "https://github.com/sprintsynergyio/qa-core-review/releases/download/v$Version"
 $File = "qa-core-review-$Version-win-x64.exe"
 Invoke-WebRequest "$Base/$File" -OutFile $File; Invoke-WebRequest "$Base/SHA256SUMS" -OutFile SHA256SUMS

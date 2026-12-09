@@ -327,7 +327,7 @@ test('config: patterns need a testPattern, and a file that the patterns find no 
 
 test('docs/languages.md shows the tier table and the Scala and Rust patterns that the fixtures use', () => {
   const docs = fs.readFileSync(path.join(repoRoot, 'docs', 'languages.md'), 'utf8');
-  for (const tier of [1, 2, 3]) assert.match(docs, new RegExp(`\\n\\| ${tier} \\| v0\\.[12]\\.0 \\| `));
+  for (const tier of [1, 2, 3]) assert.match(docs, new RegExp(`\\n\\| ${tier} \\| (Supported|Listed) \\| v0\\.[12]\\.0 \\| `));
   const yaml = [...docs.matchAll(/```yaml\n([\s\S]*?)```/g)].map((match) => parseYaml(match[1]).generic[0]);
   assert.deepEqual(yaml.map((entry) => [entry.language, entry.patterns]), [['scala', SCALA.patterns], ['rust', RUST.patterns]]);
   const json = JSON.parse(/```json\n([\s\S]*?)```/.exec(docs)[1]).generic[0];

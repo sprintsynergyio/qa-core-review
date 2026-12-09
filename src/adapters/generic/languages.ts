@@ -10,8 +10,8 @@ export const GENERIC_LANGUAGES: Readonly<Record<string, string>> = {
   '.scala': 'scala', '.swift': 'swift', '.rs': 'rust', '.dart': 'dart', '.ex': 'elixir', '.exs': 'elixir',
   '.cpp': 'cpp', '.cc': 'cpp', '.c': 'c', '.m': 'objective-c', '.lua': 'lua', '.r': 'r', '.jl': 'julia',
   '.clj': 'clojure', '.sh': 'shell', '.bats': 'bats', '.ps1': 'powershell',
-  // Tier 2 languages, until their own adapters arrive in v0.2.0.
-  // `.rb` stays for Ruby tests the Ruby adapter does not read, such as Minitest `test/*_test.rb`,
+  // Tier 2 languages have their own adapters since v0.2.0. These three extensions stay for the
+  // files those adapters do not read: `.rb` for Ruby tests such as Minitest `test/*_test.rb`,
   // `.php` for PHP specs outside test folders, such as phpspec `spec/*Spec.php`, and `.kts` for
   // Kotlin scripts: the Kotlin adapter reads `.kt` files only.
   '.rb': 'ruby', '.kts': 'kotlin', '.php': 'php',
