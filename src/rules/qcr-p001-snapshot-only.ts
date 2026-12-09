@@ -21,19 +21,19 @@ export const snapshotOnly: Rule = {
       const at = (assertion: NAssertion): Pick<FindingDraft, 'evidence' | 'span' | 'testId'> => ({ evidence: assertion.text, span: assertion.span, testId: test.id });
       const empty = test.assertions.filter(isEmptyInline);
       for (const assertion of empty) {
-        drafts.push({ ...at(assertion), message: 'This inline snapshot is empty, so the next run records whatever the code gives.', ...fixFor('QCR-P001/inline', file.language) });
+        drafts.push({ ...at(assertion), message: 'This inline snapshot is empty, so the next run records whatever the code gives.', ...fixFor('QCR-P001/inline', file) });
       }
       const others = test.assertions.filter((assertion) => !empty.includes(assertion));
       if (test.assertions.length === 0 || others.length === 0 || !test.assertions.every((assertion) => assertion.kind === 'snapshot' || assertion.kind === 'visual')) continue;
       const count = test.assertions.length === 1 ? 'The only assertion of this test is' : `All ${test.assertions.length} assertions of this test are`;
       if (test.assertions.every((assertion) => assertion.kind === 'visual')) {
         drafts.push({
-          ...at(others[0]!), severity: 'info', ...fixFor('QCR-P001/visual', file.language),
+          ...at(others[0]!), severity: 'info', ...fixFor('QCR-P001/visual', file),
           message: `${count} ${test.assertions.length === 1 ? 'a visual check' : 'visual checks'}. That is a valid choice: make sure someone reviews each new baseline image.`,
         });
       } else {
         drafts.push({
-          ...at(others[0]!), ...fixFor('QCR-P001', file.language),
+          ...at(others[0]!), ...fixFor('QCR-P001', file),
           message: `${count} ${test.assertions.length === 1 ? 'a snapshot' : 'snapshots'}, which the first run records whatever the output is.`,
         });
       }

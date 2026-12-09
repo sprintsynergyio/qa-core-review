@@ -19,7 +19,7 @@ export const noAssertion: Rule = {
       .filter((test) => test.assertions.length === 0 && !test.expectsException && test.statementCount >= 1 && !isNotRun(file, test) && !test.steps.some((step) => step.matches === 0))
       .map((test) => ({
         message: 'This test has no assertion, so it passes whatever the code does.', evidence: test.title, span: atStart(test.span), testId: test.id,
-        ...fixFor('QCR-A001', file.language),
+        ...fixFor('QCR-A001', file),
       }));
   },
 };

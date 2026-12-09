@@ -15,7 +15,7 @@ export const suppressionWithoutReason: Rule = {
       const directive = `qa-core-review-disable${suppression.scope === 'next-line' ? '-next-line' : ''} ${suppression.rules.join(', ')}`.trim();
       return {
         message: 'This suppression has no reason, so it is ignored. Write the reason after " -- ".', evidence: directive, span: suppression.span, testId: null,
-        ...fixFor('QCR-X002', file.language),
+        ...fixFor('QCR-X002', file),
       };
     });
   },

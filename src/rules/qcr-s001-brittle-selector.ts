@@ -34,7 +34,7 @@ export const brittleSelector: Rule = {
         if (!found) continue;
         drafts.push({
           message: MESSAGES[found.reason](clipText(found.detail)), evidence: selector.text, span: selector.span, testId,
-          ...(found.reason === 'pick' ? { severity: 'info' as const } : {}), ...fixFor(`QCR-S001/${found.reason}`, file.language),
+          ...(found.reason === 'pick' ? { severity: 'info' as const } : {}), ...fixFor(`QCR-S001/${found.reason}`, file),
         });
       }
     };

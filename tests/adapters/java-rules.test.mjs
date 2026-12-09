@@ -31,7 +31,7 @@ test('Java has fixtures for every rule that applies, per framework where the voc
     'QCR-W001': ['playwright', 'selenium'], 'QCR-X002': ['junit5'],
   });
   // QCR-F001 has none: JUnit and TestNG have no way to focus a test in the code. QCR-X001 is checked on broken files, not on fixtures.
-  assert.deepEqual(builtinRules.map((rule) => rule.id).filter((id) => !byRule[id]), ['QCR-F001', 'QCR-X001', 'QCR-X003', 'QCR-G001']);
+  assert.deepEqual(builtinRules.map((rule) => rule.id).filter((id) => !byRule[id]), ['QCR-F001', 'QCR-X001', 'QCR-X003', 'QCR-G001', 'QCR-K001']);
   // Every folder is a project of its own, with a pom.xml that names the framework, and at least 3 bad and 3 good files.
   const artifact = { junit4: 'junit', junit5: 'junit-jupiter', testng: 'testng', selenium: 'selenium-java', playwright: 'playwright', restassured: 'rest-assured' };
   for (const { dir, name } of folders) {
@@ -57,8 +57,8 @@ test('every Java fix text is reached by a bad fixture, and the finding carries t
   assert.deepEqual([...seen.keys()].sort(), [...java].sort());
   // The cases with no Java text are the ones a Java file cannot have, and "every import is mocked", which stays silent for Java.
   assert.deepEqual(Object.keys(FIX_TEXT).filter((key) => !FIX_TEXT[key].examples.java), [
-    'QCR-A003/unawaited', 'QCR-A003/collection', 'QCR-A003/second-value', 'QCR-E001/promise', 'QCR-F001', 'QCR-F002/expected-failure', 'QCR-P001/inline', 'QCR-P001/visual',
-    'QCR-C001/timers', 'QCR-C001/global', 'QCR-M001/everything', 'QCR-G001',
+    'QCR-A003/unawaited', 'QCR-A003/present', 'QCR-A003/collection', 'QCR-A003/second-value', 'QCR-E001/promise', 'QCR-F001', 'QCR-F002/expected-failure', 'QCR-P001/inline', 'QCR-P001/visual',
+    'QCR-C001/timers', 'QCR-C001/global', 'QCR-M001/everything', 'QCR-G001', 'QCR-K001',
   ]);
   // A Java example is Java: no arrow function, no const or def, no await, no # comment, and no block opened with a colon.
   for (const key of java) {

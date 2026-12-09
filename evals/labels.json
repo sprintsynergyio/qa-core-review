@@ -293,6 +293,27 @@
     "gherkin/reqnroll/Shop.Specs/Features/Checkout.feature": [{ "rule": "QCR-F002", "line": 17 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-A001", "line": 27 }],
     "gherkin/specflow/Orders.Api.Specs/Features/Orders.feature": [{ "rule": "QCR-A001", "line": 17 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-G001", "line": 28 }],
     "gherkin/specflow/Orders.Api.Specs/Features/Prices.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 7 }, { "rule": "QCR-G001", "line": 17 }],
-    "gherkin/mixed/features/shop.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 14 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-G001", "line": 28 }]
+    "gherkin/mixed/features/shop.feature": [{ "rule": "QCR-N001", "line": 1 }, { "rule": "QCR-A001", "line": 14 }, { "rule": "QCR-F002", "line": 22 }, { "rule": "QCR-G001", "line": 28 }],
+    "perf/k6/load/auth-scenarios.js": [{ "rule": "QCR-A004", "line": 32 }, { "rule": "QCR-A003", "line": 41 }],
+    "perf/k6/load/browse-catalog.js": [{ "rule": "QCR-A002", "line": 59 }, { "rule": "QCR-A002", "line": 68 }],
+    "perf/k6/load/browser/checkout-browser.ts": [{ "rule": "QCR-A003", "line": 65 }],
+    "perf/k6/load/browser/login-browser.js": [{ "rule": "QCR-W001", "line": 26 }, { "rule": "QCR-A003", "line": 29 }, { "rule": "QCR-S001", "line": 31 }],
+    "perf/k6/load/catalog-api.js": [{ "rule": "QCR-A001", "line": 39 }],
+    "perf/k6/load/checkout-flow.js": [],
+    "perf/k6/load/data-driven.js": [],
+    "perf/k6/load/graphql-api.ts": [],
+    "perf/k6/load/inventory-sync.js": [{ "rule": "QCR-K001", "line": 13 }, { "rule": "QCR-A004", "line": 17 }],
+    "perf/k6/load/legacy-checks.js": [{ "rule": "QCR-D001", "line": 21 }, { "rule": "QCR-A002", "line": 31 }],
+    "perf/k6/load/shared-options.js": [],
+    "perf/k6/load/smoke.js": [],
+    "perf/k6/load/soak-no-checks.js": [{ "rule": "QCR-A001", "line": 11 }, { "rule": "QCR-K001", "line": 11 }],
+    "perf/k6/load/spike-api.js": [],
+    "perf/k6/load/storefront-mix.js": [{ "rule": "QCR-A003", "line": 39 }, { "rule": "QCR-A003", "line": 77 }],
+    "perf/k6/load/stress-orders.js": [{ "rule": "QCR-K001", "line": 17 }],
+    "perf/k6/load/admin-reports.js": [{ "rule": "QCR-A004", "line": 39 }],
+    "perf/k6/load/browser/inventory-browser.js": [{ "rule": "QCR-W001", "line": 28 }, { "rule": "QCR-S001", "line": 32 }],
+    "perf/k6/load/payments-api.js": [{ "rule": "QCR-A003", "line": 38 }],
+    "perf/k6/load/search-soak.ts": [{ "rule": "QCR-K001", "line": 16 }, { "rule": "QCR-A003", "line": 21 }],
+    "perf/k6/load/websocket-chat.js": []
   }
 }

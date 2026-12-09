@@ -232,7 +232,7 @@ export function readImports(root: SyntaxNode): { imports: NImport[]; aliases: Ma
 }
 
 /** Suppression comments. The whole-file form only counts before the first statement. */
-function readSuppressions(root: SyntaxNode): NSuppression[] {
+export function readSuppressions(root: SyntaxNode): NSuppression[] {
   const firstStatement = root.namedChildren.find((node) => node.type !== 'comment');
   const suppressions: NSuppression[] = [];
   for (const comment of root.descendantsOfType('comment')) {

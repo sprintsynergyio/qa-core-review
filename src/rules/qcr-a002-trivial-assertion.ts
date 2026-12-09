@@ -32,7 +32,7 @@ export const trivialAssertion: Rule = {
     const scan = (assertions: readonly NAssertion[], testId: string | null): void => {
       for (const assertion of assertions) {
         const message = trivial(assertion);
-        if (message) drafts.push({ message, evidence: assertion.text, span: assertion.span, testId, ...fixFor('QCR-A002', file.language) });
+        if (message) drafts.push({ message, evidence: assertion.text, span: assertion.span, testId, ...fixFor('QCR-A002', file) });
       }
     };
     for (const test of file.tests) scan(test.assertions, test.id);

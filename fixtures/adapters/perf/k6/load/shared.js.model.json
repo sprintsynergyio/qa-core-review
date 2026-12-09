@@ -1,0 +1,148 @@
+{
+  "path": "load/shared.js",
+  "language": "javascript",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "k6",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "waits",
+    "body-hash"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "9d7ffaf88434",
+      "title": "default",
+      "fullTitle": "default",
+      "suitePath": [],
+      "span": {
+        "startLine": 6,
+        "startColumn": 1,
+        "endLine": 10,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 6,
+        "startColumn": 28,
+        "endLine": 10,
+        "endColumn": 2
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 8,
+            "startColumn": 19,
+            "endLine": 8,
+            "endColumn": 61
+          },
+          "text": "'stores answered': (r) => r.status === 200",
+          "kind": "status",
+          "library": "k6-check",
+          "actual": {
+            "text": "r.status",
+            "normalized": "r.status",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "alwaysPresent": true
+          },
+          "expected": {
+            "text": "200",
+            "normalized": "200",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "200"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "statusCodes": [
+            200
+          ],
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 9,
+            "startColumn": 3,
+            "endLine": 9,
+            "endColumn": 14
+          },
+          "text": "k6.sleep(1)",
+          "kind": "pacing",
+          "ms": 1000
+        }
+      ],
+      "selectors": [],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "7f596e6bea38046d0740628c5f788118b6c359f0"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 26
+      },
+      "source": "k6",
+      "names": [
+        "*"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 28
+      },
+      "source": "k6/http",
+      "names": [
+        "default"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

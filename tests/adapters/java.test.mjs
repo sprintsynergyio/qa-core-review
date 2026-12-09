@@ -588,7 +588,7 @@ test('the rules read the Java model: skipped tests and a test file with no test 
   assert.deepEqual(testng.lines.filter((line) => line.includes('QCR-F002')).map((line) => line.split(' ').slice(0, 2).join(' ')), [
     'CartTest.java:45 QCR-F002', 'CartTest.java:51 QCR-F002', 'CartTest.java:55 QCR-F002', 'CartTest.java:91 QCR-F002', 'CheckoutTest.java:27 QCR-F002', 'LegacyCheckoutTest.java:8 QCR-F002',
   ]);
-  // Every rule runs on a Java file, but the one about Gherkin steps.
+  // Every rule runs on a Java file, but the one about Gherkin steps and the one for load scripts.
   const ran = testng.report.files.find((file) => file.file.endsWith('/CartTest.java'));
-  assert.deepEqual(ran.rulesSkipped.map((rule) => rule.ruleId), ['QCR-G001']);
+  assert.deepEqual(ran.rulesSkipped.map((rule) => rule.ruleId), ['QCR-G001', 'QCR-K001']);
 });

@@ -1,0 +1,760 @@
+{
+  "path": "k6/shop-browser.ts",
+  "language": "typescript",
+  "languageHint": null,
+  "adapter": "perf",
+  "tier": 2,
+  "runner": "k6",
+  "libraries": [],
+  "role": "test",
+  "parseStatus": "ok",
+  "capabilities": [
+    "tests",
+    "hooks",
+    "assertions",
+    "assertion-operands",
+    "waits",
+    "selectors",
+    "body-hash",
+    "helpers",
+    "reachability"
+  ],
+  "suites": [],
+  "tests": [
+    {
+      "id": "7b09c7ec5627",
+      "title": "default",
+      "fullTitle": "default",
+      "suitePath": [],
+      "span": {
+        "startLine": 11,
+        "startColumn": 1,
+        "endLine": 51,
+        "endColumn": 2
+      },
+      "bodySpan": {
+        "startLine": 11,
+        "startColumn": 34,
+        "endLine": 51,
+        "endColumn": 2
+      },
+      "kind": "load-scenario",
+      "modifiers": [],
+      "skip": null,
+      "parameterized": null,
+      "assertions": [
+        {
+          "span": {
+            "startLine": 32,
+            "startColumn": 7,
+            "endLine": 32,
+            "endColumn": 60
+          },
+          "text": "'title shown': (p) => p.locator('.title').isVisible()",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('.title').isVisible()",
+            "normalized": "p.locator('.title').isVisible()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 33,
+            "startColumn": 7,
+            "endLine": 33,
+            "endColumn": 58
+          },
+          "text": "'cart hidden': (p) => p.locator('.cart').isHidden()",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('.cart').isHidden()",
+            "normalized": "p.locator('.cart').isHidden()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 34,
+            "endColumn": 69
+          },
+          "text": "'terms checked': (p) => p.locator('#accept-terms').isChecked()",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('#accept-terms').isChecked()",
+            "normalized": "p.locator('#accept-terms').isChecked()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 35,
+            "startColumn": 7,
+            "endLine": 35,
+            "endColumn": 66
+          },
+          "text": "'button enabled': (p) => p.locator('#checkout').isEnabled()",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('#checkout').isEnabled()",
+            "normalized": "p.locator('#checkout').isEnabled()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 36,
+            "startColumn": 7,
+            "endLine": 36,
+            "endColumn": 59
+          },
+          "text": "'name text': (p) => p.locator('.name').textContent()",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('.name').textContent()",
+            "normalized": "p.locator('.name').textContent()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 37,
+            "startColumn": 7,
+            "endLine": 37,
+            "endColumn": 59
+          },
+          "text": "'price text': (p) => p.locator('.price').innerText()",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('.price').innerText()",
+            "normalized": "p.locator('.price').innerText()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 38,
+            "startColumn": 7,
+            "endLine": 38,
+            "endColumn": 57
+          },
+          "text": "'zip value': (p) => p.locator('#zip').inputValue()",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('#zip').inputValue()",
+            "normalized": "p.locator('#zip').inputValue()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 39,
+            "startColumn": 7,
+            "endLine": 39,
+            "endColumn": 69
+          },
+          "text": "'link target': (p) => p.locator('a.help').getAttribute('href')",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.locator('a.help').getAttribute('href')",
+            "normalized": "p.locator('a.help').getAttribute('href')",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 40,
+            "startColumn": 7,
+            "endLine": 40,
+            "endColumn": 37
+          },
+          "text": "'page title': (p) => p.title()",
+          "kind": "ui-state",
+          "library": "k6-check",
+          "actual": {
+            "text": "p.title()",
+            "normalized": "p.title()",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 41,
+            "startColumn": 7,
+            "endLine": 41,
+            "endColumn": 68
+          },
+          "text": "'async title': async (p) => (await p.title()) === 'Swag Labs'",
+          "kind": "equality",
+          "library": "k6-check",
+          "actual": {
+            "text": "(await p.title())",
+            "normalized": "(await p.title())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Swag Labs'",
+            "normalized": "'Swag Labs'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Swag Labs"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 43,
+            "startColumn": 20,
+            "endLine": 43,
+            "endColumn": 45
+          },
+          "text": "'title locator': (l) => l",
+          "kind": "truthiness",
+          "library": "k6-check",
+          "actual": {
+            "text": "l",
+            "normalized": "l",
+            "kind": "identifier",
+            "isLocator": true,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": null,
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 44,
+            "startColumn": 48,
+            "endLine": 44,
+            "endColumn": 117
+          },
+          "text": "'products title': async (l) => (await l.textContent()) === 'Products'",
+          "kind": "equality",
+          "library": "k6-check",
+          "actual": {
+            "text": "(await l.textContent())",
+            "normalized": "(await l.textContent())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Products'",
+            "normalized": "'Products'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Products"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "yes",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 45,
+            "startColumn": 24,
+            "endLine": 45,
+            "endColumn": 85
+          },
+          "text": "'not awaited': async (p) => (await p.title()) === 'Swag Labs'",
+          "kind": "equality",
+          "library": "k6-check",
+          "actual": {
+            "text": "(await p.title())",
+            "normalized": "(await p.title())",
+            "kind": "call",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false
+          },
+          "expected": {
+            "text": "'Swag Labs'",
+            "normalized": "'Swag Labs'",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "string",
+              "value": "Swag Labs"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "no",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        },
+        {
+          "span": {
+            "startLine": 46,
+            "startColumn": 50,
+            "endLine": 46,
+            "endColumn": 98
+          },
+          "text": "'read the page': (values) => values.length === 4",
+          "kind": "equality",
+          "library": "k6-check",
+          "actual": {
+            "text": "values.length",
+            "normalized": "values.length",
+            "kind": "member",
+            "isLocator": false,
+            "isCount": true,
+            "isMock": false
+          },
+          "expected": {
+            "text": "4",
+            "normalized": "4",
+            "kind": "literal",
+            "isLocator": false,
+            "isCount": false,
+            "isMock": false,
+            "literal": {
+              "type": "number",
+              "value": "4"
+            }
+          },
+          "matcher": null,
+          "negated": false,
+          "soft": true,
+          "complete": true,
+          "awaited": "not-needed",
+          "viaHelper": null,
+          "guarded": false,
+          "reachable": true
+        }
+      ],
+      "assertionGuards": {
+        "expectedCount": false,
+        "hasAssertions": false
+      },
+      "expectsException": false,
+      "waits": [
+        {
+          "span": {
+            "startLine": 18,
+            "startColumn": 11,
+            "endLine": 18,
+            "endColumn": 35
+          },
+          "text": "page.waitForNavigation()",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 19,
+            "startColumn": 11,
+            "endLine": 19,
+            "endColumn": 47
+          },
+          "text": "page.waitForLoadState('networkidle')",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 20,
+            "startColumn": 11,
+            "endLine": 20,
+            "endColumn": 60
+          },
+          "text": "page.waitForFunction(() => document.title !== '')",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 50
+          },
+          "text": "page.waitForSelector('.inventory_list')",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 23,
+            "startColumn": 11,
+            "endLine": 23,
+            "endColumn": 26
+          },
+          "text": "title.waitFor()",
+          "kind": "condition",
+          "ms": null
+        },
+        {
+          "span": {
+            "startLine": 24,
+            "startColumn": 11,
+            "endLine": 24,
+            "endColumn": 36
+          },
+          "text": "page.waitForTimeout(1000)",
+          "kind": "fixed-sleep",
+          "ms": 1000
+        },
+        {
+          "span": {
+            "startLine": 50,
+            "startColumn": 3,
+            "endLine": 50,
+            "endColumn": 11
+          },
+          "text": "sleep(1)",
+          "kind": "pacing",
+          "ms": 1000
+        }
+      ],
+      "selectors": [
+        {
+          "span": {
+            "startLine": 15,
+            "startColumn": 11,
+            "endLine": 15,
+            "endColumn": 51
+          },
+          "text": "page.fill('#user-name', 'standard_user')",
+          "api": "fill",
+          "strategy": "id",
+          "value": "#user-name"
+        },
+        {
+          "span": {
+            "startLine": 16,
+            "startColumn": 11,
+            "endLine": 16,
+            "endColumn": 62
+          },
+          "text": "page.type('[data-test=\"password\"]', 'secret_sauce')",
+          "api": "type",
+          "strategy": "test-id",
+          "value": "[data-test=\"password\"]"
+        },
+        {
+          "span": {
+            "startLine": 17,
+            "startColumn": 11,
+            "endLine": 17,
+            "endColumn": 52
+          },
+          "text": "page.click('//input[@id=\"login-button\"]')",
+          "api": "click",
+          "strategy": "xpath",
+          "value": "//input[@id=\"login-button\"]"
+        },
+        {
+          "span": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 50
+          },
+          "text": "page.waitForSelector('.inventory_list')",
+          "api": "waitForSelector",
+          "strategy": "class",
+          "value": ".inventory_list"
+        },
+        {
+          "span": {
+            "startLine": 22,
+            "startColumn": 19,
+            "endLine": 22,
+            "endColumn": 41
+          },
+          "text": "page.locator('.title')",
+          "api": "locator",
+          "strategy": "class",
+          "value": ".title"
+        },
+        {
+          "span": {
+            "startLine": 25,
+            "startColumn": 11,
+            "endLine": 25,
+            "endColumn": 38
+          },
+          "text": "page.check('#accept-terms')",
+          "api": "check",
+          "strategy": "id",
+          "value": "#accept-terms"
+        },
+        {
+          "span": {
+            "startLine": 26,
+            "startColumn": 11,
+            "endLine": 26,
+            "endColumn": 53
+          },
+          "text": "page.hover('.inventory_item:nth-child(2)')",
+          "api": "hover",
+          "strategy": "css",
+          "value": ".inventory_item:nth-child(2)"
+        },
+        {
+          "span": {
+            "startLine": 27,
+            "startColumn": 24,
+            "endLine": 27,
+            "endColumn": 50
+          },
+          "text": "page.textContent('.title')",
+          "api": "textContent",
+          "strategy": "class",
+          "value": ".title"
+        },
+        {
+          "span": {
+            "startLine": 28,
+            "startColumn": 27,
+            "endLine": 28,
+            "endColumn": 64
+          },
+          "text": "page.isVisible('.shopping_cart_link')",
+          "api": "isVisible",
+          "strategy": "class",
+          "value": ".shopping_cart_link"
+        },
+        {
+          "span": {
+            "startLine": 29,
+            "startColumn": 24,
+            "endLine": 29,
+            "endColumn": 50
+          },
+          "text": "page.$$('.inventory_item')",
+          "api": "$$",
+          "strategy": "class",
+          "value": ".inventory_item"
+        },
+        {
+          "span": {
+            "startLine": 30,
+            "startColumn": 25,
+            "endLine": 30,
+            "endColumn": 55
+          },
+          "text": "page.$('.shopping_cart_badge')",
+          "api": "$",
+          "strategy": "class",
+          "value": ".shopping_cart_badge"
+        }
+      ],
+      "tryBlocks": [],
+      "mocks": [],
+      "resources": [],
+      "data": [],
+      "steps": [],
+      "statementCount": 3,
+      "bodyHash": "75c74c61617bf66a54a30c16149a4d51d17e6570"
+    }
+  ],
+  "fileHooks": [],
+  "fileMocks": [],
+  "fileResources": [],
+  "imports": [
+    {
+      "span": {
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 1,
+        "endColumn": 38
+      },
+      "source": "k6/browser",
+      "names": [
+        "browser"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 2,
+        "startColumn": 1,
+        "endLine": 2,
+        "endColumn": 83
+      },
+      "source": "https://jslib.k6.io/k6-utils/1.5.0/index.js",
+      "names": [
+        "check"
+      ],
+      "typeOnly": false,
+      "framework": true
+    },
+    {
+      "span": {
+        "startLine": 3,
+        "startColumn": 1,
+        "endLine": 3,
+        "endColumn": 35
+      },
+      "source": "k6",
+      "names": [
+        "check",
+        "sleep"
+      ],
+      "typeOnly": false,
+      "framework": true
+    }
+  ],
+  "subject": null,
+  "suppressions": []
+}

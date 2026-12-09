@@ -22,10 +22,10 @@ export const hardWait: Rule = {
       for (const wait of waits) {
         const common = { evidence: wait.text, span: wait.span, testId };
         if (wait.kind === 'fixed-sleep' && (wait.ms === null || wait.ms > maxMs)) {
-          drafts.push({ ...common, message: wait.ms === null ? 'Hard wait: the test sleeps for a fixed time.' : `Hard wait of ${wait.ms} ms.`, ...fixFor('QCR-W001', file.language) });
+          drafts.push({ ...common, message: wait.ms === null ? 'Hard wait: the test sleeps for a fixed time.' : `Hard wait of ${wait.ms} ms.`, ...fixFor('QCR-W001', file) });
         } else if (wait.kind === 'implicit-wait-config' && wait.ms !== null && wait.ms > LONG_IMPLICIT_MS) {
           drafts.push({
-            ...common, severity: 'info', ...fixFor('QCR-W001/implicit', file.language),
+            ...common, severity: 'info', ...fixFor('QCR-W001/implicit', file),
             message: `Implicit wait of ${wait.ms} ms. Mixed with explicit waits, the two add up and a missing element takes that long to fail.`,
           });
         }

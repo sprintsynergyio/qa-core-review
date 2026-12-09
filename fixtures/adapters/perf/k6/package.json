@@ -1,0 +1,6 @@
+{
+  "name": "k6-golden",
+  "private": true,
+  "scripts": { "load": "k6 run load/catalog.js" },
+  "devDependencies": { "@types/k6": "^0.54.0" }
+}

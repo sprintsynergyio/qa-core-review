@@ -32,6 +32,7 @@ export { postmanAdapter } from './adapters/postman/adapter.js';
 export { rubyAdapter } from './adapters/ruby/adapter.js';
 export { gherkinAdapter } from './adapters/gherkin/adapter.js';
 export { phpAdapter } from './adapters/php/adapter.js';
+export { perfAdapter } from './adapters/perf/adapter.js';
 export { PYTHON_VOCAB_SURFACE } from './adapters/python/vocab.js';
 export type {
   AdapterContext, AdapterProfile, DetectedProject, FrameworkDescriptor, FrameworkGuess, HelperDef, HelperIndex, LanguageAdapter,

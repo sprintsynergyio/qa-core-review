@@ -90,6 +90,11 @@ export interface NExpr {
    * `user.name` after `const user = await repo.findById(7)` has `repo.findById(7)`. Left out in every other case.
    */
   assignedFrom?: string;
+  /**
+   * Set when the value is never null, undefined or false, whatever the code under test does: a k6 response object, or
+   * its status. Checking that it is there checks nothing. Left out when the adapter does not know.
+   */
+  alwaysPresent?: boolean;
 }
 
 export interface NAssertion {

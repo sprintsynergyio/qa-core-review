@@ -1,12 +1,16 @@
 // The fix and the examples of each rule, per language (SPEC.md Section 10.0), so that a finding
 // in a TypeScript file suggests TypeScript and one in a Python file suggests Python. A key is a
 // rule id, or a rule id and a sub-case. The JS/TS texts are in the first table, then one table
-// each for Python, Java, Robot Framework, Go, Ruby, C#, PHP, Kotlin, Gherkin and Postman. A file in any other language gets the
-// general fix and no example.
-import type { LanguageId } from '../model/types.js';
+// each for Python, Java, Robot Framework, Go, Ruby, C#, PHP, Kotlin, Gherkin and Postman, and one for k6 scripts, which are
+// JavaScript with idioms of their own. A file in any other language gets the general fix and no example.
+import type { FrameworkId, LanguageId } from '../model/types.js';
 
-type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'php' | 'kotlin' | 'gherkin' | 'postman';
+type Family = 'js' | 'python' | 'java' | 'robot' | 'go' | 'ruby' | 'csharp' | 'php' | 'kotlin' | 'gherkin' | 'postman' | 'k6';
 const FAMILY: Partial<Record<LanguageId, Family>> = { javascript: 'js', typescript: 'js', python: 'python', java: 'java', robot: 'robot', go: 'go', ruby: 'ruby', csharp: 'csharp', php: 'php', kotlin: 'kotlin', gherkin: 'gherkin', postman: 'postman' };
+/** A language, or a file: the runner of a file picks texts that differ from those of its language (k6 is JavaScript). */
+type Where = LanguageId | { language: LanguageId; runner: FrameworkId };
+const RUNNER_FAMILY: Partial<Record<FrameworkId, Family>> = { k6: 'k6' };
+const familyOf = (where: Where): Family => (typeof where === 'string' ? FAMILY[where] : RUNNER_FAMILY[where.runner] ?? FAMILY[where.language]) ?? ('none' as Family);
 
 interface Example { bad: string; good: string }
 interface Entry {
@@ -57,6 +61,11 @@ const BASE: Readonly<Record<string, Entry>> = {
     title: 'A check that a locator object exists',
     fix: 'Check what the element shows or does, for example that it is visible or has the right text.',
     examples: { js: { bad: "expect(page.locator('#checkout')).toBeTruthy();", good: "await expect(page.locator('#checkout')).toBeVisible();" } },
+  },
+  'QCR-A003/present': {
+    title: 'A check that a value is there, when it always is',
+    fix: 'Check what the value holds, such as the status code or a field of the body.',
+    examples: {},
   },
   'QCR-A003/count': {
     title: 'A count compared with zero in a way that is always true',
@@ -323,6 +332,11 @@ const BASE: Readonly<Record<string, Entry>> = {
   'QCR-G001': {
     title: 'A Gherkin step with no step definition',
     fix: 'Write a step definition for this step, or change the step text to match one that exists. Look for a typo, a changed word, or a parameter type that does not fit, such as {int} for a value in quotes.',
+    examples: {},
+  },
+  'QCR-K001': {
+    title: 'A load script with no thresholds and no check on response times',
+    fix: 'Add thresholds to the options, for the error rate and the response time the system must meet, so that a slow or failing run ends red.',
     examples: {},
   },
   'QCR-X002': {
@@ -1351,6 +1365,69 @@ const GHERKIN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   },
 };
 
+const K6: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
+  'QCR-A001': {
+    fix: 'Check each response with check(), and give the run thresholds, so that errors and slow answers fail it.',
+    bad: "export default function () {\n  http.get('https://api.example.test/products');\n  sleep(1);\n}",
+    good: "export default function () {\n  const res = http.get('https://api.example.test/products');\n  check(res, { 'products status is 200': (r) => r.status === 200 });\n  sleep(1);\n}",
+  },
+  'QCR-A002': {
+    fix: 'Make the predicate read the response: its status, its body or its timings.',
+    bad: "check(res, { 'search answered': () => true });\ncheck(res, { 'status is 200': (r) => r.status = 200 });",
+    good: "check(res, { 'search answered': (r) => r.status === 200 });\ncheck(res, { 'has results': (r) => r.json('results').length > 0 });",
+  },
+  'QCR-A003/unreachable': {
+    bad: "return;\ncheck(res, { 'signed out': (r) => r.status === 204 });",
+    good: "check(res, { 'signed out': (r) => r.status === 204 });\nreturn;",
+  },
+  'QCR-A003/unawaited': {
+    fix: "k6's check() does not wait for a promise, and a promise is always truthy. Use the check() of jslib k6-utils and await it.",
+    bad: "check(page, { 'title shown': (p) => p.locator('.title').isVisible() });",
+    good: "import { check } from 'https://jslib.k6.io/k6-utils/1.5.0/index.js';\nawait check(page.locator('.title'), { 'title shown': async (l) => await l.isVisible() });",
+  },
+  'QCR-A003/locator': {
+    fix: 'Check what the element shows, and await it: a locator object is always there.',
+    bad: "await check(page, { 'cart has the item': (p) => p.locator('.inventory_item_name') });",
+    good: "await check(page.locator('.inventory_item_name'), { 'cart has the item': async (l) => (await l.textContent()) === 'Sauce Labs Backpack' });",
+  },
+  'QCR-A003/present': {
+    fix: 'k6 gives every request a response with a status, even when the connection fails. Check the status code or the body.',
+    bad: "check(res, { 'response received': (r) => r });\ncheck(res, { 'has a status': (r) => r.status !== undefined });",
+    good: "check(res, { 'status is 200': (r) => r.status === 200 });",
+  },
+  'QCR-A003/count': {
+    bad: "check(res, { 'has results': (r) => r.json('results').length >= 0 });",
+    good: "check(res, { 'has results': (r) => r.json('results').length > 0 });",
+  },
+  'QCR-A004': {
+    fix: 'Check the response without a condition around the check. The status check fails when the request fails.',
+    bad: "if (res.status === 200) {\n  check(res, { 'new token': (r) => r.json('token') !== '' });\n}",
+    good: "check(res, {\n  'refresh is 200': (r) => r.status === 200,\n  'new token': (r) => r.status === 200 && r.json('token') !== '',\n});",
+  },
+  'QCR-W001': {
+    fix: "Wait for what the next step needs, such as page.waitForSelector(), locator.waitFor() or page.waitForNavigation(). sleep() between iterations is think time and is not reported.",
+    bad: 'await page.waitForTimeout(2000);',
+    good: "await page.locator('.inventory_list').waitFor();",
+  },
+  'QCR-S001/xpath': {
+    bad: "await page.locator('//div[@class=\"inventory_list\"]/div[3]//button').click();",
+    good: "await page.locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]').click();",
+  },
+  'QCR-D001': {
+    fix: 'Delete the copy, or point both scenarios at one function with exec and set them apart with tags.',
+    bad: "export function home() { check(http.get(BASE_URL), { 'home is 200': (r) => r.status === 200 }); }\nexport function homeAgain() { check(http.get(BASE_URL), { 'home is 200': (r) => r.status === 200 }); }",
+    good: "scenarios: {\n  home: { executor: 'constant-vus', exec: 'home', vus: 5, duration: '1m' },\n  home_peak: { executor: 'constant-vus', exec: 'home', vus: 50, duration: '1m', startTime: '1m' },\n}",
+  },
+  'QCR-K001': {
+    bad: "export const options = { vus: 50, duration: '10m' };",
+    good: "export const options = {\n  vus: 50,\n  duration: '10m',\n  thresholds: {\n    http_req_failed: ['rate<0.01'],\n    http_req_duration: ['p(95)<500'],\n  },\n};",
+  },
+  'QCR-X002': {
+    bad: '// qa-core-review-disable-next-line QCR-K001\nexport default function () {',
+    good: '// qa-core-review-disable-next-line QCR-K001 -- thresholds come from config/thresholds.json with --config\nexport default function () {',
+  },
+};
+
 /** Postman wording: checks are pm.test blocks with pm.expect or pm.response.to, in a request's Tests script. */
 const POSTMAN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
   'QCR-A001': {
@@ -1415,7 +1492,7 @@ const POSTMAN: Readonly<Record<string, Partial<Example> & { fix?: string }>> = {
 export const FIX_TEXT: Readonly<Record<string, Entry>> = Object.fromEntries(Object.entries(BASE).map(([key, entry]) => {
   const fixes: Partial<Record<Family, string>> = {};
   const examples = { ...entry.examples };
-  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['php', PHP], ['kotlin', KOTLIN], ['gherkin', GHERKIN], ['postman', POSTMAN]] as const) {
+  for (const [family, table] of [['python', PYTHON], ['java', JAVA], ['robot', ROBOT], ['go', GO], ['ruby', RUBY], ['csharp', CSHARP], ['php', PHP], ['kotlin', KOTLIN], ['gherkin', GHERKIN], ['postman', POSTMAN], ['k6', K6]] as const) {
     const { fix, ...example } = table[key] ?? {};
     if (fix) fixes[family] = fix;
     if ('bad' in example) examples[family] = example as Example;
@@ -1435,23 +1512,23 @@ const TERMS: Readonly<Record<string, Partial<Record<Family, string>>>> = {
 };
 
 /** The word a message uses in a file of this language: `catch block` is `except block` in Python. */
-export function termFor(term: string, language: LanguageId): string {
-  return TERMS[term]?.[FAMILY[language] ?? ('none' as Family)] ?? term;
+export function termFor(term: string, language: Where): string {
+  return TERMS[term]?.[familyOf(language)] ?? term;
 }
 
-const inLanguage = (entry: Entry, language: LanguageId): { fix: string; example: Example | null } => {
-  const family = FAMILY[language] ?? ('none' as Family);
+const inLanguage = (entry: Entry, language: Where): { fix: string; example: Example | null } => {
+  const family = familyOf(language);
   return { fix: entry.fixes?.[family] ?? entry.fix, example: entry.examples[family] ?? null };
 };
 
 /** The fix and the good example for a finding in a file of this language. */
-export function fixFor(key: string, language: LanguageId): { fix: string; goodExample?: string } {
+export function fixFor(key: string, language: Where): { fix: string; goodExample?: string } {
   const { fix, example } = inLanguage(FIX_TEXT[key]!, language);
   return { fix, ...(example ? { goodExample: example.good } : {}) };
 }
 
 /** The sub-cases of a rule with their examples in this language, for `explain`. */
-export function examplesFor(ruleId: string, language: LanguageId): Array<{ title: string; fix: string; example: Example | null }> {
+export function examplesFor(ruleId: string, language: Where): Array<{ title: string; fix: string; example: Example | null }> {
   return Object.entries(FIX_TEXT).filter(([key]) => key === ruleId || key.startsWith(`${ruleId}/`))
     .map(([, entry]) => ({ title: entry.title, ...inLanguage(entry, language) }));
 }

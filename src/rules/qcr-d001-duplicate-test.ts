@@ -55,12 +55,12 @@ export const duplicateTest: Rule = {
         const where = original.file === file ? `line ${original.test.span.startLine}` : `${original.file.path}:${original.test.span.startLine}`;
         drafts.push({
           ...common, message: `This test has the same body as "${original.test.title}" (${where}).`,
-          evidence: `${original.file.path} > ${original.test.fullTitle}`, ...fixFor('QCR-D001', file.language),
+          evidence: `${original.file.path} > ${original.test.fullTitle}`, ...fixFor('QCR-D001', file),
         });
       } else if (sameTitle) {
         drafts.push({
           ...common, message: `This test has the same title as the test on line ${sameTitle.span.startLine}, so a report cannot tell the two apart.`,
-          evidence: test.fullTitle, ...fixFor('QCR-D001/title', file.language),
+          evidence: test.fullTitle, ...fixFor('QCR-D001/title', file),
         });
       }
     }

@@ -25,7 +25,7 @@ export const unmatchedStep: Rule = {
         const own = step.span.startLine >= test.span.startLine && step.span.startLine <= test.span.endLine;
         drafts.push({
           message: 'No step definition in the project matches this step, so Cucumber stops the scenario here.',
-          evidence: step.text, span: step.span, testId: own ? test.id : null, ...fixFor('QCR-G001', file.language),
+          evidence: step.text, span: step.span, testId: own ? test.id : null, ...fixFor('QCR-G001', file),
         });
       }
     }

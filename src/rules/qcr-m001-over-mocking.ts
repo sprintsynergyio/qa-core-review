@@ -41,7 +41,7 @@ export const overMocking: Rule = {
   description: 'The code under test is replaced by a mock (error), or the file mocks every import or the test fakes every network request (warn). A test that checks only calls on mocks is reported as info.',
   check({ file }) {
     const drafts: FindingDraft[] = [];
-    const fix = (key: string): ReturnType<typeof fixFor> => fixFor(`QCR-M001/${key}`, file.language);
+    const fix = (key: string): ReturnType<typeof fixFor> => fixFor(`QCR-M001/${key}`, file);
 
     // 1. The subject itself is mocked.
     const subjectMocked = (mocks: readonly NMock[], testId: string | null): void => {

@@ -1,6 +1,7 @@
 // JS/TS: which files are tests and how a project shows its frameworks (SPEC.md Sections 7.4, 9.1).
 // The parser half of the adapter (queries, vocabulary, normalizer) is added in Milestone 4.
 import { detectFromMarkers } from '../../detect/markers.js';
+import { K6_FRAMEWORK } from '../perf/vocab.js';
 import { declaresNewman } from '../postman/detect.js';
 import type { AdapterProfile, FrameworkDescriptor } from '../types.js';
 
@@ -36,13 +37,13 @@ function readPackage(file: string, text: string): { dependencies?: object; devDe
 }
 
 /** The names under `dependencies` and `devDependencies` of a package.json. */
-function dependencyNames(file: string, text: string): string[] | null {
+export function dependencyNames(file: string, text: string): string[] | null {
   const pkg = readPackage(file, text);
   return pkg && [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {})];
 }
 
 /** The commands under `scripts` of a package.json. */
-function scriptCommands(file: string, text: string): string[] {
+export function scriptCommands(file: string, text: string): string[] {
   const scripts = readPackage(file, text)?.scripts;
   return typeof scripts === 'object' && scripts !== null ? Object.values(scripts).filter((command): command is string => typeof command === 'string') : [];
 }
@@ -59,7 +60,9 @@ export const jsProfile: AdapterProfile = {
   languageOf: (filePath) => (/\.(ts|tsx|mts|cts)$/i.test(filePath) ? 'typescript' : 'javascript'),
   detectProject(probe) {
     const project = detectFromMarkers(probe, jsProfile, { manifests: [PKG], weakManifests: ['tsconfig.json', 'jsconfig.json'], dependencyNames, scriptCommands });
-    // A package.json with no JS test runner that installs or runs Newman is there for Postman collections: the postman adapter owns it.
-    return project && project.frameworks.length === 0 && declaresNewman(probe.readText(PKG) ?? '') ? null : project;
+    // A package.json with no test runner that only serves k6 scripts (their types, `k6 run`) belongs to the perf adapter,
+    // and one with no JS test runner that installs or runs Newman is there for Postman collections: the postman adapter owns it.
+    const k6 = project?.frameworks.length === 0 && detectFromMarkers(probe, { id: 'perf', languages: [], frameworks: [K6_FRAMEWORK] }, { manifests: [], dependencyNames, scriptCommands });
+    return k6 || (project && project.frameworks.length === 0 && declaresNewman(probe.readText(PKG) ?? '')) ? null : project;
   },
 };
